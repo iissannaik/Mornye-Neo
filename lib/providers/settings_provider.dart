@@ -804,9 +804,6 @@ class SettingsNotifier extends Notifier<AppSettings> {
     state.copyWith(playbackSpeed: 1, playbackKeepPitch: true, playbackPitch: 0),
   );
 
-  void setDiscordRichPresenceEnabled(bool enabled) =>
-      _commit(state.copyWith(discordRichPresenceEnabled: enabled));
-
   void setAutoplay(bool enabled) => _commit(state.copyWith(autoplay: enabled));
 
   void setAutoplayPersonalization(bool enabled) =>

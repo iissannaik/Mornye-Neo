@@ -312,7 +312,6 @@ class AppSettings {
     lowPass: autoMixLowPass,
     matching: autoMixMatching,
   );
-  final bool discordRichPresenceEnabled;
   final bool usbBitPerfect;
   final bool usbDirect;
   final bool usbDsdOverPcm;
@@ -734,7 +733,6 @@ class AppSettings {
     this.podcastRemovePlayedDownloads = true,
     this.podcastFolder = '',
     this.podcastFolderLabel = '',
-    this.discordRichPresenceEnabled = false,
     this.usbBitPerfect = false,
     this.usbDirect = false,
     this.usbDsdOverPcm = false,
@@ -981,7 +979,6 @@ class AppSettings {
     bool? podcastRemovePlayedDownloads,
     String? podcastFolder,
     String? podcastFolderLabel,
-    bool? discordRichPresenceEnabled,
     bool? usbBitPerfect,
     bool? usbDirect,
     bool? usbDsdOverPcm,
@@ -1195,8 +1192,6 @@ class AppSettings {
           podcastRemovePlayedDownloads ?? this.podcastRemovePlayedDownloads,
       podcastFolder: podcastFolder ?? this.podcastFolder,
       podcastFolderLabel: podcastFolderLabel ?? this.podcastFolderLabel,
-      discordRichPresenceEnabled:
-          discordRichPresenceEnabled ?? this.discordRichPresenceEnabled,
       usbBitPerfect: usbBitPerfect ?? this.usbBitPerfect,
       usbDirect: usbDirect ?? this.usbDirect,
       usbDsdOverPcm: usbDsdOverPcm ?? this.usbDsdOverPcm,

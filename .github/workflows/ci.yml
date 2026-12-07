@@ -35,7 +35,6 @@ jobs:
           filters: |
             dart:
               - 'third_party/audio_service/**'
-              - 'third_party/mornye_neo_discord/**'
               - 'third_party/mornye_neo_symbols/**'
               - 'lib/**'
               - 'test/**'
@@ -60,13 +59,7 @@ jobs:
               - '.github/workflows/ci.yml'
             android:
               - 'third_party/audio_service/**'
-              - 'third_party/mornye_neo_discord/**'
               - 'third_party/mornye_neo_symbols/**'
-              - 'scripts/setup_discord_sdk.sh'
-              - 'scripts/prepare_discord_sdk.py'
-              - 'scripts/test_prepare_discord_sdk.py'
-              - '.github/actions/discord-sdk/**'
-              - 'third_party/discord/*.zip.gpg'
               - 'android/**'
               - 'rust_backend/**'
               - 'scripts/build_android.sh'
@@ -183,8 +176,6 @@ jobs:
     runs-on: ubuntu-latest
     needs: changes
     if: needs.changes.outputs.android == 'true'
-    env:
-      MORNYE_DISCORD_SDK: "0"
 
     steps:
       - name: Checkout repository
@@ -225,19 +216,11 @@ jobs:
             "cmake;4.1.2"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
 
-      - name: Test SDK preparation, release selection and APK audits
+      - name: Test release selection and APK audits
         run: |
-          python3 -m unittest discover -s scripts -p 'test_prepare_discord_sdk.py'
           python3 -m unittest discover -s scripts -p 'test_build_android.py'
           python3 -m unittest discover -s scripts -p 'test_flutter_git_commit.py'
           python3 -m unittest discover -s scripts -p 'test_check_backend_apk.py'
-
-      # Fork PRs cannot access repository secrets and exercise the Lite build.
-      - name: Prepare pinned Discord SDK
-        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-        uses: ./.github/actions/discord-sdk
-        with:
-          passphrase: ${{ secrets.DISCORD_MOBILE_SDK_PASSPHRASE }}
 
       - name: Get Flutter dependencies
         run: |
@@ -271,25 +254,16 @@ jobs:
         run: gradle -p android :app:assembleDebug :app:testDebugUnitTest
 
       - name: Build Rust release application
-        run: |
-          if [[ "$MORNYE_DISCORD_SDK" == "1" ]]; then
-            bash scripts/build_android.sh --production --target lib/main.dart
-          else
-            bash scripts/build_android.sh --lite --target lib/main.dart
-          fi
+        run: bash scripts/build_android.sh --target lib/main.dart
 
       - name: Verify Rust release APK payloads
         run: |
-          audit_flags=()
-          if [[ "$MORNYE_DISCORD_SDK" == "1" ]]; then
-            audit_flags+=(--discord-sdk)
-          fi
           python3 scripts/check_backend_apk.py \
             build/app/outputs/flutter-apk/app-arm64-v8a-release.apk \
-            --backend rust --abis arm64-v8a "${audit_flags[@]}"
+            --backend rust --abis arm64-v8a
           python3 scripts/check_backend_apk.py \
             build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk \
-            --backend rust --abis armeabi-v7a "${audit_flags[@]}"
+            --backend rust --abis armeabi-v7a
           # PR builds use Gradle's test key; production signing stays in Release.
           for abi in arm64-v8a armeabi-v7a; do
             "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose \

@@ -644,7 +644,7 @@ pub(crate) static METHODS: &[Entry] = &[
         }
         Ok(true.into())
     }),
-    // Desktop only: OS services (keep_awake.rs, discord.rs, watcher.rs).
+    // Desktop only: OS services (keep_awake.rs, watcher.rs).
     pool("beginKeepAwake", |c, a| {
         let reason = a.string("reason", "Downloading music");
         match c.rt.keep_awake.begin(&reason) {
@@ -656,21 +656,6 @@ pub(crate) static METHODS: &[Entry] = &[
         }
     }),
     pool("endKeepAwake", |c, _| Ok(c.rt.keep_awake.end().into())),
-    pool("discordPresenceInitialize", |c, _| {
-        Ok(c.rt.discord.initialize().into())
-    }),
-    pool("discordPresenceUpdate", |c, a| {
-        c.rt.discord.update(a.value().clone());
-        Ok(Reply::null())
-    }),
-    pool("discordPresenceClear", |c, _| {
-        c.rt.discord.clear();
-        Ok(Reply::null())
-    }),
-    pool("discordPresenceShutdown", |c, _| {
-        c.rt.discord.shutdown();
-        Ok(Reply::null())
-    }),
     pool("watchLibraryFolders", |c, a| {
         let folders = match a.string_list("paths") {
             Some(Ok(folders)) => folders,

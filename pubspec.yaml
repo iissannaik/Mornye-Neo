@@ -28,8 +28,6 @@ dependencies:
   # v11 removes legacy Android readers, breaking users who skip the v10 migration.
   # Keep the compatibility release until old encrypted installs can be migrated.
   flutter_secure_storage: 10.3.4
-  mornye_neo_discord:
-    path: third_party/mornye_neo_discord
   path_provider: ^2.1.6
   path: ^1.9.1
   # Desktop backend library bindings (lib/services/backend).

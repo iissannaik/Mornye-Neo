@@ -51,7 +51,6 @@ import 'package:mornye_neo/widgets/settings_form.dart';
 import 'package:mornye_neo/widgets/settings_form_choice.dart';
 import 'package:mornye_neo/widgets/settings_group.dart';
 import 'package:mornye_neo/widgets/settings_percent_slider.dart';
-import 'package:mornye_neo/widgets/discord_presence_settings.dart';
 import 'package:mornye_neo/widgets/dither_type_choice.dart';
 import 'package:mornye_neo/widgets/lastfm_settings.dart';
 import 'package:mornye_neo/widgets/scrobble_settings.dart';
@@ -921,12 +920,6 @@ class _PlaybackSettingsPageState extends ConsumerState<PlaybackSettingsPage>
                 ],
               ],
             ),
-            if (Platform.isAndroid || Platform.isIOS || isDesktopPlatform) ...[
-              const SliverToBoxAdapter(
-                child: SettingsSectionHeader(title: 'Discord'),
-              ),
-              const SliverToBoxAdapter(child: DiscordPresenceSettings()),
-            ],
             const SliverToBoxAdapter(
               child: SettingsSectionHeader(title: 'Last.fm'),
             ),

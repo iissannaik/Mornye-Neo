@@ -213,8 +213,6 @@ class PlatformBridge {
   static final StreamController<List<String>>
   _iosBackgroundDownloadExpirationEvents =
       StreamController<List<String>>.broadcast();
-  static final StreamController<String> _discordPresenceStatusEvents =
-      StreamController<String>.broadcast();
   static final StreamController<String> _libraryFolderChangeEvents =
       StreamController<String>.broadcast();
   static final StreamController<Map<String, dynamic>> _linkRequestEvents =
@@ -289,17 +287,6 @@ class PlatformBridge {
     if (!isDesktopPlatform) return;
     await _channel.invokeMethod<bool>('endKeepAwake');
   }
-
-  /// Desktop Discord Rich Presence (`discordPresenceInitialize`, `Update`,
-  /// `Clear`, `Shutdown`) over Discord's local IPC in the Rust backend.
-  static Future<T?> invokeDiscordPresence<T>(
-    String method, [
-    Object? arguments,
-  ]) => _channel.invokeMethod<T>(method, arguments);
-
-  /// Desktop Discord status changes: `active` or `unavailable`.
-  static Stream<String> discordPresenceStatusEvents() =>
-      _events(_discordPresenceStatusEvents);
 
   /// Desktop only: replaces the watched library folders. Returns the folders
   /// that are being watched.
@@ -497,10 +484,6 @@ class PlatformBridge {
           return null;
         case 'libraryStorageChanged':
           _libraryStorageEvents.add(null);
-          return null;
-        case 'discordPresenceStatus':
-          final status = call.arguments;
-          if (status is String) _discordPresenceStatusEvents.add(status);
           return null;
         case 'libraryFolderChanged':
           final args = call.arguments;

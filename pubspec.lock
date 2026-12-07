@@ -1040,13 +1040,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.0"
-  mornye_neo_discord:
-    dependency: "direct main"
-    description:
-      path: "third_party/mornye_neo_discord"
-      relative: true
-    source: path
-    version: "0.1.0"
   mornye_neo_symbols:
     dependency: "direct main"
     description:

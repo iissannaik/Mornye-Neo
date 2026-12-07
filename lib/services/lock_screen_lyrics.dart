@@ -359,7 +359,7 @@ final widgetLyricLine = ValueNotifier<PlacedLyricLine?>(null);
 ///
 /// It sits right before the system media session, under
 /// `MediaSessionFilter`, so only the system sees the line. The app's own
-/// listeners (Last.fm, Discord, Link) keep the real title; the widget gets
+/// listeners (Last.fm, Link) keep the real title; the widget gets
 /// the line through [widgetLine] when the listener asks for it. Other
 /// readers of the system session, such as cars and watches, see what the
 /// lock screen shows. The lyrics are the song's own and its `.mlrc` file;

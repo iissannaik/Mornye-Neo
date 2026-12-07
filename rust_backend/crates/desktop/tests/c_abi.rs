@@ -444,22 +444,3 @@ fn link_methods_answer_while_stopped() {
     assert_eq!(call("linkStop", Value::Null).unwrap(), Value::Null);
     assert!(call("linkBeginPairing", Value::Null).is_err());
 }
-
-#[test]
-fn discord_presence_reports_a_status() {
-    fixture();
-    assert_eq!(
-        call("discordPresenceInitialize", Value::Null).unwrap(),
-        json!(true)
-    );
-    call(
-        "discordPresenceUpdate",
-        json!({"title": "Song", "artist": "Artist", "state": "Artist", "artwork": ""}),
-    )
-    .unwrap();
-    // "active" when a Discord client runs on this machine.
-    let status = wait_inbound("discordPresenceStatus", Duration::from_secs(15));
-    assert!(status == "active" || status == "unavailable", "{status}");
-    call("discordPresenceClear", Value::Null).unwrap();
-    call("discordPresenceShutdown", Value::Null).unwrap();
-}

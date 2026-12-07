@@ -106,11 +106,12 @@ final audiobookScannerProvider = Provider<AudiobookScanner>((ref) {
 
 /// Starts [items] at [index]; [position] is an explicit start, else the
 /// player resumes from the progress store by itself.
-typedef AudiobookPlayer = Future<void> Function(
-  List<PlayableMedia> items, {
-  required int index,
-  Duration? position,
-});
+typedef AudiobookPlayer =
+    Future<void> Function(
+      List<PlayableMedia> items, {
+      required int index,
+      Duration? position,
+    });
 
 final audiobookPlayerProvider = Provider<AudiobookPlayer>(
   (ref) =>

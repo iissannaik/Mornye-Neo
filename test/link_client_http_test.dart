@@ -56,8 +56,9 @@ void main() {
       () async {
         final directory = await Directory.systemTemp.createTemp('link-http-');
         addTearDown(() => directory.delete(recursive: true));
-        final file = await File('${directory.path}/song.flac')
-            .writeAsBytes([1]);
+        final file = await File(
+          '${directory.path}/song.flac',
+        ).writeAsBytes([1]);
         final client = _OpeningClient();
         final uri = Uri.parse('https://example.test/mornye/v1/files/song.flac');
         const timeout = Duration(milliseconds: 10);

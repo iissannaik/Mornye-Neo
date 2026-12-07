@@ -41,10 +41,14 @@ void main() {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   tearDown(() => messenger.setMockMethodCallHandler(channel, null));
 
-  final fixtures = (jsonDecode(
-    File('test/fixtures/native_lyrics_translation_replies.json')
-        .readAsStringSync(),
-  ) as List).cast<Map<String, dynamic>>();
+  final fixtures =
+      (jsonDecode(
+                File(
+                  'test/fixtures/native_lyrics_translation_replies.json',
+                ).readAsStringSync(),
+              )
+              as List)
+          .cast<Map<String, dynamic>>();
   for (final fixture in fixtures) {
     test('shared parser contract: ${fixture['name']}', () async {
       final request = fixture['request'] as Map;

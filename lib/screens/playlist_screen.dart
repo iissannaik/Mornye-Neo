@@ -625,8 +625,9 @@ class _PlaylistScreenState extends ConsumerState<PlaylistScreen>
       );
     }
     return SliverPadding(
-      padding: EdgeInsets.symmetric(horizontal: wideListInset(context))
-          .copyWith(top: collectionRunTopGap(context)),
+      padding: EdgeInsets.symmetric(
+        horizontal: wideListInset(context),
+      ).copyWith(top: collectionRunTopGap(context)),
       sliver: SliverList(
         delegate: SliverChildBuilderDelegate((context, index) {
           final track = _tracks[index];
@@ -674,16 +675,16 @@ class _PlaylistScreenState extends ConsumerState<PlaylistScreen>
                           width: 48,
                           height: 48,
                           decoration: BoxDecoration(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .surfaceContainerHighest,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.surfaceContainerHighest,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Icon(
                             Icons.music_note,
-                            color: Theme.of(context)
-                                .colorScheme
-                                .onSurfaceVariant,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurfaceVariant,
                           ),
                         ),
                 ),

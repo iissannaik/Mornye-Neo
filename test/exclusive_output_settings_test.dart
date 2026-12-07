@@ -191,8 +191,9 @@ void main() {
         await _pumpPage(tester, mornye: false);
         final l10n = AppLocalizations.of(tester.element(find.byType(Scaffold)));
         expect(
-          SettingsSearchCatalog(l10n).playback
-              .any((entry) => entry.title == l10n.windowsDolbyEngine),
+          SettingsSearchCatalog(
+            l10n,
+          ).playback.any((entry) => entry.title == l10n.windowsDolbyEngine),
           platform == TargetPlatform.windows,
         );
       },
@@ -208,9 +209,9 @@ void main() {
       expect(find.text('WASAPI exclusive mode'), findsNothing);
     }
     final l10n = AppLocalizations.of(tester.element(find.byType(Scaffold)));
-    bool listed() =>
-        SettingsSearchCatalog(l10n).playback
-            .any((entry) => entry.title == l10n.exclusiveOutputWindows);
+    bool listed() => SettingsSearchCatalog(
+      l10n,
+    ).playback.any((entry) => entry.title == l10n.exclusiveOutputWindows);
     expect(listed(), isFalse);
     debugDesktopPlatformOverride = true;
     expect(listed(), isTrue);

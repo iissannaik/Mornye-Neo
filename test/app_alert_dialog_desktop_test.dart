@@ -112,9 +112,9 @@ void main() {
     expect(message.fontSize, 11);
     expect(
       message.color,
-      Theme.of(tester.element(find.text('Remove example')))
-          .colorScheme
-          .onSurfaceVariant,
+      Theme.of(
+        tester.element(find.text('Remove example')),
+      ).colorScheme.onSurfaceVariant,
     );
 
     final cancel = _push('Cancel');
@@ -230,10 +230,9 @@ void main() {
     expect(controller.text, 'Example');
     // The field reads at the panel's 13 pt instead of the phone body size.
     expect(
-      Theme.of(tester.element(find.byType(TextField)))
-          .textTheme
-          .bodyLarge
-          ?.fontSize,
+      Theme.of(
+        tester.element(find.byType(TextField)),
+      ).textTheme.bodyLarge?.fontSize,
       13,
     );
   }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));

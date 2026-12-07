@@ -403,8 +403,9 @@ void main() {
       expect(await playback.mediaItems.first, same(pending));
 
       Future<PlayableMedia> complete(TrackRef track) async {
-        final cover = await File('${coverDirectory.path}/${track.title}.jpg')
-            .writeAsBytes([1]);
+        final cover = await File(
+          '${coverDirectory.path}/${track.title}.jpg',
+        ).writeAsBytes([1]);
         final media = PlayableMedia(
           id: track.title,
           source: '',
@@ -587,8 +588,9 @@ void main() {
       () async {
         final directory = await Directory.systemTemp.createTemp('link-cover-');
         addTearDown(() => directory.delete(recursive: true));
-        final cover = await File('${directory.path}/embedded.jpg')
-            .writeAsBytes([1]);
+        final cover = await File(
+          '${directory.path}/embedded.jpg',
+        ).writeAsBytes([1]);
         embeddedCover = cover.path;
         lookup.tracks.add(
           LinkLocalTrack(

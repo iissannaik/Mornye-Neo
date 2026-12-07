@@ -344,8 +344,9 @@ void main() {
       ),
     );
     await _settle(tester);
-    final scheme = Theme.of(tester.element(find.text('All Artists')))
-        .colorScheme;
+    final scheme = Theme.of(
+      tester.element(find.text('All Artists')),
+    ).colorScheme;
     final gray = Color.alphaBlend(
       scheme.onSurface.withValues(alpha: 0.12),
       scheme.surface,

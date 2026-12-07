@@ -278,8 +278,9 @@ extension _HomeTabSearchWideUI on _HomeTabState {
 
   Widget _buildSearchTopResults(List<Widget> cards) {
     final edge = searchCoverEdge(context);
-    final height = MediaQuery.textScalerOf(context)
-        .scale(searchTopResultHeight);
+    final height = MediaQuery.textScalerOf(
+      context,
+    ).scale(searchTopResultHeight);
     return SliverPadding(
       padding: EdgeInsetsDirectional.fromSTEB(edge, 0, edge, 8),
       sliver: SliverLayoutInfoBuilder<double>(

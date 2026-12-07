@@ -303,90 +303,86 @@ void main() {
     });
   }
 
-  testWidgets(
-    'Mornye Neo metadata editor keeps edited text and Save available',
-    (tester) async {
-      await tester.binding.setSurfaceSize(const Size(390, 844));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
-      _mockMetadataFile(tester);
-      await tester.pumpWidget(
-        _app(
-          TrackMetadataScreen(
-            item: DownloadHistoryItem(
-              id: 'edit-track',
-              trackName: 'Track',
-              artistName: 'Artist',
-              albumName: 'Album',
-              filePath: 'content://library/document/edit-track.flac',
-              service: 'provider-a',
-              downloadedAt: DateTime(2026),
-            ),
+  testWidgets('Mornye Neo metadata editor keeps edited text and Save available', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    _mockMetadataFile(tester);
+    await tester.pumpWidget(
+      _app(
+        TrackMetadataScreen(
+          item: DownloadHistoryItem(
+            id: 'edit-track',
+            trackName: 'Track',
+            artistName: 'Artist',
+            albumName: 'Album',
+            filePath: 'content://library/document/edit-track.flac',
+            service: 'provider-a',
+            downloadedAt: DateTime(2026),
           ),
         ),
-      );
-      await tester.pumpAndSettle();
-      await _tapVisible(tester, find.byIcon(CupertinoIcons.ellipsis));
-      await tester.tap(find.text('Edit Metadata'));
-      await tester.pump(const Duration(milliseconds: 400));
-      // The editor extracts its preview through real temporary-file I/O.
-      await tester.runAsync(() async {
-        for (var attempt = 0; attempt < 100; attempt++) {
-          await Future<void>.delayed(const Duration(milliseconds: 10));
-          await tester.pump();
-          if (find.byType(LinearProgressIndicator).evaluate().isEmpty) break;
-        }
-      });
-      expect(find.byType(LinearProgressIndicator), findsNothing);
-      await tester.pumpAndSettle();
-      final title = find.byWidgetPredicate(
-        (widget) =>
-            widget is CupertinoTextField && widget.controller?.text == 'Track',
-      );
-      await tester.ensureVisible(title);
-      await tester.enterText(title, 'Edited track');
-      FocusManager.instance.primaryFocus?.unfocus();
-      await tester.pumpAndSettle();
-      expect(find.text('Edited track'), findsOneWidget);
-      expect(find.widgetWithText(AppActionButton, 'Save'), findsOneWidget);
-      await tester.scrollUntilVisible(
-        find.text('Auto-fill from online'),
-        -250,
-        scrollable: find
-            .descendant(
-              of: find.byType(ListView).last,
-              matching: find.byType(Scrollable),
-            )
-            .first,
-      );
-      await _tapVisible(tester, find.text('Auto-fill from online'));
-      await _tapVisible(tester, find.text('None'));
-      final search = find.widgetWithText(AppActionButton, 'Find metadata');
-      // With no field chosen, Find metadata says why in the sheet's glass message.
-      await _tapVisible(tester, search);
-      final message = find.byType(SnackBar);
-      expect(
-        find.descendant(
-          of: message,
-          matching: find.text('Select at least one field to auto-fill'),
-        ),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(
-          of: message,
-          matching: find.byType(MornyeNeoGlassPanel),
-        ),
-        findsOneWidget,
-      );
-      await _tapVisible(tester, find.text('All'));
-      expect(tester.widget<AppActionButton>(search).onPressed, isNotNull);
-      expect(
-        tester
-            .widgetList<MornyeNeoFilterChip>(find.byType(MornyeNeoFilterChip))
-            .every((chip) => chip.selected),
-        isTrue,
-      );
-      expect(tester.takeException(), isNull);
-    },
-  );
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _tapVisible(tester, find.byIcon(CupertinoIcons.ellipsis));
+    await tester.tap(find.text('Edit Metadata'));
+    await tester.pump(const Duration(milliseconds: 400));
+    // The editor extracts its preview through real temporary-file I/O.
+    await tester.runAsync(() async {
+      for (var attempt = 0; attempt < 100; attempt++) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+        await tester.pump();
+        if (find.byType(LinearProgressIndicator).evaluate().isEmpty) break;
+      }
+    });
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+    await tester.pumpAndSettle();
+    final title = find.byWidgetPredicate(
+      (widget) =>
+          widget is CupertinoTextField && widget.controller?.text == 'Track',
+    );
+    await tester.ensureVisible(title);
+    await tester.enterText(title, 'Edited track');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    expect(find.text('Edited track'), findsOneWidget);
+    expect(find.widgetWithText(AppActionButton, 'Save'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Auto-fill from online'),
+      -250,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView).last,
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await _tapVisible(tester, find.text('Auto-fill from online'));
+    await _tapVisible(tester, find.text('None'));
+    final search = find.widgetWithText(AppActionButton, 'Find metadata');
+    // With no field chosen, Find metadata says why in the sheet's glass message.
+    await _tapVisible(tester, search);
+    final message = find.byType(SnackBar);
+    expect(
+      find.descendant(
+        of: message,
+        matching: find.text('Select at least one field to auto-fill'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: message, matching: find.byType(MornyeNeoGlassPanel)),
+      findsOneWidget,
+    );
+    await _tapVisible(tester, find.text('All'));
+    expect(tester.widget<AppActionButton>(search).onPressed, isNotNull);
+    expect(
+      tester
+          .widgetList<MornyeNeoFilterChip>(find.byType(MornyeNeoFilterChip))
+          .every((chip) => chip.selected),
+      isTrue,
+    );
+    expect(tester.takeException(), isNull);
+  });
 }

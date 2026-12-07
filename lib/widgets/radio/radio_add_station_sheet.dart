@@ -418,8 +418,9 @@ class _RadioAddStationFormState extends ConsumerState<RadioAddStationForm> {
                     if (detail != null && detail.isNotEmpty)
                       Text(
                         detail,
-                        style: desktopInfoNoteStyle(context)
-                            .copyWith(fontSize: 11),
+                        style: desktopInfoNoteStyle(
+                          context,
+                        ).copyWith(fontSize: 11),
                       ),
                   ],
                 ),

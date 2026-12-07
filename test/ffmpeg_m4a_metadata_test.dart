@@ -172,7 +172,8 @@ void main() {
           return FFmpegResult(
             success: false,
             returnCode: 1,
-            output: 'Could not find tag for codec ac4 in stream #0, codec not currently supported in container',
+            output:
+                'Could not find tag for codec ac4 in stream #0, codec not currently supported in container',
           );
         },
       );

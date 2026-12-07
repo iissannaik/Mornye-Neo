@@ -794,8 +794,9 @@ void main() {
         // The window keeps its own gray instead of the black settings page.
         expect(
           tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor ??
-              Theme.of(tester.element(find.byType(Scaffold)))
-                  .scaffoldBackgroundColor,
+              Theme.of(
+                tester.element(find.byType(Scaffold)),
+              ).scaffoldBackgroundColor,
           theme.scaffoldBackgroundColor,
         );
         final title = tester.widget<Text>(find.text("What's playing?"));

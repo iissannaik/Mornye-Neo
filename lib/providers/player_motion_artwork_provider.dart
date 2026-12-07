@@ -39,8 +39,10 @@ final songMotionArtworkProvider = FutureProvider.autoDispose
       final (beside, saved) = await (
         ref.watch(motionArtworkFolderProvider).find(song.source),
         ref.watch(
-          playerMotionArtworkProvider((album: song.album, artist: song.artist))
-              .future,
+          playerMotionArtworkProvider((
+            album: song.album,
+            artist: song.artist,
+          )).future,
         ),
       ).wait;
       return beside ?? saved;

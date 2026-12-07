@@ -59,8 +59,9 @@ void main() {
   test(
     'opens standalone files without a Library record or external-player loop',
     () async {
-      final file = await File('${folder.path}/01. Song.flac')
-          .writeAsString('audio');
+      final file = await File(
+        '${folder.path}/01. Song.flac',
+      ).writeAsString('audio');
       await container.read(openAudioControllerProvider.notifier).open([
         OpenAudioFile(file.path),
       ]);

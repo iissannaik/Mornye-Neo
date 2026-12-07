@@ -11,8 +11,9 @@ extension _HomeTabSearchDesktopUI on _HomeTabState {
     Key? key,
   }) {
     final edge = searchCoverEdge(context);
-    final height = MediaQuery.textScalerOf(context)
-        .scale(searchDesktopRowHeight);
+    final height = MediaQuery.textScalerOf(
+      context,
+    ).scale(searchDesktopRowHeight);
     return SliverPadding(
       key: key,
       padding: EdgeInsetsDirectional.fromSTEB(edge, 0, edge, 8),
@@ -39,8 +40,9 @@ extension _HomeTabSearchDesktopUI on _HomeTabState {
     Key? key,
   }) {
     final edge = searchCoverEdge(context);
-    final height = MediaQuery.textScalerOf(context)
-        .scale(searchDesktopRecentHeight);
+    final height = MediaQuery.textScalerOf(
+      context,
+    ).scale(searchDesktopRecentHeight);
     return SliverPadding(
       key: key,
       padding: const EdgeInsets.only(bottom: 8),

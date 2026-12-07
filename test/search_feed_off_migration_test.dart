@@ -37,9 +37,9 @@ void main() {
     final preferences = await SharedPreferences.getInstance();
     expect(preferences.getInt('settings_migration_version'), 17);
     // What is stored must agree with what the app holds.
-    final stored = jsonDecode(
-      preferences.getString('app_settings')!,
-    ) as Map<String, dynamic>;
+    final stored =
+        jsonDecode(preferences.getString('app_settings')!)
+            as Map<String, dynamic>;
     expect(
       AppSettings.fromJson(stored).homeFeedProvider,
       container.read(settingsProvider).homeFeedProvider,

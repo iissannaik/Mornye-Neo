@@ -152,9 +152,9 @@ void main() {
       ),
     );
     final l10n = AppLocalizations.of(tester.element(find.byType(Scaffold)));
-    final entry = SettingsSearchCatalog(l10n).app
-        .where((entry) => entry.title == _title)
-        .single;
+    final entry = SettingsSearchCatalog(
+      l10n,
+    ).app.where((entry) => entry.title == _title).single;
     expect(entry.matches(SettingsSearchQuery('auto update')), isTrue);
     expect(entry.matches(SettingsSearchQuery('extensions background')), isTrue);
   });

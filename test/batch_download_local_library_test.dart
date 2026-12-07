@@ -100,64 +100,67 @@ class _Queue extends DownloadQueueNotifier {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  test('flat folder collisions keep both editions on disk and in an Android document tree', () async {
-    final root = await Directory.systemTemp.createTemp(
-      'album-edition-filenames-',
-    );
-    addTearDown(() => root.delete(recursive: true));
-    await File('${root.path}/Song.flac').writeAsBytes([1]);
-    const channel = MethodChannel('com.mornye.neo/backend');
-    final messenger =
-        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-    messenger.setMockMethodCallHandler(
-      channel,
-      (call) async => switch (call.method) {
-        'buildFilename' || 'sanitizeFilename' => 'Song',
-        'inspectSafFiles' => {
-          'results': [
-            {
-              'status': 'found',
-              'relative_dir': '',
-              'file_name': 'Song.flac',
-              'uri': 'content://example/document/song',
-            },
-          ],
+  test(
+    'flat folder collisions keep both editions on disk and in an Android document tree',
+    () async {
+      final root = await Directory.systemTemp.createTemp(
+        'album-edition-filenames-',
+      );
+      addTearDown(() => root.delete(recursive: true));
+      await File('${root.path}/Song.flac').writeAsBytes([1]);
+      const channel = MethodChannel('com.mornye.neo/backend');
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(
+        channel,
+        (call) async => switch (call.method) {
+          'buildFilename' || 'sanitizeFilename' => 'Song',
+          'inspectSafFiles' => {
+            'results': [
+              {
+                'status': 'found',
+                'relative_dir': '',
+                'file_name': 'Song.flac',
+                'uri': 'content://example/document/song',
+              },
+            ],
+          },
+          'readAudioMetadata' => {'albumName': 'Album'},
+          _ => null,
         },
-        'readAudioMetadata' => {'albumName': 'Album'},
-        _ => null,
-      },
-    );
-    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
-    final container = ProviderContainer(
-      overrides: [downloadQueueProvider.overrideWith(() => _Queue())],
-    );
-    addTearDown(container.dispose);
-    final notifier = container.read(downloadQueueProvider.notifier);
-    for (final saf in [false, true]) {
-      for (final album in ['Album', 'Album (Deluxe)']) {
-        final track = _isrcTrack.copyWith(albumName: album);
-        final item = DownloadItem(
-          id: 'test',
-          track: track,
-          service: 'example-provider',
-          createdAt: DateTime(2026),
-        );
-        expect(
-          await notifier.filenameFormatForItem(
-            item,
-            '{title}',
+      );
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      final container = ProviderContainer(
+        overrides: [downloadQueueProvider.overrideWith(() => _Queue())],
+      );
+      addTearDown(container.dispose);
+      final notifier = container.read(downloadQueueProvider.notifier);
+      for (final saf in [false, true]) {
+        for (final album in ['Album', 'Album (Deluxe)']) {
+          final track = _isrcTrack.copyWith(albumName: album);
+          final item = DownloadItem(
+            id: 'test',
             track: track,
-            settings: const AppSettings(),
-            quality: 'LOSSLESS',
-            outputDir: saf ? '' : root.path,
-            outputExt: '.flac',
-            saf: saf,
-          ),
-          album == 'Album' ? '{title}' : '{album} - {title}',
-        );
+            service: 'example-provider',
+            createdAt: DateTime(2026),
+          );
+          expect(
+            await notifier.filenameFormatForItem(
+              item,
+              '{title}',
+              track: track,
+              settings: const AppSettings(),
+              quality: 'LOSSLESS',
+              outputDir: saf ? '' : root.path,
+              outputExt: '.flac',
+              saf: saf,
+            ),
+            album == 'Album' ? '{title}' : '{album} - {title}',
+          );
+        }
       }
-    }
-  });
+    },
+  );
   for (final showIndicator in [false, true]) {
     testWidgets(
       'bulk download checks persisted local files with indicator=$showIndicator',

@@ -28,8 +28,9 @@ void main() {
 
   String image(String name, List<int> head, {int size = 16}) {
     final path = '${dir.path}/$name';
-    File(path)
-        .writeAsBytesSync([...head, ...List.filled(size - head.length, 0)]);
+    File(
+      path,
+    ).writeAsBytesSync([...head, ...List.filled(size - head.length, 0)]);
     return path;
   }
 

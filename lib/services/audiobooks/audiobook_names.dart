@@ -59,8 +59,9 @@ abstract final class AudiobookNames {
     if (leadA != null && leadB == null) return -1;
     if (leadA == null && leadB != null) return 1;
     if (leadA != null && leadB != null) {
-      final byNumber = BigInt.parse(leadA.group(1)!)
-          .compareTo(BigInt.parse(leadB.group(1)!));
+      final byNumber = BigInt.parse(
+        leadA.group(1)!,
+      ).compareTo(BigInt.parse(leadB.group(1)!));
       if (byNumber != 0) return byNumber;
     }
     return natural(a, b);

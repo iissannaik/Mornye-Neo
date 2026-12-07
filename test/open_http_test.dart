@@ -154,8 +154,9 @@ void main() {
       // The socket stays open: the last chunk alone ends the body.
     });
     final response = await OpenHttp().get(local(server.port, '/'));
-    final body = await collect(response.body)
-        .timeout(const Duration(seconds: 5));
+    final body = await collect(
+      response.body,
+    ).timeout(const Duration(seconds: 5));
     expect(utf8.decode(body), 'hello world');
   });
 
@@ -168,8 +169,9 @@ void main() {
     });
     final response = await OpenHttp().get(local(server.port, '/'));
     expect(response.contentLength, 5);
-    final body = await collect(response.body)
-        .timeout(const Duration(seconds: 5));
+    final body = await collect(
+      response.body,
+    ).timeout(const Duration(seconds: 5));
     expect(utf8.decode(body), 'abcde');
   });
 

@@ -63,21 +63,21 @@ Future<HttpServer> _desktop({
       );
     } else if (request.uri.path == '/mornye/v1/pair' &&
         request.method == 'POST') {
-      final body = jsonDecode(
-        await utf8.decoder.bind(request).join(),
-      ) as Map<String, dynamic>;
+      final body =
+          jsonDecode(await utf8.decoder.bind(request).join())
+              as Map<String, dynamic>;
       await onPair?.call(request, body);
     } else if (request.uri.path == '/mornye/v1/pair/request' &&
         request.method == 'POST') {
-      final body = jsonDecode(
-        await utf8.decoder.bind(request).join(),
-      ) as Map<String, dynamic>;
+      final body =
+          jsonDecode(await utf8.decoder.bind(request).join())
+              as Map<String, dynamic>;
       await onPairRequest?.call(request, body);
     } else if (request.uri.path == '/mornye/v1/pair/wait' &&
         request.method == 'POST') {
-      final body = jsonDecode(
-        await utf8.decoder.bind(request).join(),
-      ) as Map<String, dynamic>;
+      final body =
+          jsonDecode(await utf8.decoder.bind(request).join())
+              as Map<String, dynamic>;
       await onPairWait?.call(request, body);
     } else {
       response.statusCode = 404;

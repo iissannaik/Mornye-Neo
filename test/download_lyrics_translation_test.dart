@@ -208,8 +208,9 @@ void main() {
         .read(lyricsTranslationCacheProvider)
         .write(
           lyricsTranslationCacheKey(
-            sourceHash: LyricsTranslationSource.of(LyricsParser.parse(timed))
-                .hash,
+            sourceHash: LyricsTranslationSource.of(
+              LyricsParser.parse(timed),
+            ).hash,
             language: 'es',
             config: lyricsAiConfigFor(_settings),
           ),

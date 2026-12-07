@@ -85,12 +85,14 @@ Track? _libraryTrack(Map<String, dynamic> row) {
   final json = Map<String, dynamic>.from(row['item'] as Map);
   return switch (row['source']) {
     'local' => _seed(
-      UnifiedLibraryItem.fromLocalLibrary(LocalLibraryItem.fromJson(json))
-          .toTrack(),
+      UnifiedLibraryItem.fromLocalLibrary(
+        LocalLibraryItem.fromJson(json),
+      ).toTrack(),
     ),
     'downloaded' => _seed(
-      UnifiedLibraryItem.fromDownloadHistory(DownloadHistoryItem.fromJson(json))
-          .toTrack(),
+      UnifiedLibraryItem.fromDownloadHistory(
+        DownloadHistoryItem.fromJson(json),
+      ).toTrack(),
     ),
     _ => null,
   };

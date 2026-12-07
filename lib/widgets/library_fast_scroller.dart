@@ -236,8 +236,9 @@ class _LibraryFastScrollerState extends State<LibraryFastScroller> {
         child: Stack(
           children: [
             ScrollConfiguration(
-              behavior: ScrollConfiguration.of(context)
-                  .copyWith(scrollbars: _long ? false : null),
+              behavior: ScrollConfiguration.of(
+                context,
+              ).copyWith(scrollbars: _long ? false : null),
               child: widget.child,
             ),
             if (_long)

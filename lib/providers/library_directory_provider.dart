@@ -55,9 +55,10 @@ final libraryDirectoryIndexProvider =
     });
 
 /// Reads the Library records of folder songs, in the order given.
-typedef LibraryDirectoryItemsLoader = Future<List<UnifiedLibraryItem>> Function(
-  Iterable<LibraryDirectoryTrack> tracks,
-);
+typedef LibraryDirectoryItemsLoader =
+    Future<List<UnifiedLibraryItem>> Function(
+      Iterable<LibraryDirectoryTrack> tracks,
+    );
 
 /// How folder songs are read: from the history and Library databases.
 final libraryDirectoryItemsLoaderProvider =

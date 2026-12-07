@@ -94,8 +94,9 @@ class _AppRefreshIndicatorState extends State<AppRefreshIndicator> {
       : _materialKey.currentState?.show() ?? widget.onRefresh();
 
   static bool _bounces(BuildContext context) {
-    ScrollPhysics? physics = ScrollConfiguration.of(context)
-        .getScrollPhysics(context);
+    ScrollPhysics? physics = ScrollConfiguration.of(
+      context,
+    ).getScrollPhysics(context);
     while (physics != null) {
       if (physics is BouncingScrollPhysics) return true;
       physics = physics.parent;

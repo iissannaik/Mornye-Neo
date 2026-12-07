@@ -40,10 +40,9 @@ Future<List<int>> _field(WidgetTester tester, {Finder? boundaryFinder}) async {
   return (await tester.runAsync(() async {
     final image = await boundary.toImage();
     try {
-      return (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!
-          .buffer
-          .asUint8List()
-          .toList(growable: false);
+      return (await image.toByteData(
+        format: ui.ImageByteFormat.rawRgba,
+      ))!.buffer.asUint8List().toList(growable: false);
     } finally {
       image.dispose();
     }

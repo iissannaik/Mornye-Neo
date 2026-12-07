@@ -278,8 +278,9 @@ void main() {
 
   test('nothing is asked with the switch off or without songs', () async {
     expect(
-      await container(settings: const AppSettings(homeRecommendations: false))
-          .read(homeRecommendationsProvider.future),
+      await container(
+        settings: const AppSettings(homeRecommendations: false),
+      ).read(homeRecommendationsProvider.future),
       isEmpty,
     );
     expect(

@@ -265,8 +265,9 @@ void main() {
           jsonEncode({...original, 'title': 'Other editor'}),
         );
         expect(
-          (await save(duringEdit: () => nas.files['song.flac'] = external))
-              .failure,
+          (await save(
+            duringEdit: () => nas.files['song.flac'] = external,
+          )).failure,
           isNotNull,
         );
         expect(nas.files, {'song.flac': external});
@@ -335,8 +336,9 @@ void main() {
         final first = editor.edit(NetworkEditFixture.source, (path) async {
           started.complete();
           await release.future;
-          await File(path)
-              .writeAsString(jsonEncode({...original, 'title': 'First'}));
+          await File(
+            path,
+          ).writeAsString(jsonEncode({...original, 'title': 'First'}));
           return true;
         }, succeeded: (saved) => saved);
         await started.future;
@@ -344,8 +346,9 @@ void main() {
           secondStarted = true;
           final tags = jsonDecode(await File(path).readAsString()) as Map;
           expect(tags['title'], 'First');
-          await File(path)
-              .writeAsString(jsonEncode({...tags, 'title': 'Second'}));
+          await File(
+            path,
+          ).writeAsString(jsonEncode({...tags, 'title': 'Second'}));
           return true;
         }, succeeded: (saved) => saved);
         expect(secondStarted, isFalse);

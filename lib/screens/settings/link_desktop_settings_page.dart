@@ -238,8 +238,9 @@ List<Widget> linkHostInfoRows(
             : l10n.linkDesktopSecurityCodeHint,
         trailing: Text(
           _groupedCode(server.shortFingerprint),
-          style: Theme.of(context).textTheme.bodyLarge
-              ?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+            fontFeatures: const [FontFeature.tabularFigures()],
+          ),
         ),
         showDivider: host.catalogSongs != null,
       ),
@@ -376,9 +377,9 @@ class _DeviceRow extends ConsumerWidget {
         ? l10n.linkDesktopDeviceConnected
         : device.lastSeenMs > 0
         ? l10n.linkDesktopDeviceLastSeen(
-            DateFormat.yMMMd(locale)
-                .add_jm()
-                .format(DateTime.fromMillisecondsSinceEpoch(device.lastSeenMs)),
+            DateFormat.yMMMd(locale).add_jm().format(
+              DateTime.fromMillisecondsSinceEpoch(device.lastSeenMs),
+            ),
           )
         : l10n.linkDesktopDeviceNeverSeen;
     final name = device.name.isEmpty ? device.deviceId : device.name;

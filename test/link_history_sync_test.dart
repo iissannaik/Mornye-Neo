@@ -256,8 +256,9 @@ void main() {
     expect(expected['/phone/new.flac'], '/phone/new.flac');
 
     final counted = _CountingDatabase(db);
-    final result = await LinkHistorySyncStore(() async => counted)
-        .apply(events);
+    final result = await LinkHistorySyncStore(
+      () async => counted,
+    ).apply(events);
 
     expect(result.applied, events.length);
     final rows = await db.rawQuery(

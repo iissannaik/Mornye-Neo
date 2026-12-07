@@ -533,10 +533,12 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
     if (previous != null && _selected != _profileSelection) {
       final open = _selected == _unlistedSelection
           ? _unlisted
-          : [for (final group in previous) ...group.destinations]
-                .elementAtOrNull(_selected);
-      final index = [for (final group in groups) ...group.destinations]
-          .indexWhere((destination) => destination.id == open?.id);
+          : [
+              for (final group in previous) ...group.destinations,
+            ].elementAtOrNull(_selected);
+      final index = [
+        for (final group in groups) ...group.destinations,
+      ].indexWhere((destination) => destination.id == open?.id);
       if (index >= 0) {
         _selected = index;
         _unlisted = null;

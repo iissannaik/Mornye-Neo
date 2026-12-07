@@ -82,8 +82,9 @@ class AppSearchField extends StatelessWidget {
     final glassColor = darkToolbar
         ? const Color(0xffa9a9a9)
         : colorScheme.onSurfaceVariant;
-    final height = MediaQuery.textScalerOf(context)
-        .scale(form ? formHeight : (compact ? compactHeight : toolbarHeight));
+    final height = MediaQuery.textScalerOf(
+      context,
+    ).scale(form ? formHeight : (compact ? compactHeight : toolbarHeight));
     final glassRadius = fixed ? height / 2 : 28.0;
     final radius = BorderRadius.circular(
       mornye ? glassRadius : context.tokens.radiusSheet,
@@ -97,8 +98,9 @@ class AppSearchField extends StatelessWidget {
         autofocus: autofocus,
         textInputAction: TextInputAction.search,
         style: compact
-            ? Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(fontSize: mornye ? 13 : 14)
+            ? Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(fontSize: mornye ? 13 : 14)
             : null,
         decoration: InputDecoration(
           hintText: hintText,

@@ -153,139 +153,148 @@ void main() {
   });
   tearDown(() => db.close());
 
-  test('a folder scan groups 12 standard and 24 deluxe tracks with their own covers', () async {
-    const standard = 'Born To Die';
-    const deluxe = 'Born To Die – The Paradise Edition (Special Version)';
-    for (final (album, count, depth) in [
-      (standard, 12, 24),
-      (deluxe, 24, 16),
-    ]) {
-      for (var number = 1; number <= count; number++) {
-        await addLocal(
-          '$album-$number',
-          number,
-          album: album,
-          artist: 'Lana Del Rey',
-          path: '/music/$album/$number.flac',
-          coverPath: '/covers/$album.jpg',
-          depth: depth,
-          total: count,
-        );
+  test(
+    'a folder scan groups 12 standard and 24 deluxe tracks with their own covers',
+    () async {
+      const standard = 'Born To Die';
+      const deluxe = 'Born To Die – The Paradise Edition (Special Version)';
+      for (final (album, count, depth) in [
+        (standard, 12, 24),
+        (deluxe, 24, 16),
+      ]) {
+        for (var number = 1; number <= count; number++) {
+          await addLocal(
+            '$album-$number',
+            number,
+            album: album,
+            artist: 'Lana Del Rey',
+            path: '/music/$album/$number.flac',
+            coverPath: '/covers/$album.jpg',
+            depth: depth,
+            total: count,
+          );
+        }
       }
-    }
-    final albums = (await store.albumPage(
-      const QueueLibraryDbQuery(searchQuery: 'Born To Die'),
-    )).rows;
-    expect(
-      {
-        for (final row in albums)
-          row['album_name']: (row['track_count'], row['cover_path']),
-      },
-      {
-        standard: (12, '/covers/$standard.jpg'),
-        deluxe: (24, '/covers/$deluxe.jpg'),
-      },
-    );
-  });
+      final albums = (await store.albumPage(
+        const QueueLibraryDbQuery(searchQuery: 'Born To Die'),
+      )).rows;
+      expect(
+        {
+          for (final row in albums)
+            row['album_name']: (row['track_count'], row['cover_path']),
+        },
+        {
+          standard: (12, '/covers/$standard.jpg'),
+          deluxe: (24, '/covers/$deluxe.jpg'),
+        },
+      );
+    },
+  );
 
-  test('offline originals stay indexed, one row plays locally, removal reveals server', () async {
-    const origin = 'network://nas/Artist/Album/01.flac';
-    await addLocal('server', 1, path: origin, album: 'Offline album');
-    await addHistory(
-      'offline-copy',
-      'Offline album',
-      1,
-      path: '/phone/Artist/Album/01.flac',
-      origin: origin,
-    );
-    final before = await store.trackPage(
-      const QueueLibraryDbQuery(searchQuery: 'offline album'),
-    );
-    expect(_tracks(before), ['downloaded:offline-copy']);
-    expect((before.rows.single['item'] as Map)['originAvailable'], isTrue);
-    expect(
-      (await db.query('library', where: 'id = ?', whereArgs: ['server'])),
-      hasLength(1),
-    );
-    expect(
-      await db.rawQuery(
-        'SELECT * FROM history_db.history_path_keys WHERE path_key = ?',
-        [origin],
-      ),
-      isEmpty,
-    );
-
-    final local = await store.trackPage(
-      const QueueLibraryDbQuery(
-        source: 'on-device',
-        searchQuery: 'offline album',
-      ),
-    );
-    expect(_tracks(local), ['downloaded:offline-copy']);
-    await db.delete(
-      'history_db.history',
-      where: 'id = ?',
-      whereArgs: ['offline-copy'],
-    );
-    await db.delete(
-      'history_db.history_path_keys',
-      where: 'item_id = ?',
-      whereArgs: ['offline-copy'],
-    );
-    expect(
-      _tracks(
-        await store.trackPage(
-          const QueueLibraryDbQuery(searchQuery: 'offline album'),
+  test(
+    'offline originals stay indexed, one row plays locally, removal reveals server',
+    () async {
+      const origin = 'network://nas/Artist/Album/01.flac';
+      await addLocal('server', 1, path: origin, album: 'Offline album');
+      await addHistory(
+        'offline-copy',
+        'Offline album',
+        1,
+        path: '/phone/Artist/Album/01.flac',
+        origin: origin,
+      );
+      final before = await store.trackPage(
+        const QueueLibraryDbQuery(searchQuery: 'offline album'),
+      );
+      expect(_tracks(before), ['downloaded:offline-copy']);
+      expect((before.rows.single['item'] as Map)['originAvailable'], isTrue);
+      expect(
+        (await db.query('library', where: 'id = ?', whereArgs: ['server'])),
+        hasLength(1),
+      );
+      expect(
+        await db.rawQuery(
+          'SELECT * FROM history_db.history_path_keys WHERE path_key = ?',
+          [origin],
         ),
-      ),
-      ['local:server'],
-    );
-    expect(
-      (await store.trackPage(
+        isEmpty,
+      );
+
+      final local = await store.trackPage(
         const QueueLibraryDbQuery(
           source: 'on-device',
           searchQuery: 'offline album',
         ),
-      )).rows,
-      isEmpty,
-    );
-  });
-
-  test('server deletion preserves phone copy, unrelated same-title file stays separate', () async {
-    const origin = 'network://nas/Artist/Album/01.flac';
-    await addLocal('server', 1, path: origin, album: 'Offline album');
-    await addLocal(
-      'other-server',
-      1,
-      path: 'network://other/01.flac',
-      album: 'Offline album',
-    );
-    await addHistory(
-      'offline-copy',
-      'Offline album',
-      1,
-      path: '/phone/01.flac',
-      origin: origin,
-    );
-    expect(
-      _tracks(
-        await store.trackPage(
-          const QueueLibraryDbQuery(searchQuery: 'offline album'),
+      );
+      expect(_tracks(local), ['downloaded:offline-copy']);
+      await db.delete(
+        'history_db.history',
+        where: 'id = ?',
+        whereArgs: ['offline-copy'],
+      );
+      await db.delete(
+        'history_db.history_path_keys',
+        where: 'item_id = ?',
+        whereArgs: ['offline-copy'],
+      );
+      expect(
+        _tracks(
+          await store.trackPage(
+            const QueueLibraryDbQuery(searchQuery: 'offline album'),
+          ),
         ),
-      ),
-      ['downloaded:offline-copy', 'local:other-server'],
-    );
-    await db.delete('library', where: 'id = ?', whereArgs: ['server']);
-    final after = await store.trackPage(
-      const QueueLibraryDbQuery(
-        source: 'on-device',
-        searchQuery: 'offline album',
-      ),
-    );
-    expect(_tracks(after), ['downloaded:offline-copy']);
-    expect((after.rows.single['item'] as Map)['originAvailable'], isFalse);
-    expect((after.rows.single['item'] as Map)['filePath'], '/phone/01.flac');
-  });
+        ['local:server'],
+      );
+      expect(
+        (await store.trackPage(
+          const QueueLibraryDbQuery(
+            source: 'on-device',
+            searchQuery: 'offline album',
+          ),
+        )).rows,
+        isEmpty,
+      );
+    },
+  );
+
+  test(
+    'server deletion preserves phone copy, unrelated same-title file stays separate',
+    () async {
+      const origin = 'network://nas/Artist/Album/01.flac';
+      await addLocal('server', 1, path: origin, album: 'Offline album');
+      await addLocal(
+        'other-server',
+        1,
+        path: 'network://other/01.flac',
+        album: 'Offline album',
+      );
+      await addHistory(
+        'offline-copy',
+        'Offline album',
+        1,
+        path: '/phone/01.flac',
+        origin: origin,
+      );
+      expect(
+        _tracks(
+          await store.trackPage(
+            const QueueLibraryDbQuery(searchQuery: 'offline album'),
+          ),
+        ),
+        ['downloaded:offline-copy', 'local:other-server'],
+      );
+      await db.delete('library', where: 'id = ?', whereArgs: ['server']);
+      final after = await store.trackPage(
+        const QueueLibraryDbQuery(
+          source: 'on-device',
+          searchQuery: 'offline album',
+        ),
+      );
+      expect(_tracks(after), ['downloaded:offline-copy']);
+      expect((after.rows.single['item'] as Map)['originAvailable'], isFalse);
+      expect((after.rows.single['item'] as Map)['filePath'], '/phone/01.flac');
+    },
+  );
 
   test(
     'network exclusion happens before paging and keeps local URI rows',

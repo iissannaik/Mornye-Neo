@@ -324,9 +324,9 @@ void main() {
         expect(same, first);
         expect(identical(same.items, first.items), isTrue);
 
-        (container.read(
-          localLibraryIndexRevisionProvider.notifier,
-        ) as _Revision).bumpForTest();
+        (container.read(localLibraryIndexRevisionProvider.notifier)
+                as _Revision)
+            .bumpForTest();
         await _settle();
         expect(reloads, includeLocal ? 2 : 1);
 

@@ -293,8 +293,9 @@ void main() {
       expect(gemini.uri.query, isNot(contains('key=')));
       expect(gemini.headers['x-goog-api-key'], 'secret-key');
       expect(
-        buildLyricsModelListRequest(_config(LyricsAiProvider.anthropic))
-            .headers['anthropic-version'],
+        buildLyricsModelListRequest(
+          _config(LyricsAiProvider.anthropic),
+        ).headers['anthropic-version'],
         isNotEmpty,
       );
     });

@@ -217,8 +217,9 @@ Future<bool> _showExpressiveContextMenu(
           // The popup draws its own scrollbar; the app's desktop scroll
           // behavior would stack a second one beside it.
           child: ScrollConfiguration(
-            behavior: ScrollConfiguration.of(context)
-                .copyWith(scrollbars: false),
+            behavior: ScrollConfiguration.of(
+              context,
+            ).copyWith(scrollbars: false),
             child: M3EMenuPopup<int>(
               anchor: anchor,
               historyRoute: route,

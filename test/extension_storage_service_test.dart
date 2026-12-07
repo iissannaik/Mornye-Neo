@@ -284,8 +284,9 @@ void main() {
     expect((await ExtensionStorageService.prepare()).masterKey, recovered);
     expect(secureCalls, isEmpty);
     expect(
-      await File('${root.path}/support/extension_data/example/settings.enc')
-          .readAsBytes(),
+      await File(
+        '${root.path}/support/extension_data/example/settings.enc',
+      ).readAsBytes(),
       [5],
     );
 
@@ -416,10 +417,9 @@ void main() {
     expect(await userData.readAsBytes(), [3]);
     expect(await Directory(storage.extensionsDir).list().toList(), isEmpty);
     expect(
-      await Directory(storage.dataDir)
-          .list()
-          .map((entry) => entry.uri.pathSegments.last)
-          .toList(),
+      await Directory(
+        storage.dataDir,
+      ).list().map((entry) => entry.uri.pathSegments.last).toList(),
       ['.key_record'],
     );
   });
@@ -526,8 +526,9 @@ void main() {
         expect(mutations.map((call) => call.method), ['write']);
         if (legacy) {
           expect(
-            await File('${storage.dataDir}/example.provider/settings.json')
-                .readAsString(),
+            await File(
+              '${storage.dataDir}/example.provider/settings.json',
+            ).readAsString(),
             '{"region":"example"}',
           );
         }

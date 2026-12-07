@@ -10,10 +10,8 @@ import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
 import 'package:mornye_neo/widgets/mornye_neo_glass_press.dart';
 
 /// Builds a horizontal list that scrolls with [controller].
-typedef DesktopScrollArrowsBuilder = Widget Function(
-  BuildContext context,
-  ScrollController controller,
-);
+typedef DesktopScrollArrowsBuilder =
+    Widget Function(BuildContext context, ScrollController controller);
 
 /// Back and forward buttons over a horizontal list on desktop, shown while
 /// the pointer is over it and more content lies in that direction.

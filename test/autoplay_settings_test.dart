@@ -426,8 +426,9 @@ void main() {
         tester.element(find.text('Song analysis')),
       );
       expect(
-        SettingsSearchCatalog(l10n).playback
-            .any((entry) => entry.matches(SettingsSearchQuery('bpm'))),
+        SettingsSearchCatalog(
+          l10n,
+        ).playback.any((entry) => entry.matches(SettingsSearchQuery('bpm'))),
         isTrue,
       );
       expect(tester.takeException(), isNull);

@@ -10,10 +10,8 @@ import 'package:mornye_neo/services/media_kind.dart';
 import 'package:mornye_neo/services/media_progress.dart';
 
 /// The chapters inside file [partIndex] of [book]; empty when it has none.
-typedef AudiobookPartChapters = Future<List<MediaChapter>> Function(
-  Audiobook book,
-  int partIndex,
-);
+typedef AudiobookPartChapters =
+    Future<List<MediaChapter>> Function(Audiobook book, int partIndex);
 
 /// Reads chapters from what the scan cached. Only a book of one file is
 /// probed when nothing is cached: there the chapters are the whole outline.

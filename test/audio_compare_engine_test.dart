@@ -139,8 +139,9 @@ void main() {
       ..autoComplete = true
       ..returnCode = 1;
     await expectLater(
-      engine(ffmpeg)
-          .compare(referencePath: '/music/a.flac', otherPath: '/music/b.mp3'),
+      engine(
+        ffmpeg,
+      ).compare(referencePath: '/music/a.flac', otherPath: '/music/b.mp3'),
       throwsA(
         isA<AudioCompareException>().having(
           (e) => e.failure,

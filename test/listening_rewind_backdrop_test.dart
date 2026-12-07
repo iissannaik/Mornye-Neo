@@ -171,8 +171,9 @@ void main() {
             builder: (context, _) => TickerMode(
               enabled: tickers.value,
               child: MediaQuery(
-                data: MediaQuery.of(context)
-                    .copyWith(disableAnimations: reduced.value),
+                data: MediaQuery.of(
+                  context,
+                ).copyWith(disableAnimations: reduced.value),
                 child: child!,
               ),
             ),
@@ -253,59 +254,58 @@ void main() {
   );
 
   for (final mornye in [false, true]) {
-    testWidgets(
-      'the backdrop drift moves at 30 Hz on the same clock ($mornye)',
-      (tester) async {
-        await open(tester, mornye: mornye);
-        // The Ken Burns zoom (Mornye Neo) or the largest shape's pulse (Material).
-        final transform = mornye
-            ? find
-                  .ancestor(
-                    of: find.byType(SettledBlur),
-                    matching: find.byType(Transform),
-                  )
-                  .first
-            : find
-                  .ancestor(
-                    of: find.byType(AppShapeBadge).first,
-                    matching: find.byType(Transform),
-                  )
-                  .first;
-        // Drift phase in [0, 1) of the 24 s loop from the drawn scale.
-        double phase() {
-          final scale = tester.widget<Transform>(transform).transform[0];
-          return mornye
-              ? math.asin((scale - 1.15) / 0.06) / (2 * math.pi)
-              : math.asin((scale - 1) / 0.05) / (4 * math.pi);
-        }
+    testWidgets('the backdrop drift moves at 30 Hz on the same clock ($mornye)', (
+      tester,
+    ) async {
+      await open(tester, mornye: mornye);
+      // The Ken Burns zoom (Mornye Neo) or the largest shape's pulse (Material).
+      final transform = mornye
+          ? find
+                .ancestor(
+                  of: find.byType(SettledBlur),
+                  matching: find.byType(Transform),
+                )
+                .first
+          : find
+                .ancestor(
+                  of: find.byType(AppShapeBadge).first,
+                  matching: find.byType(Transform),
+                )
+                .first;
+      // Drift phase in [0, 1) of the 24 s loop from the drawn scale.
+      double phase() {
+        final scale = tester.widget<Transform>(transform).transform[0];
+        return mornye
+            ? math.asin((scale - 1.15) / 0.06) / (2 * math.pi)
+            : math.asin((scale - 1) / 0.05) / (4 * math.pi);
+      }
 
-        const step = Duration(microseconds: 8333);
-        var elapsed = Duration.zero;
-        var changes = 0;
-        var previous = phase();
-        for (var i = 0; i < 120; i++) {
-          await tester.pump(step);
-          elapsed += step;
-          final value = phase();
-          if (value != previous) changes++;
-          previous = value;
-          // Where the drift was 0 to 34 ms (one decorative tick) earlier.
-          final at = value * 24e6;
-          expect(at, lessThanOrEqualTo(elapsed.inMicroseconds + 1));
-          expect(
-            at,
-            greaterThanOrEqualTo(
-              elapsed.inMicroseconds -
-                  DecorativePhase.interval.inMicroseconds -
-                  step.inMicroseconds,
-            ),
-          );
-        }
-        // The old vsync drift changed on all 120 frames of the 120 Hz second.
-        expect(changes, inInclusiveRange(28, 30));
-        expect(tester.takeException(), isNull);
-      },
-    );
+      const step = Duration(microseconds: 8333);
+      var elapsed = Duration.zero;
+      var changes = 0;
+      var previous = phase();
+      for (var i = 0; i < 120; i++) {
+        await tester.pump(step);
+        elapsed += step;
+        final value = phase();
+        if (value != previous) changes++;
+        previous = value;
+        // Where the drift was 0 to 34 ms (one decorative tick) earlier.
+        final at = value * 24e6;
+        expect(at, lessThanOrEqualTo(elapsed.inMicroseconds + 1));
+        expect(
+          at,
+          greaterThanOrEqualTo(
+            elapsed.inMicroseconds -
+                DecorativePhase.interval.inMicroseconds -
+                step.inMicroseconds,
+          ),
+        );
+      }
+      // The old vsync drift changed on all 120 frames of the 120 Hz second.
+      expect(changes, inInclusiveRange(28, 30));
+      expect(tester.takeException(), isNull);
+    });
   }
 
   testWidgets('the drift clock stops while paused, hidden, still or closed', (

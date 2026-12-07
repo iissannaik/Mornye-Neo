@@ -209,8 +209,9 @@ class PlayerCompactBar extends ConsumerWidget {
                           valueListenable: seekPreview,
                           builder: (context, preview, _) => Consumer(
                             builder: (context, ref, _) {
-                              final visible = TickerMode.valuesOf(context)
-                                  .enabled;
+                              final visible = TickerMode.valuesOf(
+                                context,
+                              ).enabled;
                               final position = visible
                                   ? ref.watch(playbackPositionProvider)
                                   : ref.read(playbackPositionProvider);

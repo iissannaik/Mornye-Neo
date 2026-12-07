@@ -336,8 +336,9 @@ class _MaterialTrackSkeletonRun extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
     physics: const NeverScrollableScrollPhysics(),
-    padding: EdgeInsets.symmetric(horizontal: wideListInset(context))
-        .copyWith(top: underHeader ? collectionRunTopGap(context) : 0),
+    padding: EdgeInsets.symmetric(
+      horizontal: wideListInset(context),
+    ).copyWith(top: underHeader ? collectionRunTopGap(context) : 0),
     child: Column(
       children: [
         for (var index = 0; index < itemCount; index++)
@@ -822,8 +823,9 @@ class CollectionHeaderSkeletonRows {
   static Widget subtitle(BuildContext context) => ShimmerLoading(
     child: SkeletonBox(
       width: 140,
-      height: MediaQuery.textScalerOf(context)
-          .scale(isDesktopPlatform ? 24 : 18),
+      height: MediaQuery.textScalerOf(
+        context,
+      ).scale(isDesktopPlatform ? 24 : 18),
       borderRadius: 4,
     ),
   );
@@ -950,8 +952,9 @@ class ArtistScreenSkeleton extends StatelessWidget {
                               colors: [
                                 SkeletonBox.colorFor(context),
                                 SkeletonBox.colorFor(context),
-                                SkeletonBox.colorFor(context)
-                                    .withValues(alpha: 0),
+                                SkeletonBox.colorFor(
+                                  context,
+                                ).withValues(alpha: 0),
                               ],
                             ),
                           ),
@@ -980,8 +983,9 @@ class ArtistScreenSkeleton extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.onSurface
-                        .withValues(alpha: 0.10),
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.onSurface.withValues(alpha: 0.10),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: const Row(
@@ -1625,10 +1629,12 @@ class _DesktopRowsSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final rule = Theme.of(context).colorScheme.onSurface
-        .withValues(alpha: 0.15);
-    final height = MediaQuery.textScalerOf(context)
-        .scale(searchDesktopRowHeight);
+    final rule = Theme.of(
+      context,
+    ).colorScheme.onSurface.withValues(alpha: 0.15);
+    final height = MediaQuery.textScalerOf(
+      context,
+    ).scale(searchDesktopRowHeight);
     Widget row(int index) => SizedBox(
       height: height,
       child: Stack(
@@ -1692,8 +1698,9 @@ class _TopResultsSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final edge = searchCoverEdge(context);
-    final fill = Theme.of(context).colorScheme.onSurface
-        .withValues(alpha: 0.08);
+    final fill = Theme.of(
+      context,
+    ).colorScheme.onSurface.withValues(alpha: 0.08);
     // A computer's picks are flat rows, so their placeholders are too.
     if (searchMornyeDesktop(context)) {
       return Padding(
@@ -1711,8 +1718,9 @@ class _TopResultsSkeleton extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final columns = searchTopResultColumns(constraints.maxWidth);
-          final height = MediaQuery.textScalerOf(context)
-              .scale(searchTopResultHeight);
+          final height = MediaQuery.textScalerOf(
+            context,
+          ).scale(searchTopResultHeight);
           return ExcludeSemantics(
             child: Column(
               spacing: searchCoverGap,

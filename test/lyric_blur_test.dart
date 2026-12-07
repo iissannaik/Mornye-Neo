@@ -65,9 +65,9 @@ class _Line {
                             .merge(
                               TextStyle(
                                 // Theme brightness reaches the painted text.
-                                backgroundColor: Theme.of(context)
-                                    .colorScheme
-                                    .surface,
+                                backgroundColor: Theme.of(
+                                  context,
+                                ).colorScheme.surface,
                               ),
                             ),
                       ),

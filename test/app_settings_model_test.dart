@@ -19,9 +19,9 @@ void main() {
       final settings = const AppSettings().copyWith(startupTab: tab);
       expect(settings.toJson()['startupTab'], tab.name);
       expect(
-        AppSettings.fromJson(settings.toJson())
-            .copyWith(locale: 'id')
-            .startupTab,
+        AppSettings.fromJson(
+          settings.toJson(),
+        ).copyWith(locale: 'id').startupTab,
         tab,
       );
     }
@@ -38,8 +38,9 @@ void main() {
     }
     for (final invalid in [null, '', double.nan, double.infinity]) {
       expect(
-        AppSettings.fromJson({'autoplayRandomness': invalid})
-            .autoplayRandomness,
+        AppSettings.fromJson({
+          'autoplayRandomness': invalid,
+        }).autoplayRandomness,
         0,
       );
     }
@@ -237,8 +238,9 @@ void main() {
     expect(AppSettings.fromJson({}).libraryAlbumSortMode, 'a-z');
     for (final invalid in [null, '', 'unsupported', 42]) {
       expect(
-        AppSettings.fromJson({'libraryAlbumSortMode': invalid})
-            .libraryAlbumSortMode,
+        AppSettings.fromJson({
+          'libraryAlbumSortMode': invalid,
+        }).libraryAlbumSortMode,
         'a-z',
       );
     }

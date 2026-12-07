@@ -59,10 +59,11 @@ void refreshAppOrientationForDisplay() {
   final applied = _appliedTablet;
   if (applied == null || applied == (!isAndroidTv && isTabletDevice)) return;
   unawaited(
-    setAppOrientation(playerVisible: _appliedPlayerVisible)
-        .catchError((Object error) {
-          _log.w('Could not update screen orientation: $error');
-        }),
+    setAppOrientation(playerVisible: _appliedPlayerVisible).catchError((
+      Object error,
+    ) {
+      _log.w('Could not update screen orientation: $error');
+    }),
   );
 }
 
@@ -76,10 +77,11 @@ class AppOrientationObserver extends NavigatorObserver {
     if (_playerVisible == playerVisible) return;
     _playerVisible = playerVisible;
     unawaited(
-      setAppOrientation(playerVisible: playerVisible)
-          .catchError((Object error) {
-            _log.w('Could not update screen orientation: $error');
-          }),
+      setAppOrientation(playerVisible: playerVisible).catchError((
+        Object error,
+      ) {
+        _log.w('Could not update screen orientation: $error');
+      }),
     );
   }
 

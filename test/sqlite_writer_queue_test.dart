@@ -276,8 +276,9 @@ void main() {
   });
 
   test('the Library connection joins the queue where it attaches History', () {
-    final source = File('lib/services/library_database.dart')
-        .readAsStringSync();
+    final source = File(
+      'lib/services/library_database.dart',
+    ).readAsStringSync();
     final attach = source.indexOf("'ATTACH DATABASE ? AS history_db'");
     final join = source.indexOf(
       'sqlite.joinWriterQueue(db, sqlite.historyWriterQueue)',

@@ -135,10 +135,9 @@ void main() {
     final style = tester.widget<Text>(find.text('Play')).style!;
     expect(style.fontSize, 13);
     expect(style.fontWeight, FontWeight.w400);
-    final family = MornyeNeoTheme.build(Brightness.dark)
-        .textTheme
-        .bodyLarge
-        ?.fontFamily;
+    final family = MornyeNeoTheme.build(
+      Brightness.dark,
+    ).textTheme.bodyLarge?.fontFamily;
     expect(style.fontFamily, family);
     // Destructive rows keep the normal text color; disabled rows fade.
     expect(colorOf(tester, 'Remove'), colorOf(tester, 'Play'));

@@ -516,9 +516,9 @@ class SubsonicClient {
     } on HttpException catch (error) {
       // A 4xx other than a timeout or rate limit is the server's answer too;
       // asking again before every lyrics request would only slow them down.
-      final status = RegExp(r'^Server returned (\d{3})$')
-          .firstMatch(error.message)
-          ?.group(1);
+      final status = RegExp(
+        r'^Server returned (\d{3})$',
+      ).firstMatch(error.message)?.group(1);
       final code = status == null ? null : int.parse(status);
       if (code != null &&
           code >= 400 &&
@@ -794,8 +794,9 @@ class SubsonicClient {
       final prefix = 'subsonic_${hash}_';
       if (name.startsWith(prefix) &&
           name.endsWith('.image') &&
-          RegExp(r'^[a-f0-9]{48}$')
-              .hasMatch(name.substring(prefix.length, name.length - 6))) {
+          RegExp(
+            r'^[a-f0-9]{48}$',
+          ).hasMatch(name.substring(prefix.length, name.length - 6))) {
         target = File('${directory.path}/$name');
       }
     } on FileSystemException {
@@ -864,9 +865,10 @@ class SubsonicClient {
   /// image length; null when unknown or when the image changed since.
   static Future<String?> _storedEtag(File image, int size) async {
     try {
-      if ((await File('${image.path}.etag').readAsString()).split('\n')
-          case [final etag, final length]
-          when length == '$size' && _etag.hasMatch(etag)) {
+      if ((await File('${image.path}.etag').readAsString()).split('\n') case [
+        final etag,
+        final length,
+      ] when length == '$size' && _etag.hasMatch(etag)) {
         return etag;
       }
     } on FileSystemException {

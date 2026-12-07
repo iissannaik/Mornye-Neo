@@ -73,9 +73,8 @@ Map<String, int> linkKeptMembership(
 
 /// Queues [songs] as one incoming transfer and completes with its last
 /// status, or with null when nothing was queued.
-typedef LinkKeepQueue = Future<LinkTransferStatus?> Function(
-  List<LinkOfflineSong> songs,
-);
+typedef LinkKeepQueue =
+    Future<LinkTransferStatus?> Function(List<LinkOfflineSong> songs);
 
 /// Saves the paired computer's songs of the kept collections to this phone
 /// through the existing saver and Transfers. A run starts [debounce] after
@@ -290,17 +289,16 @@ Future<List<LinkOfflineSong>> linkSongsNotOnThisPhone(
   Future<bool> Function(String path) exists = fileExists,
 }) async {
   if (songs.isEmpty) return songs;
-  final copies = await (history ?? HistoryDatabase.instance).findExistingTracks(
-    [
-      for (final song in songs)
-        HistoryLookupRequest(
-          spotifyId: '',
-          isrc: song.item.isrc,
-          trackName: song.item.trackName,
-          artistName: song.item.artistName,
-        ),
-    ],
-  );
+  final copies = await (history ?? HistoryDatabase.instance)
+      .findExistingTracks([
+        for (final song in songs)
+          HistoryLookupRequest(
+            spotifyId: '',
+            isrc: song.item.isrc,
+            trackName: song.item.trackName,
+            artistName: song.item.artistName,
+          ),
+      ]);
   final missing = <LinkOfflineSong>[];
   for (var i = 0; i < songs.length; i++) {
     final path = copies[i]?['filePath'] as String? ?? '';

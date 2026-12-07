@@ -295,8 +295,9 @@ void main() {
       () async {
         final directory = await Directory.systemTemp.createTemp('phone-ref-');
         addTearDown(() => directory.delete(recursive: true));
-        final file = await File('${directory.path}/song.flac')
-            .writeAsBytes([1, 2, 3]);
+        final file = await File(
+          '${directory.path}/song.flac',
+        ).writeAsBytes([1, 2, 3]);
         for (final (source, size) in [
           (file.path, 3),
           ('content://test.documents/music/song.flac', 0),

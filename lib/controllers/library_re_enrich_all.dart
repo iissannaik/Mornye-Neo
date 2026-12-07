@@ -9,9 +9,8 @@ import 'package:mornye_neo/providers/settings_provider.dart';
 import 'package:mornye_neo/services/library_database.dart';
 import 'package:mornye_neo/widgets/app_snack_bar.dart';
 
-typedef LibraryTrackPageReader = Future<QueueLibraryDbPage> Function(
-  QueueLibraryDbQuery query,
-);
+typedef LibraryTrackPageReader =
+    Future<QueueLibraryDbPage> Function(QueueLibraryDbQuery query);
 
 /// Every Library song whose file this device can write tags to, in Library
 /// order: downloads and the songs of enabled Library folders. Songs served

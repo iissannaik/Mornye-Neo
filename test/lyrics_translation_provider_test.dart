@@ -310,9 +310,11 @@ void main() {
       expect(outcome.error, isNull);
       expect(outcome.missing, 0);
       final body = jsonDecode(requests.single.body) as Map<String, dynamic>;
-      final items = jsonDecode(
-        ((body['messages'] as List).last as Map)['content'] as String,
-      ) as List;
+      final items =
+          jsonDecode(
+                ((body['messages'] as List).last as Map)['content'] as String,
+              )
+              as List;
       expect(items.map((item) => (item as Map)['id']), [1]);
       expect((await cache.read(key))!.translations, [
         'Already done',

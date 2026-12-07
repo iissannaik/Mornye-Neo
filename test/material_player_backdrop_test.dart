@@ -264,9 +264,9 @@ Future<Uint8List> _capture(WidgetTester tester, double pixelRatio) async =>
       );
       final image = await boundary.toImage(pixelRatio: pixelRatio);
       try {
-        return (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!
-            .buffer
-            .asUint8List();
+        return (await image.toByteData(
+          format: ui.ImageByteFormat.rawRgba,
+        ))!.buffer.asUint8List();
       } finally {
         image.dispose();
       }

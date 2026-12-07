@@ -83,9 +83,9 @@ class IcyMetadata {
     } on FormatException {
       text = latin1.decode(bytes);
     }
-    final matches = RegExp(r"(?:^|;)\s*([A-Za-z][A-Za-z0-9_]*)='")
-        .allMatches(text)
-        .toList();
+    final matches = RegExp(
+      r"(?:^|;)\s*([A-Za-z][A-Za-z0-9_]*)='",
+    ).allMatches(text).toList();
     if (matches.isEmpty) return null;
     final fields = <String, String>{};
     for (var i = 0; i < matches.length; i++) {

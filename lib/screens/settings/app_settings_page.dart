@@ -335,8 +335,9 @@ class _UpdateChannelSelector extends StatelessWidget {
           Expanded(
             child: Text(
               context.l10n.optionsUpdateChannelWarning,
-              style: Theme.of(context).textTheme.bodySmall
-                  ?.copyWith(color: colorScheme.onSurfaceVariant),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
         ],

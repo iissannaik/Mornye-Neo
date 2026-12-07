@@ -678,8 +678,9 @@ class _LocalAlbumScreenState extends ConsumerState<LocalAlbumScreen>
     final path = _artworkLookupPath;
     if (path == null) return null;
     return ref.watch(
-      libraryAlbumArtworkForSongProvider(path)
-          .select((artwork) => artwork.value?.record?.coverFile),
+      libraryAlbumArtworkForSongProvider(
+        path,
+      ).select((artwork) => artwork.value?.record?.coverFile),
     );
   }
 
@@ -907,8 +908,9 @@ class _LocalAlbumScreenState extends ConsumerState<LocalAlbumScreen>
 
     return SliverPadding(
       // A disc label brings its own space above the first run.
-      padding: EdgeInsets.symmetric(horizontal: wideListInset(context))
-          .copyWith(top: hasMultipleDiscs ? 0 : collectionRunTopGap(context)),
+      padding: EdgeInsets.symmetric(
+        horizontal: wideListInset(context),
+      ).copyWith(top: hasMultipleDiscs ? 0 : collectionRunTopGap(context)),
       sliver: SliverMainAxisGroup(slivers: slivers),
     );
   }

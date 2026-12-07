@@ -108,34 +108,34 @@ void main() {
   };
   binding.reportData = {'native_backend_followup': results};
 
-  testWidgets(
-    'music haptics return the same pulses through the native worker',
-    (tester) async {
-      final root = await (await getTemporaryDirectory()).createTemp(
-        'haptic-parity-',
-      );
-      try {
-        final pcm = await createHapticsFixture(root, 180);
-        final expected = await dartHapticFields(pcm);
-        expect(expected['times'], isNotEmpty);
-        expect(hapticFields((await analyzePreparedHaptics(pcm))!), expected);
-        results['haptics_pcm_180s'] = {
-          'scope': 'Decoded PCM file to candidate columns. Excludes FFmpeg and player cache.',
-          ...await _compare<Map<String, dynamic>>(
-            () => dartHapticFields(pcm),
-            () => PlatformBridge.runNativeDataJob({
-              'operation': 'analyze_music_haptics',
-              'path': pcm.path,
-            }),
-            (expected, actual) => expect(actual, expected),
-            pairs: 7,
-          ),
-        };
-      } finally {
-        await root.delete(recursive: true);
-      }
-    },
-  );
+  testWidgets('music haptics return the same pulses through the native worker', (
+    tester,
+  ) async {
+    final root = await (await getTemporaryDirectory()).createTemp(
+      'haptic-parity-',
+    );
+    try {
+      final pcm = await createHapticsFixture(root, 180);
+      final expected = await dartHapticFields(pcm);
+      expect(expected['times'], isNotEmpty);
+      expect(hapticFields((await analyzePreparedHaptics(pcm))!), expected);
+      results['haptics_pcm_180s'] = {
+        'scope':
+            'Decoded PCM file to candidate columns. Excludes FFmpeg and player cache.',
+        ...await _compare<Map<String, dynamic>>(
+          () => dartHapticFields(pcm),
+          () => PlatformBridge.runNativeDataJob({
+            'operation': 'analyze_music_haptics',
+            'path': pcm.path,
+          }),
+          (expected, actual) => expect(actual, expected),
+          pairs: 7,
+        ),
+      };
+    } finally {
+      await root.delete(recursive: true);
+    }
+  });
 
   testWidgets('imported font IDs survive a fresh service restore', (
     tester,
@@ -165,15 +165,17 @@ void main() {
             pairs: 7,
           );
         }
-        final id = await CustomFontService(directory: () async => root)
-            .import(bytes);
+        final id = await CustomFontService(
+          directory: () async => root,
+        ).import(bytes);
         expect(id, await dartFontId(bytes));
         expect(
           await CustomFontService(directory: () async => root).restore(id),
           'ImportedFont_$id',
         );
         results['font_restore_$asset'] = {
-          'scope': 'Cold service: stored file read, validation and digest, excluding Flutter font registration.',
+          'scope':
+              'Cold service: stored file read, validation and digest, excluding Flutter font registration.',
           ...await _compare<String?>(
             () => restoreFontInDart(root, id),
             () => CustomFontService(

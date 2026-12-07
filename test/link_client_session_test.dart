@@ -206,8 +206,9 @@ void main() {
             'link-close-',
           );
           addTearDown(() => directory.delete(recursive: true));
-          final file = await File('${directory.path}/song.flac')
-              .writeAsString('fLaC data');
+          final file = await File(
+            '${directory.path}/song.flac',
+          ).writeAsString('fLaC data');
           final pending = upload
               ? delayed.upload('${linkFileIdFor(file.path, 9)}.flac', file)
               : delayed.get(LinkOps.state);

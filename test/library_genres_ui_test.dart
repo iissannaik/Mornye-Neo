@@ -260,8 +260,9 @@ void main() {
       await _settle(tester);
       expect(table().rows, same(rows));
       _songs[_rock.key] = [_song('replacement')];
-      ProviderScope.containerOf(tester.element(find.byType(LibraryMixScreen)))
-          .invalidate(libraryGenreSongsProvider(_rock.key));
+      ProviderScope.containerOf(
+        tester.element(find.byType(LibraryMixScreen)),
+      ).invalidate(libraryGenreSongsProvider(_rock.key));
       await _settle(tester);
       expect(table().rows.single.title, 'Song replacement');
       expect(table().selectedIds, isEmpty);

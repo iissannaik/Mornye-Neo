@@ -395,15 +395,19 @@ void main() {
         'after_disconnect',
       );
       expect(
-        read({'headphoneResume': 'off', 'playOnHeadphonesConnected': true})
-            .headphoneResume,
+        read({
+          'headphoneResume': 'off',
+          'playOnHeadphonesConnected': true,
+        }).headphoneResume,
         'off',
       );
       // Unknown values fall back to the old keys, then off.
       expect(read({'headphoneResume': 'sometimes'}).headphoneResume, 'off');
       expect(
-        read({'headphoneResume': 42, 'playOnHeadphonesConnected': true})
-            .headphoneResume,
+        read({
+          'headphoneResume': 42,
+          'playOnHeadphonesConnected': true,
+        }).headphoneResume,
         'always',
       );
     });

@@ -207,8 +207,9 @@ class LastfmService extends Scrobbler<LastfmSession> {
     _token = null;
     _tokenCreated = null;
     unawaited(
-      serialize(() => _authorizations.writeAuthorization(null))
-          .catchError((Object _) {}),
+      serialize(
+        () => _authorizations.writeAuthorization(null),
+      ).catchError((Object _) {}),
     );
   }
 

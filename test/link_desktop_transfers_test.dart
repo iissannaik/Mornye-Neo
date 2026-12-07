@@ -18,10 +18,11 @@ String _fileId(int i) => i.toRadixString(16).padLeft(32, '0');
 
 String _transferId(int i) => i.toRadixString(16).padLeft(32, 'a');
 
-typedef _Fetch = Future<String> Function(
-  String name,
-  void Function(int received, int size)? onProgress,
-);
+typedef _Fetch =
+    Future<String> Function(
+      String name,
+      void Function(int received, int size)? onProgress,
+    );
 
 void main() {
   late Directory received;

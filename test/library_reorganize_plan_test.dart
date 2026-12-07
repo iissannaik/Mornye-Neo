@@ -456,13 +456,14 @@ void main() {
         plan,
         reorganizer: LibraryReorganizer(
           onSourceRelocated: (_, _) async {},
-          updateHistoryPath: (
-            id,
-            newFilePath, {
-            newSafFileName,
-            newSafRelativeDir,
-            required expectedFilePath,
-          }) async => true,
+          updateHistoryPath:
+              (
+                id,
+                newFilePath, {
+                newSafFileName,
+                newSafRelativeDir,
+                required expectedFilePath,
+              }) async => true,
           relinkLibraryPath: (oldPath, newPath) async {
             relinked[oldPath] = newPath;
             return true;
@@ -471,8 +472,9 @@ void main() {
       );
       expect(result.moved, 2);
       expect(
-        await File(p.join(root.path, 'Band', 'LP', 'Band - Other Song.mp3'))
-            .exists(),
+        await File(
+          p.join(root.path, 'Band', 'LP', 'Band - Other Song.mp3'),
+        ).exists(),
         isTrue,
       );
       expect(await untagged.exists(), isTrue);

@@ -325,8 +325,9 @@ class LibraryFileAvailabilityCache {
           : i + _safBatchSize;
       final chunk = entries.sublist(i, end);
       // A CUE track is checked against its backing file, as fileExists does.
-      final uris = {for (final entry in chunk) stripCueTrackSuffix(entry.key)}
-          .toList(growable: false);
+      final uris = {
+        for (final entry in chunk) stripCueTrackSuffix(entry.key),
+      }.toList(growable: false);
       Map<String, bool?>? results;
       try {
         results = await PlatformBridge.safExistsBatch(uris);

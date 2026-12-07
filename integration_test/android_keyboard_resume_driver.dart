@@ -51,12 +51,14 @@ Future<void> main() async {
 
     for (var cycle = 0; cycle < 4; cycle++) {
       if (cycle.isOdd) {
-        final open = (await waitForMarker('KEYBOARD_RESUME_OPEN_$cycle'))
-            .split(' ');
+        final open = (await waitForMarker(
+          'KEYBOARD_RESUME_OPEN_$cycle',
+        )).split(' ');
         await runAdb(['shell', 'input', 'tap', ...open]);
       }
-      final editor = (await waitForMarker('KEYBOARD_RESUME_EDIT_$cycle'))
-          .split(' ');
+      final editor = (await waitForMarker(
+        'KEYBOARD_RESUME_EDIT_$cycle',
+      )).split(' ');
       await runAdb(['shell', 'input', 'tap', ...editor]);
       await waitForMarker('KEYBOARD_RESUME_READY_$cycle');
       await runAdb(['shell', 'input', 'keyevent', 'KEYCODE_HOME']);
@@ -68,8 +70,9 @@ Future<void> main() async {
         '-n',
         '$package/com.mornye.neo.MainActivity',
       ]);
-      final coordinates = (await waitForMarker('KEYBOARD_RESUME_TAP_$cycle'))
-          .split(' ');
+      final coordinates = (await waitForMarker(
+        'KEYBOARD_RESUME_TAP_$cycle',
+      )).split(' ');
       await runAdb(['shell', 'input', 'tap', ...coordinates]);
       stdout.writeln('Cycle $cycle: resumed and tapped bottom control.');
     }

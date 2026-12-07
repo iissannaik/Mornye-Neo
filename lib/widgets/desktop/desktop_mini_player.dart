@@ -206,8 +206,9 @@ class _DesktopMiniPlayerState extends ConsumerState<DesktopMiniPlayer> {
                     if (mediaItem == null)
                       Text(
                         l10n.desktopPlayerIdle,
-                        style: Theme.of(context).textTheme.titleSmall
-                            ?.copyWith(color: colorScheme.onSurfaceVariant),
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       )
@@ -277,8 +278,9 @@ class _DesktopMiniPlayerState extends ConsumerState<DesktopMiniPlayer> {
                 ? Center(
                     child: Text(
                       l10n.nowPlayingNothingPlaying,
-                      style: Theme.of(context).textTheme.bodySmall
-                          ?.copyWith(color: colorScheme.onSurfaceVariant),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   )
                 : _MiniPlayerLyrics(metadata: _metadata),

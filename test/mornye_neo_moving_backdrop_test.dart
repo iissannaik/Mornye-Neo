@@ -107,8 +107,9 @@ void main() {
       MaterialApp(
         home: Builder(
           builder: (context) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(disableAnimations: reducedMotion),
+            data: MediaQuery.of(
+              context,
+            ).copyWith(disableAnimations: reducedMotion),
             child: RepaintBoundary(
               key: painting,
               child: MornyeNeoMovingBackdrop(

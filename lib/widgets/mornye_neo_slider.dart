@@ -319,8 +319,9 @@ class _MornyeNeoSliderState extends ConsumerState<MornyeNeoSlider>
                 decoration: ShapeDecoration(
                   shape: StadiumBorder(
                     side: BorderSide(
-                      color: Theme.of(context).colorScheme.primary
-                          .withValues(alpha: 0.6),
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.primary.withValues(alpha: 0.6),
                       width: 3,
                       strokeAlign: BorderSide.strokeAlignOutside,
                     ),

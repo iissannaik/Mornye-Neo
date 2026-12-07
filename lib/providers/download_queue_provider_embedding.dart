@@ -65,8 +65,9 @@ String? _resolveMetadataText(String? sourceValue, String? backendValue) {
 
 String? _downloadAlbumCover(Track track, Map<String, dynamic> result) {
   final selected = normalizeOptionalString(track.albumName)?.toLowerCase();
-  final provided = normalizeOptionalString(result['album']?.toString())
-      ?.toLowerCase();
+  final provided = normalizeOptionalString(
+    result['album']?.toString(),
+  )?.toLowerCase();
   final cover = normalizeCoverReference(track.coverUrl);
   if (selected != null && provided != null && selected != provided) {
     return cover;

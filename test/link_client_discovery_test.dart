@@ -85,8 +85,9 @@ void main() {
       expect(linkPreferredHost(['fe80::1'], 'studio.local.'), 'studio.local');
       expect(linkPreferredHost(['127.0.0.1'], null), isNull);
       expect(
-        linkDiscoveredServerFrom(_service(addresses: const ['2001:db8::5']))!
-            .address,
+        linkDiscoveredServerFrom(
+          _service(addresses: const ['2001:db8::5']),
+        )!.address,
         'https://[2001:db8::5]:47710',
       );
     });

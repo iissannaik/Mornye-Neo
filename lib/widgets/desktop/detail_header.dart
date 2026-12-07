@@ -277,15 +277,17 @@ List<Widget> desktopDetailHeaderSlivers(
           ? (mornye
                 ? HeaderCircleButton(
                     icon: CupertinoIcons.back,
-                    tooltip: MaterialLocalizations.of(context)
-                        .backButtonTooltip,
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).backButtonTooltip,
                     buttonSize: _mornyeToolbarExtent,
                     iconSize: 18,
                     onPressed: () => Navigator.maybePop(context),
                   )
                 : AppIconButton(
-                    tooltip: MaterialLocalizations.of(context)
-                        .backButtonTooltip,
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).backButtonTooltip,
                     icon: const AppIcon(Icons.arrow_back),
                     onPressed: () => Navigator.maybePop(context),
                   ))

@@ -106,8 +106,9 @@ class _CandidateListState extends State<_CandidateList> {
             height: 1,
             indent: 88,
             endIndent: 16,
-            color: Theme.of(context).colorScheme.outlineVariant
-                .withValues(alpha: 0.3),
+            color: Theme.of(
+              context,
+            ).colorScheme.outlineVariant.withValues(alpha: 0.3),
           ),
         MetadataCandidateTile(
           candidate: candidates[index],

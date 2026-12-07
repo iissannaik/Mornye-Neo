@@ -448,12 +448,12 @@ class MaterialPlayerLayout extends StatelessWidget {
                               metadata: metadata,
                               style:
                                   (compact
-                                          ? Theme.of(context)
-                                                .textTheme
-                                                .titleLarge
-                                          : Theme.of(context)
-                                                .textTheme
-                                                .headlineSmall)
+                                          ? Theme.of(
+                                              context,
+                                            ).textTheme.titleLarge
+                                          : Theme.of(
+                                              context,
+                                            ).textTheme.headlineSmall)
                                       ?.copyWith(
                                         fontWeight: FontWeight.bold,
                                         color: colorScheme.onSurface,

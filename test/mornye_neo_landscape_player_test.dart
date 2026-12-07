@@ -33,8 +33,9 @@ void main() {
         ],
         child: MaterialApp(
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(accessibleNavigation: accessibleNavigation),
+            data: MediaQuery.of(
+              context,
+            ).copyWith(accessibleNavigation: accessibleNavigation),
             child: Directionality(textDirection: direction, child: child!),
           ),
           theme: MornyeNeoTheme.build(Brightness.dark),

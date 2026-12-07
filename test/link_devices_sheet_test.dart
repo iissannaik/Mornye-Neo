@@ -186,8 +186,9 @@ Map<String, dynamic> _downloads() => {
 
 void main() {
   // Device controls use a SAF source, avoiding filesystem I/O in widget tests.
-  final phoneItem = linkMediaItem(linkLocalMedia('a', title: 'Phone Song'))
-      .copyWith(extras: const {'source': 'content://audio/document/a.flac'});
+  final phoneItem = linkMediaItem(
+    linkLocalMedia('a', title: 'Phone Song'),
+  ).copyWith(extras: const {'source': 'content://audio/document/a.flac'});
 
   Widget host({
     required ThemeData theme,
@@ -268,9 +269,9 @@ void main() {
   SettingsItem row(WidgetTester tester, String key) =>
       tester.widget<SettingsItem>(find.byKey(ValueKey(key)));
 
-  bool playsOnDesktop(WidgetTester tester) =>
-      ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
-          .read(linkPlaysOnDesktopProvider);
+  bool playsOnDesktop(WidgetTester tester) => ProviderScope.containerOf(
+    tester.element(find.byType(Scaffold).first),
+  ).read(linkPlaysOnDesktopProvider);
 
   for (final style in ['material', 'mornye']) {
     final theme = style == 'mornye'

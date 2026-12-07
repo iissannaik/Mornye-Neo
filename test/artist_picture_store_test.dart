@@ -51,8 +51,9 @@ void main() {
   });
 
   test('an unreadable index can be replaced by the next update', () async {
-    final folder = await Directory(p.join(root.path, 'artist_pictures'))
-        .create();
+    final folder = await Directory(
+      p.join(root.path, 'artist_pictures'),
+    ).create();
     await File(p.join(folder.path, 'index.json')).writeAsString('{');
     final pictures = store();
     expect(await pictures.read('Artist'), isNull);

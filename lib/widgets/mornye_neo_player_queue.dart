@@ -64,10 +64,13 @@ class _MornyeNeoPlayerQueueState extends ConsumerState<MornyeNeoPlayerQueue> {
   @override
   void initState() {
     super.initState();
-    final place = PageStorage.maybeOf(context)
-        ?.readState(context, identifier: _placeId);
-    if (place case (rows: final int rows, height: final double height)
-        when rows > 0 && height > 0) {
+    final place = PageStorage.maybeOf(
+      context,
+    )?.readState(context, identifier: _placeId);
+    if (place case (
+      rows: final int rows,
+      height: final double height,
+    ) when rows > 0 && height > 0) {
       _passedRows = rows;
       _passedRowHeight = height;
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -97,8 +100,9 @@ class _MornyeNeoPlayerQueueState extends ConsumerState<MornyeNeoPlayerQueue> {
         place = (rows: list.indexOf(first), height: first.size.height);
       }
     }
-    PageStorage.maybeOf(context)
-        ?.writeState(context, place, identifier: _placeId);
+    PageStorage.maybeOf(
+      context,
+    )?.writeState(context, place, identifier: _placeId);
   }
 
   @override
@@ -189,8 +193,9 @@ class _MornyeNeoPlayerQueueState extends ConsumerState<MornyeNeoPlayerQueue> {
             visualDensity: panelLook ? VisualDensity.standard : null,
             padding: const EdgeInsets.symmetric(horizontal: 12),
             shape: const StadiumBorder(),
-            textStyle: Theme.of(context).textTheme.bodyMedium
-                ?.copyWith(fontSize: 12),
+            textStyle: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(fontSize: 12),
           ),
           onPressed: onPressed,
           child: widget.modeLabels

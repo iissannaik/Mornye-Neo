@@ -48,8 +48,9 @@ String profileDuration(BuildContext context, int milliseconds) {
 }
 
 String _percent(BuildContext context, double share) =>
-    NumberFormat.percentPattern(Localizations.localeOf(context).toLanguageTag())
-        .format(share);
+    NumberFormat.percentPattern(
+      Localizations.localeOf(context).toLanguageTag(),
+    ).format(share);
 
 IconData profileTraitIcon(ProfileTrait trait) => switch (trait) {
   ProfileTrait.onAStreak => Icons.local_fire_department_outlined,
@@ -111,8 +112,9 @@ String? profileTraitLine(
   int count = 2,
 }) => traits.isEmpty
     ? null
-    : [for (final fact in traits.take(count)) profileTraitName(context, fact)]
-          .join(' · ');
+    : [
+        for (final fact in traits.take(count)) profileTraitName(context, fact),
+      ].join(' · ');
 
 /// What bears the trait out, in one line.
 String profileTraitBody(BuildContext context, ProfileTraitFact fact) {

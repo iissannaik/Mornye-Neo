@@ -2766,8 +2766,9 @@ class PlatformBridge {
       // their stable names, so playlists and sessions keep valid paths.
       final covers = Directory('${scanDir.path}/library_covers');
       await covers.create(recursive: true);
-      await File('${covers.path}/$libraryCoverRegenerateMarker')
-          .writeAsString(DateTime.now().toIso8601String(), flush: true);
+      await File(
+        '${covers.path}/$libraryCoverRegenerateMarker',
+      ).writeAsString(DateTime.now().toIso8601String(), flush: true);
       await setLibraryCoverCacheDir(covers.path);
     }
     if (isCancelled?.call() == true) {

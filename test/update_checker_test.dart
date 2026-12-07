@@ -40,10 +40,13 @@ void main() {
   const paths = MethodChannel('plugins.flutter.io/path_provider');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-  Future<Map<String, dynamic>> cached() async => jsonDecode(
-    await File('${root.path}/preference_blobs/update_releases.json')
-        .readAsString(),
-  ) as Map<String, dynamic>;
+  Future<Map<String, dynamic>> cached() async =>
+      jsonDecode(
+            await File(
+              '${root.path}/preference_blobs/update_releases.json',
+            ).readAsString(),
+          )
+          as Map<String, dynamic>;
 
   setUp(() async {
     root = await Directory.systemTemp.createTemp('update-blob-');

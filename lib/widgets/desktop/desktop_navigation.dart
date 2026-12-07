@@ -1707,8 +1707,9 @@ class DesktopSidebar extends ConsumerWidget {
             color: color,
             border: BorderDirectional(
               end: BorderSide(
-                color: Theme.of(context).colorScheme.onSurface
-                    .withValues(alpha: 0.1),
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withValues(alpha: 0.1),
                 width: 0.5,
               ),
             ),

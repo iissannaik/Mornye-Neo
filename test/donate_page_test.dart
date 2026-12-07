@@ -102,8 +102,9 @@ void main() {
     expect(copied, [method.walletAddress]);
     expect(
       find.text(
-        lookupAppLocalizations(const Locale('id'))
-            .donateAddressCopied(method.title),
+        lookupAppLocalizations(
+          const Locale('id'),
+        ).donateAddressCopied(method.title),
       ),
       findsOneWidget,
     );

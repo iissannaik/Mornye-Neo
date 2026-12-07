@@ -147,10 +147,11 @@ class PodcastByteResponse {
   final Stream<List<int>> body;
 }
 
-typedef PodcastByteOpener = Future<PodcastByteResponse> Function(
-  Uri url, {
-  Map<String, String> headers,
-});
+typedef PodcastByteOpener =
+    Future<PodcastByteResponse> Function(
+      Uri url, {
+      Map<String, String> headers,
+    });
 
 /// Opens [url] with `package:http`, following redirects.
 PodcastByteOpener httpPodcastByteOpener([http.Client? client]) {
@@ -588,8 +589,9 @@ class PodcastDownloads {
         _queue.insert(0, _Job(job.episode));
         _set(
           job.id,
-          _state(job.id)
-              .copy(phase: PodcastDownloadPhase.queued, waitingForWifi: true),
+          _state(
+            job.id,
+          ).copy(phase: PodcastDownloadPhase.queued, waitingForWifi: true),
         );
       }
       _publish();

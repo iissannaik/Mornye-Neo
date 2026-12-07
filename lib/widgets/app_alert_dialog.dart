@@ -156,8 +156,9 @@ class _MaterialDialogRoute<T> extends RawDialogRoute<T> {
          pageBuilder: (context, animation, secondaryAnimation) =>
              builder(context),
          barrierColor: DialogTheme.of(context).barrierColor ?? Colors.black54,
-         barrierLabel: MaterialLocalizations.of(context)
-             .modalBarrierDismissLabel,
+         barrierLabel: MaterialLocalizations.of(
+           context,
+         ).modalBarrierDismissLabel,
          transitionDuration: AppMotion.spatial(context, _fallback).duration,
        );
 
@@ -229,8 +230,9 @@ class _MornyeNeoDialogRoute<T> extends RawDialogRoute<T>
            kCupertinoModalBarrierColor,
            context,
          ),
-         barrierLabel: CupertinoLocalizations.of(context)
-             .modalBarrierDismissLabel,
+         barrierLabel: CupertinoLocalizations.of(
+           context,
+         ).modalBarrierDismissLabel,
          transitionDuration: MediaQuery.disableAnimationsOf(context)
              ? Duration.zero
              : MornyeNeoMotion.fast.duration,

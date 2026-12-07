@@ -319,10 +319,12 @@ void main() {
     addTearDown(() => root.delete(recursive: true));
     final book = Directory('${root.path}/Writer/Novel');
     await Directory('${book.path}/Disc 1').create(recursive: true);
-    await File('${book.path}/Disc 1/02 Two.mp3')
-        .writeAsBytes(List.filled(20000, 1));
-    await File('${book.path}/Disc 1/01 One.mp3')
-        .writeAsBytes(List.filled(20000, 1));
+    await File(
+      '${book.path}/Disc 1/02 Two.mp3',
+    ).writeAsBytes(List.filled(20000, 1));
+    await File(
+      '${book.path}/Disc 1/01 One.mp3',
+    ).writeAsBytes(List.filled(20000, 1));
     await File('${book.path}/tiny.mp3').writeAsBytes([1, 2]);
     await File('${root.path}/Single.m4b').writeAsBytes(List.filled(20000, 1));
     final local = AudiobookFolder.create(

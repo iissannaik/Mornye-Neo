@@ -135,8 +135,8 @@ Future<void> openPlayerShow(
     feedUrl = ref.read(podcastsProvider).byId(showId)?.show.feedUrl;
     if (feedUrl == null) {
       try {
-        feedUrl = (await ref.read(podcastDatabaseProvider).show(showId))
-            ?.feedUrl;
+        feedUrl =
+            (await ref.read(podcastDatabaseProvider).show(showId))?.feedUrl;
       } catch (error) {
         _log.w('Could not read the show: $error');
       }

@@ -13,9 +13,8 @@ final _log = AppLogger('LinkPhoneReceiver');
 
 /// Keeps the app working on [transfer] (Android's foreground service, an
 /// iOS background task) until the returned callback releases it.
-typedef LinkTransferWork = Future<Future<void> Function()> Function(
-  LinkTransfer transfer,
-);
+typedef LinkTransferWork =
+    Future<Future<void> Function()> Function(LinkTransfer transfer);
 
 /// One incoming transfer: desktop songs this phone saves.
 class _Incoming {

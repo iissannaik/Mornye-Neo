@@ -106,9 +106,9 @@ Future<Uint8List> _pixels(WidgetTester tester, GlobalKey key) async =>
           key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
       final image = await boundary.toImage();
       try {
-        return (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!
-            .buffer
-            .asUint8List();
+        return (await image.toByteData(
+          format: ui.ImageByteFormat.rawRgba,
+        ))!.buffer.asUint8List();
       } finally {
         image.dispose();
       }

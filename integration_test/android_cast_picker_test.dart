@@ -22,7 +22,8 @@ void main() {
     expect(await output.showPicker(), isTrue);
     // The native picker stays above Flutter until the user chooses or cancels.
     output.dispose();
-    await const MethodChannel('com.mornye.neo/cast')
-        .invokeMethod<void>('disconnect');
+    await const MethodChannel(
+      'com.mornye.neo/cast',
+    ).invokeMethod<void>('disconnect');
   });
 }

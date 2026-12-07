@@ -183,11 +183,8 @@ typedef AudioCompareStart =
       List<String> arguments,
     );
 
-typedef AudioCompareImageDecoder = Future<ui.Image> Function(
-  Uint8List rgba,
-  int width,
-  int height,
-);
+typedef AudioCompareImageDecoder =
+    Future<ui.Image> Function(Uint8List rgba, int width, int height);
 
 Future<ui.Image> _decodeRgba(Uint8List rgba, int width, int height) {
   final completer = Completer<ui.Image>();

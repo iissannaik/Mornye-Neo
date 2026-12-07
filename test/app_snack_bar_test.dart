@@ -96,9 +96,9 @@ void main() {
         // backdrop hues must remain visibly distinct throughout the transition.
         expect(colors![0].b - colors[0].r, greaterThan(0.16));
         expect(colors[1].r - colors[1].b, greaterThan(0.16));
-        final foreground = MornyeNeoTheme.build(brightness)
-            .colorScheme
-            .onSurface;
+        final foreground = MornyeNeoTheme.build(
+          brightness,
+        ).colorScheme.onSurface;
         for (final background in colors) {
           final luminances = [
             foreground.computeLuminance(),
@@ -221,8 +221,9 @@ void main() {
                 ? MornyeNeoTheme.build(Brightness.light)
                 : ThemeData(),
             builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(context)
-                  .copyWith(textScaler: TextScaler.linear(mornye ? 2 : 1)),
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.linear(mornye ? 2 : 1)),
               child: AppScaffoldMessenger(child: child!),
             ),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -265,8 +266,9 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(context)
-                  .copyWith(disableAnimations: reducedMotion),
+              data: MediaQuery.of(
+                context,
+              ).copyWith(disableAnimations: reducedMotion),
               child: AppScaffoldMessenger(child: child!),
             ),
             home: Builder(
@@ -279,9 +281,9 @@ void main() {
         );
         ScaffoldFeatureController<SnackBar, SnackBarClosedReason> show(
           String text,
-        ) =>
-            ScaffoldMessenger.of(messageContext)
-                .showSnackBar(SnackBar(content: Text(text)));
+        ) => ScaffoldMessenger.of(
+          messageContext,
+        ).showSnackBar(SnackBar(content: Text(text)));
 
         final first = show('First');
         await tester.pumpAndSettle();
@@ -442,9 +444,9 @@ void main() {
     );
     ScaffoldFeatureController<SnackBar, SnackBarClosedReason> show(
       String text,
-    ) =>
-        ScaffoldMessenger.of(messageContext)
-            .showSnackBar(SnackBar(content: Text(text)));
+    ) => ScaffoldMessenger.of(
+      messageContext,
+    ).showSnackBar(SnackBar(content: Text(text)));
 
     final first = show('First');
     await tester.pumpAndSettle();

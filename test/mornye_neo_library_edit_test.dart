@@ -148,8 +148,9 @@ void main() {
           .withOrder([LibrarySection.downloads, LibrarySection.playlists])
           .withVisible(LibrarySection.genres, false);
       expect(
-        AppSettings.fromJson(AppSettings(libraryLayout: layout).toJson())
-            .libraryLayout,
+        AppSettings.fromJson(
+          AppSettings(libraryLayout: layout).toJson(),
+        ).libraryLayout,
         layout,
       );
       expect(

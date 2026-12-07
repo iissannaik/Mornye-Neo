@@ -640,8 +640,9 @@ class _MornyeNeoLibraryScreenState extends ConsumerState<MornyeNeoLibraryScreen>
           ? genres
           : [
               for (final genre in genres)
-                if (LibraryDatabase.normalizeLookupText(genre.name)
-                    .contains(query))
+                if (LibraryDatabase.normalizeLookupText(
+                  genre.name,
+                ).contains(query))
                   genre,
             ],
       hasMore: false,

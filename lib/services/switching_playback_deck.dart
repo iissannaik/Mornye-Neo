@@ -178,8 +178,9 @@ abstract class SwitchingPlaybackDeck
   void _triggerChanged() {
     if (_disposed || !reloadsOnChange) return;
     unawaited(
-      _queueSwitch(reload: true)
-          .catchError((Object error) => _log.w('$switchName: $error')),
+      _queueSwitch(
+        reload: true,
+      ).catchError((Object error) => _log.w('$switchName: $error')),
     );
   }
 

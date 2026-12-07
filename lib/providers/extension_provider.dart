@@ -752,8 +752,9 @@ class ExtensionNotifier extends Notifier<ExtensionState> {
       final repoState = ref.read(repoProvider);
       if (repoState.isInitialized) configuredUrls = repoState.registryUrls;
       final tmp = await getTemporaryDirectory();
-      destDir = await Directory('${tmp.path}/mornye_restore_ext')
-          .create(recursive: true);
+      destDir = await Directory(
+        '${tmp.path}/mornye_restore_ext',
+      ).create(recursive: true);
     } catch (e) {
       _log.w('Restore: failed to prepare extension store: $e');
     }

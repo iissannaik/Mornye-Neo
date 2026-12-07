@@ -59,9 +59,9 @@ extension _TrackMetadataConvertAndCueSplit on _TrackMetadataScreenState {
       }
     }
     if (_isLocalItem && _localLibraryItem != null) {
-      final format = normalizeOptionalString(_localLibraryItem!.format)
-          ?.toLowerCase()
-          .replaceAll('-', '_');
+      final format = normalizeOptionalString(
+        _localLibraryItem!.format,
+      )?.toLowerCase().replaceAll('-', '_');
       switch (format) {
         case 'flac':
           return 'FLAC';
@@ -841,20 +841,23 @@ class CueSplitSheet extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               context.l10n.cueSplitTitle,
-              style: Theme.of(context).textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
             Text(
               context.l10n.cueSplitAlbum(album),
-              style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(color: colorScheme.onSurfaceVariant),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
             ),
             const SizedBox(height: 4),
             Text(
               context.l10n.cueSplitArtist(artist),
-              style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(color: colorScheme.onSurfaceVariant),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
             ),
             const SizedBox(height: 4),
             Text(

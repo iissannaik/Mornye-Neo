@@ -156,8 +156,9 @@ void main() {
                 );
                 pictureBytes = base64Decode(picture.substring(prefix.length));
               }
-              await File(arguments[arguments.length - 2])
-                  .writeAsBytes(audioBytes);
+              await File(
+                arguments[arguments.length - 2],
+              ).writeAsBytes(audioBytes);
               return FFmpegResult(success: true, returnCode: 0, output: '');
             },
           ),

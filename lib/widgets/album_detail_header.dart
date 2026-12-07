@@ -369,8 +369,10 @@ class AlbumDetailHeader extends StatelessWidget {
         Text(
           title,
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.headlineMedium
-              ?.copyWith(fontSize: 22, fontWeight: FontWeight.w700),
+          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+            fontSize: 22,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         if (subtitle != null) ...[
           SizedBox(height: immersive ? 5 : 1),
@@ -388,8 +390,9 @@ class AlbumDetailHeader extends StatelessWidget {
           const SizedBox(height: 23),
           Divider(
             height: 1,
-            color: Theme.of(context).colorScheme.onSurface
-                .withValues(alpha: 0.16),
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: 0.16),
           ),
         ],
       ],

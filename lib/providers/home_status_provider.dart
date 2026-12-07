@@ -109,8 +109,9 @@ final homeVisitWindowProvider = FutureProvider<HomeVisitWindow>((ref) async {
   DateTime? previous;
   try {
     final prefs = await SharedPreferences.getInstance();
-    previous = DateTime.tryParse(prefs.getString(homeLastVisitKey) ?? '')
-        ?.toLocal();
+    previous = DateTime.tryParse(
+      prefs.getString(homeLastVisitKey) ?? '',
+    )?.toLocal();
     await prefs.setString(homeLastVisitKey, now.toUtc().toIso8601String());
   } catch (_) {
     // Without storage every visit is a first one.

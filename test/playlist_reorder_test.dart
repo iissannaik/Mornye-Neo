@@ -52,8 +52,9 @@ void main() {
         entry.key,
     ];
     final syncedBefore =
-        (await db.rawQuery('SELECT MAX(seq) AS seq FROM link_sync_changes'))
-                .first['seq']!
+        (await db.rawQuery(
+              'SELECT MAX(seq) AS seq FROM link_sync_changes',
+            )).first['seq']!
             as int;
 
     expect(
@@ -149,8 +150,9 @@ void main() {
           for (final entry in entries(container)) entry.track.id: entry,
         };
         final before =
-            (await db.rawQuery('SELECT MAX(seq) AS seq FROM link_sync_changes'))
-                    .first['seq']!
+            (await db.rawQuery(
+                  'SELECT MAX(seq) AS seq FROM link_sync_changes',
+                )).first['seq']!
                 as int;
         expect(
           await notifier.reorderSavedTracks(mode, [

@@ -117,10 +117,8 @@ typedef AudiobookProbe = Future<AudiobookFileInfo?> Function(String source);
 
 /// Writes the art embedded in [source] to [output]; false when there is
 /// none or it cannot be read.
-typedef AudiobookCoverExtractor = Future<bool> Function(
-  String source,
-  File output,
-);
+typedef AudiobookCoverExtractor =
+    Future<bool> Function(String source, File output);
 
 /// What FFmpeg opens for [source]: a SAF read parameter for a `content://`
 /// uri, the loopback proxy URL for a `network://` source, else the path.
@@ -142,8 +140,9 @@ Future<AudiobookFileInfo?> probeAudiobookFile(String source) async {
   try {
     final input = await audiobookProbeInput(source);
     if (input == null || input.isEmpty) return null;
-    final info = await FFmpegExecution.mediaInformation(input)
-        .timeout(const Duration(seconds: 90));
+    final info = await FFmpegExecution.mediaInformation(
+      input,
+    ).timeout(const Duration(seconds: 90));
     final properties = info?.getAllProperties();
     if (properties == null) return null;
     return AudiobookFileInfo.fromProbeJson(properties);

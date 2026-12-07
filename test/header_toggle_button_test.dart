@@ -163,8 +163,9 @@ void main() {
         isFalse,
       );
       final style = tester.widget<IconButton>(find.byType(IconButton)).style!;
-      final scheme = Theme.of(tester.element(find.byType(IconButton)))
-          .colorScheme;
+      final scheme = Theme.of(
+        tester.element(find.byType(IconButton)),
+      ).colorScheme;
       expect(style.animationDuration, Duration.zero);
       expect(
         style.overlayColor?.resolve({WidgetState.hovered}),
@@ -210,8 +211,9 @@ void main() {
       isFalse,
     );
     final style = tester.widget<IconButton>(find.byType(IconButton)).style!;
-    final scheme = Theme.of(tester.element(find.byType(IconButton)))
-        .colorScheme;
+    final scheme = Theme.of(
+      tester.element(find.byType(IconButton)),
+    ).colorScheme;
     expect(style.animationDuration, Duration.zero);
     expect(
       style.overlayColor?.resolve({WidgetState.hovered}),
@@ -251,8 +253,9 @@ void main() {
             .enabled,
         isFalse,
       );
-      final scheme = Theme.of(tester.element(find.byType(CupertinoButton)))
-          .colorScheme;
+      final scheme = Theme.of(
+        tester.element(find.byType(CupertinoButton)),
+      ).colorScheme;
       CupertinoButton circle() =>
           tester.widget<CupertinoButton>(find.byType(CupertinoButton));
       expect(circle().color, scheme.onSurface.withValues(alpha: 0.075));

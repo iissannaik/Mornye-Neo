@@ -295,9 +295,9 @@ bool _afterPunctuation(List<int> runes, int index) {
 /// there it is whether Mornye Neo is in the background, which includes it.
 Stream<bool> lockScreenShowing() {
   if (defaultTargetPlatform == TargetPlatform.android) {
-    return const EventChannel('com.mornye.neo/lock_screen')
-        .receiveBroadcastStream()
-        .map((showing) => showing == true);
+    return const EventChannel(
+      'com.mornye.neo/lock_screen',
+    ).receiveBroadcastStream().map((showing) => showing == true);
   }
   return _inBackground();
 }
@@ -306,9 +306,9 @@ Stream<bool> lockScreenShowing() {
 /// widget-only lyric updates pause while the screen is off in a pocket.
 Stream<bool> screenInteractive() {
   if (defaultTargetPlatform == TargetPlatform.android) {
-    return const EventChannel('com.mornye.neo/screen_interactive')
-        .receiveBroadcastStream()
-        .map((interactive) => interactive != false);
+    return const EventChannel(
+      'com.mornye.neo/screen_interactive',
+    ).receiveBroadcastStream().map((interactive) => interactive != false);
   }
   return Stream<bool>.value(true);
 }

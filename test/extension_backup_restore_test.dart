@@ -306,11 +306,13 @@ void main() {
       // first repository that lists it.
       'example-three': '',
     });
-    final pins = jsonDecode(
-      (await SharedPreferences.getInstance()).getString(
-        'store_extension_sources',
-      )!,
-    ) as Map<String, dynamic>;
+    final pins =
+        jsonDecode(
+              (await SharedPreferences.getInstance()).getString(
+                'store_extension_sources',
+              )!,
+            )
+            as Map<String, dynamic>;
     expect(pins['example-one'], _second);
     expect(pins['example-two'], _second);
     expect(pins.containsKey('example-three'), isFalse);

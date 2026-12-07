@@ -13,8 +13,9 @@ bool libraryItemCreditsArtist(UnifiedLibraryItem item, String artistKey) {
   if (libraryAlbumArtistKey(albumArtist, item.artistName) == artistKey) {
     return true;
   }
-  return splitArtistNames(item.artistName)
-      .any((name) => libraryArtistKey(name) == artistKey);
+  return splitArtistNames(
+    item.artistName,
+  ).any((name) => libraryArtistKey(name) == artistKey);
 }
 
 /// Every Library song of the artist with the given name, by title: the

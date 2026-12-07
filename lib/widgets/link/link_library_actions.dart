@@ -290,8 +290,9 @@ Future<void> runLinkLibraryAction(
         notify(_resultError(context, read.results.single['error']));
         return;
       }
-      final initial = linkLibraryMap(read.results.single['metadata'])
-          .map((key, value) => MapEntry(key, value.toString()));
+      final initial = linkLibraryMap(
+        read.results.single['metadata'],
+      ).map((key, value) => MapEntry(key, value.toString()));
       final saved = await showAppModalBottomSheet<bool>(
         context: context,
         useRootNavigator: true,

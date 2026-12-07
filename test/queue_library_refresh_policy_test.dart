@@ -410,8 +410,9 @@ void main() {
   );
 
   test('completion bridge cards probe before showing Play or missing', () {
-    final source = File('lib/screens/queue_tab_collection_items.dart')
-        .readAsStringSync();
+    final source = File(
+      'lib/screens/queue_tab_collection_items.dart',
+    ).readAsStringSync();
     // One builder draws both the grid cell and the list row.
     final bridgeStart = source.indexOf('Widget _buildBridgeItem(');
     final badgeStart = source.indexOf('Widget _buildLibraryQualityBadge(');

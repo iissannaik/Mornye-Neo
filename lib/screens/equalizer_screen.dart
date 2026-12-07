@@ -204,9 +204,9 @@ class _EqualizerScreenState extends ConsumerState<EqualizerScreen> {
                                 if (mornye && preset == selected)
                                   AppIcon(
                                     Icons.check,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .primary,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.primary,
                                   ),
                                 if (state.presets.contains(preset))
                                   IconButton(
@@ -862,8 +862,9 @@ EqualizerPreset? _matchingPreset(EqualizerState state) {
         same(current.bass, tone.bass) &&
         same(current.treble, tone.treble) &&
         current.gains.length == tone.gains.length &&
-        Iterable<int>.generate(current.gains.length)
-            .every((i) => same(current.gains[i], tone.gains[i]))) {
+        Iterable<int>.generate(
+          current.gains.length,
+        ).every((i) => same(current.gains[i], tone.gains[i]))) {
       return preset;
     }
   }

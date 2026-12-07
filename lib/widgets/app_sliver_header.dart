@@ -264,8 +264,9 @@ class AppSliverHeader extends StatelessWidget {
                   spacing: 4,
                   children: [
                     AppIconButton(
-                      tooltip: MaterialLocalizations.of(context)
-                          .backButtonTooltip,
+                      tooltip: MaterialLocalizations.of(
+                        context,
+                      ).backButtonTooltip,
                       onPressed: onBack ?? () => Navigator.maybePop(context),
                       icon: const AppIcon.adaptive(Icons.arrow_back),
                     ),
@@ -295,8 +296,9 @@ class AppSliverHeader extends StatelessWidget {
         leading: showLeading
             ? leading ??
                   MornyeNeoToolbarDisc(
-                    tooltip: MaterialLocalizations.of(context)
-                        .backButtonTooltip,
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).backButtonTooltip,
                     icon: Icons.arrow_back,
                     onPressed: onBack ?? () => Navigator.pop(context),
                   )
@@ -420,8 +422,9 @@ class AppSliverHeader extends StatelessWidget {
                   },
                   child: Text(
                     title,
-                    style: Theme.of(context).textTheme.titleLarge!
-                        .merge(expandedTitleStyle),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.titleLarge!.merge(expandedTitleStyle),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -514,15 +517,17 @@ class AppSliverHeader extends StatelessWidget {
                 leading ??
                     (context.isMornye
                         ? AppIconButton(
-                            tooltip: MaterialLocalizations.of(context)
-                                .backButtonTooltip,
+                            tooltip: MaterialLocalizations.of(
+                              context,
+                            ).backButtonTooltip,
                             icon: const AppIcon.adaptive(Icons.arrow_back),
                             onPressed: onBack ?? () => Navigator.pop(context),
                           )
                         // Expressive app bars hold navigation in a tonal circle.
                         : AppIconButton.filledTonal(
-                            tooltip: MaterialLocalizations.of(context)
-                                .backButtonTooltip,
+                            tooltip: MaterialLocalizations.of(
+                              context,
+                            ).backButtonTooltip,
                             icon: const AppIcon(Icons.arrow_back),
                             style: ButtonStyle(
                               backgroundColor: WidgetStatePropertyAll(
@@ -711,8 +716,9 @@ class _MornyeNeoDesktopToolbar extends StatelessWidget {
     // that never ends hides them and, unlike TooltipVisibility, keeps their
     // labels for screen readers.
     return TooltipTheme(
-      data: TooltipTheme.of(context)
-          .copyWith(waitDuration: const Duration(days: 1)),
+      data: TooltipTheme.of(
+        context,
+      ).copyWith(waitDuration: const Duration(days: 1)),
       child: _bar(context, colorScheme, active),
     );
   }

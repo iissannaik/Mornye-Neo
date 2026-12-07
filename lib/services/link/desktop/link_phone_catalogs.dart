@@ -257,8 +257,9 @@ class LinkPhoneCatalogs {
   Future<void> _pruneDropped(String sourceId) async {
     final DateTime committed;
     try {
-      committed = await File('${await _folder(sourceId)}/$_catalogName')
-          .lastModified();
+      committed = await File(
+        '${await _folder(sourceId)}/$_catalogName',
+      ).lastModified();
     } on FileSystemException {
       // Nothing committed yet.
       return;
@@ -443,8 +444,9 @@ class LinkPhoneCatalogs {
     if (_versions.containsKey(sourceId)) return _versions[sourceId];
     String? version;
     try {
-      final file = await File('${await _folder(sourceId)}/$_catalogName')
-          .open();
+      final file = await File(
+        '${await _folder(sourceId)}/$_catalogName',
+      ).open();
       try {
         final head = await file.read(1024);
         final end = head.indexOf(_newline);
@@ -477,8 +479,9 @@ class LinkPhoneCatalogs {
   Stream<LinkPhoneSong> _readSongs(String sourceId) async* {
     final Uint8List bytes;
     try {
-      bytes = await File('${await _folder(sourceId)}/$_catalogName')
-          .readAsBytes();
+      bytes = await File(
+        '${await _folder(sourceId)}/$_catalogName',
+      ).readAsBytes();
     } on FileSystemException {
       return;
     }
@@ -500,8 +503,9 @@ class LinkPhoneCatalogs {
     if ((await _deletedSongs(sourceId)).contains(fileId)) return null;
     final Uint8List bytes;
     try {
-      bytes = await File('${await _folder(sourceId)}/$_catalogName')
-          .readAsBytes();
+      bytes = await File(
+        '${await _folder(sourceId)}/$_catalogName',
+      ).readAsBytes();
     } on FileSystemException {
       return null;
     }

@@ -452,8 +452,9 @@ class _PodcastShowScreenState extends ConsumerState<PodcastShowScreen>
                 start: desktopMediaListInset(context, detail: true),
                 end: desktopMediaListInset(context, detail: true) - 8,
               )
-            : EdgeInsets.symmetric(horizontal: wideListInset(context))
-                  .copyWith(top: collectionRunTopGap(context)),
+            : EdgeInsets.symmetric(
+                horizontal: wideListInset(context),
+              ).copyWith(top: collectionRunTopGap(context)),
         sliver: SliverList.builder(
           itemCount: views.length,
           itemBuilder: (context, index) {

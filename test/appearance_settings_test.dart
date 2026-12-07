@@ -207,8 +207,9 @@ void main() {
       await openSettings(tester, prefs);
       TextStyle resolved(Finder text) {
         final widget = tester.widget<Text>(text);
-        return DefaultTextStyle.of(tester.element(text)).style
-            .merge(widget.style);
+        return DefaultTextStyle.of(
+          tester.element(text),
+        ).style.merge(widget.style);
       }
 
       // The page's own large title, and the preview's above its tab bar.
@@ -606,10 +607,9 @@ void main() {
         final prefs = await SharedPreferences.getInstance();
         await openSettings(tester, prefs);
         final page = find.byType(AppearanceSettingsPage);
-        final original = Theme.of(tester.element(page))
-            .textTheme
-            .bodyLarge!
-            .fontFamily;
+        final original = Theme.of(
+          tester.element(page),
+        ).textTheme.bodyLarge!.fontFamily;
         final setting = find.text('Use system font');
         await tester.scrollUntilVisible(
           setting,

@@ -522,8 +522,9 @@ class _TrackOptionsSheet extends ConsumerWidget {
                         artistId: track.artistId,
                         coverUrl: track.coverUrl,
                         extensionId: track.source,
-                        style: Theme.of(context).textTheme.bodyMedium
-                            ?.copyWith(color: colorScheme.onSurfaceVariant),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ],
                   ),

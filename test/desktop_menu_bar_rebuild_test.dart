@@ -253,9 +253,9 @@ void main() {
       expect(_labels(sent.last), isNot(contains(id.desktopWindowBorderless)));
 
       before = sent.length;
-      ProviderScope.containerOf(tester.element(find.byType(DesktopShortcuts)))
-          .read(_playerUi.notifier)
-          .set(false);
+      ProviderScope.containerOf(
+        tester.element(find.byType(DesktopShortcuts)),
+      ).read(_playerUi.notifier).set(false);
       await tester.pump();
       expect(sent, hasLength(before + 1));
       expect(_labels(sent.last), isNot(contains(id.desktopMenuControls)));

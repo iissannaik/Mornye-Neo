@@ -130,9 +130,9 @@ Future<void> _open(WidgetTester tester, Widget home) async {
   await _settle(tester);
 }
 
-List<HomePin> _pinsOf(WidgetTester tester) =>
-    ProviderScope.containerOf(tester.element(find.byType(HomeTab)))
-        .read(homePinsProvider);
+List<HomePin> _pinsOf(WidgetTester tester) => ProviderScope.containerOf(
+  tester.element(find.byType(HomeTab)),
+).read(homePinsProvider);
 
 void main() {
   group('HomePin', () {

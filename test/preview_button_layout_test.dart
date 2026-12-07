@@ -115,9 +115,9 @@ void main() {
     await pumpButton(tester);
     expect(findAppIcon(Icons.play_circle_outline_rounded), findsOneWidget);
 
-    ProviderScope.containerOf(tester.element(find.byType(PreviewButton)))
-        .read(previewUnavailableLinksProvider.notifier)
-        .add(track.previewUrl!);
+    ProviderScope.containerOf(
+      tester.element(find.byType(PreviewButton)),
+    ).read(previewUnavailableLinksProvider.notifier).add(track.previewUrl!);
     await tester.pump();
     expect(findAppIcon(Icons.play_circle_outline_rounded), findsNothing);
   });

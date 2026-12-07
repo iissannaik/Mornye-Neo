@@ -306,8 +306,9 @@ class _ArtworkFade extends CustomPainter {
         paint
           ..shader = ui.Gradient.linear(rect.topCenter, rect.bottomCenter, [
             for (final stop in stops)
-              _backgroundAt((top + stop * (bottom - top)) / size.height)
-                  .withValues(alpha: stop),
+              _backgroundAt(
+                (top + stop * (bottom - top)) / size.height,
+              ).withValues(alpha: stop),
           ], stops),
       );
       return;

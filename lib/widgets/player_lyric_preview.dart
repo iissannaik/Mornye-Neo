@@ -373,8 +373,10 @@ class _LyricPreviewLineState extends ConsumerState<_LyricPreviewLine> {
     final textColor = mornye
         ? colorScheme.onSurface.withValues(alpha: 0.88)
         : colorScheme.onSurfaceVariant;
-    final style = Theme.of(context).textTheme.bodyLarge!
-        .copyWith(fontWeight: FontWeight.w500, color: textColor);
+    final style = Theme.of(context).textTheme.bodyLarge!.copyWith(
+      fontWeight: FontWeight.w500,
+      color: textColor,
+    );
     final translated = line?.translation?.trim() ?? '';
     // A shown translation is the line, with its own word timing if it has
     // some, so it sweeps as it does in the full lyrics.

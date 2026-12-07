@@ -185,8 +185,9 @@ class _Timeline extends ConsumerWidget {
         ref.watch(playbackPlayingProvider) &&
         !ref.watch(playbackLoadingProvider);
     final duration = mediaItem.duration ?? Duration.zero;
-    final timeStyle = Theme.of(context).textTheme.bodySmall
-        ?.copyWith(color: colorScheme.onSurface.withValues(alpha: 0.72));
+    final timeStyle = Theme.of(context).textTheme.bodySmall?.copyWith(
+      color: colorScheme.onSurface.withValues(alpha: 0.72),
+    );
     // Time runs left to right in every language, as in the full controls.
     return Directionality(
       textDirection: TextDirection.ltr,

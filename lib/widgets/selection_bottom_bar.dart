@@ -353,8 +353,9 @@ class SelectionBottomBar extends StatelessWidget {
               children: [
                 if (context.isMornye)
                   Tooltip(
-                    message: MaterialLocalizations.of(context)
-                        .closeButtonTooltip,
+                    message: MaterialLocalizations.of(
+                      context,
+                    ).closeButtonTooltip,
                     child: CupertinoButton(
                       color: MornyeNeoTheme.controlFill(context),
                       borderRadius: BorderRadius.circular(28),
@@ -370,8 +371,9 @@ class SelectionBottomBar extends StatelessWidget {
                 else
                   ExpressiveIconButton(
                     onPressed: onClose,
-                    tooltip: MaterialLocalizations.of(context)
-                        .closeButtonTooltip,
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).closeButtonTooltip,
                     icon: const Icon(Icons.close),
                     foregroundColor: colorScheme.onSecondaryContainer,
                     backgroundColor: colorScheme.surfaceContainerHighest,
@@ -814,10 +816,12 @@ class _SelectionPanelDragState extends State<_SelectionPanelDrag>
                         button: true,
                         expanded: _expanded,
                         label: _expanded
-                            ? MaterialLocalizations.of(context)
-                                  .expandedIconTapHint
-                            : MaterialLocalizations.of(context)
-                                  .collapsedIconTapHint,
+                            ? MaterialLocalizations.of(
+                                context,
+                              ).expandedIconTapHint
+                            : MaterialLocalizations.of(
+                                context,
+                              ).collapsedIconTapHint,
                         onTap: _toggleExpanded,
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,

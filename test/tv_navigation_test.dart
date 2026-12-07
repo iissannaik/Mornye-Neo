@@ -80,8 +80,9 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(navigationMode: NavigationMode.directional),
+            data: MediaQuery.of(
+              context,
+            ).copyWith(navigationMode: NavigationMode.directional),
             child: productionMetrics
                 ? AdaptiveUiScaler(
                     child: SafeArea(

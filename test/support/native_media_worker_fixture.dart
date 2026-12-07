@@ -19,8 +19,9 @@ Future<File> createHapticsFixture(Directory root, int seconds) {
     data.setInt16(i * 2, bass + treble, Endian.little);
   }
   // Include an incomplete final sample, as in a truncated decoder output.
-  return File('${root.path}/haptics-$seconds.pcm')
-      .writeAsBytes(data.buffer.asUint8List());
+  return File(
+    '${root.path}/haptics-$seconds.pcm',
+  ).writeAsBytes(data.buffer.asUint8List());
 }
 
 Map<String, Object> hapticFields(HapticTrack track) => {

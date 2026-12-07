@@ -68,10 +68,9 @@ void main() {
   test('an artist never saved and a damaged file read as nothing', () async {
     expect(await store().read('Nobody'), isNull);
     await store().save(_snapshot);
-    final file = Directory('${directory.path}/artist_snapshots')
-        .listSync()
-        .whereType<File>()
-        .single;
+    final file = Directory(
+      '${directory.path}/artist_snapshots',
+    ).listSync().whereType<File>().single;
     file.writeAsStringSync('{');
     expect(await store().read('Example Artist'), isNull);
   });

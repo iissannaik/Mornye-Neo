@@ -70,9 +70,8 @@ class ReEnrichReviewCovers {
   final MetadataCoverPreview? proposed;
 }
 
-typedef ReEnrichCoverLoader = Future<ReEnrichReviewCovers?> Function(
-  BatchReEnrichPreview preview,
-);
+typedef ReEnrichCoverLoader =
+    Future<ReEnrichReviewCovers?> Function(BatchReEnrichPreview preview);
 
 /// Reads the cover the song has and downloads the one its result proposes,
 /// scaled to [maxDimension] as it would be embedded. The files belong to
@@ -107,10 +106,11 @@ Future<ReEnrichReviewCovers?> loadReEnrichReviewCovers(
 
 /// Picks another result for a song in the review, returning its updated
 /// preview, or null when that lookup failed.
-typedef ReEnrichChoose = Future<BatchReEnrichPreview?> Function(
-  BatchReEnrichPreview preview,
-  Map<String, dynamic> candidate,
-);
+typedef ReEnrichChoose =
+    Future<BatchReEnrichPreview?> Function(
+      BatchReEnrichPreview preview,
+      Map<String, dynamic> candidate,
+    );
 
 /// Shows the proposed changes and returns the previews to apply, with any
 /// results picked in the sheet, or null when the person backs out. With
@@ -1045,8 +1045,9 @@ class _ReEnrichReviewContentState extends State<_ReEnrichReviewContent> {
               alignment: AlignmentDirectional.centerStart,
               child: Text(
                 summary,
-                style: Theme.of(context).textTheme.bodyMedium
-                    ?.copyWith(color: colorScheme.onSurfaceVariant),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
               ),
             ),
           ),
@@ -1088,8 +1089,9 @@ class _ReEnrichReviewContentState extends State<_ReEnrichReviewContent> {
                       ),
                       child: Text(
                         context.l10n.trackReEnrichAlreadyMatches,
-                        style: Theme.of(context).textTheme.bodyMedium
-                            ?.copyWith(color: colorScheme.onSurfaceVariant),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ),
                   ],

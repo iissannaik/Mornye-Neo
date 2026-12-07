@@ -48,8 +48,9 @@ void main() {
                 localizationsDelegates: appLocalizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 builder: (context, child) => MediaQuery(
-                  data: MediaQuery.of(context)
-                      .copyWith(textScaler: TextScaler.linear(2)),
+                  data: MediaQuery.of(
+                    context,
+                  ).copyWith(textScaler: TextScaler.linear(2)),
                   // Arabic is not a shipped language, so its direction is
                   // set here instead of coming from the locale.
                   child: locale == 'ar'

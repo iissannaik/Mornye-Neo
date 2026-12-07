@@ -294,8 +294,9 @@ class _RenderFadeBand extends RenderProxyBox {
     // The layer draws the shader from the band's corner, so the gradient's
     // box starts above it, where the cover's box starts.
     layer = (layer ?? ShaderMaskLayer())
-      ..shader = _fade(_fadeStart)
-          .createShader(Rect.fromLTWH(0, -top, size.width, size.height))
+      ..shader = _fade(
+        _fadeStart,
+      ).createShader(Rect.fromLTWH(0, -top, size.width, size.height))
       ..maskRect = band.shift(offset)
       ..blendMode = BlendMode.dstIn;
     context.pushLayer(layer!, (context, offset) {

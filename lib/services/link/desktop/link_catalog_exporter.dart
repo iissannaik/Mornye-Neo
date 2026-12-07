@@ -24,18 +24,18 @@ const linkCatalogVersion = 1;
 const _headerWidth = 96;
 
 /// One page of Library Songs rows, as `LibraryDatabase` pages them.
-typedef LinkCatalogPageLoader = Future<QueueLibraryDbPage> Function(
-  QueueLibraryDbQuery query,
-);
+typedef LinkCatalogPageLoader =
+    Future<QueueLibraryDbPage> Function(QueueLibraryDbQuery query);
 
 /// Maps one page of rows to NDJSON lines with the web covers held
 /// ([LinkWebCovers.held]) and the files known to embed a picture
 /// ([LinkWebCovers.pictures]); the default runs in an isolate.
-typedef LinkCatalogPageMapper = Future<LinkCatalogPage> Function(
-  List<Map<String, dynamic>> rows,
-  Map<String, String> webCovers,
-  Map<String, bool> pictures,
-);
+typedef LinkCatalogPageMapper =
+    Future<LinkCatalogPage> Function(
+      List<Map<String, dynamic>> rows,
+      Map<String, String> webCovers,
+      Map<String, bool> pictures,
+    );
 
 /// One page of exported songs.
 class LinkCatalogPage {

@@ -138,123 +138,130 @@ void main() {
     },
   );
 
-  test('malformed pronunciation alignment keeps the reading without invented timing', () {
-    final reply = parseLyricsTranslationReply(
-      '{"lines":[{"id":0,"text":"Untukmu",'
-      '"romanization":"kimi o","romanizationAlignment":[{"text":"wrong","source":0}]}]}',
-      {0},
-    )[0]!;
-    expect(reply.romanization, 'kimi o');
-    expect(reply.romanizationAlignment, isEmpty);
-    final lyrics = _japanese();
-    final displayed = applyLyricsTranslation(
-      lyrics,
-      LyricsTranslationSource.of(lyrics),
-      ['Untukmu'],
-      romanizations: [reply.romanization],
-      romanizationAlignments: [reply.romanizationAlignment],
-    );
-    expect(displayed.lines.single.romanization, 'kimi o');
-    expect(displayed.lines.single.romanizationWords, isEmpty);
-  });
+  test(
+    'malformed pronunciation alignment keeps the reading without invented timing',
+    () {
+      final reply = parseLyricsTranslationReply(
+        '{"lines":[{"id":0,"text":"Untukmu",'
+        '"romanization":"kimi o","romanizationAlignment":[{"text":"wrong","source":0}]}]}',
+        {0},
+      )[0]!;
+      expect(reply.romanization, 'kimi o');
+      expect(reply.romanizationAlignment, isEmpty);
+      final lyrics = _japanese();
+      final displayed = applyLyricsTranslation(
+        lyrics,
+        LyricsTranslationSource.of(lyrics),
+        ['Untukmu'],
+        romanizations: [reply.romanization],
+        romanizationAlignments: [reply.romanizationAlignment],
+      );
+      expect(displayed.lines.single.romanization, 'kimi o');
+      expect(displayed.lines.single.romanizationWords, isEmpty);
+    },
+  );
 
-  test('AI pronunciation alignment survives cache and Link with peer-local timestamps', () async {
-    final client = MockClient((request) async {
-      final body = jsonDecode(request.body) as Map;
-      final messages = body['messages'] as List;
-      expect(
-        (messages.first as Map)['content'],
-        contains('romanizationAlignment'),
-      );
-      return http.Response(
-        jsonEncode({
-          'choices': [
-            {
-              'message': {
-                'content': jsonEncode({
-                  'lines': [
-                    {
-                      'id': 0,
-                      'text': 'Untukmu',
-                      'romanization': 'kimi o',
-                      'romanizationAlignment': [
-                        for (final chunk in _readingChunks) chunk.toJson(),
-                      ],
-                    },
-                  ],
-                }),
-              },
-            },
-          ],
-        }),
-        200,
-      );
-    });
-    addTearDown(client.close);
-    final result =
-        await LyricsTranslator(
-          LyricsAiClient(
-            const LyricsAiConfig(
-              provider: LyricsAiProvider.custom,
-              model: 'fixture',
-              baseUrl: 'http://localhost/v1',
-            ),
-            client: client,
-          ),
-        ).translate(
-          ['君を'],
-          sourceWords: [
-            ['君', 'を'],
-          ],
-          systemPrompt: lyricsTranslationSystemPrompt(
-            languageName: 'Indonesian',
-            languageCode: 'id',
-            wordSync: true,
-            romanize: true,
-          ),
+  test(
+    'AI pronunciation alignment survives cache and Link with peer-local timestamps',
+    () async {
+      final client = MockClient((request) async {
+        final body = jsonDecode(request.body) as Map;
+        final messages = body['messages'] as List;
+        expect(
+          (messages.first as Map)['content'],
+          contains('romanizationAlignment'),
         );
-    expect(result.romanizationWordSynced, isTrue);
-    final directory = await Directory.systemTemp.createTemp(
-      'romaji-alignment-',
-    );
-    addTearDown(() => directory.delete(recursive: true));
-    await LyricsTranslationCache(directory: () async => directory)
-        .write('fixture', result);
-    final cached = (await LyricsTranslationCache(
-      directory: () async => directory,
-    ).read('fixture'))!;
-    final shared = SharedLyricsTranslation.fromJson(
-      SharedLyricsTranslation(
-        sourceHash: 'a' * 64,
-        language: 'id',
-        result: cached,
-        updatedMs: 1,
-      ).toJson(),
-    )!;
-    final peer = _japanese(offset: 20);
-    final displayed = applyLyricsTranslation(
-      peer,
-      LyricsTranslationSource.of(peer),
-      shared.result.translations,
-      romanizations: shared.result.romanizations,
-      romanizationAlignments: shared.result.romanizationAlignments,
-    );
-    expect(
-      displayed.lines.single.romanizationWords.map(
-        (word) => word.time.inSeconds,
-      ),
-      [20, 21],
-    );
-    final malformed = {
-      ...shared.toJson(),
-      'romanizationAlignments': [
-        [
-          {'text': 'other', 'source': 0},
+        return http.Response(
+          jsonEncode({
+            'choices': [
+              {
+                'message': {
+                  'content': jsonEncode({
+                    'lines': [
+                      {
+                        'id': 0,
+                        'text': 'Untukmu',
+                        'romanization': 'kimi o',
+                        'romanizationAlignment': [
+                          for (final chunk in _readingChunks) chunk.toJson(),
+                        ],
+                      },
+                    ],
+                  }),
+                },
+              },
+            ],
+          }),
+          200,
+        );
+      });
+      addTearDown(client.close);
+      final result =
+          await LyricsTranslator(
+            LyricsAiClient(
+              const LyricsAiConfig(
+                provider: LyricsAiProvider.custom,
+                model: 'fixture',
+                baseUrl: 'http://localhost/v1',
+              ),
+              client: client,
+            ),
+          ).translate(
+            ['君を'],
+            sourceWords: [
+              ['君', 'を'],
+            ],
+            systemPrompt: lyricsTranslationSystemPrompt(
+              languageName: 'Indonesian',
+              languageCode: 'id',
+              wordSync: true,
+              romanize: true,
+            ),
+          );
+      expect(result.romanizationWordSynced, isTrue);
+      final directory = await Directory.systemTemp.createTemp(
+        'romaji-alignment-',
+      );
+      addTearDown(() => directory.delete(recursive: true));
+      await LyricsTranslationCache(
+        directory: () async => directory,
+      ).write('fixture', result);
+      final cached = (await LyricsTranslationCache(
+        directory: () async => directory,
+      ).read('fixture'))!;
+      final shared = SharedLyricsTranslation.fromJson(
+        SharedLyricsTranslation(
+          sourceHash: 'a' * 64,
+          language: 'id',
+          result: cached,
+          updatedMs: 1,
+        ).toJson(),
+      )!;
+      final peer = _japanese(offset: 20);
+      final displayed = applyLyricsTranslation(
+        peer,
+        LyricsTranslationSource.of(peer),
+        shared.result.translations,
+        romanizations: shared.result.romanizations,
+        romanizationAlignments: shared.result.romanizationAlignments,
+      );
+      expect(
+        displayed.lines.single.romanizationWords.map(
+          (word) => word.time.inSeconds,
+        ),
+        [20, 21],
+      );
+      final malformed = {
+        ...shared.toJson(),
+        'romanizationAlignments': [
+          [
+            {'text': 'other', 'source': 0},
+          ],
         ],
-      ],
-    };
-    expect(SharedLyricsTranslation.fromJson(malformed), isNull);
-  });
+      };
+      expect(SharedLyricsTranslation.fromJson(malformed), isNull);
+    },
+  );
 
   test('projects one alignment onto repeated lines and peer timing', () {
     final lyrics = _lyrics([_line(), _line(offset: 10)]);

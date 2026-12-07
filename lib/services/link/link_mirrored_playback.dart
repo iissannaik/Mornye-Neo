@@ -467,8 +467,9 @@ abstract class LinkMirroredPlayback implements RemotePlayback {
           artwork.isEmpty ||
           CoverStore.fetches(artwork) ||
           (local &&
-              !await File(uri.scheme == 'file' ? uri.toFilePath() : artwork)
-                  .exists())) {
+              !await File(
+                uri.scheme == 'file' ? uri.toFilePath() : artwork,
+              ).exists())) {
         artwork = null;
         if (media.coverReference == null) {
           borrowed = immediatePlayable(ref)?.networkArtworkSource;

@@ -13,10 +13,8 @@ import 'package:mornye_neo/services/source_deletion_events.dart';
 import 'package:mornye_neo/services/source_metadata_events.dart';
 import 'package:mornye_neo/utils/logger.dart';
 
-typedef LinkLibraryReconcile = Future<void> Function(
-  LinkClientApi client,
-  LinkLibraryJob job,
-);
+typedef LinkLibraryReconcile =
+    Future<void> Function(LinkClientApi client, LinkLibraryJob job);
 
 /// Only successful mutations of this desktop's files retire cached state.
 Iterable<({String source, bool removed})> linkLibraryChangedSources(

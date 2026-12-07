@@ -398,28 +398,30 @@ void main() {
       final clock = _Clock();
       final desk = await _side(clock);
       final router = desk.container.read(_deskRouter);
-      final reply = await router.dispatch(
-        LinkRequest(
-          requestId: 'r',
-          op: LinkSoundSyncOps.profile,
-          deviceId: 'phone-device',
-          args: {
-            '_method': 'POST',
-            'device': 'phone',
-            'items': [
-              {
-                'kind': 'profile',
-                'key': 'photo',
-                'updatedMs': 50,
-                'origin': 'phone',
-                'data': {'sha256': 'cd' * 32, 'size': 64},
-              },
-            ],
-            // Bytes of some other picture.
-            'photo': LinkProfilePhoto(_png(9)).toJson(),
-          },
-        ),
-      ) as Map;
+      final reply =
+          await router.dispatch(
+                LinkRequest(
+                  requestId: 'r',
+                  op: LinkSoundSyncOps.profile,
+                  deviceId: 'phone-device',
+                  args: {
+                    '_method': 'POST',
+                    'device': 'phone',
+                    'items': [
+                      {
+                        'kind': 'profile',
+                        'key': 'photo',
+                        'updatedMs': 50,
+                        'origin': 'phone',
+                        'data': {'sha256': 'cd' * 32, 'size': 64},
+                      },
+                    ],
+                    // Bytes of some other picture.
+                    'photo': LinkProfilePhoto(_png(9)).toJson(),
+                  },
+                ),
+              )
+              as Map;
       expect(reply[linkSyncResendField], isTrue);
       expect([
         for (final item in reply['items'] as List) (item as Map)['key'],

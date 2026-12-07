@@ -25,9 +25,8 @@ class _Stale implements Exception {
 
 /// Encodes covers for one `POST phone/covers`; the default is
 /// [encodeLinkPhoneCoversShrinking].
-typedef LinkPhoneCoverEncoder = Future<List<Map<String, dynamic>>> Function(
-  List<LinkPhoneCover> covers,
-);
+typedef LinkPhoneCoverEncoder =
+    Future<List<Map<String, dynamic>>> Function(List<LinkPhoneCover> covers);
 
 /// Reads [covers] and encodes them as `phone/covers` entries
 /// (`{"id","ext","data"}`), leaving out any that changed since the list was

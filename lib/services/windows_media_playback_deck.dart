@@ -284,12 +284,12 @@ class WindowsMediaPlaybackDeck implements PlaybackDeck {
     if (_disposed) return;
     // The native side registers this stream before create replies.
     _events =
-        EventChannel('com.mornye.neo/windows_media_player/events/$playerId')
-            .receiveBroadcastStream()
-            .listen(
-              _onEvent,
-              onError: (Object error) => _log.w('Player events: $error'),
-            );
+        EventChannel(
+          'com.mornye.neo/windows_media_player/events/$playerId',
+        ).receiveBroadcastStream().listen(
+          _onEvent,
+          onError: (Object error) => _log.w('Player events: $error'),
+        );
   }
 
   Future<T?> _invoke<T>(

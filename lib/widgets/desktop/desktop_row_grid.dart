@@ -241,8 +241,9 @@ class DesktopRowGridCell extends StatelessWidget {
                       dimension: 28,
                       child: IconButton(
                         onPressed: onPressed,
-                        tooltip: MaterialLocalizations.of(context)
-                            .showMenuTooltip,
+                        tooltip: MaterialLocalizations.of(
+                          context,
+                        ).showMenuTooltip,
                         padding: EdgeInsets.zero,
                         iconSize: 14.5,
                         style: const ButtonStyle(

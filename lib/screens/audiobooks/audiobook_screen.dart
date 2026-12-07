@@ -412,10 +412,9 @@ class _AudiobookScreenState extends ConsumerState<AudiobookScreen>
                 style: isDesktopPlatform
                     ? desktopDetailSubtitleStyle(header)
                     : TextStyle(
-                        fontFamily: Theme.of(header)
-                            .textTheme
-                            .titleMedium
-                            ?.fontFamily,
+                        fontFamily: Theme.of(
+                          header,
+                        ).textTheme.titleMedium?.fontFamily,
                         color: context.isMornye
                             ? colorScheme.primary
                             : HeaderPalette.of(header).onSurfaceVariant,

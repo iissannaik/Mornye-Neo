@@ -360,68 +360,71 @@ void main() {
     expect(radio.recorded, isEmpty);
   });
 
-  test('Podcasts continues unfinished episodes and lists followed shows', () async {
-    final temp = Directory.systemTemp.createTempSync('browser-episodes');
-    addTearDown(() => temp.deleteSync(recursive: true));
-    final saved = File('${temp.path}/e2.mp3')..writeAsBytesSync([1, 2, 3]);
-    final podcasts = _Podcasts(
-      followed: [_show('s'), _show('t')],
-      episodes: {
-        's': [
-          _episode('e1', 's'),
-          _episode('e2', 's', path: saved.path),
-          _episode('e3', 's', path: '${temp.path}/gone.mp3'),
+  test(
+    'Podcasts continues unfinished episodes and lists followed shows',
+    () async {
+      final temp = Directory.systemTemp.createTempSync('browser-episodes');
+      addTearDown(() => temp.deleteSync(recursive: true));
+      final saved = File('${temp.path}/e2.mp3')..writeAsBytesSync([1, 2, 3]);
+      final podcasts = _Podcasts(
+        followed: [_show('s'), _show('t')],
+        episodes: {
+          's': [
+            _episode('e1', 's'),
+            _episode('e2', 's', path: saved.path),
+            _episode('e3', 's', path: '${temp.path}/gone.mp3'),
+          ],
+          't': [_episode('f1', 't')],
+        },
+      );
+      final progress = _Progress([
+        _heard('e2', MediaKind.episode, 's'),
+        _heard('e3', MediaKind.episode, 's', finished: true),
+      ]);
+      final browser = _browser(podcasts: podcasts, progress: progress);
+
+      final tabs = await browser.children(AudioService.browsableRootId);
+      expect(_titles(tabs), ['Library', 'Podcasts']);
+
+      final items = await browser.children(MediaLibraryBrowser.podcastsId);
+      expect(_titles(items), ['Episode e2', 'Show s', 'Show t']);
+      expect(items.map(_group), [
+        'Continue listening',
+        'Your shows',
+        'Your shows',
+      ]);
+      expect(items[0].playable, isTrue);
+      expect(items[0].extras?[_status], 1);
+      expect(items[0].extras?[_percent], 0.25);
+      expect(items[1].playable, isFalse);
+      expect(items[1].artist, 'Host s');
+
+      // A Continue episode plays alone, from its downloaded file.
+      final alone = (await browser.queueFor(items[0].id))!;
+      expect(alone.items.single.source, saved.path);
+      expect(alone.items.single.kind, MediaKind.episode);
+      await pumpEventQueue();
+      expect(podcasts.cleared, ['e2']);
+
+      final episodes = await browser.children(items[1].id);
+      expect(_titles(episodes), ['Episode e1', 'Episode e2', 'Episode e3']);
+      expect([for (final item in episodes) item.extras?[_status]], [0, 1, 2]);
+
+      // A show's episode plays on through the list; a file that is gone streams.
+      final queue = (await browser.queueFor(episodes[2].id))!;
+      expect(queue.index, 2);
+      expect(
+        [for (final item in queue.items) item.source],
+        [
+          'https://audio.example/e1.mp3',
+          saved.path,
+          'https://audio.example/e3.mp3',
         ],
-        't': [_episode('f1', 't')],
-      },
-    );
-    final progress = _Progress([
-      _heard('e2', MediaKind.episode, 's'),
-      _heard('e3', MediaKind.episode, 's', finished: true),
-    ]);
-    final browser = _browser(podcasts: podcasts, progress: progress);
-
-    final tabs = await browser.children(AudioService.browsableRootId);
-    expect(_titles(tabs), ['Library', 'Podcasts']);
-
-    final items = await browser.children(MediaLibraryBrowser.podcastsId);
-    expect(_titles(items), ['Episode e2', 'Show s', 'Show t']);
-    expect(items.map(_group), [
-      'Continue listening',
-      'Your shows',
-      'Your shows',
-    ]);
-    expect(items[0].playable, isTrue);
-    expect(items[0].extras?[_status], 1);
-    expect(items[0].extras?[_percent], 0.25);
-    expect(items[1].playable, isFalse);
-    expect(items[1].artist, 'Host s');
-
-    // A Continue episode plays alone, from its downloaded file.
-    final alone = (await browser.queueFor(items[0].id))!;
-    expect(alone.items.single.source, saved.path);
-    expect(alone.items.single.kind, MediaKind.episode);
-    await pumpEventQueue();
-    expect(podcasts.cleared, ['e2']);
-
-    final episodes = await browser.children(items[1].id);
-    expect(_titles(episodes), ['Episode e1', 'Episode e2', 'Episode e3']);
-    expect([for (final item in episodes) item.extras?[_status]], [0, 1, 2]);
-
-    // A show's episode plays on through the list; a file that is gone streams.
-    final queue = (await browser.queueFor(episodes[2].id))!;
-    expect(queue.index, 2);
-    expect(
-      [for (final item in queue.items) item.source],
-      [
-        'https://audio.example/e1.mp3',
-        saved.path,
-        'https://audio.example/e3.mp3',
-      ],
-    );
-    // The player resumes each episode from its stored position.
-    expect(queue.items.every((item) => item.collectionId == 's'), isTrue);
-  });
+      );
+      // The player resumes each episode from its stored position.
+      expect(queue.items.every((item) => item.collectionId == 's'), isTrue);
+    },
+  );
 
   test(
     'Audiobooks continues a book at the part where listening stopped',

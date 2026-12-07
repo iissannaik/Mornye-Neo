@@ -34,8 +34,9 @@ void main() {
       'CREATE TABLE history_db.history '
       '(id TEXT PRIMARY KEY, file_path TEXT, origin_file_path TEXT)',
     );
-    cue = await File('${directory.path}/Album.cue')
-        .writeAsString('Original CUE');
+    cue = await File(
+      '${directory.path}/Album.cue',
+    ).writeAsString('Original CUE');
     audio = await File('${directory.path}/Album.flac').writeAsBytes([1, 2, 3]);
     outputs = [];
     tracks = [];

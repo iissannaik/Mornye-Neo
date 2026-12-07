@@ -39,8 +39,9 @@ void main() {
       },
     );
     for (final extension in ['flac', 'mp3', 'm4a', 'opus']) {
-      await File.fromUri(root.uri.resolve('Song.$extension'))
-          .writeAsBytes([1, 2, 3, 4]);
+      await File.fromUri(
+        root.uri.resolve('Song.$extension'),
+      ).writeAsBytes([1, 2, 3, 4]);
     }
   });
 

@@ -188,8 +188,9 @@ class _MornyeNeoQueuePanelRowState extends State<MornyeNeoQueuePanelRow> {
                       const SizedBox(width: 4),
                       IconButton(
                         key: _moreKey,
-                        tooltip: MaterialLocalizations.of(context)
-                            .showMenuTooltip,
+                        tooltip: MaterialLocalizations.of(
+                          context,
+                        ).showMenuTooltip,
                         style: IconButton.styleFrom(
                           fixedSize: const Size.square(28),
                           minimumSize: const Size.square(28),

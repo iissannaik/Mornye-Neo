@@ -92,8 +92,9 @@ void main() {
         child: MaterialApp(
           home: Builder(
             builder: (context) => MediaQuery(
-              data: MediaQuery.of(context)
-                  .copyWith(disableAnimations: reducedMotion),
+              data: MediaQuery.of(
+                context,
+              ).copyWith(disableAnimations: reducedMotion),
               child: ListenableBuilder(
                 listenable: Listenable.merge([source, shown]),
                 builder: (_, _) => MornyeNeoMotionGlow(

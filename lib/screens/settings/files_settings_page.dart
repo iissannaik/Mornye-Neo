@@ -742,9 +742,9 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
                                 context.friendlyError(e),
                               ),
                             ),
-                            backgroundColor: Theme.of(context)
-                                .colorScheme
-                                .error,
+                            backgroundColor: Theme.of(
+                              context,
+                            ).colorScheme.error,
                             duration: const Duration(seconds: 4),
                           ),
                         );
@@ -765,9 +765,9 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
                               validation.errorReason ??
                                   context.l10n.setupIcloudNotSupported,
                             ),
-                            backgroundColor: Theme.of(context)
-                                .colorScheme
-                                .error,
+                            backgroundColor: Theme.of(
+                              context,
+                            ).colorScheme.error,
                             duration: const Duration(seconds: 4),
                           ),
                         );

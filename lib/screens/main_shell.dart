@@ -1548,9 +1548,9 @@ class _MainShellState extends ConsumerState<MainShell>
                       child: ExpressiveNavigationRail(
                         selectedIndex: selectedDestination,
                         onDestinationSelected: _onNavTap,
-                        backgroundColor: Theme.of(context)
-                            .colorScheme
-                            .surfaceContainer,
+                        backgroundColor: Theme.of(
+                          context,
+                        ).colorScheme.surfaceContainer,
                         destinations: destinations,
                       ),
                     );

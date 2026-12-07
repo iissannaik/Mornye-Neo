@@ -1365,8 +1365,9 @@ class _MornyeNeoLcdFavorite extends ConsumerWidget {
               child: Icon(
                 loved ? CupertinoIcons.star_fill : CupertinoIcons.star,
                 size: 11,
-                color: Theme.of(context).colorScheme.onSurface
-                    .withValues(alpha: 0.25),
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withValues(alpha: 0.25),
               ),
             ),
           ),

@@ -245,8 +245,9 @@ InputDecoration desktopInfoFieldDecoration(
   return InputDecoration(
     isDense: true,
     hintText: hintText,
-    hintStyle: desktopInfoValueStyle(context)
-        .copyWith(color: colors.onSurfaceVariant),
+    hintStyle: desktopInfoValueStyle(
+      context,
+    ).copyWith(color: colors.onSurfaceVariant),
     filled: true,
     fillColor: light ? Colors.white : colors.onSurface.withValues(alpha: 0.05),
     contentPadding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),

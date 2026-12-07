@@ -668,9 +668,9 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
                           '${_subsonic ? '' : '\n/${widget.path}'}',
                           style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .onSurfaceVariant,
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurfaceVariant,
                               ),
                         ),
                       ),
@@ -1226,8 +1226,9 @@ class _NetworkConnectionFormState extends State<_NetworkConnectionForm> {
             style: desktopInfoValueStyle(context),
             decoration: desktopInfoFieldDecoration(context, hintText: hint)
                 .copyWith(
-                  errorStyle: desktopInfoNoteStyle(context)
-                      .copyWith(fontSize: 11, color: _desktopRed(context)),
+                  errorStyle: desktopInfoNoteStyle(
+                    context,
+                  ).copyWith(fontSize: 11, color: _desktopRed(context)),
                 ),
             validator: validate,
             textInputAction: TextInputAction.next,
@@ -1526,8 +1527,9 @@ class _NetworkConnectionFormState extends State<_NetworkConnectionForm> {
                                       ),
                                       child: Text(
                                         l10n.networkSmbEncryptDescription,
-                                        style: desktopInfoNoteStyle(context)
-                                            .copyWith(fontSize: 11),
+                                        style: desktopInfoNoteStyle(
+                                          context,
+                                        ).copyWith(fontSize: 11),
                                       ),
                                     ),
                                   ],
@@ -1565,8 +1567,9 @@ class _NetworkConnectionFormState extends State<_NetworkConnectionForm> {
                                         protocol: _protocol,
                                       ),
                                     },
-                                    style: desktopInfoNoteStyle(context)
-                                        .copyWith(color: colors.onSurface),
+                                    style: desktopInfoNoteStyle(
+                                      context,
+                                    ).copyWith(color: colors.onSurface),
                                   ),
                                 ),
                               ],
@@ -1798,9 +1801,9 @@ class _NetworkConnectionFormState extends State<_NetworkConnectionForm> {
                             context.l10n.networkStorageDescription,
                             style: Theme.of(context).textTheme.bodySmall
                                 ?.copyWith(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onSurfaceVariant,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onSurfaceVariant,
                                 ),
                           ),
                         ),
@@ -1856,9 +1859,9 @@ class _NetworkConnectionFormState extends State<_NetworkConnectionForm> {
                                     child: Text(
                                       context.l10n.networkRemoveConnection,
                                       style: TextStyle(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .error,
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.error,
                                       ),
                                     ),
                                   )
@@ -1867,9 +1870,9 @@ class _NetworkConnectionFormState extends State<_NetworkConnectionForm> {
                                     onPressed: _busy ? null : _remove,
                                     icon: const Icon(Icons.link_off),
                                     style: TextButton.styleFrom(
-                                      foregroundColor: Theme.of(context)
-                                          .colorScheme
-                                          .error,
+                                      foregroundColor: Theme.of(
+                                        context,
+                                      ).colorScheme.error,
                                     ),
                                     child: Text(
                                       context.l10n.networkRemoveConnection,
@@ -2230,8 +2233,10 @@ class _NetworkMessage extends StatelessWidget {
               const SizedBox(height: 20),
               Text(
                 message,
-                style: Theme.of(context).textTheme.bodyMedium
-                    ?.copyWith(color: scheme.onSurfaceVariant, height: 1.45),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                  height: 1.45,
+                ),
               ),
               if (action != null) ...[const SizedBox(height: 24), action],
             ],

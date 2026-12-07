@@ -672,8 +672,9 @@ class _MixSignal extends AutoplaySignal {
     if (anchor.isNotEmpty) {
       if (_artistKey(candidate.artist) == anchor) {
         score += 2;
-      } else if (splitArtistTagValues(candidate.artist)
-          .any((name) => credits.contains(_artistKey(name)))) {
+      } else if (splitArtistTagValues(
+        candidate.artist,
+      ).any((name) => credits.contains(_artistKey(name)))) {
         score += 1;
       }
     }
@@ -1125,8 +1126,9 @@ class _MixBuilder {
       if (artist.isEmpty ||
           artist == seed ||
           own.length < _minRadioArtistSongs ||
-          splitArtistTagValues(artistNames[artist] ?? artist)
-              .any((credit) => seedCredits.contains(_artistKey(credit)))) {
+          splitArtistTagValues(
+            artistNames[artist] ?? artist,
+          ).any((credit) => seedCredits.contains(_artistKey(credit)))) {
         continue;
       }
       final session = seedVector == null

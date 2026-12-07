@@ -112,9 +112,9 @@ void main() {
         6,
       );
       await db.delete('library', where: 'id = ?', whereArgs: ['0']);
-      final remaining = (await db.query('library'))
-          .map((row) => row['cover_path'] as String)
-          .toSet();
+      final remaining = (await db.query(
+        'library',
+      )).map((row) => row['cover_path'] as String).toSet();
       expect(
         await pruneUnreferencedLibraryCovers(
           covers,
@@ -129,9 +129,9 @@ void main() {
         where: 'cover_path = ?',
         whereArgs: [content('abc')],
       );
-      final finalReferences = (await db.query('library'))
-          .map((row) => row['cover_path'] as String)
-          .toSet();
+      final finalReferences = (await db.query(
+        'library',
+      )).map((row) => row['cover_path'] as String).toSet();
       expect(
         await pruneUnreferencedLibraryCovers(
           covers,
@@ -199,8 +199,9 @@ void main() {
       final empty = await legacy(2, '');
       final missing = await legacy(3, 'later');
       await missing.delete();
-      final foreign = await File('${root.path}/cover_${'f' * 32}.jpg')
-          .writeAsString('foreign');
+      final foreign = await File(
+        '${root.path}/cover_${'f' * 32}.jpg',
+      ).writeAsString('foreign');
       for (final (index, file) in [old, empty, missing, foreign].indexed) {
         await db.insert('library', {'id': '$index', 'cover_path': file.path});
       }

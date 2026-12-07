@@ -518,8 +518,9 @@ class _QueueSwipeState extends State<QueueSwipe>
                       Text(
                         label,
                         maxLines: 1,
-                        style: Theme.of(context).textTheme.labelLarge
-                            ?.copyWith(color: onFill),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.labelLarge?.copyWith(color: onFill),
                       ),
                     ],
                   ),

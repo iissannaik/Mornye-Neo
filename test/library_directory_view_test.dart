@@ -246,9 +246,9 @@ void main() {
     await gesture.moveTo(tester.getCenter(rows.at(1)));
     await tester.pump();
     expect(
-      [for (var i = 0; i < 3; i++) tester.widget<TrackCard>(rows.at(i))]
-          .where((row) => row.isSelected)
-          .length,
+      [
+        for (var i = 0; i < 3; i++) tester.widget<TrackCard>(rows.at(i)),
+      ].where((row) => row.isSelected).length,
       2,
     );
     await gesture.up();

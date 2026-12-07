@@ -65,8 +65,9 @@ extension _QueueTabDownloadDialogs on _QueueTabState {
               children: [
                 Text(
                   item.track.name,
-                  style: Theme.of(inner).textTheme.titleSmall
-                      ?.copyWith(fontWeight: FontWeight.w600),
+                  style: Theme.of(
+                    inner,
+                  ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 10),
                 SelectableText(

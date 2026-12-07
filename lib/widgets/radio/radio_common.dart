@@ -378,8 +378,9 @@ class RadioStationSkeleton extends StatelessWidget {
                 end: 20,
               ),
               child: Divider(
-                color: Theme.of(context).colorScheme.onSurface
-                    .withValues(alpha: 0.16),
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withValues(alpha: 0.16),
               ),
             ),
           ],

@@ -21,8 +21,9 @@ void main() {
   ) async {
     final folder = await tester.runAsync(() async {
       final folder = await Directory.systemTemp.createTemp('player-cover-');
-      await File('${folder.path}/cover.gif')
-          .writeAsBytes(base64Decode(animatedCoverGif));
+      await File(
+        '${folder.path}/cover.gif',
+      ).writeAsBytes(base64Decode(animatedCoverGif));
       await File('${folder.path}/poster.png').writeAsBytes(
         base64Decode(
           'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGP8zwACTGCSAQANHQEDgslx/wAAAABJRU5ErkJggg==',

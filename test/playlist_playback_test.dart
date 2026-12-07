@@ -1554,22 +1554,25 @@ void main() {
     );
   });
 
-  test('external mode opens the selected network fallback without an internal queue', () async {
-    container.read(settingsProvider.notifier).setPlayerMode('external');
-    final opened = <String>[];
-    playback = _Playback(openExternal: (source) async => opened.add(source))
-      ..paths['Selected'] = 'network://storage/track.flac';
-    await container
-        .read(playbackProvider.notifier)
-        .playTrackList(_tracks, startIndex: 1);
-    expect(opened, ['network://storage/track.flac']);
-    expect(player.queue, isEmpty);
-    expect(player.initializations, 0);
-    expect(playback.resolvedRequests, [
-      ['Unavailable'],
-      ['Selected'],
-    ]);
-  });
+  test(
+    'external mode opens the selected network fallback without an internal queue',
+    () async {
+      container.read(settingsProvider.notifier).setPlayerMode('external');
+      final opened = <String>[];
+      playback = _Playback(openExternal: (source) async => opened.add(source))
+        ..paths['Selected'] = 'network://storage/track.flac';
+      await container
+          .read(playbackProvider.notifier)
+          .playTrackList(_tracks, startIndex: 1);
+      expect(opened, ['network://storage/track.flac']);
+      expect(player.queue, isEmpty);
+      expect(player.initializations, 0);
+      expect(playback.resolvedRequests, [
+        ['Unavailable'],
+        ['Selected'],
+      ]);
+    },
+  );
 
   for (final source in [
     'network://storage/track.flac',

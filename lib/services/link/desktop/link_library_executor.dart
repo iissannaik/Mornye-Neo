@@ -232,8 +232,9 @@ class LinkLibraryExecutor {
             for (final field in options['fields'] as List? ?? const [])
               if (field is String && ReEnrichFields.all.contains(field)) field,
           ],
-          manualValues: linkLibraryMap(options['manualValues'])
-              .map((key, value) => MapEntry(key, value.toString())),
+          manualValues: linkLibraryMap(
+            options['manualValues'],
+          ).map((key, value) => MapEntry(key, value.toString())),
         );
         final before = await File(path).stat();
         final previews = await _runner(item).preview(

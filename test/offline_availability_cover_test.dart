@@ -85,32 +85,31 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    testWidgets(
-      'the badge uses the tonal icon container (Mornye Neo: $mornye)',
-      (tester) async {
-        final theme = mornye
-            ? MornyeNeoTheme.build(Brightness.dark)
-            : ThemeData(colorSchemeSeed: Colors.teal);
-        await _pump(tester, _item(server), theme: theme);
-        // The nearest box is the badge; Mornye Neo's page transition adds its own.
-        final decoration =
-            tester
-                    .widget<DecoratedBox>(
-                      find
-                          .ancestor(
-                            of: find.byType(AppIcon),
-                            matching: find.byType(DecoratedBox),
-                          )
-                          .first,
-                    )
-                    .decoration
-                as BoxDecoration;
-        final icon = tester.widget<AppIcon>(find.byType(AppIcon));
-        expect(decoration.color, theme.colorScheme.secondaryContainer);
-        expect(icon.color, theme.colorScheme.onSecondaryContainer);
-        expect(icon.fill, 1);
-      },
-    );
+    testWidgets('the badge uses the tonal icon container (Mornye Neo: $mornye)', (
+      tester,
+    ) async {
+      final theme = mornye
+          ? MornyeNeoTheme.build(Brightness.dark)
+          : ThemeData(colorSchemeSeed: Colors.teal);
+      await _pump(tester, _item(server), theme: theme);
+      // The nearest box is the badge; Mornye Neo's page transition adds its own.
+      final decoration =
+          tester
+                  .widget<DecoratedBox>(
+                    find
+                        .ancestor(
+                          of: find.byType(AppIcon),
+                          matching: find.byType(DecoratedBox),
+                        )
+                        .first,
+                  )
+                  .decoration
+              as BoxDecoration;
+      final icon = tester.widget<AppIcon>(find.byType(AppIcon));
+      expect(decoration.color, theme.colorScheme.secondaryContainer);
+      expect(icon.color, theme.colorScheme.onSecondaryContainer);
+      expect(icon.fill, 1);
+    });
   }
 
   testWidgets('a song only on this device shows no badge', (tester) async {

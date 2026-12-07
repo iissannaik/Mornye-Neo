@@ -186,8 +186,9 @@ void main() {
         ),
       ),
     );
-    final style = DefaultTextStyle.of(tester.element(find.text('Home'))).style
-        .merge(tester.widget<Text>(find.text('Home')).style);
+    final style = DefaultTextStyle.of(
+      tester.element(find.text('Home')),
+    ).style.merge(tester.widget<Text>(find.text('Home')).style);
     expect(style.letterSpacing, 0.4);
   });
 

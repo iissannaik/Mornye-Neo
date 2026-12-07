@@ -69,16 +69,16 @@ typedef AudiobookFolderOpening = ({
   Future<void> Function() close,
 });
 
-typedef AudiobookFolderOpener = Future<AudiobookFolderOpening> Function(
-  AudiobookFolder folder,
-);
+typedef AudiobookFolderOpener =
+    Future<AudiobookFolderOpening> Function(AudiobookFolder folder);
 
 /// Receives the chapters a probe read for a file at its signature.
-typedef AudiobookChapterSink = Future<void> Function(
-  String source,
-  String signature,
-  List<MediaChapter> chapters,
-);
+typedef AudiobookChapterSink =
+    Future<void> Function(
+      String source,
+      String signature,
+      List<MediaChapter> chapters,
+    );
 
 /// Finds the books in an audiobook folder. A folder that directly holds
 /// audio files is one book; disc folders inside it join it; a lone file in

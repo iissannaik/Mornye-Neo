@@ -152,7 +152,8 @@ class DownloadItem {
       DownloadErrorType.network => 'Connection failed, check your internet',
       DownloadErrorType.permission =>
         'Cannot write to folder, check storage permission',
-      DownloadErrorType.verificationRequired => 'Verification required. Open the extension and complete the security check.',
+      DownloadErrorType.verificationRequired =>
+        'Verification required. Open the extension and complete the security check.',
       _ => error ?? 'An error occurred',
     };
   }

@@ -79,8 +79,9 @@ Future<void> generateCompactL10n({required Directory projectRoot}) async {
         final lang = code.split('_').first;
         if (!activeSet.contains(lang)) {
           countryOnlyLangs[lang] = code;
-          File('${tempArb.path}/app_$lang.arb')
-              .writeAsStringSync(jsonEncode({'@@locale': lang}));
+          File(
+            '${tempArb.path}/app_$lang.arb',
+          ).writeAsStringSync(jsonEncode({'@@locale': lang}));
         }
       }
     }
@@ -95,8 +96,9 @@ Future<void> generateCompactL10n({required Directory projectRoot}) async {
       );
     }
 
-    final enSource = File('${tempOut.path}/app_localizations_en.dart')
-        .readAsStringSync();
+    final enSource = File(
+      '${tempOut.path}/app_localizations_en.dart',
+    ).readAsStringSync();
     final enClasses = _parseGeneratedClasses(enSource);
     final enClass = enClasses.single;
     final enMembers = <String, String>{
@@ -175,8 +177,9 @@ Future<void> generateCompactL10n({required Directory projectRoot}) async {
 
     // Rewrite app_localizations.dart so supportedLocales and
     // lookupAppLocalizations drop empty parent classes (es, pt, zh).
-    final mainSource = File('${tempOut.path}/app_localizations.dart')
-        .readAsStringSync();
+    final mainSource = File(
+      '${tempOut.path}/app_localizations.dart',
+    ).readAsStringSync();
     final rewrittenMain = _rewriteMainLocalizations(
       mainSource,
       activeCodes: activeCodes,

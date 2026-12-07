@@ -10,8 +10,9 @@ void main() {
     binding.handleAppLifecycleStateChanged(AppLifecycleState.detached);
     expect(isActivityAttached(binding), isFalse);
     var attached = false;
-    final waiting = waitForActivityAttachment(binding)
-        .then((_) => attached = true);
+    final waiting = waitForActivityAttachment(
+      binding,
+    ).then((_) => attached = true);
     await tester.pump();
     expect(attached, isFalse);
 
@@ -24,8 +25,9 @@ void main() {
   testWidgets('an attached Activity does not delay startup', (tester) async {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     var attached = false;
-    await waitForActivityAttachment(tester.binding)
-        .then((_) => attached = true);
+    await waitForActivityAttachment(
+      tester.binding,
+    ).then((_) => attached = true);
     expect(attached, isTrue);
   });
 }

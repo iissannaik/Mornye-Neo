@@ -199,47 +199,55 @@ void main() {
       expect(ShellNavigationService.navigateForward(), isFalse);
     });
 
-    test('Non-Home initial tab does not record false Home visit and returns correctly with Back', () {
-      ShellNavigationService.resetHistory();
-      // First recorded visit establishes initial tab without false history
-      ShellNavigationService.recordTabVisit(ShellTab.library);
-      expect(ShellNavigationService.canNavigateBack, isFalse);
-      expect(ShellNavigationService.backHistoryForTesting, isEmpty);
-      expect(ShellNavigationService.currentTabForTesting, ShellTab.library);
+    test(
+      'Non-Home initial tab does not record false Home visit and returns correctly with Back',
+      () {
+        ShellNavigationService.resetHistory();
+        // First recorded visit establishes initial tab without false history
+        ShellNavigationService.recordTabVisit(ShellTab.library);
+        expect(ShellNavigationService.canNavigateBack, isFalse);
+        expect(ShellNavigationService.backHistoryForTesting, isEmpty);
+        expect(ShellNavigationService.currentTabForTesting, ShellTab.library);
 
-      // Navigating elsewhere pushes the actual initial tab
-      ShellNavigationService.recordTabVisit(ShellTab.settings);
-      expect(ShellNavigationService.canNavigateBack, isTrue);
-      expect(ShellNavigationService.backHistoryForTesting, [ShellTab.library]);
-      expect(ShellNavigationService.currentTabForTesting, ShellTab.settings);
+        // Navigating elsewhere pushes the actual initial tab
+        ShellNavigationService.recordTabVisit(ShellTab.settings);
+        expect(ShellNavigationService.canNavigateBack, isTrue);
+        expect(ShellNavigationService.backHistoryForTesting, [
+          ShellTab.library,
+        ]);
+        expect(ShellNavigationService.currentTabForTesting, ShellTab.settings);
 
-      // Back returns to the actual initial tab
-      expect(ShellNavigationService.navigateBack(), isTrue);
-      expect(ShellNavigationService.currentTabForTesting, ShellTab.library);
-      expect(ShellNavigationService.canNavigateBack, isFalse);
-      expect(ShellNavigationService.canNavigateForward, isTrue);
+        // Back returns to the actual initial tab
+        expect(ShellNavigationService.navigateBack(), isTrue);
+        expect(ShellNavigationService.currentTabForTesting, ShellTab.library);
+        expect(ShellNavigationService.canNavigateBack, isFalse);
+        expect(ShellNavigationService.canNavigateForward, isTrue);
 
-      // Forward returns to settings
-      expect(ShellNavigationService.navigateForward(), isTrue);
-      expect(ShellNavigationService.currentTabForTesting, ShellTab.settings);
-      expect(ShellNavigationService.canNavigateBack, isTrue);
-    });
+        // Forward returns to settings
+        expect(ShellNavigationService.navigateForward(), isTrue);
+        expect(ShellNavigationService.currentTabForTesting, ShellTab.settings);
+        expect(ShellNavigationService.canNavigateBack, isTrue);
+      },
+    );
 
-    test('Unregistering tab selection handler clears navigation history and prevents stale leaks', () {
-      final owner = Object();
-      ShellNavigationService.registerTabSelectionHandler(
-        owner: owner,
-        handler: (_) {},
-      );
-      ShellNavigationService.recordTabVisit(ShellTab.home);
-      ShellNavigationService.recordTabVisit(ShellTab.library);
-      expect(ShellNavigationService.canNavigateBack, isTrue);
+    test(
+      'Unregistering tab selection handler clears navigation history and prevents stale leaks',
+      () {
+        final owner = Object();
+        ShellNavigationService.registerTabSelectionHandler(
+          owner: owner,
+          handler: (_) {},
+        );
+        ShellNavigationService.recordTabVisit(ShellTab.home);
+        ShellNavigationService.recordTabVisit(ShellTab.library);
+        expect(ShellNavigationService.canNavigateBack, isTrue);
 
-      ShellNavigationService.unregisterTabSelectionHandler(owner);
-      expect(ShellNavigationService.canNavigateBack, isFalse);
-      expect(ShellNavigationService.backHistoryForTesting, isEmpty);
-      expect(ShellNavigationService.forwardHistoryForTesting, isEmpty);
-    });
+        ShellNavigationService.unregisterTabSelectionHandler(owner);
+        expect(ShellNavigationService.canNavigateBack, isFalse);
+        expect(ShellNavigationService.backHistoryForTesting, isEmpty);
+        expect(ShellNavigationService.forwardHistoryForTesting, isEmpty);
+      },
+    );
 
     test('Inner navigator canPop takes precedence over tab history', () {
       ShellNavigationService.resetHistory(initialTab: ShellTab.home);
@@ -860,46 +868,51 @@ void main() {
       expect(currentActiveTab, ShellTab.library);
     });
 
-    test('Track skip shortcuts remain preserved and bound to Ctrl/Cmd + Left/Right', () {
-      final bindings = desktopShortcutBindings(TargetPlatform.windows);
-      final prevShortcut = desktopCommandShortcut(
-        DesktopCommand.previous,
-        TargetPlatform.windows,
-      );
-      final nextShortcut = desktopCommandShortcut(
-        DesktopCommand.next,
-        TargetPlatform.windows,
-      );
+    test(
+      'Track skip shortcuts remain preserved and bound to Ctrl/Cmd + Left/Right',
+      () {
+        final bindings = desktopShortcutBindings(TargetPlatform.windows);
+        final prevShortcut = desktopCommandShortcut(
+          DesktopCommand.previous,
+          TargetPlatform.windows,
+        );
+        final nextShortcut = desktopCommandShortcut(
+          DesktopCommand.next,
+          TargetPlatform.windows,
+        );
 
-      expect(prevShortcut, isNotNull);
-      expect(prevShortcut!.trigger, LogicalKeyboardKey.arrowLeft);
-      expect(prevShortcut.control, isTrue);
+        expect(prevShortcut, isNotNull);
+        expect(prevShortcut!.trigger, LogicalKeyboardKey.arrowLeft);
+        expect(prevShortcut.control, isTrue);
 
-      expect(nextShortcut, isNotNull);
-      expect(nextShortcut!.trigger, LogicalKeyboardKey.arrowRight);
-      expect(nextShortcut.control, isTrue);
+        expect(nextShortcut, isNotNull);
+        expect(nextShortcut!.trigger, LogicalKeyboardKey.arrowRight);
+        expect(nextShortcut.control, isTrue);
 
-      final prevMatching = bindings.entries.where(
-        (e) =>
-            e.key is SingleActivator &&
-            (e.key as SingleActivator).trigger == LogicalKeyboardKey.arrowLeft,
-      );
-      expect(prevMatching, isNotEmpty);
-      expect(
-        (prevMatching.first.value as DesktopCommandIntent).command,
-        DesktopCommand.previous,
-      );
+        final prevMatching = bindings.entries.where(
+          (e) =>
+              e.key is SingleActivator &&
+              (e.key as SingleActivator).trigger ==
+                  LogicalKeyboardKey.arrowLeft,
+        );
+        expect(prevMatching, isNotEmpty);
+        expect(
+          (prevMatching.first.value as DesktopCommandIntent).command,
+          DesktopCommand.previous,
+        );
 
-      final nextMatching = bindings.entries.where(
-        (e) =>
-            e.key is SingleActivator &&
-            (e.key as SingleActivator).trigger == LogicalKeyboardKey.arrowRight,
-      );
-      expect(nextMatching, isNotEmpty);
-      expect(
-        (nextMatching.first.value as DesktopCommandIntent).command,
-        DesktopCommand.next,
-      );
-    });
+        final nextMatching = bindings.entries.where(
+          (e) =>
+              e.key is SingleActivator &&
+              (e.key as SingleActivator).trigger ==
+                  LogicalKeyboardKey.arrowRight,
+        );
+        expect(nextMatching, isNotEmpty);
+        expect(
+          (nextMatching.first.value as DesktopCommandIntent).command,
+          DesktopCommand.next,
+        );
+      },
+    );
   });
 }

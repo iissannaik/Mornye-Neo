@@ -202,9 +202,9 @@ void main() {
     items.add(_track('a', _coverA));
     await pumpPage(tester, items.stream);
 
-    ColorScheme shown() =>
-        Theme.of(tester.element(find.byType(PlayerPlaybackControls)))
-            .colorScheme;
+    ColorScheme shown() => Theme.of(
+      tester.element(find.byType(PlayerPlaybackControls)),
+    ).colorScheme;
     Color background() => tester
         .widget<ColoredBox>(
           find

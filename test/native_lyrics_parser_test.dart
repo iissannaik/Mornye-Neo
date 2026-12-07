@@ -65,9 +65,14 @@ String _ttml(int chars) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  final fixtures = (jsonDecode(
-    File('test/fixtures/native_lyrics_parsers.json').readAsStringSync(),
-  ) as List).cast<Map<String, dynamic>>();
+  final fixtures =
+      (jsonDecode(
+                File(
+                  'test/fixtures/native_lyrics_parsers.json',
+                ).readAsStringSync(),
+              )
+              as List)
+          .cast<Map<String, dynamic>>();
   const channel = MethodChannel('com.mornye.neo/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;

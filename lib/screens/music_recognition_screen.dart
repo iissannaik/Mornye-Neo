@@ -214,9 +214,9 @@ class _MusicRecognitionScreenState
                                 ?.copyWith(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w600,
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onSurface,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onSurface,
                                 ),
                           ),
                         ),
@@ -382,8 +382,9 @@ class _DesktopHistoryRow extends StatelessWidget {
                           song.title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: _desktopBody(context)
-                              ?.copyWith(height: 16 / 13),
+                          style: _desktopBody(
+                            context,
+                          )?.copyWith(height: 16 / 13),
                         ),
                         Text(
                           song.artist,
@@ -539,8 +540,9 @@ class _Headline extends StatelessWidget {
             message!,
             textAlign: TextAlign.center,
             style: quiet
-                ? _desktopBody(context)
-                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant)
+                ? _desktopBody(
+                    context,
+                  )?.copyWith(color: theme.colorScheme.onSurfaceVariant)
                 : theme.textTheme.bodyLarge?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -947,8 +949,9 @@ class _ResultStageState extends ConsumerState<_ResultStage> {
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: _desktopBody(context)
-                    ?.copyWith(color: scheme.onSurfaceVariant),
+                style: _desktopBody(
+                  context,
+                )?.copyWith(color: scheme.onSurfaceVariant),
               ),
             ],
           ),

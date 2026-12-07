@@ -271,8 +271,9 @@ void main() {
         const ExtensionState(extensions: [_feedExtension], isInitialized: true),
       );
       // Home never reads the feed, so the test creates it.
-      ProviderScope.containerOf(tester.element(find.byType(HomeTab)))
-          .read(exploreProvider);
+      ProviderScope.containerOf(
+        tester.element(find.byType(HomeTab)),
+      ).read(exploreProvider);
       explore.update(
         const ExploreState(
           sections: [
@@ -1060,8 +1061,9 @@ void main() {
         find.text('Cannot load $kind: missing extension source'),
         findsOneWidget,
       );
-      ScaffoldMessenger.of(tester.element(find.byType(HomeTab)))
-          .removeCurrentSnackBar();
+      ScaffoldMessenger.of(
+        tester.element(find.byType(HomeTab)),
+      ).removeCurrentSnackBar();
       await tester.pumpAndSettle();
     }
     expect(find.byType(HomeTab), findsOneWidget);

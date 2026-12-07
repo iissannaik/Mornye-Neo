@@ -381,8 +381,10 @@ Future<List<HomeRepeatTrack>> _homeRepeatTracks(
   };
   return [
     for (final total in totals)
-      if (matches[total.track.key]! case (:final item, :final hidden)
-          when !hidden && (item != null || exists[total.track.key]!))
+      if (matches[total.track.key]! case (
+        :final item,
+        :final hidden,
+      ) when !hidden && (item != null || exists[total.track.key]!))
         (track: total.track, item: item),
   ];
 }
@@ -3191,8 +3193,9 @@ class _HomeShortcutTile extends StatelessWidget {
       label,
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
-      style: Theme.of(context).textTheme.titleSmall
-          ?.copyWith(color: onContainer),
+      style: Theme.of(
+        context,
+      ).textTheme.titleSmall?.copyWith(color: onContainer),
     );
     final BorderRadius radius;
     final Widget content;

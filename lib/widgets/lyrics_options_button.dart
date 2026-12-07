@@ -457,8 +457,9 @@ class _LyricsOptionsButtonState extends ConsumerState<LyricsOptionsButton> {
         final painter = TextPainter(
           text: TextSpan(
             text: label,
-            style: Theme.of(context).textTheme.bodyLarge
-                ?.copyWith(fontSize: 15),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyLarge?.copyWith(fontSize: 15),
           ),
           textDirection: Directionality.of(context),
           textScaler: MediaQuery.textScalerOf(context),

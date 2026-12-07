@@ -8,9 +8,8 @@ import 'package:mornye_neo/services/metadata_cover_resources.dart';
 /// the picked file's name.
 typedef PickedCoverImage = ({MetadataCoverPreview preview, String name});
 
-typedef CoverImagePicker = Future<PickedCoverImage?> Function(
-  MetadataCoverResources covers,
-);
+typedef CoverImagePicker =
+    Future<PickedCoverImage?> Function(MetadataCoverResources covers);
 
 /// Lets the person pick an image and copies it into [covers]; null when
 /// nothing was picked.

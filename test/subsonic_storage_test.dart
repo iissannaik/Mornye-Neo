@@ -38,24 +38,31 @@ void main() {
     await directory.delete(recursive: true);
   });
 
-  test('forced artwork refresh changes the decoded image key and survives reconnect', () async {
-    final client = storage.openSubsonic(server.connection());
-    final song = SubsonicSong(server.song);
-    final before = await client.cachedCover(song, directory);
-    server.cover = [4, 5, 6, 7];
-    final refreshed = await client.cachedCover(song, directory, refresh: true);
-    expect(refreshed, isNot(before));
-    expect(await File(refreshed!).readAsBytes(), [4, 5, 6, 7]);
-    expect(await File(before!).exists(), isTrue);
-    expect(await File(refreshed).exists(), isTrue);
-    expect(await client.cachedCover(song, directory), refreshed);
-    client.close();
-    final next = storage.openSubsonic(server.connection());
-    addTearDown(next.close);
-    final requests = server.requests.length;
-    expect(await next.cachedCover(song, directory), refreshed);
-    expect(server.requests.length, requests);
-  });
+  test(
+    'forced artwork refresh changes the decoded image key and survives reconnect',
+    () async {
+      final client = storage.openSubsonic(server.connection());
+      final song = SubsonicSong(server.song);
+      final before = await client.cachedCover(song, directory);
+      server.cover = [4, 5, 6, 7];
+      final refreshed = await client.cachedCover(
+        song,
+        directory,
+        refresh: true,
+      );
+      expect(refreshed, isNot(before));
+      expect(await File(refreshed!).readAsBytes(), [4, 5, 6, 7]);
+      expect(await File(before!).exists(), isTrue);
+      expect(await File(refreshed).exists(), isTrue);
+      expect(await client.cachedCover(song, directory), refreshed);
+      client.close();
+      final next = storage.openSubsonic(server.connection());
+      addTearDown(next.close);
+      final requests = server.requests.length;
+      expect(await next.cachedCover(song, directory), refreshed);
+      expect(server.requests.length, requests);
+    },
+  );
 
   test('unchanged artwork keeps its path on a forced refresh', () async {
     final client = storage.openSubsonic(server.connection());
@@ -194,8 +201,9 @@ void main() {
     addTearDown(client.close);
     final song = SubsonicSong(server.song);
     final before = await client.cachedCover(song, directory);
-    await File(before!)
-        .setLastModified(DateTime.now().subtract(const Duration(days: 2)));
+    await File(
+      before!,
+    ).setLastModified(DateTime.now().subtract(const Duration(days: 2)));
     server.blockMethod = 'getCoverArt';
     final pending = client.cachedCover(song, directory);
     await server.held.future;
@@ -207,8 +215,9 @@ void main() {
 
   test('song metadata keeps 32 covers, each with its ETag', () async {
     server.coverEtag = '"v1"';
-    final cache = await Directory('${directory.path}/network_metadata')
-        .create();
+    final cache = await Directory(
+      '${directory.path}/network_metadata',
+    ).create();
     final old = DateTime.now().subtract(const Duration(hours: 1));
     for (var i = 0; i < 40; i++) {
       final cover = File('${cache.path}/cover_$i.image');
@@ -260,47 +269,50 @@ void main() {
   );
 
   for (final auth in SubsonicAuth.values) {
-    test('auth $auth preserves the base path and sends no Basic credentials', () async {
-      final connection = server.connection(auth: auth, path: '/prefix/rest/');
-      await storage.list(connection);
-      await storage.list(connection);
-      final query = server.requests.first.queryParameters;
-      expect(
-        server.requests.map((uri) => uri.path),
-        everyElement('/prefix/rest/ping.view'),
-      );
-      expect(server.authorizations, everyElement(isNull));
-      expect(query['v'], '1.16.1');
-      switch (auth) {
-        case SubsonicAuth.saltedToken:
-          expect(
-            query['t'],
-            md5
-                .convert(utf8.encode('${connection.password}${query['s']}'))
-                .toString(),
-          );
-          expect(query['u'], connection.username);
-          expect(query.keys, isNot(contains('p')));
-          expect(query.keys, isNot(contains('apiKey')));
-          expect(server.salts.toSet(), hasLength(2));
-        case SubsonicAuth.password:
-          expect(
-            query['p'],
-            'enc:${utf8.encode(connection.password).map((b) => b.toRadixString(16).padLeft(2, '0')).join()}',
-          );
-          expect(query.keys, isNot(contains('apiKey')));
-          expect(query.keys, isNot(contains('t')));
-        case SubsonicAuth.apiKey:
-          expect(query['apiKey'], connection.apiKey);
-          expect(
-            query.keys.toSet().intersection({'u', 'p', 't', 's'}),
-            isEmpty,
-          );
-      }
-      final restored = NetworkConnection.fromJson(connection.toJson());
-      expect(restored.subsonicAuth, auth);
-      expect(restored.apiKey, connection.apiKey);
-    });
+    test(
+      'auth $auth preserves the base path and sends no Basic credentials',
+      () async {
+        final connection = server.connection(auth: auth, path: '/prefix/rest/');
+        await storage.list(connection);
+        await storage.list(connection);
+        final query = server.requests.first.queryParameters;
+        expect(
+          server.requests.map((uri) => uri.path),
+          everyElement('/prefix/rest/ping.view'),
+        );
+        expect(server.authorizations, everyElement(isNull));
+        expect(query['v'], '1.16.1');
+        switch (auth) {
+          case SubsonicAuth.saltedToken:
+            expect(
+              query['t'],
+              md5
+                  .convert(utf8.encode('${connection.password}${query['s']}'))
+                  .toString(),
+            );
+            expect(query['u'], connection.username);
+            expect(query.keys, isNot(contains('p')));
+            expect(query.keys, isNot(contains('apiKey')));
+            expect(server.salts.toSet(), hasLength(2));
+          case SubsonicAuth.password:
+            expect(
+              query['p'],
+              'enc:${utf8.encode(connection.password).map((b) => b.toRadixString(16).padLeft(2, '0')).join()}',
+            );
+            expect(query.keys, isNot(contains('apiKey')));
+            expect(query.keys, isNot(contains('t')));
+          case SubsonicAuth.apiKey:
+            expect(query['apiKey'], connection.apiKey);
+            expect(
+              query.keys.toSet().intersection({'u', 'p', 't', 's'}),
+              isEmpty,
+            );
+        }
+        final restored = NetworkConnection.fromJson(connection.toJson());
+        expect(restored.subsonicAuth, auth);
+        expect(restored.apiKey, connection.apiKey);
+      },
+    );
   }
 
   test(
@@ -739,25 +751,28 @@ void main() {
     },
   );
 
-  test('a Mornye Neo desktop that repeats full song pages cannot publish a truncated catalogue', () async {
-    server.type = 'mornye';
-    server.library = library();
-    server.repeatPage = true;
-    server.searchPage = 120;
-    await expectLater(
-      scanner().scan(
-        'network://fixture/',
-        checkpoint: () async {},
-        onProgress: (_, _, _) {},
-      ),
-      throwsA(isA<HttpException>()),
-    );
-    expect(requested('search3'), hasLength(2));
-    expect(
-      await Directory('${directory.path}/network_scans').list().toList(),
-      isEmpty,
-    );
-  });
+  test(
+    'a Mornye Neo desktop that repeats full song pages cannot publish a truncated catalogue',
+    () async {
+      server.type = 'mornye';
+      server.library = library();
+      server.repeatPage = true;
+      server.searchPage = 120;
+      await expectLater(
+        scanner().scan(
+          'network://fixture/',
+          checkpoint: () async {},
+          onProgress: (_, _, _) {},
+        ),
+        throwsA(isA<HttpException>()),
+      );
+      expect(requested('search3'), hasLength(2));
+      expect(
+        await Directory('${directory.path}/network_scans').list().toList(),
+        isEmpty,
+      );
+    },
+  );
 
   test('lyrics come from the songLyrics extension', () async {
     final source = NetworkStorageService.source(

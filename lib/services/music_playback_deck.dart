@@ -721,20 +721,18 @@ class AudioplayersPlaybackDeck implements PlaybackDeck {
             },
           );
       try {
-        final response = await _channel.invokeMapMethod<String, dynamic>(
-          'prepare',
-          {
-            'path': source.path,
-            'token': _token,
-            'direct': directUsb,
-            'allowDop': allowDop,
-            'allowFixedVolume': allowFixedVolume,
-            'dapExclusive': dapExclusive,
-            'requiresDsd': requiresDsd,
-            'maxSampleRate': usbMaxSampleRate,
-            'ditherHighPass': usbDitherHighPass,
-          },
-        );
+        final response = await _channel
+            .invokeMapMethod<String, dynamic>('prepare', {
+              'path': source.path,
+              'token': _token,
+              'direct': directUsb,
+              'allowDop': allowDop,
+              'allowFixedVolume': allowFixedVolume,
+              'dapExclusive': dapExclusive,
+              'requiresDsd': requiresDsd,
+              'maxSampleRate': usbMaxSampleRate,
+              'ditherHighPass': usbDitherHighPass,
+            });
         if (_disposed || preparingToken != _token) {
           _log.i('Native output preparation cancelled');
           return;

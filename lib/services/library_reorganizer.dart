@@ -176,13 +176,14 @@ List<LibraryReorganizationMove> resolveLibraryReorganizationConflicts(
   return resolved;
 }
 
-typedef UpdateHistoryFilePath = Future<bool> Function(
-  String id,
-  String newFilePath, {
-  String? newSafFileName,
-  String? newSafRelativeDir,
-  required String expectedFilePath,
-});
+typedef UpdateHistoryFilePath =
+    Future<bool> Function(
+      String id,
+      String newFilePath, {
+      String? newSafFileName,
+      String? newSafRelativeDir,
+      required String expectedFilePath,
+    });
 
 /// Storage Access Framework operations, injectable for tests.
 class LibraryReorganizerSafOps {

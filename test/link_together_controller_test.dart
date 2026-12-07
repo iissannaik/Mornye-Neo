@@ -33,8 +33,9 @@ const _desktopSong = TrackRef(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  final phoneItem = linkMediaItem(linkLocalMedia('a', title: 'Phone Song'))
-      .copyWith(extras: const {'source': 'content://audio/document/a.flac'});
+  final phoneItem = linkMediaItem(
+    linkLocalMedia('a', title: 'Phone Song'),
+  ).copyWith(extras: const {'source': 'content://audio/document/a.flac'});
 
   /// The computer as the phone reaches it: [desktopPlays] says whether its
   /// player runs. Play together ops answer as a computer that has them, or
@@ -216,9 +217,9 @@ void main() {
       expect(old.container.read(linkPlayTogetherProvider).active, isFalse);
 
       final client = FakeLinkClient(
-        onGet: (op, query) =>
-            LinkTogetherReport(nowMs: DateTime.now().millisecondsSinceEpoch)
-                .toJson(),
+        onGet: (op, query) => LinkTogetherReport(
+          nowMs: DateTime.now().millisecondsSinceEpoch,
+        ).toJson(),
       );
       final empty = phone(client);
       empty.deck.load(const [], const []);

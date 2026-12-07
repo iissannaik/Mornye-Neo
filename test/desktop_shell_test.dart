@@ -293,8 +293,9 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(disableAnimations: reducedMotion),
+            data: MediaQuery.of(
+              context,
+            ).copyWith(disableAnimations: reducedMotion),
             child: child!,
           ),
           home: Scaffold(
@@ -697,9 +698,9 @@ void main() {
       await pumpShell(tester, mornye: false, width: 1400);
       await tester.pump();
 
-      final rail = Theme.of(tester.element(find.byType(DesktopNavigationRail)))
-          .colorScheme
-          .surfaceContainer;
+      final rail = Theme.of(
+        tester.element(find.byType(DesktopNavigationRail)),
+      ).colorScheme.surfaceContainer;
       expect(sent.last, rail.toARGB32() & 0xffffff);
     });
 

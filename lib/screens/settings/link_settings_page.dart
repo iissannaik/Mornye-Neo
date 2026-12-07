@@ -364,8 +364,9 @@ class _LinkSettingsPageState extends ConsumerState<LinkSettingsPage> {
       titleTrailing: active && state.servers.length > 1
           ? Text(
               l10n.linkActive,
-              style: Theme.of(context).textTheme.labelMedium
-                  ?.copyWith(color: scheme.primary),
+              style: Theme.of(
+                context,
+              ).textTheme.labelMedium?.copyWith(color: scheme.primary),
             )
           : null,
       subtitle:

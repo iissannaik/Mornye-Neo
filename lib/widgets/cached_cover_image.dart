@@ -150,9 +150,9 @@ class CachedCoverImage extends StatelessWidget {
 
   static int? _cacheExtentForLogicalSize(BuildContext context, double? size) {
     if (size == null || !size.isFinite || size <= 0) return null;
-    final dpr = MediaQuery.devicePixelRatioOf(context)
-        .clamp(1.0, 3.0)
-        .toDouble();
+    final dpr = MediaQuery.devicePixelRatioOf(
+      context,
+    ).clamp(1.0, 3.0).toDouble();
     return (size * dpr)
         .round()
         .clamp(_defaultMinCacheExtent, _defaultMaxCacheExtent)
@@ -804,8 +804,9 @@ Future<void> prepareTrackDetailsCover(
 Future<String?> trackDetailsEmbeddedCover(String filePath) async {
   if (filePath.startsWith('network://')) return null;
   try {
-    return await DownloadedEmbeddedCoverResolver.resolveOrExtract(filePath)
-        .timeout(const Duration(milliseconds: 300));
+    return await DownloadedEmbeddedCoverResolver.resolveOrExtract(
+      filePath,
+    ).timeout(const Duration(milliseconds: 300));
   } catch (_) {
     return null;
   }

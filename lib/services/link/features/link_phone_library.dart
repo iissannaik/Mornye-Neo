@@ -30,14 +30,12 @@ typedef LinkPhoneLibraryRevision = ({
 });
 
 /// One page of Library Songs rows, as `LibraryDatabase` pages them.
-typedef LinkPhoneRowLoader = Future<QueueLibraryDbPage> Function(
-  QueueLibraryDbQuery query,
-);
+typedef LinkPhoneRowLoader =
+    Future<QueueLibraryDbPage> Function(QueueLibraryDbQuery query);
 
 /// Maps one page of rows to songs; the default runs in an isolate.
-typedef LinkPhoneRowMapper = Future<LinkPhoneSongPage> Function(
-  List<Map<String, dynamic>> rows,
-);
+typedef LinkPhoneRowMapper =
+    Future<LinkPhoneSongPage> Function(List<Map<String, dynamic>> rows);
 
 /// A cover of the phone's songs, sent once with `phone/covers`.
 class LinkPhoneCover {

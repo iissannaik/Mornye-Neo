@@ -121,8 +121,9 @@ class _TvShellState extends State<TvShell> {
         color: selected ? scheme.primary.withValues(alpha: 0.16) : null,
         onPressed: () => _select(index),
         child: DefaultTextStyle.merge(
-          style: Theme.of(context).textTheme.labelLarge!
-              .copyWith(color: selected ? scheme.primary : scheme.onSurface),
+          style: Theme.of(context).textTheme.labelLarge!.copyWith(
+            color: selected ? scheme.primary : scheme.onSurface,
+          ),
           child: IconTheme.merge(
             data: IconThemeData(
               color: selected ? scheme.primary : scheme.onSurface,

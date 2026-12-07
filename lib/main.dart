@@ -408,8 +408,9 @@ class _StartupBenchmark {
 
   Future<void> _write(Map<String, Object?> result) async {
     final support = await getApplicationSupportDirectory();
-    await File('${support.path}/core-backend-probe-result.json')
-        .writeAsString(jsonEncode({'pid': pid, ...result}), flush: true);
+    await File(
+      '${support.path}/core-backend-probe-result.json',
+    ).writeAsString(jsonEncode({'pid': pid, ...result}), flush: true);
   }
 }
 

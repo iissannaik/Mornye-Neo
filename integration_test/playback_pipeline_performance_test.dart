@@ -350,7 +350,8 @@ void main() {
           'status': 'skipped',
           'skip_reason': reason,
           'native_output_preflight': output,
-          'scope': 'Native playback was not started and no transport latency was measured.',
+          'scope':
+              'Native playback was not started and no transport latency was measured.',
         },
       );
       return;
@@ -381,8 +382,9 @@ void main() {
       final extensions = await Directory('${root.path}/extensions').create();
       final data = await Directory('${root.path}/data').create();
       final covers = await Directory('${root.path}/covers').create();
-      final networkCache = await Directory('${root.path}/network_metadata')
-          .create();
+      final networkCache = await Directory(
+        '${root.path}/network_metadata',
+      ).create();
       await PlatformBridge.initExtensionSystem(
         extensions.path,
         data.path,
@@ -882,7 +884,8 @@ void main() {
       await (await getTemporaryDirectory()).create(recursive: true);
       await probe.finish(
         metadata: {
-          'scope': 'Widget click through real MusicPlayerHandler, real default native deck, Rust metadata and lyric parsing, embedded artwork, private native SQLite and loopback range HTTP. AudioService system-session initialization and the full app shell are excluded. Playback volume is zero; exclusive output, AutoMix, gapless and online lyrics are disabled.',
+          'scope':
+              'Widget click through real MusicPlayerHandler, real default native deck, Rust metadata and lyric parsing, embedded artwork, private native SQLite and loopback range HTTP. AudioService system-session initialization and the full app shell are excluded. Playback volume is zero; exclusive output, AutoMix, gapless and online lyrics are disabled.',
           'audio_bytes': payload.length,
           'native_output_preflight': output,
           'fixture_cover_extraction_verified': true,
@@ -892,7 +895,8 @@ void main() {
           ),
           'http_requests': requests.length,
           'http_bytes': transferred,
-          'stage_timing_basis': 'Monotonic timestamps at production boundaries. Native playing is a deck event; positive position requires a native player position event, never optimistic handler state.',
+          'stage_timing_basis':
+              'Monotonic timestamps at production boundaries. Native playing is a deck event; positive position requires a native player position event, never optimistic handler state.',
         },
       );
     } finally {

@@ -393,8 +393,9 @@ class LyricsBlurSetting extends ConsumerWidget {
                     child: Text(
                       context.l10n.lyricsTextPreview,
                       style: style?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface
-                            .withValues(alpha: 0.5),
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.5),
                       ),
                     ),
                   ),

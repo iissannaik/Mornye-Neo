@@ -727,8 +727,9 @@ class MornyeNeoPlayerLayout extends ConsumerWidget {
                         scale: iconScale,
                         filterQuality: transitioning ? FilterQuality.low : null,
                         child: IconButton(
-                          tooltip: MaterialLocalizations.of(context)
-                              .moreButtonTooltip,
+                          tooltip: MaterialLocalizations.of(
+                            context,
+                          ).moreButtonTooltip,
                           color: colorScheme.onSurface,
                           iconSize: restingIconSize,
                           icon: const Icon(CupertinoIcons.ellipsis),

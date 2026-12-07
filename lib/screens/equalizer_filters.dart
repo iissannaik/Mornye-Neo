@@ -339,9 +339,9 @@ class _FilterRow extends ConsumerWidget {
                           AppIcon.adaptive(
                             Icons.chevron_right,
                             size: 13,
-                            color: Theme.of(context)
-                                .colorScheme
-                                .onSurfaceVariant,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurfaceVariant,
                           ),
                         ],
                       ),
@@ -520,8 +520,9 @@ class _FilterSheet extends ConsumerWidget {
               onSlide: (position) => _change(
                 ref,
                 filter.copyWith(
-                  q: _roundQ(EqualizerFilter.minQ * math.pow(_qSpan, position))
-                      .clamp(EqualizerFilter.minQ, EqualizerFilter.maxQ),
+                  q: _roundQ(
+                    EqualizerFilter.minQ * math.pow(_qSpan, position),
+                  ).clamp(EqualizerFilter.minQ, EqualizerFilter.maxQ),
                 ),
               ),
               onTyped: (value) => _change(ref, filter.copyWith(q: value)),

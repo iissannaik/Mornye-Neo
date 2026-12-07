@@ -16,11 +16,12 @@ final _log = AppLogger('LinkDesktopTransfers');
 
 /// The whole file of the phone song `name` from the phone `deviceId`, once
 /// it is in the received folder; `onProgress` hears the bytes so far.
-typedef LinkPhoneSongFetch = Future<String> Function(
-  String deviceId,
-  String name, {
-  void Function(int received, int size)? onProgress,
-});
+typedef LinkPhoneSongFetch =
+    Future<String> Function(
+      String deviceId,
+      String name, {
+      void Function(int received, int size)? onProgress,
+    });
 
 LinkException _invalid(String message) => LinkException('invalid', message);
 

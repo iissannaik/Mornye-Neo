@@ -592,8 +592,9 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
         screen.height >= (mornye ? _mornyePlayingOnMinScreenHeight : 640);
     final playingOnColor = mornye ? Colors.white : colorScheme.primary;
     final playingOnStyle = mornye
-        ? Theme.of(context).textTheme.labelMedium
-              ?.copyWith(fontWeight: FontWeight.w600)
+        ? Theme.of(
+            context,
+          ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600)
         : Theme.of(context).textTheme.labelLarge;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
     final homeIndicatorBelowRow =
@@ -803,8 +804,9 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
                   ),
                   AppIconButton(
                     color: overCover ? Colors.white : null,
-                    tooltip: MaterialLocalizations.of(context)
-                        .moreButtonTooltip,
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).moreButtonTooltip,
                     icon: const AppIcon(Icons.more_vert),
                     onPressed: () => _showMoreActions(
                       context: context,
@@ -1888,9 +1890,9 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
                             icon: Icons.download_for_offline_outlined,
                             title: sheetContext.l10n.offlineSave,
                             trailing: const SizedBox.shrink(),
-                            onTap: () =>
-                                Navigator.of(sheetContext)
-                                    .pop('networkOffline'),
+                            onTap: () => Navigator.of(
+                              sheetContext,
+                            ).pop('networkOffline'),
                           ),
                         SettingsItem(
                           icon: Icons.bedtime_outlined,
@@ -1928,9 +1930,9 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
                           trailing: AppIcon(
                             Icons.open_in_new,
                             size: 18,
-                            color: Theme.of(sheetContext)
-                                .colorScheme
-                                .onSurfaceVariant,
+                            color: Theme.of(
+                              sheetContext,
+                            ).colorScheme.onSurfaceVariant,
                           ),
                           showDivider: false,
                           onTap: () =>

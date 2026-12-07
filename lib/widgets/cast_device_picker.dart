@@ -113,8 +113,9 @@ class _CastDeviceListState extends State<CastDeviceList> {
     try {
       await widget.output.discover(on, kinds: widget.kinds);
     } on Object catch (error) {
-      AppLogger('Cast')
-          .w('Could not ${on ? 'start' : 'stop'} discovery: $error');
+      AppLogger(
+        'Cast',
+      ).w('Could not ${on ? 'start' : 'stop'} discovery: $error');
     }
   }
 
@@ -248,8 +249,9 @@ class _CastDeviceListState extends State<CastDeviceList> {
                   width: double.infinity,
                   child: Text(
                     notice,
-                    style: Theme.of(context).textTheme.bodyMedium
-                        ?.copyWith(color: Theme.of(context).colorScheme.error),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
                   ),
                 ),
               ),

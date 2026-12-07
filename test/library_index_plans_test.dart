@@ -393,9 +393,9 @@ void main() {
         try {
           await db.rawQuery('EXPLAIN QUERY PLAN $sql', args);
         } on DatabaseException catch (error) {
-          final table = RegExp(r'no such table: ([\w.]+)')
-              .firstMatch('$error')
-              ?.group(1);
+          final table = RegExp(
+            r'no such table: ([\w.]+)',
+          ).firstMatch('$error')?.group(1);
           expect(table, isNotNull, reason: '$error');
           transient.add(table!);
           sqls.remove(sql);
@@ -538,8 +538,9 @@ void main() {
     final native = File(
       'android/app/src/main/kotlin/com/mornye/neo/NativeHistoryStore.kt',
     ).readAsStringSync();
-    final list = RegExp(r'unusedHistoryIndexes = listOf\(([^)]*)\)')
-        .firstMatch(native);
+    final list = RegExp(
+      r'unusedHistoryIndexes = listOf\(([^)]*)\)',
+    ).firstMatch(native);
     expect(list, isNotNull);
     expect(
       RegExp(r'"(\w+)"').allMatches(list!.group(1)!).map((m) => m.group(1)),

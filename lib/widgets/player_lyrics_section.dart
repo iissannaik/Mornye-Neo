@@ -218,8 +218,9 @@ class PlayerLyricsSection extends ConsumerWidget {
         Text(
           _noLyricsText(context),
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium
-              ?.copyWith(color: colorScheme.onSurfaceVariant),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant),
         ),
         if (metadata.canSearchOnline && !metadata.instrumental) ...[
           const SizedBox(height: 16),
@@ -310,8 +311,10 @@ class PlayerLyricsSection extends ConsumerWidget {
     (bool, bool) visibility,
     ParsedLyrics lyrics,
   ) {
-    final style = Theme.of(context).textTheme.titleMedium
-        ?.copyWith(height: 1.6, color: colorScheme.onSurface);
+    final style = Theme.of(context).textTheme.titleMedium?.copyWith(
+      height: 1.6,
+      color: colorScheme.onSurface,
+    );
     String? shown(String? value, bool visible) =>
         visible && value?.trim().isNotEmpty == true ? value!.trim() : null;
     final hasSupplements = lyrics.lines.any(
@@ -362,8 +365,10 @@ class PlayerLyricsSection extends ConsumerWidget {
         ),
       );
     }
-    final supplementStyle = Theme.of(context).textTheme.bodyLarge
-        ?.copyWith(height: 1.4, color: colorScheme.onSurfaceVariant);
+    final supplementStyle = Theme.of(context).textTheme.bodyLarge?.copyWith(
+      height: 1.4,
+      color: colorScheme.onSurfaceVariant,
+    );
     return SliverList.builder(
       itemCount: lyrics.lines.length,
       itemBuilder: (_, index) {

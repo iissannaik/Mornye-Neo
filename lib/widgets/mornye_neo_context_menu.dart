@@ -965,9 +965,9 @@ class _PreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final surface = MornyeNeoTheme.fromContext(context)
-        .colorScheme
-        .surfaceContainer;
+    final surface = MornyeNeoTheme.fromContext(
+      context,
+    ).colorScheme.surfaceContainer;
     final content = _BarePreview(width: width, child: child);
     return LayoutBuilder(
       builder: (context, constraints) {

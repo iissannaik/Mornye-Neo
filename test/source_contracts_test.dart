@@ -11,8 +11,9 @@ import 'package:mornye_neo/utils/audio_format_utils.dart';
 
 void main() {
   group('app state database migrations', () {
-    final source = File('lib/services/app_state_database.dart')
-        .readAsStringSync();
+    final source = File(
+      'lib/services/app_state_database.dart',
+    ).readAsStringSync();
 
     test('current schema retains v4 playback queue and scalar state', () {
       expect(source, contains('const _dbVersion = 5;'));
@@ -36,8 +37,9 @@ void main() {
       'android/app/src/main/kotlin/com/mornye/neo/'
       'NativeHistoryStore.kt',
     ).readAsStringSync();
-    final historyDatabaseSource = File('lib/services/history_schema.dart')
-        .readAsStringSync();
+    final historyDatabaseSource = File(
+      'lib/services/history_schema.dart',
+    ).readAsStringSync();
     final workerSnapshotSource = File(
       'android/app/src/main/kotlin/com/mornye/neo/'
       'DownloadServiceSnapshot.kt',
@@ -70,14 +72,16 @@ void main() {
       'waits on one progress delta stream and preserves concurrent items',
       () {
         expect(
-          RegExp(r'coreBackend\.openDownloadProgress\(')
-              .allMatches(workerSnapshotSource),
+          RegExp(
+            r'coreBackend\.openDownloadProgress\(',
+          ).allMatches(workerSnapshotSource),
           hasLength(1),
         );
         expect(workerSnapshotSource, isNot(contains('Gobackend.')));
         expect(
-          RegExp(r'\.waitDelta\(sinceSeq, 5_000L\)')
-              .allMatches(workerSnapshotSource),
+          RegExp(
+            r'\.waitDelta\(sinceSeq, 5_000L\)',
+          ).allMatches(workerSnapshotSource),
           hasLength(1),
         );
         expect(workerSnapshotSource, contains('"item_deltas"'));
@@ -141,10 +145,9 @@ void main() {
         r'[\s\S]*?return values',
       ).firstMatch(finalizerHistorySource);
       expect(buildHistoryRow, isNotNull);
-      final nativeWrittenColumns = RegExp(r'values\.put\("([a-z0-9_]+)"')
-          .allMatches(buildHistoryRow!.group(0)!)
-          .map((m) => m.group(1)!)
-          .toSet();
+      final nativeWrittenColumns = RegExp(
+        r'values\.put\("([a-z0-9_]+)"',
+      ).allMatches(buildHistoryRow!.group(0)!).map((m) => m.group(1)!).toSet();
       expect(
         dartDefinitions.keys,
         containsAll(nativeWrittenColumns),

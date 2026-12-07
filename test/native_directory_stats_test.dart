@@ -28,26 +28,29 @@ void main() {
     await root.delete(recursive: true);
   });
 
-  test('native statistics receive a path and link policy without reading Dart files', () async {
-    var calls = 0;
-    messenger.setMockMethodCallHandler(channel, (call) async {
-      expect(call.method, 'runNativeDataJob');
-      final request = jsonDecode(
-        (call.arguments as Map)['request_json'] as String,
-      );
-      expect(request, {
-        'operation': 'directory_stats',
-        'path': root.absolute.path,
-        'follow_links': false,
+  test(
+    'native statistics receive a path and link policy without reading Dart files',
+    () async {
+      var calls = 0;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        expect(call.method, 'runNativeDataJob');
+        final request = jsonDecode(
+          (call.arguments as Map)['request_json'] as String,
+        );
+        expect(request, {
+          'operation': 'directory_stats',
+          'path': root.absolute.path,
+          'follow_links': false,
+        });
+        calls++;
+        return {'file_count': 12, 'total_size_bytes': 345};
       });
-      calls++;
-      return {'file_count': 12, 'total_size_bytes': 345};
-    });
-    final actual = await CacheMaintenanceService.scanDirectory(root);
-    expect(actual.fileCount, 12);
-    expect(actual.totalSizeBytes, 345);
-    expect(calls, 1);
-  });
+      final actual = await CacheMaintenanceService.scanDirectory(root);
+      expect(actual.fileCount, 12);
+      expect(actual.totalSizeBytes, 345);
+      expect(calls, 1);
+    },
+  );
 
   test(
     'cover cache shares the native scan and retains link-following policy',
@@ -224,11 +227,13 @@ void main() {
         final contents = Directory('${root.path}/contents');
         await File('${contents.path}/nested/file').writeAsString('123');
         await Link('${contents.path}/alias').create('${contents.path}/nested');
-        await Link('${contents.path}/file-link')
-            .create('${contents.path}/nested/file');
+        await Link(
+          '${contents.path}/file-link',
+        ).create('${contents.path}/nested/file');
         await Link('${contents.path}/nested/cycle').create(contents.path);
-        await Link('${contents.path}/dangling')
-            .create('${contents.path}/absent');
+        await Link(
+          '${contents.path}/dangling',
+        ).create('${contents.path}/absent');
         await Link('${root.path}/root-link').create(contents.path);
         final baseline = await scanDirectoryReference(
           contents,

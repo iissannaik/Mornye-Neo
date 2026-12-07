@@ -101,9 +101,9 @@ void main() {
         switch (call.method) {
           case 'reEnrichFile':
             // Auto-fill searches the way a re-enrich preview does.
-            final request = jsonDecode(
-              (call.arguments as Map)['request_json'] as String,
-            ) as Map;
+            final request =
+                jsonDecode((call.arguments as Map)['request_json'] as String)
+                    as Map;
             expect(request['preview_only'], isTrue);
             expect(request['track_name'], title);
             expect(request['artist_name'], artist);

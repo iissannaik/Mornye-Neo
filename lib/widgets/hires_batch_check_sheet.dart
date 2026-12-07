@@ -393,8 +393,9 @@ class _HiResBatchCheckState extends State<HiResBatchCheck> {
             status,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: desktopInfoNoteStyle(context)
-                .copyWith(fontSize: 11, height: 14 / 11, color: statusColor),
+            style: desktopInfoNoteStyle(
+              context,
+            ).copyWith(fontSize: 11, height: 14 / 11, color: statusColor),
           ),
           trailing: reading && content == null
               ? const AppLoadingIndicator(size: 12, strokeWidth: 1.5)

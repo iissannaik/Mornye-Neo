@@ -45,44 +45,47 @@ void main() {
     },
   );
 
-  test('WeeklyReleaseService.savedAsync matches saved across isolate decode', () async {
-    final prefs = await SharedPreferences.getInstance();
-    final artists = [
-      for (var i = 0; i < 8; i++)
-        CollectionArtistEntry(
-          key: 'provider-a:artist-$i',
-          artistId: 'artist-$i',
+  test(
+    'WeeklyReleaseService.savedAsync matches saved across isolate decode',
+    () async {
+      final prefs = await SharedPreferences.getInstance();
+      final artists = [
+        for (var i = 0; i < 8; i++)
+          CollectionArtistEntry(
+            key: 'provider-a:artist-$i',
+            artistId: 'artist-$i',
+            providerId: 'provider-a',
+            name: 'Artist $i',
+            addedAt: DateTime(2026),
+          ),
+      ];
+      final service = WeeklyReleaseService(
+        preferences: Future.value(prefs),
+        loadArtist: (artist) async => (
           providerId: 'provider-a',
-          name: 'Artist $i',
-          addedAt: DateTime(2026),
+          metadata: <String, dynamic>{
+            'albums': [
+              {
+                'id': 'rel-${artist.artistId}',
+                'name': 'Release ${artist.name}',
+                'release_date':
+                    '2026-10-${(10 + int.parse(artist.artistId.split('-').last)).toString().padLeft(2, '0')}',
+              },
+            ],
+          },
         ),
-    ];
-    final service = WeeklyReleaseService(
-      preferences: Future.value(prefs),
-      loadArtist: (artist) async => (
-        providerId: 'provider-a',
-        metadata: <String, dynamic>{
-          'albums': [
-            {
-              'id': 'rel-${artist.artistId}',
-              'name': 'Release ${artist.name}',
-              'release_date':
-                  '2026-10-${(10 + int.parse(artist.artistId.split('-').last)).toString().padLeft(2, '0')}',
-            },
-          ],
-        },
-      ),
-    );
-    await service.load(artists, now: DateTime(2026, 10, 20));
+      );
+      await service.load(artists, now: DateTime(2026, 10, 20));
 
-    final syncFeed = WeeklyReleaseService.saved(prefs, artists);
-    final asyncFeed = await WeeklyReleaseService.savedAsync(prefs, artists);
-    expect(asyncFeed.releases.length, 8);
-    expect(
-      [for (final r in asyncFeed.releases) (r.id, r.name, r.date)],
-      [for (final r in syncFeed.releases) (r.id, r.name, r.date)],
-    );
-  });
+      final syncFeed = WeeklyReleaseService.saved(prefs, artists);
+      final asyncFeed = await WeeklyReleaseService.savedAsync(prefs, artists);
+      expect(asyncFeed.releases.length, 8);
+      expect(
+        [for (final r in asyncFeed.releases) (r.id, r.name, r.date)],
+        [for (final r in syncFeed.releases) (r.id, r.name, r.date)],
+      );
+    },
+  );
 
   test('Scrobbler ignores steady 2 Hz position-only PlaybackState ticks', () {
     fakeAsync((async) {

@@ -74,8 +74,9 @@ class PrioritySettingsScaffold extends StatelessWidget {
                 leading: form || desktop
                     ? null
                     : AppIconButton(
-                        tooltip: MaterialLocalizations.of(context)
-                            .backButtonTooltip,
+                        tooltip: MaterialLocalizations.of(
+                          context,
+                        ).backButtonTooltip,
                         icon: const Icon(Icons.arrow_back),
                         onPressed: () => _handleBack(context),
                       ),

@@ -89,9 +89,9 @@ void main() {
     test('encodes ${scenario.name} on the expected isolate', () async {
       late Map<String, dynamic> encoded;
       messenger.setMockMethodCallHandler(channel, (call) async {
-        encoded = jsonDecode(
-          (call.arguments as Map)['request_json'] as String,
-        ) as Map<String, dynamic>;
+        encoded =
+            jsonDecode((call.arguments as Map)['request_json'] as String)
+                as Map<String, dynamic>;
         return '{}';
       });
       await PlatformBridge.runNativeDataJob(

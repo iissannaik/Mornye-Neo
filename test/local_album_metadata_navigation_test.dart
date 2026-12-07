@@ -137,8 +137,9 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
-            libraryAlbumArtworkForSongProvider(path)
-                .overrideWith((ref) => found.future),
+            libraryAlbumArtworkForSongProvider(
+              path,
+            ).overrideWith((ref) => found.future),
             songMotionArtworkProvider((
               album: 'Album',
               artist: 'Artist',

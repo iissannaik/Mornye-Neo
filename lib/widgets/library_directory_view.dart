@@ -1360,8 +1360,9 @@ class _DesktopFolderRowState extends State<_DesktopFolderRow> {
                         const SizedBox(width: 8),
                         IconButton(
                           key: _moreKey,
-                          tooltip: MaterialLocalizations.of(context)
-                              .showMenuTooltip,
+                          tooltip: MaterialLocalizations.of(
+                            context,
+                          ).showMenuTooltip,
                           style: IconButton.styleFrom(
                             fixedSize: const Size.square(28),
                             minimumSize: const Size.square(28),

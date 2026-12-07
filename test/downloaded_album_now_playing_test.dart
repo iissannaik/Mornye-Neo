@@ -139,8 +139,9 @@ Future<void> _rowsFollowPlayback(
 
   if (desktop) {
     final table = find.byType(SliverTrackTable);
-    final notifier = ProviderScope.containerOf(tester.element(table))
-        .read(settingsProvider.notifier);
+    final notifier = ProviderScope.containerOf(
+      tester.element(table),
+    ).read(settingsProvider.notifier);
     Finder text(String label) =>
         find.descendant(of: table, matching: find.text(label));
     expect(text('3:00'), findsNWidgets(2));
@@ -168,8 +169,9 @@ Future<void> _rowsFollowPlayback(
   final credit = mornye ? 'FLAC' : 'Artist • FLAC';
   expect(rowText('Artist'), mornye ? findsNothing : findsOneWidget);
   expect(rowText('3:00'), findsOneWidget);
-  final settings = ProviderScope.containerOf(tester.element(row('Second')))
-      .read(settingsProvider.notifier);
+  final settings = ProviderScope.containerOf(
+    tester.element(row('Second')),
+  ).read(settingsProvider.notifier);
   settings.setShowAlbumTrackFormat(true);
   settings.setAlbumTrackTime(AlbumTrackTime.padded);
   await tester.pump();

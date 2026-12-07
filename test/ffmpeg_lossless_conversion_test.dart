@@ -106,8 +106,9 @@ void main() {
     await ffmpeg(['-i', wav, '-c:a', 'flac', input]);
     final originalHash = await pcmHash(input, 24);
     final folder = await Directory('${directory.path}/split').create();
-    final existing = await File('${folder.path}/01 - First.flac')
-        .writeAsString('existing split');
+    final existing = await File(
+      '${folder.path}/01 - First.flac',
+    ).writeAsString('existing split');
     final paths = await FFmpegConversion.splitCueToTracks(
       audioPath: input,
       outputDir: folder.path,
@@ -464,12 +465,13 @@ void main() {
     final embedded = <String>[];
     // The same converter and probe the download queue wires in.
     final stage = DownloadFileFinalizer(
-      decryptFile: ({
-        required inputPath,
-        required descriptor,
-        required deleteOriginal,
-        prepareOutput,
-      }) async => null,
+      decryptFile:
+          ({
+            required inputPath,
+            required descriptor,
+            required deleteOriginal,
+            prepareOutput,
+          }) async => null,
       probeCodec: FFmpegProbe.audioCodec,
       repairAc4: (_, _) async {},
       convertAudio:
@@ -489,14 +491,15 @@ void main() {
             losslessQuality: losslessQuality,
             losslessProcessing: losslessProcessing,
           ),
-      replaceSafFile: ({
-        required uri,
-        required treeUri,
-        required relativeDir,
-        required op,
-        avoidOverwrite = false,
-        onPublishedFileName,
-      }) async => null,
+      replaceSafFile:
+          ({
+            required uri,
+            required treeUri,
+            required relativeDir,
+            required op,
+            avoidOverwrite = false,
+            onPublishedFileName,
+          }) async => null,
       warn: (message) => fail(message),
       info: (_) {},
     );

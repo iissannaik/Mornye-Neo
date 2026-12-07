@@ -429,8 +429,9 @@ class SettingsFormGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final line = Theme.of(context).colorScheme.onSurface
-        .withValues(alpha: 0.12);
+    final line = Theme.of(
+      context,
+    ).colorScheme.onSurface.withValues(alpha: 0.12);
     return LayoutBuilder(
       builder: (context, constraints) {
         final column = settingsFormColumn(constraints.maxWidth);

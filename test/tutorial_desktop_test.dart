@@ -123,8 +123,9 @@ void main() {
     for (var index = 1; index < 6; index++) {
       controller.jumpToPage(index);
       await tester.pumpAndSettle();
-      final scheme = Theme.of(tester.element(find.byType(TutorialScreen)))
-          .colorScheme;
+      final scheme = Theme.of(
+        tester.element(find.byType(TutorialScreen)),
+      ).colorScheme;
       final filled = find.byWidgetPredicate((widget) {
         if (widget is! Container) return false;
         final decoration = widget.decoration;

@@ -295,7 +295,8 @@ void main() {
       expect(databaseCalls, isEmpty);
       await probe.finish(
         metadata: {
-          'scope': 'Production QueueTab, MornyeNeoLibraryScreen, HomeTab, LazyTabView and MornyeNeoTabBar; synthetic provider data, no artwork/network/database/IME.',
+          'scope':
+              'Production QueueTab, MornyeNeoLibraryScreen, HomeTab, LazyTabView and MornyeNeoTabBar; synthetic provider data, no artwork/network/database/IME.',
           'trackCount': _tracks.length,
           'albumCount': _albums.length,
           'queueCount': 2000,

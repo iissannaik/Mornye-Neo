@@ -319,13 +319,11 @@ class ExtensionStorageService {
         return _noKeyRecord;
       }
       final json = jsonDecode(await file.readAsString());
-      if (json
-          case {
-            'issued': final bool issued,
-            'lost': final int lost,
-            'notice': final bool notice,
-          }
-          when lost >= 0) {
+      if (json case {
+        'issued': final bool issued,
+        'lost': final int lost,
+        'notice': final bool notice,
+      } when lost >= 0) {
         return (issued: issued, lost: lost, notice: notice);
       }
     } on FormatException {

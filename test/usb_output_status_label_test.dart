@@ -103,45 +103,48 @@ void main() {
       );
     });
 
-    test('an active lossy source is not shown as lossless in $language', () async {
-      final l10n = await AppLocalizations.delegate.load(Locale(language));
-      const lossless = UsbAudioStatus(
-        reason: 'active',
-        device: 'DAC',
-        sampleRate: 44100,
-        bitDepth: 24,
-        codec: 'ALAC',
-      );
-      const lossy = UsbAudioStatus(
-        reason: 'active',
-        device: 'DAC',
-        sampleRate: 44100,
-        bitDepth: 24,
-        codec: 'AAC',
-        lossy: true,
-      );
-      expect(
-        usbOutputStatusLabel(l10n, lossless),
-        'DAC · 24-bit PCM · 44.1 kHz',
-      );
-      expect(
-        usbOutputStatusLabel(l10n, lossy),
-        'DAC · ${l10n.usbOutputLossySource('AAC')} · 24-bit PCM · 44.1 kHz',
-      );
-      // A rate the DAC refused is named with the rate it plays instead.
-      expect(
-        usbOutputStatusLabel(
-          l10n,
-          const UsbAudioStatus(
-            reason: 'active',
-            device: 'DAC',
-            sampleRate: 96000,
-            bitDepth: 24,
-            outputSampleRate: 48000,
+    test(
+      'an active lossy source is not shown as lossless in $language',
+      () async {
+        final l10n = await AppLocalizations.delegate.load(Locale(language));
+        const lossless = UsbAudioStatus(
+          reason: 'active',
+          device: 'DAC',
+          sampleRate: 44100,
+          bitDepth: 24,
+          codec: 'ALAC',
+        );
+        const lossy = UsbAudioStatus(
+          reason: 'active',
+          device: 'DAC',
+          sampleRate: 44100,
+          bitDepth: 24,
+          codec: 'AAC',
+          lossy: true,
+        );
+        expect(
+          usbOutputStatusLabel(l10n, lossless),
+          'DAC · 24-bit PCM · 44.1 kHz',
+        );
+        expect(
+          usbOutputStatusLabel(l10n, lossy),
+          'DAC · ${l10n.usbOutputLossySource('AAC')} · 24-bit PCM · 44.1 kHz',
+        );
+        // A rate the DAC refused is named with the rate it plays instead.
+        expect(
+          usbOutputStatusLabel(
+            l10n,
+            const UsbAudioStatus(
+              reason: 'active',
+              device: 'DAC',
+              sampleRate: 96000,
+              bitDepth: 24,
+              outputSampleRate: 48000,
+            ),
           ),
-        ),
-        'DAC · 24-bit PCM · ${l10n.usbOutputResampled('96.0 kHz', '48.0 kHz')}',
-      );
-    });
+          'DAC · 24-bit PCM · ${l10n.usbOutputResampled('96.0 kHz', '48.0 kHz')}',
+        );
+      },
+    );
   }
 }

@@ -99,8 +99,9 @@ void main() {
         final directory = await Directory.systemTemp.createTemp(
           'local-sidecars-',
         );
-        final source = await File('${directory.path}/Imported.flac')
-            .writeAsString('original audio');
+        final source = await File(
+          '${directory.path}/Imported.flac',
+        ).writeAsString('original audio');
         if (scenario.cached) {
           await File('${directory.path}/cached.jpg').writeAsBytes(cover);
         }

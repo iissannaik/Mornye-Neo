@@ -687,9 +687,9 @@ class RepoNotifier extends Notifier<RepoState> {
       _runSerialized(() async {
         await _ensureInitializedForChange();
         var next = state.registryUrls;
-        final missing = normalizeRegistryUrls(urls)
-            .where((url) => !next.contains(url))
-            .toList();
+        final missing = normalizeRegistryUrls(
+          urls,
+        ).where((url) => !next.contains(url)).toList();
         if (missing.isEmpty) return;
         try {
           await PlatformBridge.setRepoRegistryUrls([...next, ...missing]);

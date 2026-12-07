@@ -71,8 +71,9 @@ Future<bool> restoreListeningBackup(
     restored = true;
   }
   if (bundle.audiobooks.isNotEmpty) {
-    await read(audiobooksProvider.notifier)
-        .restoreFromBackup(bundle.audiobooks);
+    await read(
+      audiobooksProvider.notifier,
+    ).restoreFromBackup(bundle.audiobooks);
     restored = true;
   }
   return restored;
@@ -318,8 +319,9 @@ class _BackupRestorePageState extends ConsumerState<BackupRestorePage> {
           Builder(
             builder: (dialogContext) => Text(
               l10n.backupContentsTitle,
-              style: Theme.of(dialogContext).textTheme.titleSmall
-                  ?.copyWith(fontWeight: FontWeight.w700),
+              style: Theme.of(
+                dialogContext,
+              ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
             ),
           ),
           const SizedBox(height: 6),

@@ -290,8 +290,9 @@ Future<CollectionSuggestions> loadCollectionSuggestions({
         (results) => [
           for (final map in results)
             if (Track.fromBackendMap(map) case final track
-                when _artistKey(track.artistName)
-                    .contains(artist.toLowerCase()))
+                when _artistKey(
+                  track.artistName,
+                ).contains(artist.toLowerCase()))
               track,
         ],
         onError: (Object _) => <Track>[],

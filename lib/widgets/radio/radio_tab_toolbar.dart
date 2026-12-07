@@ -100,8 +100,9 @@ class _RadioTabToolbar extends StatelessWidget {
 
   /// Equal segments as wide as the longest label with room around it.
   static double _switcherWidth(BuildContext context, List<String> labels) {
-    final style = Theme.of(context).textTheme.bodyMedium
-        ?.copyWith(fontWeight: FontWeight.w600);
+    final style = Theme.of(
+      context,
+    ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600);
     var widest = 0.0;
     for (final label in labels) {
       final painter = TextPainter(
@@ -144,8 +145,9 @@ class _RadioTabToolbar extends StatelessWidget {
       // No tooltips, as on the other toolbars: a hover delay that never
       // ends keeps the labels for screen readers.
       builder: (context, active, _) => TooltipTheme(
-        data: TooltipTheme.of(context)
-            .copyWith(waitDuration: const Duration(days: 1)),
+        data: TooltipTheme.of(
+          context,
+        ).copyWith(waitDuration: const Duration(days: 1)),
         child: IconButtonTheme(
           data: IconButtonThemeData(
             style: MornyeNeoToolbarDisc.style(colorScheme, active: active),

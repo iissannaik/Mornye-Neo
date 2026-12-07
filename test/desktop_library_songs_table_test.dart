@@ -305,8 +305,9 @@ void main() {
     );
     // The app's player bar keeps the current item loaded, which Mornye Neo rows
     // do not watch themselves.
-    ProviderScope.containerOf(tester.element(find.byType(QueueTab)))
-        .listen(currentMediaItemProvider, (_, _) {});
+    ProviderScope.containerOf(
+      tester.element(find.byType(QueueTab)),
+    ).listen(currentMediaItemProvider, (_, _) {});
     await _settle(tester);
   }
 

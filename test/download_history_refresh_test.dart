@@ -154,31 +154,40 @@ void main() {
     },
   );
 
-  test('concurrent offline saves keep one row and retain its identity after a missing copy', () async {
-    final directory = await Directory.systemTemp.createTemp('history-offline-');
-    addTearDown(() => directory.delete(recursive: true));
-    final first = await File('${directory.path}/first.flac').writeAsBytes([1]);
-    final second = await File('${directory.path}/second.flac')
-        .writeAsBytes([2]);
-    final db = _StoredHistory();
-    final loaded = await _loadedHistory(db);
-    final a = _item(1)
-        .copyWith(filePath: first.path, originFilePath: 'network://nas/a.flac');
-    final b = _item(
-      2,
-    ).copyWith(filePath: second.path, originFilePath: 'network://nas/a.flac');
-    final firstSave = loaded.notifier.saveOfflineCopy(a);
-    final secondSave = loaded.notifier.saveOfflineCopy(b);
-    await firstSave;
-    await expectLater(secondSave, throwsA(isA<OfflineCopyAlreadySaved>()));
-    expect(db.rows, hasLength(1));
-    expect(db.rows.single.filePath, first.path);
-    await first.delete();
-    await loaded.notifier.saveOfflineCopy(b);
-    expect(db.rows, hasLength(1));
-    expect(db.rows.single.id, a.id);
-    expect(db.rows.single.filePath, second.path);
-  });
+  test(
+    'concurrent offline saves keep one row and retain its identity after a missing copy',
+    () async {
+      final directory = await Directory.systemTemp.createTemp(
+        'history-offline-',
+      );
+      addTearDown(() => directory.delete(recursive: true));
+      final first = await File(
+        '${directory.path}/first.flac',
+      ).writeAsBytes([1]);
+      final second = await File(
+        '${directory.path}/second.flac',
+      ).writeAsBytes([2]);
+      final db = _StoredHistory();
+      final loaded = await _loadedHistory(db);
+      final a = _item(
+        1,
+      ).copyWith(filePath: first.path, originFilePath: 'network://nas/a.flac');
+      final b = _item(
+        2,
+      ).copyWith(filePath: second.path, originFilePath: 'network://nas/a.flac');
+      final firstSave = loaded.notifier.saveOfflineCopy(a);
+      final secondSave = loaded.notifier.saveOfflineCopy(b);
+      await firstSave;
+      await expectLater(secondSave, throwsA(isA<OfflineCopyAlreadySaved>()));
+      expect(db.rows, hasLength(1));
+      expect(db.rows.single.filePath, first.path);
+      await first.delete();
+      await loaded.notifier.saveOfflineCopy(b);
+      expect(db.rows, hasLength(1));
+      expect(db.rows.single.id, a.id);
+      expect(db.rows.single.filePath, second.path);
+    },
+  );
 
   test('disposed startup skips the deferred history load', () async {
     final db = _StoredHistory();

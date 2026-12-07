@@ -25,8 +25,9 @@ class _AudioInfoCard extends StatelessWidget {
       ),
       child: Text(
         title,
-        style: desktopInfoValueStyle(context)
-            .copyWith(fontWeight: FontWeight.w600),
+        style: desktopInfoValueStyle(
+          context,
+        ).copyWith(fontWeight: FontWeight.w600),
       ),
     );
     Widget aside(String text) => Padding(

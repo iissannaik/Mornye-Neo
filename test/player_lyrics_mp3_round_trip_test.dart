@@ -132,16 +132,18 @@ void main() {
       expect(result.failure, isNull);
       expect(await hash('0:a'), audioHash);
       expect(await hash('0:v'), coverHash);
-      final probe = jsonDecode(
-        await run('ffprobe', [
-          '-v',
-          'error',
-          '-show_format',
-          '-of',
-          'json',
-          audio,
-        ]),
-      ) as Map;
+      final probe =
+          jsonDecode(
+                await run('ffprobe', [
+                  '-v',
+                  'error',
+                  '-show_format',
+                  '-of',
+                  'json',
+                  audio,
+                ]),
+              )
+              as Map;
       final tags = (probe['format'] as Map)['tags'] as Map;
       expect(tags['title'], 'Keep title');
       expect(tags['artist'], 'Artist One; Artist Two');

@@ -31,7 +31,8 @@ Future<void> createDirectoryStatsFixture(Directory root, int count) async {
     await Directory('${root.path}/$folder').create(recursive: true);
   }
   for (var i = 0; i < count; i++) {
-    await File('${root.path}/${i % 10}/file-$i')
-        .writeAsBytes(List.filled(i % 256, i % 256));
+    await File(
+      '${root.path}/${i % 10}/file-$i',
+    ).writeAsBytes(List.filled(i % 256, i % 256));
   }
 }

@@ -9,21 +9,23 @@ import 'package:mornye_neo/utils/audio_conversion_utils.dart';
 import 'package:mornye_neo/utils/audio_format_utils.dart';
 import 'package:mornye_neo/utils/file_access.dart';
 
-typedef DecryptDownloadFile = Future<String?> Function({
-  required String inputPath,
-  required DownloadDecryptionDescriptor descriptor,
-  required bool deleteOriginal,
-  Future<void> Function(String)? prepareOutput,
-});
+typedef DecryptDownloadFile =
+    Future<String?> Function({
+      required String inputPath,
+      required DownloadDecryptionDescriptor descriptor,
+      required bool deleteOriginal,
+      Future<void> Function(String)? prepareOutput,
+    });
 
-typedef ConvertDownloadAudio = Future<String?> Function({
-  required String inputPath,
-  required String targetFormat,
-  required String bitrate,
-  required bool deleteOriginal,
-  required LosslessConversionQuality losslessQuality,
-  required LosslessConversionProcessing losslessProcessing,
-});
+typedef ConvertDownloadAudio =
+    Future<String?> Function({
+      required String inputPath,
+      required String targetFormat,
+      required String bitrate,
+      required bool deleteOriginal,
+      required LosslessConversionQuality losslessQuality,
+      required LosslessConversionProcessing losslessProcessing,
+    });
 
 enum DownloadDecryptionFailure { safAccess, decrypt, safWrite }
 

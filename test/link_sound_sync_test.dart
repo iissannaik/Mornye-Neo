@@ -522,8 +522,9 @@ void main() {
       phone.access.setSong(_songA, 0, clock.now);
       await _exchange(phone.sync, desk.sync);
       expect(desk.access.songs, isEmpty);
-      final tombstone = (await desk.sync.exchange(const [])).items
-          .singleWhere((item) => item.id == _song(_songA));
+      final tombstone = (await desk.sync.exchange(
+        const [],
+      )).items.singleWhere((item) => item.id == _song(_songA));
       expect(tombstone.deleted, isTrue);
 
       // The other phone still holds the old offset and offers it.

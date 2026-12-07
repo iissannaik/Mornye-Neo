@@ -523,8 +523,9 @@ class MusicPlayerController {
       final name = artist.trim().toLowerCase();
       media = [
         for (final song in media)
-          if (splitArtistNames(song.artist)
-              .any((credited) => credited.toLowerCase() == name))
+          if (splitArtistNames(
+            song.artist,
+          ).any((credited) => credited.toLowerCase() == name))
             song,
       ];
     }

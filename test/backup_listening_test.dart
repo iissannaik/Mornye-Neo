@@ -112,9 +112,9 @@ Future<File> _write(
 
 Map<String, dynamic> _dataOf(File file) {
   final archive = ZipDecoder().decodeBytes(file.readAsBytesSync());
-  final metadata = jsonDecode(
-    utf8.decode(archive.find('metadata.json')!.content),
-  ) as Map<String, dynamic>;
+  final metadata =
+      jsonDecode(utf8.decode(archive.find('metadata.json')!.content))
+          as Map<String, dynamic>;
   return metadata['data'] as Map<String, dynamic>;
 }
 

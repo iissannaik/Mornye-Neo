@@ -272,9 +272,9 @@ void main() {
     expect(
       [
         for (final route in pushed)
-          ((route as MaterialPageRoute<void>).builder(
-            context,
-          ) as ExtensionAlbumScreen).coverUrl,
+          ((route as MaterialPageRoute<void>).builder(context)
+                  as ExtensionAlbumScreen)
+              .coverUrl,
       ],
       [null, web],
     );

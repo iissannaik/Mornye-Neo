@@ -94,8 +94,9 @@ bool historyItemsReferToSameStoredFile(
   if (first.id == second.id) return true;
   final firstKeys = buildPathMatchKeys(first.filePath);
   if (firstKeys.isEmpty) return false;
-  return buildPathMatchKeys(second.filePath)
-      .any((key) => firstKeys.contains(key));
+  return buildPathMatchKeys(
+    second.filePath,
+  ).any((key) => firstKeys.contains(key));
 }
 
 bool _differentAlbumEdition(
@@ -279,11 +280,10 @@ class DownloadHistoryNotifier extends Notifier<DownloadHistoryState> {
     }
   }
 
-  Future<void> reloadFromStorage() =>
-      _reloadFuture ??= _enqueueHistoryWrite(_loadFromDatabase)
-          .whenComplete(() {
-            _reloadFuture = null;
-          });
+  Future<void> reloadFromStorage() => _reloadFuture ??=
+      _enqueueHistoryWrite(_loadFromDatabase).whenComplete(() {
+        _reloadFuture = null;
+      });
 
   /// A read already in progress can hold a snapshot from before the native
   /// worker committed the completed download.
@@ -297,10 +297,11 @@ class DownloadHistoryNotifier extends Notifier<DownloadHistoryState> {
   Future<void> refreshFromStorage() =>
       _reloadFuture ??
       (_refreshFuture ??=
-          _enqueueHistoryWrite(() => _loadFromDatabase(publishUnchanged: false))
-              .whenComplete(() {
-                _refreshFuture = null;
-              }));
+          _enqueueHistoryWrite(
+            () => _loadFromDatabase(publishUnchanged: false),
+          ).whenComplete(() {
+            _refreshFuture = null;
+          }));
 
   bool _holdsLoadedSnapshot(List<DownloadHistoryItem> items, int totalCount) =>
       state.totalCount == totalCount &&
@@ -1055,8 +1056,9 @@ class DownloadHistoryNotifier extends Notifier<DownloadHistoryState> {
             }
 
             final moved = Platform.isAndroid || recoverMovedFiles
-                ? await DownloadFileRecovery(history: _db)
-                      .recover(filePath, historyId: id, knownMissing: true)
+                ? await DownloadFileRecovery(
+                    history: _db,
+                  ).recover(filePath, historyId: id, knownMissing: true)
                 : null;
             if (moved != null) {
               recoveredIds.add(id);

@@ -66,8 +66,9 @@ Finder _songCell(int index) => find.byWidgetPredicate((widget) {
 });
 
 Future<void> _dismissSnackBars(WidgetTester tester) async {
-  ScaffoldMessenger.of(tester.element(find.byType(Scaffold).first))
-      .clearSnackBars();
+  ScaffoldMessenger.of(
+    tester.element(find.byType(Scaffold).first),
+  ).clearSnackBars();
   await tester.pumpAndSettle();
 }
 

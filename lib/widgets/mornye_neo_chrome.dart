@@ -304,9 +304,9 @@ class MornyeNeoGlass extends ConsumerWidget {
     );
     var tint = scheme.surfaceContainerHigh;
     if (translucent) {
-      final artworkTint = Theme.of(context)
-          .extension<MornyeNeoTheme>()
-          ?.chromeSurface;
+      final artworkTint = Theme.of(
+        context,
+      ).extension<MornyeNeoTheme>()?.chromeSurface;
       var tintSource =
           tintColor ?? (dark ? scheme.surfaceContainerHigh : Colors.white);
       var opacity = tintOpacity ?? (strongTint ? 0.80 : 0.60);

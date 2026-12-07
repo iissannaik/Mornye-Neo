@@ -152,10 +152,8 @@ class LocalLibraryState {
   }
 }
 
-typedef LocalLibraryAvailabilityProbe = Future<bool?> Function(
-  String path, {
-  String? bookmark,
-});
+typedef LocalLibraryAvailabilityProbe =
+    Future<bool?> Function(String path, {String? bookmark});
 
 /// Whether the songs of the `network://` source [source] (its host) show:
 /// true or false, or null to keep them as they are. Mornye Neo Link decides it,
@@ -253,10 +251,11 @@ class LocalLibraryNotifier extends Notifier<LocalLibraryState> {
         final requestId = _nativeLibraryRequestId;
         if (requestId != null) {
           unawaited(
-            PlatformBridge.cancelNativeDataJob(requestId)
-                .catchError((Object error) {
-                  _log.w('Failed to cancel disposed library ingestion: $error');
-                }),
+            PlatformBridge.cancelNativeDataJob(requestId).catchError((
+              Object error,
+            ) {
+              _log.w('Failed to cancel disposed library ingestion: $error');
+            }),
           );
         }
         unawaited(
@@ -783,10 +782,9 @@ class LocalLibraryNotifier extends Notifier<LocalLibraryState> {
             }
             // Recheck access after the file probes, before deleting a page.
             // An empty but readable source is valid; an offline one throws.
-            await Directory(securityAccess?.path ?? source.path)
-                .list(followLinks: false)
-                .take(1)
-                .drain<void>();
+            await Directory(
+              securityAccess?.path ?? source.path,
+            ).list(followLinks: false).take(1).drain<void>();
             return true;
           },
         );

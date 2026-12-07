@@ -615,8 +615,9 @@ class _LibraryTracksFolderScreenState
           )
         else
           SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: wideListInset(context))
-                .copyWith(top: collectionRunTopGap(context)),
+            padding: EdgeInsets.symmetric(
+              horizontal: wideListInset(context),
+            ).copyWith(top: collectionRunTopGap(context)),
             sliver: SliverList(
               delegate: SliverChildBuilderDelegate((context, index) {
                 final entry = entries[index];
@@ -717,8 +718,9 @@ class _LibraryTracksFolderScreenState
   Future<bool> _hasFile(Track track) async {
     try {
       final files = await ref.read(
-        collectionTrackFilesProvider(CollectionTrackFilesRequest([track]))
-            .future,
+        collectionTrackFilesProvider(
+          CollectionTrackFilesRequest([track]),
+        ).future,
       );
       return files.isNotEmpty;
     } catch (_) {

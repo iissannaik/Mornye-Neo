@@ -131,8 +131,9 @@ void main() {
         'parts': '{"x":$i}',
       });
     }
-    final backedUp = await AutoplayRanker(open: () async => source)
-        .backupOutcomes();
+    final backedUp = await AutoplayRanker(
+      open: () async => source,
+    ).backupOutcomes();
 
     final target = await _database(AutoplayRanker.openWithFactory);
     await target.insert('outcomes', {
@@ -208,8 +209,9 @@ void main() {
     'restored listening totals are not sent to Link as new playback',
     () async {
       final db = await _database(ListeningStatisticsStore.openWithFactory);
-      final device = (await db.query(listeningSyncStateTable))
-          .single['device_id'];
+      final device = (await db.query(
+        listeningSyncStateTable,
+      )).single['device_id'];
       await db.insert('listening', _listening('before'));
 
       await restoreListeningBackup(db, {

@@ -124,8 +124,9 @@ class _DesktopPathField extends StatelessWidget {
     final colors = theme.colorScheme;
     return Container(
       constraints: BoxConstraints(
-        minHeight: MediaQuery.textScalerOf(context)
-            .scale(_desktopControlHeight),
+        minHeight: MediaQuery.textScalerOf(
+          context,
+        ).scale(_desktopControlHeight),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 8),
       decoration: BoxDecoration(

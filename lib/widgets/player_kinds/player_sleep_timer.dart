@@ -38,8 +38,9 @@ String? playerSleepTimerSubtitle(
   final endsAt = controller.sleepTimerEndsAt;
   if (endsAt == null) return null;
   return l10n.nowPlayingSleepTimerActive(
-    MaterialLocalizations.of(context)
-        .formatTimeOfDay(TimeOfDay.fromDateTime(endsAt)),
+    MaterialLocalizations.of(
+      context,
+    ).formatTimeOfDay(TimeOfDay.fromDateTime(endsAt)),
   );
 }
 

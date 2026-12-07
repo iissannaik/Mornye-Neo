@@ -218,9 +218,9 @@ void main() {
           return copied.map(newUri).contains(arguments!['uri']);
         }
         if (call.method != 'inspectSafFiles') return null;
-        final requests = (jsonDecode(
-          arguments!['requests_json'] as String,
-        ) as List).cast<Map<String, dynamic>>();
+        final requests =
+            (jsonDecode(arguments!['requests_json'] as String) as List)
+                .cast<Map<String, dynamic>>();
         String name(Map<String, dynamic> request) =>
             (request['file_names'] as List).first as String;
         return jsonEncode({

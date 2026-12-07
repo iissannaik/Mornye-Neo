@@ -192,9 +192,9 @@ void main() {
                   for (final fraction in [0.25, 0.5, 0.75])
                     Offset(x, menu.top + menu.height * fraction),
               ]);
-              final foreground = MornyeNeoTheme.build(brightness)
-                  .colorScheme
-                  .onSurface;
+              final foreground = MornyeNeoTheme.build(
+                brightness,
+              ).colorScheme.onSurface;
               for (final inside in pixels) {
                 // Busy lyrics and bright artwork must not wash out either label.
                 for (final textColor in [
@@ -592,8 +592,9 @@ void main() {
           child: MaterialApp(
             theme: MornyeNeoTheme.build(Brightness.dark),
             builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(context)
-                  .copyWith(disableAnimations: reduceMotion),
+              data: MediaQuery.of(
+                context,
+              ).copyWith(disableAnimations: reduceMotion),
               child: child!,
             ),
             home: Scaffold(

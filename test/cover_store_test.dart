@@ -84,9 +84,9 @@ void main() {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(channel, (call) async {
             expect(call.method, 'runNativeDataJob');
-            final request = jsonDecode(
-              (call.arguments as Map)['request_json'] as String,
-            ) as Map;
+            final request =
+                jsonDecode((call.arguments as Map)['request_json'] as String)
+                    as Map;
             expect(request['operation'], 'hash_file');
             expect(await File(request['path'] as String).readAsBytes(), bytes);
             hashes++;
@@ -501,8 +501,9 @@ void main() {
 
     // A trim counts a cover dated ahead as the oldest.
     await File(newer).setLastModified(ahead);
-    await File(otherPath)
-        .setLastModified(DateTime.now().subtract(const Duration(hours: 2)));
+    await File(
+      otherPath,
+    ).setLastModified(DateTime.now().subtract(const Duration(hours: 2)));
     final budget = store(maxFiles: 1, fetch: refetch);
     await budget.trim();
     expect(budget.cachedFile(ref), isNull);
@@ -564,8 +565,9 @@ void main() {
         sha256.convert(utf8.encode(ref)).toString().substring(0, 32);
     final refs = List.generate(1000, (i) => 'network://nas/cover/$i');
     for (final ref in refs) {
-      File(p.join(directory.path, '${key(ref)}_0000000000000001.image'))
-          .writeAsBytesSync(_jpeg(1));
+      File(
+        p.join(directory.path, '${key(ref)}_0000000000000001.image'),
+      ).writeAsBytesSync(_jpeg(1));
     }
     final older = File(
       p.join(directory.path, '${key(refs.first)}_0000000000000001.image'),
@@ -780,8 +782,9 @@ void main() {
       'http://localhost:8080/cover.jpg',
       'http://[::1]:8080/cover.jpg',
       '/data/user/0/app/cache/network_metadata/subsonic_ab.image',
-      Uri.file('/var/mobile/Library/Caches/network_metadata/a.image')
-          .toString(),
+      Uri.file(
+        '/var/mobile/Library/Caches/network_metadata/a.image',
+      ).toString(),
       // Previews of an earlier install, whose container path changed.
       '/var/mobile/Containers/Data/Application/A1/tmp/'
           'download_cover_preview_x1/cover_preview.jpg',

@@ -52,10 +52,8 @@ void main() {
   setUp(() {
     schedulingStrategy = SchedulerBinding.instance.schedulingStrategy;
     // Idle tab preloads otherwise poll between frames under fake time.
-    SchedulerBinding.instance.schedulingStrategy = ({
-      required priority,
-      required scheduler,
-    }) => true;
+    SchedulerBinding.instance.schedulingStrategy =
+        ({required priority, required scheduler}) => true;
     SharedPreferences.setMockInitialValues({});
     messenger.setMockMethodCallHandler(backend, (_) async => null);
     desktopSidebarCollapsed.value = false;
@@ -425,34 +423,37 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('trying the Mornye Neo style on a phone and coming back returns to '
-      'Settings', (tester) async {
-    final style = ValueNotifier(false);
-    addTearDown(style.dispose);
-    await pumpShell(tester, desktop: false, mornye: false, style: style);
-    ShellNavigationService.requestTab(ShellTab.settings);
-    await settle(tester);
-    expect(find.byType(SettingsTab).hitTestable(), findsOneWidget);
+  testWidgets(
+    'trying the Mornye Neo style on a phone and coming back returns to '
+    'Settings',
+    (tester) async {
+      final style = ValueNotifier(false);
+      addTearDown(style.dispose);
+      await pumpShell(tester, desktop: false, mornye: false, style: style);
+      ShellNavigationService.requestTab(ShellTab.settings);
+      await settle(tester);
+      expect(find.byType(SettingsTab).hitTestable(), findsOneWidget);
 
-    // Mornye Neo phones have no Settings destination, so Home shows meanwhile.
-    style.value = true;
-    await settle(tester);
-    style.value = false;
-    await settle(tester);
-    await settle(tester);
-    expect(find.byType(SettingsTab).hitTestable(), findsOneWidget);
+      // Mornye Neo phones have no Settings destination, so Home shows meanwhile.
+      style.value = true;
+      await settle(tester);
+      style.value = false;
+      await settle(tester);
+      await settle(tester);
+      expect(find.byType(SettingsTab).hitTestable(), findsOneWidget);
 
-    // A tab opened in between is where the person is; it stays.
-    style.value = true;
-    await settle(tester);
-    ShellNavigationService.requestTab(ShellTab.library);
-    await settle(tester);
-    style.value = false;
-    await settle(tester);
-    await settle(tester);
-    expect(find.byType(SettingsTab).hitTestable(), findsNothing);
-    expect(tester.takeException(), isNull);
-  });
+      // A tab opened in between is where the person is; it stays.
+      style.value = true;
+      await settle(tester);
+      ShellNavigationService.requestTab(ShellTab.library);
+      await settle(tester);
+      style.value = false;
+      await settle(tester);
+      await settle(tester);
+      expect(find.byType(SettingsTab).hitTestable(), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   for (final desktop in [true, false]) {
     final platform = desktop ? 'desktop' : 'phone';

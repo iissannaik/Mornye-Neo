@@ -523,8 +523,9 @@ class AutoplayPersonalization {
       : null;
 
   static Future<String?> _loadPreferences() async =>
-      (await _modelStore.read(await SharedPreferences.getInstance()))
-              .values[_modelKey]
+      (await _modelStore.read(
+            await SharedPreferences.getInstance(),
+          )).values[_modelKey]
           as String?;
 
   static Future<void> _savePreferences(String value) async {

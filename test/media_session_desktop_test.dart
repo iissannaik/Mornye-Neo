@@ -223,7 +223,7 @@ void main() {
       final metadata = (await property('Metadata')).asStringVariantDict();
       final track = metadata['mpris:trackid']!;
       await call('SetPosition', [
-        DBusObjectPath('/com/zarz/mornye/track/999'),
+        DBusObjectPath('/com/mornye/neo/track/999'),
         DBusInt64(1000000),
       ]);
       expect(callbacks.requests, isEmpty);

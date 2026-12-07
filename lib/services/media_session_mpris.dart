@@ -88,7 +88,7 @@ class MprisPlayerObject extends DBusObject {
 
   DBusObjectPath get _trackId => _item == null
       ? _noTrack
-      : DBusObjectPath('/com/zarz/mornye/track/$_track');
+      : DBusObjectPath('/com/mornye/neo/track/$_track');
 
   /// The position now, advanced from the last state at its speed.
   Duration get position {

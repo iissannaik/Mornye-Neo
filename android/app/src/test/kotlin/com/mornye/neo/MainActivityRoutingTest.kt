@@ -38,7 +38,7 @@ class MainActivityRoutingTest {
     }
 
     private fun mainActivitySource(): String {
-        val relative = "src/main/kotlin/com/zarz/mornye/MainActivity.kt"
+        val relative = "src/main/kotlin/com/mornye/neo/MainActivity.kt"
         val candidates = listOf(
             File(relative),
             File("app/$relative"),

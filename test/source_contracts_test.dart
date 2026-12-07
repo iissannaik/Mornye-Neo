@@ -25,21 +25,21 @@ void main() {
 
   group('native worker contracts', () {
     final finalizerSource = File(
-      'android/app/src/main/kotlin/com/zarz/mornye/'
+      'android/app/src/main/kotlin/com/mornye/neo/'
       'NativeDownloadFinalizer.kt',
     ).readAsStringSync();
     final finalizerHistorySource = File(
-      'android/app/src/main/kotlin/com/zarz/mornye/'
+      'android/app/src/main/kotlin/com/mornye/neo/'
       'NativeFinalizerHistory.kt',
     ).readAsStringSync();
     final historyStoreSource = File(
-      'android/app/src/main/kotlin/com/zarz/mornye/'
+      'android/app/src/main/kotlin/com/mornye/neo/'
       'NativeHistoryStore.kt',
     ).readAsStringSync();
     final historyDatabaseSource = File('lib/services/history_schema.dart')
         .readAsStringSync();
     final workerSnapshotSource = File(
-      'android/app/src/main/kotlin/com/zarz/mornye/'
+      'android/app/src/main/kotlin/com/mornye/neo/'
       'DownloadServiceSnapshot.kt',
     ).readAsStringSync();
     final nativeWorkerProviderSource = File(

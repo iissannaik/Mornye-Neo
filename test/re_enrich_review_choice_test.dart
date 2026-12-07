@@ -4,23 +4,23 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/local_track_batch_actions.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/batch_metadata_re_enrich.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/metadata_cover_resources.dart';
-import 'package:mornye/services/metadata_persistence_service.dart';
-import 'package:mornye/services/re_enrich_undo.dart';
-import 'package:mornye/services/re_enrich_undo_store.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/re_enrich_review_sheet.dart';
+import 'package:mornye_neo/controllers/local_track_batch_actions.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/batch_metadata_re_enrich.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/metadata_cover_resources.dart';
+import 'package:mornye_neo/services/metadata_persistence_service.dart';
+import 'package:mornye_neo/services/re_enrich_undo.dart';
+import 'package:mornye_neo/services/re_enrich_undo_store.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
+import 'package:mornye_neo/widgets/app_switch.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:mornye_neo/widgets/re_enrich_review_sheet.dart';
 
 import 'support/re_enrich_settings.dart';
 
@@ -64,7 +64,9 @@ Widget _host({required bool mornye, required Widget Function() child}) =>
     ProviderScope(
       overrides: [settingsProvider.overrideWith(ReEnrichTestSettings.new)],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.light)
+            : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: Builder(builder: (_) => child())),
@@ -272,15 +274,15 @@ void main() {
       tester.view.physicalSize = const Size(400, 900);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.mornye.neo/backend');
       final requests = <Map<String, dynamic>>[];
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
         call,
       ) async {
         if (call.method != 'reEnrichFile') return null;
-        final request =
-            jsonDecode((call.arguments as Map)['request_json'] as String)
-                as Map<String, dynamic>;
+        final request = jsonDecode(
+          (call.arguments as Map)['request_json'] as String,
+        ) as Map<String, dynamic>;
         requests.add(request);
         if (request['selected_candidate'] != null) {
           return {
@@ -358,15 +360,15 @@ void main() {
       tester.view.physicalSize = const Size(400, 900);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.mornye.neo/backend');
       final writes = <String>[];
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
         call,
       ) async {
         if (call.method != 'reEnrichFile') return null;
-        final request =
-            jsonDecode((call.arguments as Map)['request_json'] as String)
-                as Map<String, dynamic>;
+        final request = jsonDecode(
+          (call.arguments as Map)['request_json'] as String,
+        ) as Map<String, dynamic>;
         if (request['preview_only'] == true) {
           return {
             'method': 'preview',

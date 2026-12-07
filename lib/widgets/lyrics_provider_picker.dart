@@ -3,23 +3,24 @@ import 'dart:async';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_provider_names.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/lyrics_provider_names.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart'
     show DesktopHairline;
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_plain_row.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 typedef LyricsProviderLoader = Future<List<String>> Function();
-typedef LyricsProviderFetcher =
-    Future<Map<String, dynamic>> Function(String provider);
+typedef LyricsProviderFetcher = Future<Map<String, dynamic>> Function(
+  String provider,
+);
 
 /// What a lyrics result is, for its label in the picker.
 enum LyricsResultKind { wordSynced, synced, plain, instrumental, none }
@@ -212,9 +213,8 @@ class _LyricsProviderPickerState extends ConsumerState<LyricsProviderPicker> {
       for (final extension in ref.watch(extensionProvider).extensions)
         'extension:${extension.id.toLowerCase()}': extension.displayName,
     };
-    final previewStyle = Theme.of(
-      context,
-    ).textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant);
+    final previewStyle = Theme.of(context).textTheme.bodySmall
+        ?.copyWith(color: colorScheme.onSurfaceVariant);
     return ListView(
       shrinkWrap: true,
       padding: const EdgeInsets.only(bottom: 16),

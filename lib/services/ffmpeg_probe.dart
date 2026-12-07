@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/ffmpeg_support.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/ffmpeg_support.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('FFmpeg');
 

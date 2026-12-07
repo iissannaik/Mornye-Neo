@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/ffmpeg_metadata.dart';
-import 'package:mornye/services/ffmpeg_models.dart';
+import 'package:mornye_neo/services/ffmpeg_metadata.dart';
+import 'package:mornye_neo/services/ffmpeg_models.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -156,9 +156,8 @@ void main() {
                 );
                 pictureBytes = base64Decode(picture.substring(prefix.length));
               }
-              await File(
-                arguments[arguments.length - 2],
-              ).writeAsBytes(audioBytes);
+              await File(arguments[arguments.length - 2])
+                  .writeAsBytes(audioBytes);
               return FFmpegResult(success: true, returnCode: 0, output: '');
             },
           ),

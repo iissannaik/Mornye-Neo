@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/metadata_cover_resources.dart';
-import 'package:mornye/services/metadata_persistence_service.dart';
-import 'package:mornye/services/network_audio_analysis_input.dart';
-import 'package:mornye/services/network_file_editor.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:mornye_neo/services/metadata_cover_resources.dart';
+import 'package:mornye_neo/services/metadata_persistence_service.dart';
+import 'package:mornye_neo/services/network_audio_analysis_input.dart';
+import 'package:mornye_neo/services/network_file_editor.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/utils/artist_utils.dart';
 
 import 'support/network_edit_fixture.dart';
 
@@ -265,9 +265,8 @@ void main() {
           jsonEncode({...original, 'title': 'Other editor'}),
         );
         expect(
-          (await save(
-            duringEdit: () => nas.files['song.flac'] = external,
-          )).failure,
+          (await save(duringEdit: () => nas.files['song.flac'] = external))
+              .failure,
           isNotNull,
         );
         expect(nas.files, {'song.flac': external});
@@ -336,9 +335,8 @@ void main() {
         final first = editor.edit(NetworkEditFixture.source, (path) async {
           started.complete();
           await release.future;
-          await File(
-            path,
-          ).writeAsString(jsonEncode({...original, 'title': 'First'}));
+          await File(path)
+              .writeAsString(jsonEncode({...original, 'title': 'First'}));
           return true;
         }, succeeded: (saved) => saved);
         await started.future;
@@ -346,9 +344,8 @@ void main() {
           secondStarted = true;
           final tags = jsonDecode(await File(path).readAsString()) as Map;
           expect(tags['title'], 'First');
-          await File(
-            path,
-          ).writeAsString(jsonEncode({...tags, 'title': 'Second'}));
+          await File(path)
+              .writeAsString(jsonEncode({...tags, 'title': 'Second'}));
           return true;
         }, succeeded: (saved) => saved);
         expect(secondStarted, isFalse);

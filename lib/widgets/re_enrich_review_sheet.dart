@@ -4,32 +4,33 @@ import 'dart:io';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoColors, CupertinoDynamicColor, CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/batch_metadata_re_enrich.dart';
-import 'package:mornye/services/library_database.dart' show LocalLibraryItem;
-import 'package:mornye/services/metadata_cover_resources.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart' show mornyeArrowForward;
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/services/batch_metadata_re_enrich.dart';
+import 'package:mornye_neo/services/library_database.dart'
+    show LocalLibraryItem;
+import 'package:mornye_neo/services/metadata_cover_resources.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart' show mornyeArrowForward;
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_switch.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_info_section.dart'
     show desktopInfoNoteStyle;
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart'
     show DesktopCheckRow, DesktopHairline;
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/mornye_squircle_border.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/re_enrich_candidate_sheet.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_plain_row.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_squircle_border.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/re_enrich_candidate_sheet.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 
 /// Results belong above the Library selection card and metadata sheets.
 /// A page snackbar can be painted behind either of those surfaces. With
@@ -69,8 +70,9 @@ class ReEnrichReviewCovers {
   final MetadataCoverPreview? proposed;
 }
 
-typedef ReEnrichCoverLoader =
-    Future<ReEnrichReviewCovers?> Function(BatchReEnrichPreview preview);
+typedef ReEnrichCoverLoader = Future<ReEnrichReviewCovers?> Function(
+  BatchReEnrichPreview preview,
+);
 
 /// Reads the cover the song has and downloads the one its result proposes,
 /// scaled to [maxDimension] as it would be embedded. The files belong to
@@ -105,11 +107,10 @@ Future<ReEnrichReviewCovers?> loadReEnrichReviewCovers(
 
 /// Picks another result for a song in the review, returning its updated
 /// preview, or null when that lookup failed.
-typedef ReEnrichChoose =
-    Future<BatchReEnrichPreview?> Function(
-      BatchReEnrichPreview preview,
-      Map<String, dynamic> candidate,
-    );
+typedef ReEnrichChoose = Future<BatchReEnrichPreview?> Function(
+  BatchReEnrichPreview preview,
+  Map<String, dynamic> candidate,
+);
 
 /// Shows the proposed changes and returns the previews to apply, with any
 /// results picked in the sheet, or null when the person backs out. With
@@ -567,7 +568,9 @@ class _ReEnrichReviewContentState extends State<_ReEnrichReviewContent> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ClipPath(
-            clipper: const ShapeBorderClipper(shape: MornyeSquircleBorder(5)),
+            clipper: const ShapeBorderClipper(
+              shape: MornyeNeoSquircleBorder(5),
+            ),
             child: SizedBox.square(dimension: size, child: image),
           ),
           const SizedBox(height: 4),
@@ -1042,9 +1045,8 @@ class _ReEnrichReviewContentState extends State<_ReEnrichReviewContent> {
               alignment: AlignmentDirectional.centerStart,
               child: Text(
                 summary,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: colorScheme.onSurfaceVariant),
               ),
             ),
           ),
@@ -1086,9 +1088,8 @@ class _ReEnrichReviewContentState extends State<_ReEnrichReviewContent> {
                       ),
                       child: Text(
                         context.l10n.trackReEnrichAlreadyMatches,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
+                        style: Theme.of(context).textTheme.bodyMedium
+                            ?.copyWith(color: colorScheme.onSurfaceVariant),
                       ),
                     ),
                   ],
@@ -1208,7 +1209,9 @@ class _DesktopReviewSong extends StatelessWidget {
         children: [
           ExcludeSemantics(
             child: ClipPath(
-              clipper: const ShapeBorderClipper(shape: MornyeSquircleBorder(4)),
+              clipper: const ShapeBorderClipper(
+                shape: MornyeNeoSquircleBorder(4),
+              ),
               child: SizedBox.square(
                 dimension: cover,
                 child: path == null || path.isEmpty

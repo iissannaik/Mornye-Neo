@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/link/client/link_client_http.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/local_network_access.dart';
+import 'package:mornye_neo/services/link/client/link_client_http.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/local_network_access.dart';
 
 /// How this phone introduces itself to a desktop.
 @immutable
@@ -63,7 +63,7 @@ enum LinkPairingError {
   /// desktop (or its mDNS record) claims: possibly someone in between.
   certificateMismatch,
 
-  /// Not a Mornye desktop, or another protocol version.
+  /// Not a Mornye Neo desktop, or another protocol version.
   incompatible,
   invalidAddress,
 

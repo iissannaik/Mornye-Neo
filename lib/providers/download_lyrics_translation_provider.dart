@@ -2,21 +2,21 @@ import 'dart:async';
 import 'dart:collection';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/lyrics_ai_client.dart';
-import 'package:mornye/services/lyrics_language_guess.dart';
-import 'package:mornye/services/lyrics_sidecar.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/services/lyrics_translation_languages.dart';
-import 'package:mornye/services/playback_metadata.dart';
-import 'package:mornye/services/player_lyrics_persistence.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/lyrics_draft.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/lyrics_translation_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/lyrics_ai_client.dart';
+import 'package:mornye_neo/services/lyrics_language_guess.dart';
+import 'package:mornye_neo/services/lyrics_sidecar.dart';
+import 'package:mornye_neo/services/lyrics_translation.dart';
+import 'package:mornye_neo/services/lyrics_translation_languages.dart';
+import 'package:mornye_neo/services/playback_metadata.dart';
+import 'package:mornye_neo/services/player_lyrics_persistence.dart';
+import 'package:mornye_neo/services/source_metadata_events.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/lyrics_draft.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
 
 final _log = AppLogger('DownloadLyricsTranslation');
 

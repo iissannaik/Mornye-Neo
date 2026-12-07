@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/widgets/extension_row.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/widgets/extension_row.dart';
 
 const _buttonKey = ValueKey('extension-row-button');
 
@@ -13,9 +13,8 @@ Widget _row({
 }) => MaterialApp(
   theme: AppTheme.light(),
   builder: (context, child) => MediaQuery(
-    data: MediaQuery.of(
-      context,
-    ).copyWith(textScaler: TextScaler.linear(textScale)),
+    data: MediaQuery.of(context)
+        .copyWith(textScaler: TextScaler.linear(textScale)),
     child: child!,
   ),
   home: Scaffold(

@@ -1,25 +1,25 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoButton;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/link/features/link_metadata_update.dart';
-import 'package:mornye/services/link/features/link_phone_features.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/error_card.dart' show EmptyState;
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/services/link/features/link_metadata_update.dart';
+import 'package:mornye_neo/services/link/features/link_phone_features.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/error_card.dart' show EmptyState;
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/sliver_layout_info_builder.dart';
 
 final _log = AppLogger('LinkMetadata');
 
@@ -27,7 +27,7 @@ final _log = AppLogger('LinkMetadata');
 Future<void> showLinkMetadataUpdate(BuildContext context) =>
     Navigator.of(context).push(
       slidePageRoute<void>(
-        page: const MornyeSettingsTheme(child: LinkMetadataUpdatePage()),
+        page: const MornyeNeoSettingsTheme(child: LinkMetadataUpdatePage()),
       ),
     );
 
@@ -223,7 +223,7 @@ class _LinkMetadataUpdatePageState
 
   void _openSong(LinkMetadataCandidate candidate) => Navigator.of(context).push(
     slidePageRoute<void>(
-      page: MornyeSettingsTheme(
+      page: MornyeNeoSettingsTheme(
         child: _LinkMetadataSongPage(
           candidate: candidate,
           selection: _selection,
@@ -420,9 +420,8 @@ class _LinkMetadataUpdatePageState
         onPressed: onPressed,
         child: Text(
           label,
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-            color: Theme.of(context).colorScheme.primary,
-          ),
+          style: Theme.of(context).textTheme.bodyLarge
+              ?.copyWith(color: Theme.of(context).colorScheme.primary),
         ),
       );
     }

@@ -1,6 +1,6 @@
 # Network storage
 
-Open Settings → Network storage in Material or Mornye. Add a named connection,
+Open Settings → Network storage in Material or Mornye Neo. Add a named connection,
 choose the protocol, enter its address and optional credentials, then choose
 **Connect and save**. The app checks access before saving. Edit the connection
 to change credentials or remove it. Removing a connection never deletes files
@@ -42,7 +42,7 @@ file). A song opens from its copy only once the copy is complete, so the next
 song starts without waiting for the server and gapless playback holds; until
 then it streams. Copies are checked against the server's size and modification
 time or entity tag, and an edit or deletion made in the app drops its copy.
-Saved offline copies take priority, and Mornye Link songs are not cached.
+Saved offline copies take priority, and Mornye Neo Link songs are not cached.
 
 Browsing alone does not add anything to the Library. Inside an SMB or WebDAV
 folder, choose **Add folder to Library** to index that folder and its subfolders.
@@ -88,7 +88,7 @@ retried; existing completed music is never deleted.
 Network destinations currently use the shared Flutter queue even when Native
 Download Worker is enabled, because the autonomous worker cannot yet perform
 the network publication handoff. Keep the app open until upload finishes; this
-does not promise transfers after force-stop or indefinite iOS background time.
+does not promise transfers after force-stop.
 Track ReplayGain is supported; later album-wide ReplayGain rewriting across
 already-published tracks is not. Failed uploads occupy staging space until
 retried or removed.
@@ -128,9 +128,8 @@ the network destination for new provider downloads or synchronize later edits.
 Remote metadata editing, AutoMix and direct USB/DAP bit-perfect output are not
 part of this browser.
 For ALAC playback, the Android player can use its bundled FFmpeg decoder
-when the device lacks one. Windows and Linux play ALAC through libmpv.
-On iOS and macOS, AVPlayer opens ALAC directly. If it cannot open a song,
-Mornye can retry from a temporary FLAC copy. Formats such as APE, WavPack
+when the device lacks one. If it cannot open a song, Mornye Neo can retry from
+a temporary FLAC copy. Formats such as APE, WavPack
 and DSD use a playback copy up front. A song that still cannot play is
 named in a notice and skipped.
 
@@ -160,8 +159,8 @@ Samba fixture with encryption mandatory:
 `python3 scripts/smb3_fixture_server.py --port 1446 --writable` and
 `TEST_SMB_UPLOAD=1 TEST_SMB_PORT=1446 TEST_SMB_LIBRARY=<host-library> flutter test test/network_smb_upload_test.dart`.
 It validates upload, non-overwriting publication and retry reconciliation in
-existing folders. This host's unprivileged macOS Samba creates new directories
-with mode 000 even with its own smbclient; nested folder creation is covered by
+existing folders. An unprivileged Samba server can create new directories with mode 000 even
+with its own smbclient; nested folder creation is covered by
 the WebDAV fixture, not claimed as a successful SMB host-device check.
 
 `flutter test test/network_storage_service_test.dart test/network_storage_screen_test.dart`
@@ -192,7 +191,6 @@ on a second port, passed to the test as `TEST_SMB_GUEST_PORT`.
 
 Android emulator transport validation:
 `flutter test integration_test/network_smb_test.dart -d emulator-5554 --dart-define=SMB_TEST_URL=smb://10.0.2.2:1445/MUSIC/`.
-For the iOS simulator, use `127.0.0.1` instead of `10.0.2.2`.
 
 The transport was validated against an isolated Samba 4.25 server with mandatory
 signing for SMB 2.0.2/2.1 and mandatory encryption for SMB 3.0/3.0.2/3.1.1.

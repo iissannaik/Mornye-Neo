@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/track_metadata_edit_sheet.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/settings_form.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/screens/track_metadata_edit_sheet.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
 
 Future<void> _openAutoFill(WidgetTester tester, {required bool desktop}) async {
   debugDesktopPlatformOverride = desktop;
@@ -22,7 +22,7 @@ Future<void> _openAutoFill(WidgetTester tester, {required bool desktop}) async {
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
@@ -72,7 +72,7 @@ void main() {
   ) async {
     await _openAutoFill(tester, desktop: true);
 
-    expect(find.byType(MornyeFilterChip), findsNothing);
+    expect(find.byType(MornyeNeoFilterChip), findsNothing);
     final title = find.ancestor(
       of: find.text('Cover Art'),
       matching: find.byType(DesktopCheckRow),
@@ -106,7 +106,7 @@ void main() {
   testWidgets('a phone keeps its field chips and wide buttons', (tester) async {
     await _openAutoFill(tester, desktop: false);
 
-    expect(find.byType(MornyeFilterChip), findsWidgets);
+    expect(find.byType(MornyeNeoFilterChip), findsWidgets);
     expect(find.byType(DesktopCheckRow), findsNothing);
     expect(
       find.ancestor(

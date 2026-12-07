@@ -2,22 +2,22 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/collection_suggestions_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/collection_suggestions.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/collection_suggestions_section.dart';
-import 'package:mornye/widgets/desktop/track_list_table.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/preview_button.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/collection_suggestions_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/collection_suggestions.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/collection_suggestions_section.dart';
+import 'package:mornye_neo/widgets/desktop/track_list_table.dart';
+import 'package:mornye_neo/widgets/desktop/track_table.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/preview_button.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 
 import 'support/fixed_settings.dart';
 import 'support/tooltip_finder.dart';
@@ -91,7 +91,7 @@ Widget _app(
 }) => UncontrolledProviderScope(
   container: container,
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+    theme: mornye ? MornyeNeoTheme.build(Brightness.light) : AppTheme.light(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(body: child),
@@ -102,7 +102,7 @@ void main() {
   for (final desktop in [false, true]) {
     for (final mornye in [false, true]) {
       testWidgets(
-        'reuses filtering on parent builds, desktop=$desktop Mornye=$mornye',
+        'reuses filtering on parent builds, desktop=$desktop Mornye Neo=$mornye',
         (tester) async {
           debugDesktopPlatformOverride = desktop;
           addTearDown(() => debugDesktopPlatformOverride = null);
@@ -194,7 +194,9 @@ void main() {
   }
 
   for (final mornye in [false, true]) {
-    testWidgets('suggestions on a computer, Mornye=$mornye', (tester) async {
+    testWidgets('suggestions on a computer, Mornye Neo=$mornye', (
+      tester,
+    ) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
       tester.view.physicalSize = const Size(1000, 700);
@@ -246,7 +248,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Mornye continues the table above: one column header, no number.
+      // Mornye Neo continues the table above: one column header, no number.
       expect(find.text('Artist'), mornye ? findsOneWidget : findsNWidgets(2));
       expect(find.text('1'), mornye ? findsOneWidget : findsNWidgets(2));
       final title = tester.widget<Text>(find.text('Suggested songs'));
@@ -265,7 +267,7 @@ void main() {
         );
       }
 
-      // Mornye shows the add button on every row, at the row's end under
+      // Mornye Neo shows the add button on every row, at the row's end under
       // the refresh button; Material shows it with the pointer on the row.
       final add = findByTooltip('Add to playlist');
       final fade = find.ancestor(
@@ -293,7 +295,7 @@ void main() {
   }
 
   for (final ownQuality in [null, 'FLAC']) {
-    testWidgets('on a Mornye computer suggestions keep the columns of the '
+    testWidgets('on a Mornye Neo computer suggestions keep the columns of the '
         'table above (its quality: $ownQuality)', (tester) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
@@ -372,7 +374,7 @@ void main() {
     });
   }
 
-  testWidgets('under an album list a Mornye computer follows its insets', (
+  testWidgets('under an album list a Mornye Neo computer follows its insets', (
     tester,
   ) async {
     debugDesktopPlatformOverride = true;
@@ -550,7 +552,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('adding a suggestion answers in the Mornye message style', (
+  testWidgets('adding a suggestion answers in the Mornye Neo message style', (
     tester,
   ) async {
     final collections = _KeptCollections();
@@ -588,7 +590,7 @@ void main() {
     await tester.tap(findByTooltip('Add to this playlist'));
     await tester.pumpAndSettle();
     expect(find.text('Already in "Example playlist"'), findsOneWidget);
-    expect(find.byType(MornyeGlassPanel), findsOneWidget);
+    expect(find.byType(MornyeNeoGlassPanel), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });

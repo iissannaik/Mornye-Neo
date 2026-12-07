@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
+import 'package:mornye_neo/services/cover_cache_manager.dart';
 
 class _CacheBinding extends AutomatedTestWidgetsFlutterBinding {
   @override
@@ -108,9 +108,9 @@ void main() {
       expect(await cached!.file.readAsBytes(), cover);
     }
     await CoverCacheManager.flush();
-    final rows =
-        jsonDecode(await File('${directory.path}/null.json').readAsString())
-            as List<dynamic>;
+    final rows = jsonDecode(
+      await File('${directory.path}/null.json').readAsString(),
+    ) as List<dynamic>;
     expect(rows.map((row) => (row as Map<String, dynamic>)['key']).toSet(), {
       pendingUrl,
       afterUrl,

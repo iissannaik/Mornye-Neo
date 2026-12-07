@@ -20,7 +20,7 @@ Test files sit directly in `test/`; only shared code has subfolders.
   `test/album_completeness_test.dart`. Roughly half of the suites follow this.
 - Otherwise prefix by feature area and describe the behavior, for example
   `download_queue_persistence_test.dart`, `library_partial_scan_test.dart`,
-  `mornye_bottom_bar_test.dart`, `network_storage_service_test.dart`. The
+  `mornye_neo_bottom_bar_test.dart`, `network_storage_service_test.dart`. The
   common prefixes are `download_`, `library_`, `mornye_`, `network_`,
   `track_`, `native_` and `extension_`.
 - Put a fake used by more than one suite in `test/support/`, not in a copy per
@@ -79,16 +79,12 @@ breaks the subclasses.
 Several suites read production source text on purpose. Two of them exist
 only for that:
 
-- `test/source_contracts_test.dart` pins text across Dart, Kotlin and Swift:
+- `test/source_contracts_test.dart` pins text across Dart and Kotlin:
   - `lib/services/app_state_database.dart`: database version 4 and its
     playback-session migration.
-  - `ios/Runner/AppDelegate.swift` and
-    `lib/providers/download_queue_provider.dart`: the iOS background download
-    task is acquired before work starts, and expiry cancels downloads before
-    notifying Dart, which pauses and requeues.
   - `NativeDownloadFinalizer.kt`, `NativeFinalizerHistory.kt`,
     `NativeHistoryStore.kt` and `DownloadServiceSnapshot.kt` (in
-    `android/app/src/main/kotlin/com/zarz/mornye/`), with
+    `android/app/src/main/kotlin/com/mornye/neo/`), with
     `lib/services/history_schema.dart` and
     `lib/providers/download_queue_provider_native_worker.dart`: the native
     worker contract version, the history schema version, columns and

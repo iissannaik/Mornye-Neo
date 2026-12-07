@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/services/ffmpeg_metadata.dart';
-import 'package:mornye/services/ffmpeg_probe.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:mornye_neo/services/ffmpeg_metadata.dart';
+import 'package:mornye_neo/services/ffmpeg_probe.dart';
+import 'package:mornye_neo/utils/file_access.dart';
 
 const _playlistCoverMaxDimension = 1024;
 const _playlistCoverMaxStoredBytes = 2 * 1024 * 1024;

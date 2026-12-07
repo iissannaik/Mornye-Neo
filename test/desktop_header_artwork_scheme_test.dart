@@ -5,17 +5,17 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/desktop/detail_header.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/screens/local_album_screen.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/cover_palette.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/player_artwork_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/desktop/detail_header.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/tooltip_finder.dart';
@@ -292,8 +292,8 @@ void main() {
     expect(_schemeAt(tester, find.byKey(_details)), cover);
   });
 
-  testWidgets('Mornye desktop headers keep the app scheme', (tester) async {
-    final theme = MornyeTheme.build(Brightness.light);
+  testWidgets('Mornye Neo desktop headers keep the app scheme', (tester) async {
+    final theme = MornyeNeoTheme.build(Brightness.light);
     palette.cached[_cover] = ColorScheme.fromSeed(seedColor: Colors.red);
     await tester.pumpWidget(_header(theme, _cover));
     await tester.pump(const Duration(milliseconds: 100));

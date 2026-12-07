@@ -4,14 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/tutorial_screen.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_step_panel.dart';
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/tutorial_screen.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_step_panel.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -50,7 +50,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp.router(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+          theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
           locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -73,7 +73,7 @@ void main() {
   double page(WidgetTester tester) =>
       tester.widget<PageView>(find.byType(PageView)).controller!.page!;
 
-  testWidgets('a Mornye computer shows the tutorial in setup\'s panel', (
+  testWidgets('a Mornye Neo computer shows the tutorial in setup\'s panel', (
     tester,
   ) async {
     await pumpTutorial(tester, mornye: true);
@@ -123,9 +123,8 @@ void main() {
     for (var index = 1; index < 6; index++) {
       controller.jumpToPage(index);
       await tester.pumpAndSettle();
-      final scheme = Theme.of(
-        tester.element(find.byType(TutorialScreen)),
-      ).colorScheme;
+      final scheme = Theme.of(tester.element(find.byType(TutorialScreen)))
+          .colorScheme;
       final filled = find.byWidgetPredicate((widget) {
         if (widget is! Container) return false;
         final decoration = widget.decoration;

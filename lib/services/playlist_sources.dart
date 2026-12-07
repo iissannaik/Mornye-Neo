@@ -3,13 +3,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/services/csv_import_service.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/m3u_playlist_service.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/services/csv_import_service.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/m3u_playlist_service.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('PlaylistImport');
 

@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/download_result.dart';
-import 'package:mornye/services/download_file_finalizer.dart';
-import 'package:mornye/services/download_saf_file_replacer.dart';
-import 'package:mornye/services/ffmpeg_probe.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
+import 'package:mornye_neo/models/download_result.dart';
+import 'package:mornye_neo/services/download_file_finalizer.dart';
+import 'package:mornye_neo/services/download_saf_file_replacer.dart';
+import 'package:mornye_neo/services/ffmpeg_probe.dart';
+import 'package:mornye_neo/utils/audio_conversion_utils.dart';
 
 void main() {
   late Directory directory;
@@ -108,9 +108,8 @@ void main() {
   test(
     'local AC-4 repair completes before source promotion and stays MP4',
     () async {
-      final source = await File(
-        '${directory.path}/Song.mp4',
-      ).writeAsString('encrypted');
+      final source = await File('${directory.path}/Song.mp4')
+          .writeAsString('encrypted');
       final output = File('${directory.path}/work.mp4');
       final stage = finalizer(
         decrypt:
@@ -145,17 +144,15 @@ void main() {
   );
 
   test('normalizes audio-only MP4 without overwriting a sibling', () async {
-    final output = await File(
-      '${directory.path}/Song.mp4',
-    ).writeAsString('audio');
+    final output = await File('${directory.path}/Song.mp4')
+        .writeAsString('audio');
     final stage = finalizer(
-      decrypt:
-          ({
-            required inputPath,
-            required descriptor,
-            required deleteOriginal,
-            prepareOutput,
-          }) async => output.path,
+      decrypt: ({
+        required inputPath,
+        required descriptor,
+        required deleteOriginal,
+        prepareOutput,
+      }) async => output.path,
       probe: (_) async => 'aac',
     );
     final outcome = await decrypt(stage, encrypted(), output.path);
@@ -179,17 +176,16 @@ void main() {
               failure == DownloadDecryptionFailure.safAccess
               ? null
               : (await temp.writeAsString('encrypted')).path,
-          publish:
-              ({
-                required treeUri,
-                required relativeDir,
-                required fileName,
-                required srcPath,
-                required avoidOverwrite,
-                required preservedSuffix,
-                collisionCleanFileName,
-                collisionVariantFileName,
-              }) async => null,
+          publish: ({
+            required treeUri,
+            required relativeDir,
+            required fileName,
+            required srcPath,
+            required avoidOverwrite,
+            required preservedSuffix,
+            collisionCleanFileName,
+            collisionVariantFileName,
+          }) async => null,
           deleteSource: (_) async => fail('Source was deleted after failure'),
         );
         final stage = finalizer(
@@ -275,15 +271,14 @@ void main() {
     () async {
       final result = encrypted();
       final stage = finalizer(
-        convert:
-            ({
-              required inputPath,
-              required targetFormat,
-              required bitrate,
-              required deleteOriginal,
-              required losslessQuality,
-              required losslessProcessing,
-            }) async => null,
+        convert: ({
+          required inputPath,
+          required targetFormat,
+          required bitrate,
+          required deleteOriginal,
+          required losslessQuality,
+          required losslessProcessing,
+        }) async => null,
       );
       final outcome = await convert(stage, result, name: 'Song.flac');
       expect(outcome.converted, isFalse);
@@ -648,15 +643,14 @@ void main() {
               ))?.$2;
               return 'content://converted';
             },
-        convert:
-            ({
-              required inputPath,
-              required targetFormat,
-              required bitrate,
-              required deleteOriginal,
-              required losslessQuality,
-              required losslessProcessing,
-            }) async => (await output.writeAsString('converted')).path,
+        convert: ({
+          required inputPath,
+          required targetFormat,
+          required bitrate,
+          required deleteOriginal,
+          required losslessQuality,
+          required losslessProcessing,
+        }) async => (await output.writeAsString('converted')).path,
       );
       final result = await convert(
         stage,

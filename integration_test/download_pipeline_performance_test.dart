@@ -6,18 +6,18 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/ffmpeg_desktop.dart';
-import 'package:mornye/services/ffmpeg_support.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/ffmpeg_desktop.dart';
+import 'package:mornye_neo/services/ffmpeg_support.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/notification_service.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/logger.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -212,9 +212,8 @@ void main() {
         final implementations =
             await PlatformBridge.getBackendImplementations();
         expect(implementations['downloads'], 'rust');
-        final provider = await Directory(
-          '${sources.path}/example.pipeline',
-        ).create();
+        final provider = await Directory('${sources.path}/example.pipeline')
+            .create();
         await File('${provider.path}/manifest.json').writeAsString(
           jsonEncode({
             'name': 'example.pipeline',

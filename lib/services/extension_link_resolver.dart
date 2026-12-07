@@ -1,5 +1,5 @@
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 /// Resolves a link through the extension that handles it, the way a pasted
 /// link is resolved, without any UI state.

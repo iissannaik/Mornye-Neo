@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 
 /// One inline surface, matching the metadata groups and dialog controls.
 class AppContentCard extends StatelessWidget {
@@ -28,15 +28,15 @@ class AppContentCard extends StatelessWidget {
   final Clip clipBehavior;
   final bool preserveColor;
 
-  /// Outer margin; Material defaults to its card theme, Mornye to zero.
+  /// Outer margin; Material defaults to its card theme, Mornye Neo to zero.
   final EdgeInsetsGeometry? margin;
 
   /// Makes the whole card pressable, with the expressive press feedback.
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
 
-  /// False keeps a plain [Card] under Mornye for surfaces that carry their
-  /// own tinted color (errors, notices) rather than the Mornye control fill.
+  /// False keeps a plain [Card] under Mornye Neo for surfaces that carry their
+  /// own tinted color (errors, notices) rather than the Mornye Neo control fill.
   final bool mornyeSurface;
 
   /// False uses a lightweight surface with lazy color fading for high-volume
@@ -115,13 +115,12 @@ class AppContentCard extends StatelessWidget {
       );
     }
     final content = DividerTheme(
-      data: DividerTheme.of(
-        context,
-      ).copyWith(color: MornyeTheme.metadataDividerColor(context)),
+      data: DividerTheme.of(context)
+          .copyWith(color: MornyeNeoTheme.metadataDividerColor(context)),
       child: child,
     );
     final surface = Material(
-      color: preserveColor ? color : MornyeTheme.controlFill(context),
+      color: preserveColor ? color : MornyeNeoTheme.controlFill(context),
       borderRadius: BorderRadius.circular(28),
       clipBehavior: Clip.antiAlias,
       child: onTap != null || onLongPress != null

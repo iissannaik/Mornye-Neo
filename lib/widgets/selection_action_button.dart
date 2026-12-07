@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart'
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart'
     show DesktopPushButton;
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
 
 /// Responsive rows shared by selection-mode action buttons.
 class SelectionActionGrid extends StatelessWidget {

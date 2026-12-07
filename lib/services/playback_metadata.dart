@@ -1,8 +1,8 @@
 import 'package:audio_service/audio_service.dart';
-import 'package:mornye/services/network_metadata_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/int_utils.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:mornye_neo/services/network_metadata_service.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/int_utils.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
 
 /// Bounded display tags. Transport and filesystem fields never belong here.
 Map<String, dynamic> playbackDisplayMetadata(Object? value) {
@@ -90,8 +90,9 @@ Map<String, dynamic> mergePlaybackFileMetadata(
   return merged;
 }
 
-typedef PlaybackMetadataReader =
-    Future<Map<String, dynamic>> Function(String path);
+typedef PlaybackMetadataReader = Future<Map<String, dynamic>> Function(
+  String path,
+);
 
 /// Reads playback metadata with a small bounded retry window for transient
 /// cold-start/native bridge failures.

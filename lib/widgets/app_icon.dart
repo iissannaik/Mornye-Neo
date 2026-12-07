@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/material_symbols.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:mornye_neo/theme/material_symbols.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 
 /// [widget] as an adaptive [AppIcon] when it is a plain [Icon], so shared
-/// components draw Material Symbols in Material and Cupertino glyphs in Mornye.
+/// components draw Material Symbols in Material and Cupertino glyphs in Mornye Neo.
 Widget symbolIconWidget(Widget widget) {
   if (widget case Icon(:final icon?)) {
     return AppIcon.adaptive(
@@ -23,7 +23,7 @@ Widget symbolIconWidget(Widget widget) {
 
 /// [Icon] that draws the Material theme with rounded Material Symbols.
 ///
-/// Mornye keeps [icon] unchanged, or its Cupertino counterpart with
+/// Mornye Neo keeps [icon] unchanged, or its Cupertino counterpart with
 /// [AppIcon.adaptive]. Icons without a symbol fall back to [icon].
 class AppIcon extends StatelessWidget {
   const AppIcon(
@@ -37,7 +37,7 @@ class AppIcon extends StatelessWidget {
     this.textDirection,
   }) : _adaptive = false;
 
-  /// Uses [mornyeIconFor] when the Mornye theme is on.
+  /// Uses [mornyeIconFor] when the Mornye Neo theme is on.
   const AppIcon.adaptive(
     this.icon, {
     super.key,

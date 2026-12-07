@@ -2,13 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -34,7 +34,7 @@ void main() {
       ProviderScope(
         child: MaterialApp(
           theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+              ? MornyeNeoTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -160,7 +160,7 @@ void main() {
     }
   });
 
-  testWidgets('a Mornye computer\'s panel is tinted nearly solid', (
+  testWidgets('a Mornye Neo computer\'s panel is tinted nearly solid', (
     tester,
   ) async {
     await open(
@@ -173,15 +173,15 @@ void main() {
       ),
     );
     // Its text sits over whole pages, so the page must not show through it.
-    final glass = tester.widget<MornyeGlassPanel>(
+    final glass = tester.widget<MornyeNeoGlassPanel>(
       find.descendant(
         of: find.byKey(_dialogKey),
-        matching: find.byType(MornyeGlassPanel),
+        matching: find.byType(MornyeNeoGlassPanel),
       ),
     );
-    expect(glass.tintOpacity, MornyeGlassPanel.desktopPanelTint);
+    expect(glass.tintOpacity, MornyeNeoGlassPanel.desktopPanelTint);
     expect(glass.refracts, isFalse);
-    expect(MornyeGlassPanel.desktopPanelTint, greaterThan(0.9));
+    expect(MornyeNeoGlassPanel.desktopPanelTint, greaterThan(0.9));
   });
 
   group('Material alert dialogs stay within M3 widths', () {

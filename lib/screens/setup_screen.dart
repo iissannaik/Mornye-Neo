@@ -1,48 +1,49 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_step_panel.dart';
-import 'package:mornye/widgets/extension_storage_setting.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/desktop/compact_menu.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_step_panel.dart';
+import 'package:mornye_neo/widgets/extension_storage_setting.dart';
+import 'package:mornye_neo/widgets/mornye_neo_context_menu.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/local_network_access.dart';
-import 'package:mornye/services/saf_migration_prompt_store.dart';
-import 'package:mornye/services/setup_progress_store.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/constants/language_choices.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/widgets/scroll_edge_fade.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/link/client/link_client_controller.dart';
+import 'package:mornye_neo/services/local_network_access.dart';
+import 'package:mornye_neo/services/saf_migration_prompt_store.dart';
+import 'package:mornye_neo/services/setup_progress_store.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/constants/language_choices.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_folders.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/android_tv.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/widgets/scroll_edge_fade.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 part 'setup_desktop.dart';
 part 'setup_steps.dart';
@@ -95,7 +96,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
       ? (_asksNearby ? 6 : 5)
       : 4;
 
-  /// Android 17 asks for Nearby devices before LAN access, which Mornye Link
+  /// Android 17 asks for Nearby devices before LAN access, which Mornye Neo Link
   /// and network storage need. Earlier releases allow it without asking.
   bool get _asksNearby =>
       _platform == TargetPlatform.android &&
@@ -521,9 +522,8 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
               child: Text(
                 context.l10n.setupDownloadLocationIosMessage,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: colorScheme.onSurfaceVariant),
               ),
             ),
             AppSheetOptions(
@@ -569,9 +569,9 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
                                 context.friendlyError(e),
                               ),
                             ),
-                            backgroundColor: Theme.of(
-                              context,
-                            ).colorScheme.error,
+                            backgroundColor: Theme.of(context)
+                                .colorScheme
+                                .error,
                             duration: const Duration(seconds: 4),
                           ),
                         );
@@ -601,9 +601,9 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
                               validation.errorReason ??
                                   context.l10n.errorInvalidFolderSelected,
                             ),
-                            backgroundColor: Theme.of(
-                              context,
-                            ).colorScheme.error,
+                            backgroundColor: Theme.of(context)
+                                .colorScheme
+                                .error,
                             duration: const Duration(seconds: 4),
                           ),
                         );
@@ -632,10 +632,10 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
   Future<String> _getDefaultDirectory() async {
     if (isAndroidTv) {
       final appDir = await getApplicationDocumentsDirectory();
-      return '${appDir.path}/Mornye';
+      return '${appDir.path}/Mornye Neo';
     }
     if (_platform == TargetPlatform.android) {
-      final downloadDir = Directory('/storage/emulated/0/Download/Mornye');
+      final downloadDir = Directory('/storage/emulated/0/Download/Mornye Neo');
       try {
         if (!await downloadDir.exists()) {
           await downloadDir.create(recursive: true);
@@ -646,7 +646,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
       }
     }
     final appDir = await getApplicationDocumentsDirectory();
-    return '${appDir.path}/Mornye';
+    return '${appDir.path}/Mornye Neo';
   }
 
   Future<void> _completeSetup() async {
@@ -790,7 +790,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
     if (_initializing) {
       return const Scaffold(body: Center(child: AppLoadingIndicator()));
     }
-    // A Mornye computer shows setup as one small centered panel.
+    // A Mornye Neo computer shows setup as one small centered panel.
     if (_isDesktop && context.isMornye) {
       return _buildFrame(colorScheme, _buildDesktopPanel(colorScheme), null);
     }

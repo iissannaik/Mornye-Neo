@@ -4,12 +4,12 @@ import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
-import 'package:mornye/models/library_collections.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/library_collections_database.dart';
-import 'package:mornye/services/library_collections_hydration.dart';
-import 'package:mornye/services/library_playlist_search.dart';
-import 'package:mornye/services/library_search.dart';
+import 'package:mornye_neo/models/library_collections.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/services/library_collections_database.dart';
+import 'package:mornye_neo/services/library_collections_hydration.dart';
+import 'package:mornye_neo/services/library_playlist_search.dart';
+import 'package:mornye_neo/services/library_search.dart';
 
 LibraryCollectionsSnapshot _fixture(int count) => LibraryCollectionsSnapshot(
   wishlistRows: [
@@ -291,7 +291,6 @@ Future<Map<String, dynamic>> benchmarkCollectionJsonExport({
     'json_characters': expected.length,
     'baseline': baseline,
     'worker': worker,
-    'note':
-        'Full model-to-encoded-JSON: original UI map+encoding isolate versus bounded single worker JSON.',
+    'note': 'Full model-to-encoded-JSON: original UI map+encoding isolate versus bounded single worker JSON.',
   };
 }

@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/app_settings_page.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/settings/app_settings_page.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 import 'support/app_icon_finder.dart';
 

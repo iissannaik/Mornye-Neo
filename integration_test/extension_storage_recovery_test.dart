@@ -6,10 +6,10 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/secure_storage_options.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/repo_provider.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/secure_storage_options.dart';
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -42,9 +42,8 @@ void main() {
             'type': ['metadata_provider'],
           }),
         );
-        await File(
-          '${source.path}/index.js',
-        ).writeAsString('registerExtension({});');
+        await File('${source.path}/index.js')
+            .writeAsString('registerExtension({});');
       }
       await data.create(recursive: true);
       await PlatformBridge.initExtensionSystem(
@@ -58,9 +57,8 @@ void main() {
       final snapshots = <String, List<int>>{};
       for (final id in ids) {
         await PlatformBridge.setExtensionSettings(id, {'region': 'example'});
-        snapshots[id] = await File(
-          '${data.path}/$id/settings.enc',
-        ).readAsBytes();
+        snapshots[id] = await File('${data.path}/$id/settings.enc')
+            .readAsBytes();
       }
       await PlatformBridge.cleanupExtensions();
 

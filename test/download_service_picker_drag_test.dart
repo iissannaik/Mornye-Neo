@@ -2,12 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/download_service_picker.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/download_service_picker.dart';
 
 import 'support/fixed_settings.dart';
 import 'support/tooltip_finder.dart';
@@ -88,7 +88,7 @@ void main() {
     (16, true),
   ]) {
     testWidgets(
-      'picker fits $qualityCount options and dismisses (Mornye=$mornye)',
+      'picker fits $qualityCount options and dismisses (Mornye Neo=$mornye)',
       (tester) async {
         tester.view.physicalSize = const Size(320, 780);
         tester.view.devicePixelRatio = 1;
@@ -102,7 +102,7 @@ void main() {
             ],
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : ThemeData(platform: TargetPlatform.iOS),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -167,7 +167,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets(
-      'a provider without quality choices still downloads (Mornye=$mornye)',
+      'a provider without quality choices still downloads (Mornye Neo=$mornye)',
       (tester) async {
         (String, String)? selection;
         await tester.pumpWidget(
@@ -177,7 +177,7 @@ void main() {
               settingsProvider.overrideWith(FixedSettingsNotifier.new),
             ],
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+              theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(
@@ -226,7 +226,7 @@ void main() {
               settingsProvider.overrideWith(FixedSettingsNotifier.new),
             ],
             child: MaterialApp(
-              theme: MornyeTheme.build(brightness),
+              theme: MornyeNeoTheme.build(brightness),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(

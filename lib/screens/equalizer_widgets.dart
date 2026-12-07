@@ -12,7 +12,7 @@ class _Footnote extends StatelessWidget {
       final inset = settingsHorizontalInset(context, constraints.maxWidth) + 16;
       final theme = Theme.of(context);
       // The form's notes sit on its control column.
-      final column = MornyeSettingsForm.of(context)
+      final column = MornyeNeoSettingsForm.of(context)
           ? settingsFormColumn(constraints.maxWidth)
           : null;
       return Padding(
@@ -126,7 +126,7 @@ class _ActionRow extends StatelessWidget {
         : destructive
         ? colors.error
         : colors.primary;
-    if (MornyeSettingsForm.of(context)) {
+    if (MornyeNeoSettingsForm.of(context)) {
       return SettingsFormButtonRow(
         title: label,
         titleColor: destructive ? colors.error : null,
@@ -175,7 +175,7 @@ class _ActionRow extends StatelessWidget {
 class _EqualizerOverview extends ConsumerWidget {
   const _EqualizerOverview({this.onEnabledChanged});
 
-  /// Shows the master switch beside the title; Mornye keeps it in its own
+  /// Shows the master switch beside the title; Mornye Neo keeps it in its own
   /// row above.
   final ValueChanged<bool>? onEnabledChanged;
 
@@ -469,7 +469,7 @@ class _BandEditor extends ConsumerWidget {
     if (context.isMornye) {
       return Semantics(
         label: context.l10n.equalizerBands,
-        child: MornyeSegmentedControl(
+        child: MornyeNeoSegmentedControl(
           labels: [for (final value in counts) '$value'],
           selectedIndex: counts.indexOf(count),
           onChanged: select,
@@ -764,7 +764,7 @@ class _BandFader extends StatelessWidget {
         SizedBox(
           height: height,
           child: mornye
-              ? MornyeLevelSlider(
+              ? MornyeNeoLevelSlider(
                   vertical: true,
                   value: gain,
                   min: -15,
@@ -772,7 +772,7 @@ class _BandFader extends StatelessWidget {
                   origin: 0,
                   step: 0.5,
                   // The form's knobs are 14.5 pt, as its other sliders'.
-                  knobRadius: MornyeSettingsForm.of(context)
+                  knobRadius: MornyeNeoSettingsForm.of(context)
                       ? 7.25
                       : ((width - 8) / 2).clamp(9.0, 14.0),
                   semanticLabel: semanticLabel,
@@ -849,7 +849,7 @@ extension on _BandFader {
         const SizedBox(height: 4),
         SizedBox(
           height: height,
-          child: MornyeLevelSlider(
+          child: MornyeNeoLevelSlider(
             vertical: true,
             value: gain,
             min: -15,
@@ -935,7 +935,7 @@ class _SliderTile extends ConsumerWidget {
   /// Aligns an icon-less sub-setting with the text of the rows above it.
   final bool indented;
 
-  /// Ends a Mornye group, which separates rows with hairlines.
+  /// Ends a Mornye Neo group, which separates rows with hairlines.
   final bool last;
 
   String _format(double v) {
@@ -1000,7 +1000,7 @@ class _SliderTile extends ConsumerWidget {
               Expanded(
                 child: SizedBox(
                   height: 26,
-                  child: MornyeLevelSlider(
+                  child: MornyeNeoLevelSlider(
                     value: value.clamp(min, max),
                     min: min,
                     max: max,
@@ -1035,7 +1035,7 @@ class _SliderTile extends ConsumerWidget {
     final tokens = context.tokens;
     final mornye = context.isMornye;
     // The desktop form draws its own slider and no hairlines between rows.
-    final levelSlider = mornye && !MornyeSettingsForm.of(context);
+    final levelSlider = mornye && !MornyeNeoSettingsForm.of(context);
     final content = Padding(
       padding: EdgeInsetsDirectional.fromSTEB(
         tokens.rowPaddingH + (indented && !mornye ? 24 + tokens.rowIconGap : 0),
@@ -1050,7 +1050,7 @@ class _SliderTile extends ConsumerWidget {
             title: title,
             subtitle: subtitle,
             value: format(value),
-            // Mornye rows, like iOS Settings, carry no leading glyphs.
+            // Mornye Neo rows, like iOS Settings, carry no leading glyphs.
             leading: icon == null || mornye
                 ? null
                 : AppIcon.adaptive(
@@ -1060,7 +1060,7 @@ class _SliderTile extends ConsumerWidget {
                   ),
           ),
           if (levelSlider)
-            MornyeLevelSlider(
+            MornyeNeoLevelSlider(
               value: value.clamp(min, max),
               min: min,
               max: max,

@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
 
 void main() {
   group('DownloadItem', () {
@@ -141,9 +141,9 @@ void main() {
         preparationStage: 'embedding_metadata',
       );
 
-      final persisted =
-          jsonDecode(encodeDownloadQueueItemForPersistence(item))
-              as Map<String, dynamic>;
+      final persisted = jsonDecode(
+        encodeDownloadQueueItemForPersistence(item),
+      ) as Map<String, dynamic>;
 
       expect(persisted['id'], item.id);
       expect(persisted['status'], DownloadStatus.queued.name);

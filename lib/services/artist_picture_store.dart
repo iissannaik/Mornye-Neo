@@ -4,10 +4,10 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/services/ffmpeg_metadata.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/library_artist_name.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/ffmpeg_metadata.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/library_artist_name.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('ArtistPictures');
 

@@ -4,39 +4,40 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoColors;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/listening_statistics_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/listening_rewind_screen.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/album_detail_header.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/listening_statistics_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/listening_rewind_screen.dart';
+import 'package:mornye_neo/services/listening_statistics.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart'
     show HeaderFilledButton;
-import 'package:mornye/widgets/animation_utils.dart' show SkeletonBox;
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/mornye_chrome.dart' show MornyeSegmentedControl;
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/radio/radio_common.dart'
+import 'package:mornye_neo/widgets/animation_utils.dart' show SkeletonBox;
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/app_refresh_indicator.dart';
+import 'package:mornye_neo/widgets/app_shape.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart'
+    show MornyeNeoSegmentedControl;
+import 'package:mornye_neo/widgets/player_artwork.dart';
+import 'package:mornye_neo/widgets/radio/radio_common.dart'
     show RadioSectionHeading;
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
-export 'package:mornye/providers/listening_statistics_provider.dart';
+export 'package:mornye_neo/providers/listening_statistics_provider.dart';
 
 class ListeningStatisticsScreen extends ConsumerStatefulWidget {
   const ListeningStatisticsScreen({super.key});
@@ -91,7 +92,7 @@ class _ListeningStatisticsScreenState
     if (context.isMornye && isDesktopPlatform) {
       return _buildDesktop(context, period, summary);
     }
-    return MornyeSettingsTheme(
+    return MornyeNeoSettingsTheme(
       child: Scaffold(
         body: AppRefreshIndicator(
           onRefresh: () => ref.refresh(listeningSummaryProvider(period).future),
@@ -217,7 +218,7 @@ class _ListeningStatisticsScreenState
     );
   }
 
-  /// Mornye on a computer: the figures sit on the window background under
+  /// Mornye Neo on a computer: the figures sit on the window background under
   /// 15 pt headings, with ranked rows like Up Next's and no cards.
   Widget _buildDesktop(
     BuildContext context,
@@ -302,9 +303,8 @@ class _ListeningStatisticsScreenState
       for (final days in _periods)
         days == 0 ? '$_year' : context.l10n.listeningStatsDays(days),
     ];
-    final style = Theme.of(
-      context,
-    ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600);
+    final style = Theme.of(context).textTheme.bodyMedium
+        ?.copyWith(fontWeight: FontWeight.w600);
     var widest = 0.0;
     for (final label in labels) {
       final painter = TextPainter(
@@ -324,7 +324,7 @@ class _ListeningStatisticsScreenState
         children: [
           SizedBox(
             width: width,
-            child: MornyeSegmentedControl(
+            child: MornyeNeoSegmentedControl(
               compact: true,
               labels: labels,
               selectedIndex: _periods.indexOf(_days),
@@ -581,9 +581,8 @@ class _ListeningStatisticsScreenState
               children: [
                 for (final day in recentDays)
                   _DesktopActivityRow(
-                    label: DateFormat.MMMd(
-                      locale,
-                    ).format(DateTime.parse(day.key)),
+                    label: DateFormat.MMMd(locale)
+                        .format(DateTime.parse(day.key)),
                     minutes: (day.value / 60000).round(),
                     fraction: peakDay == 0 ? 0 : day.value / peakDay,
                   ),
@@ -619,7 +618,7 @@ class _ListeningStatisticsScreenState
     ];
   }
 
-  /// Material rows form an expressive connected list; Mornye keeps plain rows.
+  /// Material rows form an expressive connected list; Mornye Neo keeps plain rows.
   Widget _connectedRow(
     BuildContext context, {
     required int index,

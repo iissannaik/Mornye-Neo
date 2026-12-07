@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/source_deletion_events.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:mornye_neo/services/source_deletion_events.dart';
+import 'package:mornye_neo/utils/file_access.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -16,9 +16,8 @@ void main() {
         'release-deletion-',
       );
       addTearDown(() => directory.delete(recursive: true));
-      final file = await File(
-        '${directory.path}/song.flac',
-      ).writeAsString('audio');
+      final file = await File('${directory.path}/song.flac')
+          .writeAsString('audio');
       final events = SourceDeletionEvents();
       final entered = Completer<void>();
       final released = Completer<void>();
@@ -49,9 +48,8 @@ void main() {
   test('failed release keeps the file and does not publish deletion', () async {
     final directory = await Directory.systemTemp.createTemp('failed-release-');
     addTearDown(() => directory.delete(recursive: true));
-    final file = await File(
-      '${directory.path}/song.flac',
-    ).writeAsString('audio');
+    final file = await File('${directory.path}/song.flac')
+        .writeAsString('audio');
     final events = SourceDeletionEvents();
     final deleted = <String>[];
     final unsubscribe = events.subscribe(
@@ -74,9 +72,8 @@ void main() {
         'source-deletion-',
       );
       addTearDown(() => directory.delete(recursive: true));
-      final file = await File(
-        '${directory.path}/song.flac',
-      ).writeAsString('audio');
+      final file = await File('${directory.path}/song.flac')
+          .writeAsString('audio');
       final events = SourceDeletionEvents();
       final entered = Completer<void>();
       final cleaned = Completer<void>();
@@ -127,7 +124,7 @@ void main() {
     },
   );
 
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
   const uri = 'content://test.provider/document/song.flac';
   for (final (deleted, exists, expected) in [
     (true, true, true),
@@ -169,9 +166,8 @@ void main() {
     () async {
       final directory = await Directory.systemTemp.createTemp('cue-deletion-');
       addTearDown(() => directory.delete(recursive: true));
-      final cue = await File(
-        '${directory.path}/album.cue',
-      ).writeAsString('cue');
+      final cue = await File('${directory.path}/album.cue')
+          .writeAsString('cue');
       final events = SourceDeletionEvents();
       final reactions = <String>[];
       events.subscribe((source) async => reactions.add(source));

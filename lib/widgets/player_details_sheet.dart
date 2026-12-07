@@ -1,14 +1,14 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/isrc_utils.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/mornye_player_details_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/isrc_utils.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_details_sheet.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 Future<void> showPlayerDetailsSheet(
   BuildContext context,
@@ -44,7 +44,7 @@ Future<void> showPlayerDetailsSheet(
       builder: (context, scrollController) => details(scrollController),
     );
   }
-  // The Mornye details draw their own glass, handle and header.
+  // The Mornye Neo details draw their own glass, handle and header.
   return showAppModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -104,7 +104,7 @@ class _MetadataList extends StatelessWidget {
     ].where((r) => r.$2.trim().isNotEmpty && r.$2 != '0').toList();
 
     if (context.isMornye) {
-      return MornyePlayerDetailsSheet(
+      return MornyeNeoPlayerDetailsSheet(
         rows: rows,
         scrollController: scrollController,
         mediaItem: mediaItem,

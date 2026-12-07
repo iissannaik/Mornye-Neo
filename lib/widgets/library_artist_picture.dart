@@ -4,12 +4,12 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/artist_picture_provider.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/artist_picture_provider.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
 
 final _log = AppLogger('ArtistPictures');
 

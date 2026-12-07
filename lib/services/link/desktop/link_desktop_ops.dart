@@ -2,19 +2,19 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/desktop_deep_links.dart';
-import 'package:mornye/services/link/desktop/link_arriving_files.dart';
-import 'package:mornye/services/link/desktop/link_catalog_index.dart';
-import 'package:mornye/services/link/desktop/link_downloads.dart';
-import 'package:mornye/services/link/desktop/link_player.dart';
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/link_playback_details.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/share_intent_service.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/services/desktop_deep_links.dart';
+import 'package:mornye_neo/services/link/desktop/link_arriving_files.dart';
+import 'package:mornye_neo/services/link/desktop/link_catalog_index.dart';
+import 'package:mornye_neo/services/link/desktop/link_downloads.dart';
+import 'package:mornye_neo/services/link/desktop/link_player.dart';
+import 'package:mornye_neo/services/link/link_host_router.dart';
+import 'package:mornye_neo/services/link/link_playback_details.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/playable_media.dart';
+import 'package:mornye_neo/services/share_intent_service.dart';
 
 const _openableSchemes = {'http', 'https', 'spotify', 'mornye'};
 

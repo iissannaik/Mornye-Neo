@@ -59,9 +59,9 @@ extension _TrackMetadataConvertAndCueSplit on _TrackMetadataScreenState {
       }
     }
     if (_isLocalItem && _localLibraryItem != null) {
-      final format = normalizeOptionalString(
-        _localLibraryItem!.format,
-      )?.toLowerCase().replaceAll('-', '_');
+      final format = normalizeOptionalString(_localLibraryItem!.format)
+          ?.toLowerCase()
+          .replaceAll('-', '_');
       switch (format) {
         case 'flac':
           return 'FLAC';
@@ -429,7 +429,7 @@ extension _TrackMetadataConvertAndCueSplit on _TrackMetadataScreenState {
         final musicDir = Directory(
           '${externalDir.parent.parent.parent.parent.path}'
           '${Platform.pathSeparator}Music'
-          '${Platform.pathSeparator}Mornye',
+          '${Platform.pathSeparator}Mornye Neo',
         );
         await musicDir.create(recursive: true);
         return musicDir;
@@ -438,7 +438,7 @@ extension _TrackMetadataConvertAndCueSplit on _TrackMetadataScreenState {
 
     final docsDir = await getApplicationDocumentsDirectory();
     final fallbackDir = Directory(
-      '${docsDir.path}${Platform.pathSeparator}Mornye',
+      '${docsDir.path}${Platform.pathSeparator}Mornye Neo',
     );
     await fallbackDir.create(recursive: true);
     return fallbackDir;
@@ -841,23 +841,20 @@ class CueSplitSheet extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               context.l10n.cueSplitTitle,
-              style: Theme.of(
-                context,
-              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
             Text(
               context.l10n.cueSplitAlbum(album),
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 4),
             Text(
               context.l10n.cueSplitArtist(artist),
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 4),
             Text(

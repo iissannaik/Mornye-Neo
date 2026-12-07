@@ -6,20 +6,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/album_track_time.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/album_track_tile.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/song_row_tap.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/album_track_time.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/playback_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/local_album_screen.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/album_track_tile.dart';
+import 'package:mornye_neo/widgets/mornye_neo_context_menu.dart';
+import 'package:mornye_neo/widgets/song_row_tap.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 
 import 'support/app_icon_finder.dart';
 import 'support/tooltip_finder.dart';
@@ -87,7 +87,7 @@ void main() {
 
 /// With [tapPlays] the row tap does what the row's Play button does
 /// otherwise, and the row shows a details button instead of a play glyph.
-/// A Mornye phone row shows a More glyph instead, whose menu starts with
+/// A Mornye Neo phone row shows a More glyph instead, whose menu starts with
 /// Play or Pause.
 Future<void> _pauseAndResume(
   WidgetTester tester, {
@@ -142,7 +142,9 @@ Future<void> _pauseAndResume(
         librarySongTapPlaysProvider.overrideWithValue(tapPlays),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.light)
+            : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: LocalAlbumScreen(
@@ -163,7 +165,7 @@ Future<void> _pauseAndResume(
   );
   Finder rowText(int number, String value) =>
       find.descendant(of: row(number), matching: find.text(value));
-  // A Mornye phone row leaves out the album's own artist.
+  // A Mornye Neo phone row leaves out the album's own artist.
   expect(rowText(1, 'Artist'), mornye ? findsNothing : findsOneWidget);
   expect(rowText(1, '3:46'), findsOneWidget);
   final settings = container.read(settingsProvider.notifier);
@@ -191,7 +193,7 @@ Future<void> _pauseAndResume(
     await _settle(tester);
     await tester.tap(
       find.descendant(
-        of: find.byType(MornyeContextMenu),
+        of: find.byType(MornyeNeoContextMenu),
         matching: find.text(menuLabel),
       ),
     );
@@ -205,7 +207,7 @@ Future<void> _pauseAndResume(
     ),
     mornye ? findsNWidgets(2) : findsNothing,
   );
-  // Material joins the album's rows as the Library does; Mornye rows stay
+  // Material joins the album's rows as the Library does; Mornye Neo rows stay
   // flat.
   TrackCard card(int number) => tester.widget(
     find.descendant(of: row(number), matching: find.byType(TrackCard)),

@@ -4,15 +4,15 @@ import 'dart:io';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
-import 'package:mornye/services/connectivity_monitor.dart';
-import 'package:mornye/services/media_progress.dart';
-import 'package:mornye/services/folder_path_template.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/podcasts/podcast_database.dart';
-import 'package:mornye/services/podcasts/podcast_feed_parser.dart';
-import 'package:mornye/services/podcasts/podcast_folder.dart';
-import 'package:mornye/services/podcasts/podcast_models.dart';
-import 'package:mornye/utils/mime_utils.dart';
+import 'package:mornye_neo/services/connectivity_monitor.dart';
+import 'package:mornye_neo/services/media_progress.dart';
+import 'package:mornye_neo/services/folder_path_template.dart';
+import 'package:mornye_neo/services/notification_service.dart';
+import 'package:mornye_neo/services/podcasts/podcast_database.dart';
+import 'package:mornye_neo/services/podcasts/podcast_feed_parser.dart';
+import 'package:mornye_neo/services/podcasts/podcast_folder.dart';
+import 'package:mornye_neo/services/podcasts/podcast_models.dart';
+import 'package:mornye_neo/utils/mime_utils.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -147,11 +147,10 @@ class PodcastByteResponse {
   final Stream<List<int>> body;
 }
 
-typedef PodcastByteOpener =
-    Future<PodcastByteResponse> Function(
-      Uri url, {
-      Map<String, String> headers,
-    });
+typedef PodcastByteOpener = Future<PodcastByteResponse> Function(
+  Uri url, {
+  Map<String, String> headers,
+});
 
 /// Opens [url] with `package:http`, following redirects.
 PodcastByteOpener httpPodcastByteOpener([http.Client? client]) {
@@ -589,9 +588,8 @@ class PodcastDownloads {
         _queue.insert(0, _Job(job.episode));
         _set(
           job.id,
-          _state(
-            job.id,
-          ).copy(phase: PodcastDownloadPhase.queued, waitingForWifi: true),
+          _state(job.id)
+              .copy(phase: PodcastDownloadPhase.queued, waitingForWifi: true),
         );
       }
       _publish();

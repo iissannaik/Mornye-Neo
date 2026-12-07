@@ -1,13 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/local_track_batch_actions.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/batch_metadata_re_enrich.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/metadata_persistence_service.dart';
-import 'package:mornye/services/re_enrich_undo.dart';
-import 'package:mornye/services/re_enrich_undo_store.dart';
+import 'package:mornye_neo/controllers/local_track_batch_actions.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/services/batch_metadata_re_enrich.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/metadata_persistence_service.dart';
+import 'package:mornye_neo/services/re_enrich_undo.dart';
+import 'package:mornye_neo/services/re_enrich_undo_store.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
@@ -131,9 +131,8 @@ void main() {
     expect(writtenCover, embeddedCover);
     expect(await subject.canUndo(songPath), isFalse);
     expect(
-      Directory(
-        p.join(root.path, 'support', 'reenrich_undo', 'covers'),
-      ).listSync(),
+      Directory(p.join(root.path, 'support', 'reenrich_undo', 'covers'))
+          .listSync(),
       isEmpty,
       reason: 'a restored state leaves no cover behind',
     );
@@ -273,8 +272,10 @@ void main() {
           fileTags = {...fileTags, 'album': 'Greatest Hits'};
           return {'method': 'native', 'lyrics_status': 'not_requested'};
         },
-        writeSidecar:
-            ({required audioFilePath, required reEnrichResult}) async {},
+        writeSidecar: ({
+          required audioFilePath,
+          required reEnrichResult,
+        }) async {},
       );
       final written = await runner.apply(
         [

@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -102,40 +102,37 @@ void main() {
     expect(container.read(downloadQueueProvider).isProcessing, isFalse);
   });
 
-  test(
-    'restored downloads wait for extensions and remain queued if initialization fails',
-    () async {
-      var pathAttempts = 0;
-      messenger.setMockMethodCallHandler(paths, (_) async {
-        pathAttempts++;
-        throw PlatformException(code: 'folder_unavailable');
-      });
-      messenger.setMockMethodCallHandler(connectivity, (_) async => null);
-      final extensions = _Extensions();
-      final queue = _Queue();
-      final container = ProviderContainer(
-        overrides: [
-          downloadQueueProvider.overrideWith(() => queue),
-          settingsProvider.overrideWith(FixedSettingsNotifier.new),
-          extensionProvider.overrideWith(() => extensions),
-        ],
-      );
-      addTearDown(container.dispose);
-      container.read(downloadQueueProvider);
-      queue.resumePendingDownloadsOnForeground();
-      await extensions._started.future;
-      expect(pathAttempts, 0);
-      expect(
-        container.read(downloadQueueProvider).items.single.status,
-        DownloadStatus.queued,
-      );
-      extensions._ready.completeError(StateError('temporarily unavailable'));
-      await Future<void>.delayed(Duration.zero);
-      final recovered = container.read(downloadQueueProvider);
-      expect(recovered.items.single.status, DownloadStatus.queued);
-      expect(recovered.items.single.error, isNull);
-      expect(recovered.isProcessing, isFalse);
-      expect(pathAttempts, 0);
-    },
-  );
+  test('restored downloads wait for extensions and remain queued if initialization fails', () async {
+    var pathAttempts = 0;
+    messenger.setMockMethodCallHandler(paths, (_) async {
+      pathAttempts++;
+      throw PlatformException(code: 'folder_unavailable');
+    });
+    messenger.setMockMethodCallHandler(connectivity, (_) async => null);
+    final extensions = _Extensions();
+    final queue = _Queue();
+    final container = ProviderContainer(
+      overrides: [
+        downloadQueueProvider.overrideWith(() => queue),
+        settingsProvider.overrideWith(FixedSettingsNotifier.new),
+        extensionProvider.overrideWith(() => extensions),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.read(downloadQueueProvider);
+    queue.resumePendingDownloadsOnForeground();
+    await extensions._started.future;
+    expect(pathAttempts, 0);
+    expect(
+      container.read(downloadQueueProvider).items.single.status,
+      DownloadStatus.queued,
+    );
+    extensions._ready.completeError(StateError('temporarily unavailable'));
+    await Future<void>.delayed(Duration.zero);
+    final recovered = container.read(downloadQueueProvider);
+    expect(recovered.items.single.status, DownloadStatus.queued);
+    expect(recovered.items.single.error, isNull);
+    expect(recovered.isProcessing, isFalse);
+    expect(pathAttempts, 0);
+  });
 }

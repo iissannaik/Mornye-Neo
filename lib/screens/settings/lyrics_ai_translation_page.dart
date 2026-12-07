@@ -2,26 +2,26 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/lyrics_ai_client.dart';
-import 'package:mornye/services/lyrics_translation_languages.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/lyrics_options_button.dart';
-import 'package:mornye/widgets/settings_choice_item.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/lyrics_translation_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/lyrics_ai_client.dart';
+import 'package:mornye_neo/services/lyrics_translation_languages.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/app_text_field.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/lyrics_options_button.dart';
+import 'package:mornye_neo/widgets/settings_choice_item.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 class LyricsAiTranslationPage extends ConsumerStatefulWidget {
   const LyricsAiTranslationPage({super.key});
@@ -57,7 +57,7 @@ class _LyricsAiTranslationPageState
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final form = MornyeSettingsForm.of(context);
+    final form = MornyeNeoSettingsForm.of(context);
     final settings = ref.watch(settingsProvider);
     final notifier = ref.read(settingsProvider.notifier);
     final provider = LyricsAiProvider.fromId(settings.lyricsAiProvider);
@@ -85,7 +85,7 @@ class _LyricsAiTranslationPageState
         ? l10n.lyricsAiTestNeedsKey
         : l10n.lyricsAiTestNeedsModel;
 
-    return MornyeSettingsTheme(
+    return MornyeNeoSettingsTheme(
       child: Scaffold(
         body: CustomScrollView(
           slivers: [
@@ -603,7 +603,7 @@ class _TextSheetBodyState extends State<_TextSheetBody> {
             placeholder: widget.hint,
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: MornyeTheme.controlFill(context),
+              color: MornyeNeoTheme.controlFill(context),
               borderRadius: BorderRadius.circular(12),
             ),
             style: theme.textTheme.bodyLarge,
@@ -821,7 +821,7 @@ class _ModelSheetState extends State<_ModelSheet> {
                     placeholder: widget.defaultModel ?? l10n.lyricsAiModelHint,
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: MornyeTheme.controlFill(context),
+                      color: MornyeNeoTheme.controlFill(context),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     style: theme.textTheme.bodyLarge,

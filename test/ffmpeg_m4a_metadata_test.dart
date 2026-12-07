@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/ffmpeg_metadata.dart';
-import 'package:mornye/services/ffmpeg_models.dart';
+import 'package:mornye_neo/services/ffmpeg_metadata.dart';
+import 'package:mornye_neo/services/ffmpeg_models.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -172,8 +172,7 @@ void main() {
           return FFmpegResult(
             success: false,
             returnCode: 1,
-            output:
-                'Could not find tag for codec ac4 in stream #0, codec not currently supported in container',
+            output: 'Could not find tag for codec ac4 in stream #0, codec not currently supported in container',
           );
         },
       );

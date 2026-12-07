@@ -1,13 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/ffmpeg_models.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/cue_split_library_service.dart';
-import 'package:mornye/services/library_ingestion_store.dart';
-import 'package:mornye/services/library_queue_store.dart';
-import 'package:mornye/services/library_schema.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:mornye_neo/models/ffmpeg_models.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/services/cue_split_library_service.dart';
+import 'package:mornye_neo/services/library_ingestion_store.dart';
+import 'package:mornye_neo/services/library_queue_store.dart';
+import 'package:mornye_neo/services/library_schema.dart';
+import 'package:mornye_neo/utils/file_access.dart';
 
 import 'support/library_native_fixture.dart';
 import 'support/sqlite_process_database.dart';
@@ -34,9 +34,8 @@ void main() {
       'CREATE TABLE history_db.history '
       '(id TEXT PRIMARY KEY, file_path TEXT, origin_file_path TEXT)',
     );
-    cue = await File(
-      '${directory.path}/Album.cue',
-    ).writeAsString('Original CUE');
+    cue = await File('${directory.path}/Album.cue')
+        .writeAsString('Original CUE');
     audio = await File('${directory.path}/Album.flac').writeAsBytes([1, 2, 3]);
     outputs = [];
     tracks = [];

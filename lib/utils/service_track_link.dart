@@ -1,5 +1,5 @@
-import 'package:mornye/constants/music_services.dart';
-import 'package:mornye/models/track.dart';
+import 'package:mornye_neo/constants/music_services.dart';
+import 'package:mornye_neo/models/track.dart';
 
 final _spotifyTrackIdPattern = RegExp(r'^[A-Za-z0-9]{22}$');
 

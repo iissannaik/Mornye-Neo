@@ -1,48 +1,22 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo/svg/mornye-lockup-horizontal-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/brand/logo/svg/mornye-lockup-horizontal-light.svg">
-  <img alt="Mornye" src="assets/brand/logo/svg/mornye-lockup-horizontal-light.svg" width="400" height="auto">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo/svg/mornye-neo-lockup-horizontal-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/logo/svg/mornye-neo-lockup-horizontal-light.svg">
+  <img alt="Mornye Neo" src="assets/brand/logo/svg/mornye-neo-lockup-horizontal-light.svg" width="400" height="auto">
 </picture>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/25971" target="_blank">
-    <img src="https://trendshift.io/api/badge/repositories/25971" alt="Mornye | Trendshift" width="250" height="55">
-  </a>
-  <a href="https://fmhy.net/mobile#android-audio" target="_blank">
-    <img src="assets/readme/featured-on-fmhy.svg" alt="Featured on FMHY" height="55">
-  </a>
+<p>
+  Android music app by <a href="https://github.com/iissannaik"><b>Issan Naik</b></a>
 </p>
 
 </div>
 
 <p align="center">
-  <a href="https://github.com/mornyeapp/Mornye/releases/latest">
+  <a href="https://github.com/iissannaik/Mornye-Neo/releases/latest">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/readme/badges/badge-release-dark.svg">
       <img alt="Download the latest release" src="assets/readme/badges/badge-release-light.svg" height="56">
-    </picture>
-  </a>
-  <a href="https://crowdin.com/project/mornye">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/badges/badge-crowdin-dark.svg">
-      <img alt="Help translate on Crowdin" src="assets/readme/badges/badge-crowdin-light.svg" height="56">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://t.me/mornyeupdates">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/badges/badge-telegram-channel-dark.svg">
-      <img alt="Telegram channel" src="assets/readme/badges/badge-telegram-channel-light.svg" height="56">
-    </picture>
-  </a>
-  <a href="https://t.me/mornyecommunity">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/badges/badge-telegram-community-dark.svg">
-      <img alt="Telegram community" src="assets/readme/badges/badge-telegram-community-light.svg" height="56">
     </picture>
   </a>
 </p>
@@ -51,7 +25,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/showcase-dark.png">
-  <img src="assets/readme/showcase-light.png" width="100%" alt="Mornye 5.4 screens: Library, Now Playing, Lyrics and Equalizer">
+  <img src="assets/readme/showcase-light.png" width="100%" alt="Mornye Neo 5.4 screens: Library, Now Playing, Lyrics and Equalizer">
 </picture>
 
 ---
@@ -71,8 +45,7 @@
       <p>
         Full-screen cover art, a detailed audio quality label, queue
         controls and a sleep timer. AutoMix blends tracks with its own beat
-        detection, and home screen widgets on Android and iOS follow your
-        wallpaper colors.
+        detection, and home screen widgets follow your wallpaper colors.
       </p>
       <p></p>
     </td>
@@ -181,7 +154,7 @@
         <br><b>Your look</b>
       </p>
       <p>
-        Material 3 Expressive or the Mornye theme, Dynamic Color, an AMOLED
+        Material 3 Expressive or the Mornye Neo theme, Dynamic Color, an AMOLED
         mode, Material Symbols and layouts for tablets and large screens.
       </p>
       <p></p>
@@ -198,8 +171,7 @@
       </p>
       <p>
         Add metadata and lyrics sources from community extension
-        repositories, then choose their priority. Building one? See the
-        <a href="https://mornye.com/docs">extension documentation</a>.
+        repositories, then choose their priority.
       </p>
       <p></p>
     </td>
@@ -213,8 +185,7 @@
       </p>
       <p>
         Back up and restore settings, history and playlists. The app is open
-        source, available in 20 languages, and offers an AltStore / SideStore
-        source on iOS.
+        source and available in 20 languages.
       </p>
       <p></p>
     </td>
@@ -225,10 +196,10 @@
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/sections/section-development-dark.svg"><img src="assets/readme/sections/section-development-light.svg" height="32" align="top" alt=""></picture> Development
 
-Mornye combines a Flutter/Dart UI, a Rust backend from
-[`rust_backend/`](rust_backend/), and thin Android/iOS platform bridges.
+Mornye Neo combines a Flutter/Dart UI, a Rust backend from
+[`rust_backend/`](rust_backend/), and a thin Android platform bridge.
 
-See the [Contributing Guide](CONTRIBUTING.md) for setup, Android and iOS builds,
+See the [Contributing Guide](CONTRIBUTING.md) for setup, Android builds,
 Full/Lite variants, crash symbols, validation, and pull request guidelines.
 
 ---
@@ -239,7 +210,7 @@ Full/Lite variants, crash symbols, validation, and pull request guidelines.
 <summary><b>Why does the Repo tab ask me to enter a URL?</b></summary>
 <br>
 
-Mornye uses a decentralized extension repository system.
+Mornye Neo uses a decentralized extension repository system.
 Extensions are hosted independently rather than on a built-in server, so
 anyone can create and host a compatible repository. In the **Repo** tab, tap
 **Add Repository** and enter a GitHub repository URL that contains a
@@ -299,11 +270,11 @@ in the built-in player. It can also point out duplicates.
 Yes. Open **Settings > Network storage** and connect to an SMB, WebDAV,
 HTTP / HTTPS or Subsonic / OpenSubsonic server. Sign-in details are stored
 securely on your device. Subsonic supports browsing artists and albums,
-searching, streaming and syncing the server catalogue to Library on mobile
-and desktop. Choose salted-token, password or API-key authentication to match
-your server, and approve its certificate fingerprint if it uses a private
-HTTPS certificate. Subsonic is a read-only source; network download folders
-still require SMB or WebDAV.
+searching, streaming and syncing the server catalogue to Library. Choose
+salted-token, password or API-key authentication to match your server, and
+approve its certificate fingerprint if it uses a private HTTPS certificate.
+Subsonic is a read-only source; network download folders still require SMB or
+WebDAV.
 
 </details>
 
@@ -326,7 +297,7 @@ Turn on **Hi-res and bit-perfect audio** under **Settings > Playback**, then
 choose the direct USB driver or AAudio exclusive mode. Without either, Android
 USB output needs Android 14 or later. On Direct USB, the phone's volume
 buttons adjust the DAC when it supports hardware volume and Android sends
-the keys to Mornye. For fixed-volume output, use the DAC or amplifier's own
+the keys to Mornye Neo. For fixed-volume output, use the DAC or amplifier's own
 control. Lower the volume before you press play.
 
 </details>
@@ -354,12 +325,12 @@ play counts after 30 seconds.
 </details>
 
 <details>
-<summary><b>Can I use Mornye on Android TV or Google TV?</b></summary>
+<summary><b>Can I use Mornye Neo on Android TV or Google TV?</b></summary>
 <br>
 
-Install the Android APK on an ARM TV device. Mornye appears in the TV launcher
+Install the Android APK on an ARM TV device. Mornye Neo appears in the TV launcher
 and opens in landscape with a persistent sidebar and larger controls. Both
-Material and Mornye styles support the remote: use the D-pad to move focus,
+Material and Mornye Neo styles support the remote: use the D-pad to move focus,
 OK to open or activate an item, and Back to close the current page. Playback
 keys control play, pause, previous and next. On a focused seek or volume
 slider, Left and Right adjust its value; Up and Down leave the slider.
@@ -375,7 +346,7 @@ browser needs a compatible browser on the TV, just as on a phone.
 <summary><b>Which download folder should I choose?</b></summary>
 <br>
 
-On Android, **App Folder** saves to `Music/Mornye` by default. You can
+On Android, **App Folder** saves to `Music/Mornye Neo` by default. You can
 instead pick any folder with the system folder picker. If Android later
 revokes access to that folder, select it again under
 **Settings > Files & Folders**.
@@ -386,7 +357,7 @@ revokes access to that folder, select it again under
 <summary><b>Is this app safe?</b></summary>
 <br>
 
-Mornye is open source, so its code and build workflows can be
+Mornye Neo is open source, so its code and build workflows can be
 inspected directly in this repository.
 
 </details>
@@ -402,42 +373,30 @@ another country's recommendations without a VPN.
 
 </details>
 
-<details>
-<summary><b>Can I add Mornye to AltStore or SideStore?</b></summary>
-<br>
-
-Yes! Add the official source to receive updates directly within the app. Copy this link:
-
-```
-https://raw.githubusercontent.com/mornyeapp/Mornye/refs/heads/main/apps.json
-```
-
-In AltStore/SideStore, go to **Browse > Sources**, tap **+**, and paste the link.
-
-</details>
-
-> [!NOTE]
-> If Mornye is useful to you, consider supporting development:
->
-> [![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/zarzet)
-
 ---
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/sections/section-contributors-dark.svg"><img src="assets/readme/sections/section-contributors-light.svg" height="32" align="top" alt=""></picture> Contributors
 
-Thanks to everyone who has contributed to Mornye!
+Thanks to everyone who has contributed to Mornye Neo!
 
-<a href="https://github.com/mornyeapp/Mornye/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=mornyeapp/Mornye" />
+<a href="https://github.com/iissannaik/Mornye-Neo/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=iissannaik/Mornye-Neo" />
 </a>
 
-We also appreciate everyone who helped with [translations on Crowdin](https://crowdin.com/project/mornye), reported bugs, suggested features, and spread the word.
+We also appreciate everyone who helped with translations, reported bugs,
+suggested features, and spread the word.
 
 Interested in contributing? Check out the [Contributing Guide](CONTRIBUTING.md) to get started!
 
 ---
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/sections/section-credits-dark.svg"><img src="assets/readme/sections/section-credits-light.svg" height="32" align="top" alt=""></picture> API Credits
+## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/sections/section-credits-dark.svg"><img src="assets/readme/sections/section-credits-light.svg" height="32" align="top" alt=""></picture> Credits
+
+Mornye Neo is based on [Mornye](https://github.com/mornyeapp/Mornye), originally
+created by [zarzet](https://github.com/zarzet). Thanks to the original author
+and the Mornye contributors for their work.
+
+### API Credits
 
 <p align="center">
   <a href="https://lyrics.paxsenix.org"><b>Paxsenix</b></a> &nbsp;·&nbsp;
@@ -455,22 +414,16 @@ Interested in contributing? Check out the [Contributing Guide](CONTRIBUTING.md) 
 
 ---
 
-## Code signing policy
-
-See the [Windows code signing policy and release setup](.github/signpath/README.md#code-signing-policy).
-
----
-
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/sections/section-disclaimer-dark.svg"><img src="assets/readme/sections/section-disclaimer-light.svg" height="32" align="top" alt=""></picture> Disclaimer
 
-Mornye is licensed under the [GNU Lesser General Public License v3.0 only (LGPL-3.0-only)](LICENSE), together with the incorporated [GNU GPL v3.0 terms](COPYING). Copyright 2026 zarzet. Third-party components retain their own license notices.
+Mornye Neo is licensed under the [GNU Lesser General Public License v3.0 only (LGPL-3.0-only)](LICENSE), together with the incorporated [GNU GPL v3.0 terms](COPYING). Copyright 2026 Issan Naik. The original Mornye project is Copyright 2026 zarzet. Third-party components retain their own license notices.
 
 This repository and its contents are provided for educational and research purposes. The software is provided "as-is" without warranty of any kind, express or implied, as stated in the license.
 
 - No copyrighted content is hosted, stored, mirrored, or distributed by this repository.
 - Users must ensure that their use of this software is properly authorized and complies with all applicable laws, regulations, and third-party terms of service.
 - This software is provided free of charge by the maintainer. If you paid a third party for access to this software in its original form from this repository, you may have been misled or scammed. Any redistribution or commercial use by third parties must comply with the terms of the repository license. No affiliation, endorsement, or support by the maintainer is implied unless explicitly stated in writing.
-- Mornye is an independent project. It is not affiliated with, endorsed by, or connected to any other project or version on other platforms that may share a similar name. The maintainer of this repository has no control over or responsibility for third-party projects.
+- Mornye Neo is an independent project. It is not affiliated with, endorsed by, or connected to any other project or version on other platforms that may share a similar name. The maintainer of this repository has no control over or responsibility for third-party projects.
 - The author(s) disclaim all liability for any direct, indirect, incidental, or consequential damages arising from the use or misuse of this software. Users assume all risk associated with its use.
 - If you are a copyright holder or authorized representative and believe this repository infringes upon your rights, please contact the maintainer with sufficient detail (including relevant URLs and proof of ownership). The matter will be promptly investigated and appropriate action will be taken, which may include removal of the referenced material.
 

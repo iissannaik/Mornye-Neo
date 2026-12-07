@@ -3,15 +3,17 @@ import 'dart:io';
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/services/audiobooks/audiobook_chapters.dart';
-import 'package:mornye/services/media_chapters.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/media_progress.dart';
+import 'package:mornye_neo/providers/audiobook_provider.dart';
+import 'package:mornye_neo/services/audiobooks/audiobook_chapters.dart';
+import 'package:mornye_neo/services/media_chapters.dart';
+import 'package:mornye_neo/services/media_kind.dart';
+import 'package:mornye_neo/services/media_progress.dart';
 
 /// The chapters inside file [partIndex] of [book]; empty when it has none.
-typedef AudiobookPartChapters =
-    Future<List<MediaChapter>> Function(Audiobook book, int partIndex);
+typedef AudiobookPartChapters = Future<List<MediaChapter>> Function(
+  Audiobook book,
+  int partIndex,
+);
 
 /// Reads chapters from what the scan cached. Only a book of one file is
 /// probed when nothing is cached: there the chapters are the whole outline.

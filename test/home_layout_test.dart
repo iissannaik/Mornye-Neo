@@ -4,33 +4,34 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/home_recommendations_provider.dart';
-import 'package:mornye/providers/home_top_picks_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/settings/home_layout_page.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart' show ExplicitCutMark;
-import 'package:mornye/widgets/settings_form.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/home_layout.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/explore_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/home_recommendations_provider.dart';
+import 'package:mornye_neo/providers/home_top_picks_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/library_mixes_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/playback_provider.dart';
+import 'package:mornye_neo/providers/recent_access_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/weekly_releases_provider.dart';
+import 'package:mornye_neo/screens/home_tab.dart';
+import 'package:mornye_neo/screens/settings/home_layout_page.dart';
+import 'package:mornye_neo/services/weekly_releases.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_switch.dart';
+import 'package:mornye_neo/widgets/audio_quality_badges.dart'
+    show ExplicitCutMark;
+import 'package:mornye_neo/widgets/settings_form.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -88,7 +89,7 @@ Widget _app(
     ...overrides,
   ],
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+    theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : AppTheme.dark(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: page,
@@ -128,9 +129,8 @@ Future<void> _open(
 }
 
 AppSettings _settingsOf(WidgetTester tester, Type page) =>
-    ProviderScope.containerOf(
-      tester.element(find.byType(page)),
-    ).read(settingsProvider);
+    ProviderScope.containerOf(tester.element(find.byType(page)))
+        .read(settingsProvider);
 
 double _top(WidgetTester tester, String text) =>
     tester.getTopLeft(find.text(text)).dy;
@@ -213,9 +213,8 @@ void main() {
       expect(odd.hidden, isEmpty);
       expect(homeLayoutFromJson('nonsense'), const HomeLayout());
       expect(
-        AppSettings.fromJson(
-          AppSettings(homeLayout: layout).toJson(),
-        ).homeLayout,
+        AppSettings.fromJson(AppSettings(homeLayout: layout).toJson())
+            .homeLayout,
         layout,
       );
     });
@@ -297,7 +296,7 @@ void main() {
       expect(find.text('Edit Home'), findsOneWidget);
     });
 
-    testWidgets('Mornye follows it too', (tester) async {
+    testWidgets('Mornye Neo follows it too', (tester) async {
       await _open(
         tester,
         _home,
@@ -345,7 +344,7 @@ void main() {
       );
       expect(tester.takeException(), isNull);
       expect(find.text('Mixes for you'), findsOneWidget);
-      // Mornye's banner shelf is not Material's to arrange.
+      // Mornye Neo's banner shelf is not Material's to arrange.
       expect(find.text('Top Picks for You'), findsNothing);
       expect(tester.widget<AppSwitch>(switchOf('Shortcuts')).value, isTrue);
       expect(
@@ -354,7 +353,7 @@ void main() {
       );
     });
 
-    testWidgets('Mornye lists its own sections', (tester) async {
+    testWidgets('Mornye Neo lists its own sections', (tester) async {
       await _open(tester, const HomeLayoutPage(), mornye: true);
       expect(tester.takeException(), isNull);
       expect(find.text('Top Picks for You'), findsOneWidget);
@@ -394,7 +393,7 @@ void main() {
         sections.indexOf(HomeSection.shortcuts),
         lessThan(sections.indexOf(HomeSection.continueListening)),
       );
-      // Mornye's sections keep their places around the move.
+      // Mornye Neo's sections keep their places around the move.
       expect(
         sections.indexOf(HomeSection.topPicks),
         lessThan(sections.indexOf(HomeSection.shortcuts)),
@@ -410,7 +409,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         _app(
-          const MornyeSettingsForm(child: HomeLayoutPage()),
+          const MornyeNeoSettingsForm(child: HomeLayoutPage()),
           settings: const AppSettings(
             homeFeedProvider: AppSettings.homeFeedProviderOff,
           ),
@@ -430,7 +429,7 @@ void main() {
         contains('recentlyAdded'),
       );
 
-      // Top Picks is Mornye's first section; drag it under Recently Played.
+      // Top Picks is Mornye Neo's first section; drag it under Recently Played.
       final gesture = await tester.startGesture(
         tester.getCenter(handles.first),
       );
@@ -486,7 +485,9 @@ void main() {
       expect(find.textContaining('what you pinned'), findsNothing);
     });
 
-    testWidgets('Mornye\'s Reset Home promises no shortcuts', (tester) async {
+    testWidgets('Mornye Neo\'s Reset Home promises no shortcuts', (
+      tester,
+    ) async {
       await _open(tester, const HomeLayoutPage(), mornye: true);
       await tester.scrollUntilVisible(find.text('Reset Home'), 200);
       await tester.ensureVisible(find.text('Reset Home'));
@@ -519,7 +520,7 @@ void main() {
       expect(find.byType(ExplicitCutMark), findsNothing);
     });
 
-    testWidgets('keeps its mark on a Mornye computer', (tester) async {
+    testWidgets('keeps its mark on a Mornye Neo computer', (tester) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
       await _open(tester, _home, mornye: true, songs: [loud, _song]);

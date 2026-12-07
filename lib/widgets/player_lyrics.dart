@@ -13,28 +13,28 @@ import 'package:flutter/rendering.dart'
         RenderAbstractViewport,
         ScrollDirection;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/utils/lyrics_timeline.dart';
-import 'package:mornye/utils/synced_lyrics_scroll.dart';
-import 'package:mornye/utils/text_direction.dart';
-import 'package:mornye/utils/view_display.dart';
-import 'package:mornye/widgets/aligned_lyric_pronunciation.dart';
-import 'package:mornye/widgets/lyric_blur.dart';
-import 'package:mornye/widgets/lyric_supplement_transition.dart';
-import 'package:mornye/widgets/lyric_scroll_motion.dart';
-import 'package:mornye/widgets/lyric_gap_indicator.dart';
-import 'package:mornye/widgets/mornye_player_slider.dart';
-import 'package:mornye/widgets/lyrics_text_scale.dart';
-import 'package:mornye/widgets/tv_navigation.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/providers/song_lyrics_offset_provider.dart';
+import 'package:mornye_neo/providers/theme_provider.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
+import 'package:mornye_neo/utils/lyrics_timeline.dart';
+import 'package:mornye_neo/utils/synced_lyrics_scroll.dart';
+import 'package:mornye_neo/utils/text_direction.dart';
+import 'package:mornye_neo/utils/view_display.dart';
+import 'package:mornye_neo/widgets/aligned_lyric_pronunciation.dart';
+import 'package:mornye_neo/widgets/lyric_blur.dart';
+import 'package:mornye_neo/widgets/lyric_supplement_transition.dart';
+import 'package:mornye_neo/widgets/lyric_scroll_motion.dart';
+import 'package:mornye_neo/widgets/lyric_gap_indicator.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_slider.dart';
+import 'package:mornye_neo/widgets/lyrics_text_scale.dart';
+import 'package:mornye_neo/widgets/tv_navigation.dart';
 
 part 'player_lyrics_line_style.dart';
 part 'player_lyrics_word_sweep.dart';
@@ -45,10 +45,10 @@ const _mornyeLyricFontSize = 34.0;
 /// a phone. Null keeps the text theme's size (phones and tablets).
 double? get _materialLyricFontSize => isDesktopPlatform ? 32 : null;
 double get _materialBackgroundLyricFontSize => isDesktopPlatform ? 24 : 18;
-const mornyeLyricsContentInset = 28.0 + MornyePlayerSlider.horizontalInset;
+const mornyeLyricsContentInset = 28.0 + MornyeNeoPlayerSlider.horizontalInset;
 
 /// How much of the lyrics area's bottom the player's controls cover. The
-/// Mornye phone player lays lyrics out under its controls so they can grow
+/// Mornye Neo phone player lays lyrics out under its controls so they can grow
 /// when the controls hide; content that is not a scrolling lyric list keeps
 /// clear of this part.
 class LyricsCoveredBottom extends InheritedWidget {
@@ -96,7 +96,7 @@ class _LyricsMaskEdgeClipper extends CustomClipper<Rect> {
   bool shouldReclip(_LyricsMaskEdgeClipper oldClipper) => false;
 }
 
-/// Mornye's lyric ink: white over the player, the surface's own ink in a
+/// Mornye Neo's lyric ink: white over the player, the surface's own ink in a
 /// light side panel.
 Color _mornyeLyricInk(ColorScheme colorScheme) =>
     colorScheme.brightness == Brightness.light
@@ -1069,11 +1069,11 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
         ref.watch(mornyeLiquidGlassProvider);
     // Turning pronunciation or translation on resizes every line, so the
     // lines below move: Material's slow spatial spring stops at the new
-    // size, and Mornye moves them as content, on its standard spring.
+    // size, and Mornye Neo moves them as content, on its standard spring.
     final supplements = AppMotion.spatialSlow(
       context,
       const AppMotionSpec(Duration.zero, Curves.linear),
-      mornye: MornyeMotion.standard,
+      mornye: MornyeNeoMotion.standard,
     );
     return LyricsTextScale(
       child: TweenAnimationBuilder<Offset>(

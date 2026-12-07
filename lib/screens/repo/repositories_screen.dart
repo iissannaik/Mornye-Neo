@@ -2,22 +2,22 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoColors, CupertinoIcons, CupertinoTextField;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/repo_provider.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/app_text_field.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart'
     show DesktopGlyphButton;
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/desktop/network_desktop_list.dart'
+import 'package:mornye_neo/widgets/desktop/desktop_plain_row.dart';
+import 'package:mornye_neo/widgets/desktop/network_desktop_list.dart'
     show networkDesktopInset;
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 /// Why a repository was not added: plain words for text that is not an
 /// address the store can open, the reported reason otherwise.
@@ -130,7 +130,7 @@ class RepositoriesScreen extends ConsumerWidget {
       );
     }
 
-    return MornyeSettingsTheme(
+    return MornyeNeoSettingsTheme(
       child: Scaffold(
         body: CustomScrollView(
           slivers: [
@@ -305,9 +305,8 @@ class _AddRepositoryDialogState extends ConsumerState<_AddRepositoryDialog> {
               const SizedBox(height: 8),
               Text(
                 _error!,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: colorScheme.error),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: colorScheme.error),
               ),
             ],
           ] else

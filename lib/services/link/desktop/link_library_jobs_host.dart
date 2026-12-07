@@ -1,12 +1,14 @@
 import 'dart:async';
 
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/link_library_jobs.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/link/link_host_router.dart';
+import 'package:mornye_neo/services/link/link_library_jobs.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
-typedef LinkLibraryExecute =
-    Future<Map<String, dynamic>> Function(LinkLibraryWork work, String songId);
+typedef LinkLibraryExecute = Future<Map<String, dynamic>> Function(
+  LinkLibraryWork work,
+  String songId,
+);
 
 typedef LinkHostedLibraryJob = ({String deviceId, LinkLibraryJob job});
 
@@ -201,9 +203,8 @@ class LinkLibraryJobsHost {
           try {
             await onChanged();
           } on Object catch (error) {
-            AppLogger(
-              'LinkLibrary',
-            ).w('Files saved but catalog refresh failed: $error');
+            AppLogger('LinkLibrary')
+                .w('Files saved but catalog refresh failed: $error');
           }
         }
         job.status = job.cancelled || _closed

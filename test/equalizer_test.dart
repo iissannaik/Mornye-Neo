@@ -5,22 +5,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/providers/equalizer_provider.dart';
-import 'package:mornye/screens/equalizer_screen.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_menu_button.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_level_slider.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/slider_value_header.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/equalizer_settings.dart';
+import 'package:mornye_neo/providers/equalizer_provider.dart';
+import 'package:mornye_neo/screens/equalizer_screen.dart';
+import 'package:mornye_neo/services/playback_equalizer.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_menu_button.dart';
+import 'package:mornye_neo/widgets/app_slider.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/expressive_icon_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/mornye_neo_level_slider.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_form_choice.dart';
+import 'package:mornye_neo/widgets/slider_value_header.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -43,7 +43,9 @@ void main() {
     playbackEqualizerError.value = null;
   });
 
-  testWidgets('Mornye equalizer messages use the app glass', (tester) async {
+  testWidgets('Mornye Neo equalizer messages use the app glass', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1200, 3000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -53,7 +55,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const EqualizerScreen(),
@@ -69,7 +71,7 @@ void main() {
     expect(
       find.ancestor(
         of: find.text('Preset saved'),
-        matching: find.byType(MornyeGlassPanel),
+        matching: find.byType(MornyeNeoGlassPanel),
       ),
       findsOneWidget,
     );
@@ -96,9 +98,9 @@ void main() {
     expect(serializations, 1);
     final prefs = await SharedPreferences.getInstance();
     Object? savedPreamp() {
-      final stored =
-          jsonDecode(prefs.getString(EqualizerController.storageKey)!)
-              as Map<String, dynamic>;
+      final stored = jsonDecode(
+        prefs.getString(EqualizerController.storageKey)!,
+      ) as Map<String, dynamic>;
       return (stored['settings'] as Map<String, dynamic>)['preamp'];
     }
 
@@ -125,7 +127,7 @@ void main() {
             container: container,
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -142,12 +144,14 @@ void main() {
         final page = tester.widget<Scaffold>(find.byType(Scaffold));
         // The band count, under the Graphic or Parametric choice.
         final picker = find
-            .byType(mornye ? MornyeSegmentedControl : M3EButtonGroup)
+            .byType(mornye ? MornyeNeoSegmentedControl : M3EButtonGroup)
             .last;
         final bandPicker = tester.widget(picker);
         Widget bass() => mornye
             ? tester
-                  .widgetList<MornyeLevelSlider>(find.byType(MornyeLevelSlider))
+                  .widgetList<MornyeNeoLevelSlider>(
+                    find.byType(MornyeNeoLevelSlider),
+                  )
                   .firstWhere((slider) => slider.semanticLabel == 'Bass')
             : tester
                   .widgetList<AppSlider>(find.byType(AppSlider))
@@ -155,7 +159,9 @@ void main() {
         final bassSlider = bass();
         final gainSlider = mornye
             ? tester
-                  .widgetList<MornyeLevelSlider>(find.byType(MornyeLevelSlider))
+                  .widgetList<MornyeNeoLevelSlider>(
+                    find.byType(MornyeNeoLevelSlider),
+                  )
                   .first
             : tester.widgetList<AppSlider>(find.byType(AppSlider)).first;
         for (var i = 1; i <= 20; i++) {
@@ -167,13 +173,13 @@ void main() {
           expect(tester.widget(picker), same(bandPicker));
           expect(bass(), same(bassSlider));
         }
-        if (gainSlider is MornyeLevelSlider) {
+        if (gainSlider is MornyeNeoLevelSlider) {
           gainSlider.onChanged!(5);
         } else {
           (gainSlider as AppSlider).onChanged!(5);
         }
         await tester.pump();
-        if (bassSlider is MornyeLevelSlider) {
+        if (bassSlider is MornyeNeoLevelSlider) {
           bassSlider.onChanged!(3);
         } else {
           (bassSlider as AppSlider).onChanged!(3);
@@ -231,7 +237,9 @@ void main() {
         await tester.pump();
         final bandValue = mornye
             ? tester
-                  .widgetList<MornyeLevelSlider>(find.byType(MornyeLevelSlider))
+                  .widgetList<MornyeNeoLevelSlider>(
+                    find.byType(MornyeNeoLevelSlider),
+                  )
                   .first
                   .value
             : tester.widgetList<AppSlider>(find.byType(AppSlider)).first.value;
@@ -455,10 +463,10 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const MornyeSettingsForm(child: EqualizerScreen()),
+          home: const MornyeNeoSettingsForm(child: EqualizerScreen()),
         ),
       ),
     );
@@ -597,14 +605,13 @@ void main() {
             container: container,
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               builder: (context, child) => MediaQuery(
-                data: MediaQuery.of(
-                  context,
-                ).copyWith(textScaler: const TextScaler.linear(1.8)),
+                data: MediaQuery.of(context)
+                    .copyWith(textScaler: const TextScaler.linear(1.8)),
                 child: child!,
               ),
               home: const EqualizerScreen(),
@@ -615,7 +622,7 @@ void main() {
         // The band count, not the Graphic or Parametric choice above it.
         final picker = find.byWidgetPredicate(
           (widget) => mornye
-              ? widget is MornyeSegmentedControl && widget.labels.length == 4
+              ? widget is MornyeNeoSegmentedControl && widget.labels.length == 4
               : widget is M3EButtonGroup && widget.actions.length == 4,
         );
         await tester.scrollUntilVisible(
@@ -638,7 +645,9 @@ void main() {
         // The first slider on the page is the lowest band's fader.
         final onChanged = mornye
             ? tester
-                  .widgetList<MornyeLevelSlider>(find.byType(MornyeLevelSlider))
+                  .widgetList<MornyeNeoLevelSlider>(
+                    find.byType(MornyeNeoLevelSlider),
+                  )
                   .first
                   .onChanged
             : tester

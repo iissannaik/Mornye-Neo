@@ -5,18 +5,18 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/extension_collection_screens.dart';
-import 'package:mornye/services/backend/native_backend_transport.dart';
-import 'package:mornye/services/backend/rust_ffi_backend.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/error_card.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/screens/extension_collection_screens.dart';
+import 'package:mornye_neo/services/backend/native_backend_transport.dart';
+import 'package:mornye_neo/services/backend/rust_ffi_backend.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/desktop/track_table.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _PendingMetadata implements NativeBackendTransport {
@@ -70,7 +70,9 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: mornye
+              ? MornyeNeoTheme.build(Brightness.dark)
+              : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Align(
@@ -98,7 +100,7 @@ void main() {
     for (final width in [600.0, 1100.0, 1800.0]) {
       for (final view in ['songs', 'catalog album', 'library album']) {
         testWidgets(
-          'desktop loading matches the $view row geometry at $width, Mornye=$mornye',
+          'desktop loading matches the $view row geometry at $width, Mornye Neo=$mornye',
           (tester) async {
             final album = view != 'songs';
             final showArtistLine = view == 'library album';
@@ -205,68 +207,70 @@ void main() {
         );
       }
 
-      testWidgets('artist loading fits scaled text at $width, Mornye=$mornye', (
-        tester,
-      ) async {
+      testWidgets(
+        'artist loading fits scaled text at $width, Mornye Neo=$mornye',
+        (tester) async {
+          await mount(
+            tester,
+            mornye: mornye,
+            width: width,
+            textScale: 2,
+            child: const ArtistScreenSkeleton(showCoverHeader: false),
+          );
+          final context = tester.element(find.byType(ArtistScreenSkeleton));
+          final side = artistAlbumTileSize(context);
+          final covers = find.byWidgetPredicate(
+            (widget) =>
+                widget is SkeletonBox &&
+                widget.width == side &&
+                widget.height == side,
+          );
+          expect(covers, findsWidgets);
+          expect(tester.getSize(covers.first), Size.square(side));
+          expect(tester.takeException(), isNull);
+          await tester.pumpWidget(const SizedBox.shrink());
+        },
+      );
+    }
+
+    testWidgets(
+      'collection loading keeps one desktop header, Mornye Neo=$mornye',
+      (tester) async {
+        final pending = _PendingMetadata();
+        RustFfiBackend.debugShared = RustFfiBackend(
+          openTransport: () => pending,
+          loadConfig: () async => const DesktopBackendConfig(
+            appSupportDir: '/support',
+            documentsDir: '/documents',
+            tempDir: '/tmp',
+          ),
+        );
+        await PlatformBridge.clearTrackCache();
         await mount(
           tester,
           mornye: mornye,
-          width: width,
-          textScale: 2,
-          child: const ArtistScreenSkeleton(showCoverHeader: false),
+          width: 900,
+          child: ExtensionAlbumScreen(
+            extensionId: 'example-metadata',
+            albumId: 'loading-$mornye',
+            albumName: 'Album',
+          ),
         );
-        final context = tester.element(find.byType(ArtistScreenSkeleton));
-        final side = artistAlbumTileSize(context);
-        final covers = find.byWidgetPredicate(
-          (widget) =>
-              widget is SkeletonBox &&
-              widget.width == side &&
-              widget.height == side,
+        expect(pending.metadataId, isNotNull);
+        expect(find.text('Album'), findsWidgets);
+        expect(
+          find.byKey(const ValueKey('track-table-skeleton-row-0')),
+          findsOneWidget,
         );
-        expect(covers, findsWidgets);
-        expect(tester.getSize(covers.first), Size.square(side));
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox.shrink());
-      });
-    }
+        pending.complete();
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+      },
+    );
 
-    testWidgets('collection loading keeps one desktop header, Mornye=$mornye', (
-      tester,
-    ) async {
-      final pending = _PendingMetadata();
-      RustFfiBackend.debugShared = RustFfiBackend(
-        openTransport: () => pending,
-        loadConfig: () async => const DesktopBackendConfig(
-          appSupportDir: '/support',
-          documentsDir: '/documents',
-          tempDir: '/tmp',
-        ),
-      );
-      await PlatformBridge.clearTrackCache();
-      await mount(
-        tester,
-        mornye: mornye,
-        width: 900,
-        child: ExtensionAlbumScreen(
-          extensionId: 'example-metadata',
-          albumId: 'loading-$mornye',
-          albumName: 'Album',
-        ),
-      );
-      expect(pending.metadataId, isNotNull);
-      expect(find.text('Album'), findsWidgets);
-      expect(
-        find.byKey(const ValueKey('track-table-skeleton-row-0')),
-        findsOneWidget,
-      );
-      expect(tester.takeException(), isNull);
-      await tester.pumpWidget(const SizedBox.shrink());
-      pending.complete();
-      await tester.pump();
-      await tester.pump(const Duration(seconds: 1));
-    });
-
-    testWidgets('a collection that fails says so, Mornye=$mornye', (
+    testWidgets('a collection that fails says so, Mornye Neo=$mornye', (
       tester,
     ) async {
       final pending = _PendingMetadata();
@@ -295,7 +299,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.text('No tracks found'), findsOneWidget);
       expect(find.text('Retry'), findsOneWidget);
-      // A Mornye computer says it in a gray line, not a red card.
+      // A Mornye Neo computer says it in a gray line, not a red card.
       expect(find.byType(ErrorCard), mornye ? findsNothing : findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());

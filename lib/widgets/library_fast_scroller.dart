@@ -3,8 +3,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 
 /// A draggable scroll thumb for long library lists, with a bubble naming the
 /// section under the thumb (a letter or a month).
@@ -236,9 +236,8 @@ class _LibraryFastScrollerState extends State<LibraryFastScroller> {
         child: Stack(
           children: [
             ScrollConfiguration(
-              behavior: ScrollConfiguration.of(
-                context,
-              ).copyWith(scrollbars: _long ? false : null),
+              behavior: ScrollConfiguration.of(context)
+                  .copyWith(scrollbars: _long ? false : null),
               child: widget.child,
             ),
             if (_long)
@@ -418,7 +417,7 @@ class _BubbleLayout extends SingleChildLayoutDelegate {
 }
 
 /// The section bubble beside the thumb. Material uses a container-colored
-/// shape pointing at the thumb; Mornye a plain rounded tile.
+/// shape pointing at the thumb; Mornye Neo a plain rounded tile.
 class _Bubble extends StatelessWidget {
   const _Bubble({
     super.key,

@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 /// The press feedback of a large desktop Material row: table rows, rail
 /// items and the player bar summary show a press as a 10% state layer of
 /// [content] instead of a ripple spreading across a wide surface, like the
 /// wide search cells. Buttons keep their own press.
 ///
-/// Elsewhere (phones, tablets, Mornye) both fields are null, so the
+/// Elsewhere (phones, tablets, Mornye Neo) both fields are null, so the
 /// [InkWell] keeps the theme's ink.
 ({InteractiveInkFeatureFactory? splashFactory, Color? highlightColor})
 desktopRowInk(BuildContext context, {Color? content}) {

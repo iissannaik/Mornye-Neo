@@ -6,37 +6,37 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/home_context_provider.dart';
-import 'package:mornye/providers/home_recommendations_provider.dart';
-import 'package:mornye/providers/home_top_picks_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_row_mapper.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/library_mixes.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/music_player_runtime.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
-import 'package:mornye/services/suggestion_outcomes.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/explore_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/home_context_provider.dart';
+import 'package:mornye_neo/providers/home_recommendations_provider.dart';
+import 'package:mornye_neo/providers/home_top_picks_provider.dart';
+import 'package:mornye_neo/providers/library_browse_provider.dart';
+import 'package:mornye_neo/providers/library_mixes_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/recent_access_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/weekly_releases_provider.dart';
+import 'package:mornye_neo/screens/home_tab.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/library_row_mapper.dart';
+import 'package:mornye_neo/services/link/link_client_api.dart';
+import 'package:mornye_neo/services/library_mixes.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/music_playback_deck.dart';
+import 'package:mornye_neo/services/music_player_runtime.dart';
+import 'package:mornye_neo/services/playback_deck.dart';
+import 'package:mornye_neo/services/sqlite_helpers.dart' as sqlite;
+import 'package:mornye_neo/services/suggestion_outcomes.dart';
+import 'package:mornye_neo/services/weekly_releases.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart'
     show databaseFactoryFfi, sqfliteFfiInit;
@@ -151,7 +151,7 @@ Widget _home({
     playbackResumeProvider.overrideWith((ref) async => null),
   ],
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+    theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : AppTheme.dark(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: const HomeTab(mode: HomeTabMode.browse),
@@ -381,7 +381,7 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     testWidgets('the $style Home shows Hi-Res albums while a DAC plays', (
       tester,
@@ -499,7 +499,7 @@ void main() {
         final matcher = offline ? findsNothing : findsOneWidget;
         expect(find.text('Recommended for you'), matcher);
         expect(find.text('Suggested song'), matcher);
-        // Mornye shows a new release among its Top Picks as well.
+        // Mornye Neo shows a new release among its Top Picks as well.
         expect(find.text('New album'), offline ? findsNothing : findsWidgets);
       });
     }

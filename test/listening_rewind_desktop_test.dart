@@ -3,16 +3,16 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/listening_rewind_screen.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/listening_rewind_screen.dart';
+import 'package:mornye_neo/services/listening_rewind.dart';
+import 'package:mornye_neo/services/listening_statistics.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_window.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -77,7 +77,7 @@ void main() {
           ),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+          theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
           locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -103,7 +103,7 @@ void main() {
     matching: find.byType(CupertinoButton),
   );
 
-  testWidgets('a Mornye computer gives the story window chrome', (
+  testWidgets('a Mornye Neo computer gives the story window chrome', (
     tester,
   ) async {
     await pumpRewind(tester, mornye: true);

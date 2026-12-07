@@ -2,20 +2,20 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/metadata_separators.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/extension.dart';
-import 'package:mornye/services/download_metadata_resolver.dart';
-import 'package:mornye/services/ffmpeg_metadata.dart';
-import 'package:mornye/services/ffmpeg_models.dart';
-import 'package:mornye/services/ffmpeg_replaygain.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/replaygain_service.dart';
-import 'package:mornye/utils/artist_utils.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/lyrics_metadata_helper.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/metadata_separators.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/models/extension.dart';
+import 'package:mornye_neo/services/download_metadata_resolver.dart';
+import 'package:mornye_neo/services/ffmpeg_metadata.dart';
+import 'package:mornye_neo/services/ffmpeg_models.dart';
+import 'package:mornye_neo/services/ffmpeg_replaygain.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/replaygain_service.dart';
+import 'package:mornye_neo/utils/artist_utils.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/lyrics_metadata_helper.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
 
 class _DownloadCover {
   _DownloadCover(this.path);
@@ -170,9 +170,8 @@ class DownloadMetadataEmbedding {
       if (writeExternalLrc && shouldSaveExternalLyrics && lrcContent != null) {
         try {
           final lrcPath = filePath.replaceAll(RegExp(r'\.[^.]+$'), '.lrc');
-          await File(
-            lrcPath == filePath ? '$filePath.lrc' : lrcPath,
-          ).writeAsString(lrcContent);
+          await File(lrcPath == filePath ? '$filePath.lrc' : lrcPath)
+              .writeAsString(lrcContent);
         } catch (error) {
           _log.w('Failed to save external LRC file for $format: $error');
         }

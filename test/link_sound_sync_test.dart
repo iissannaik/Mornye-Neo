@@ -5,19 +5,19 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/automix_options.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/equalizer_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_handlers.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_protocol.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_runner.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_store.dart';
+import 'package:mornye_neo/models/automix_options.dart';
+import 'package:mornye_neo/models/equalizer_settings.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/equalizer_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/song_lyrics_offset_provider.dart';
+import 'package:mornye_neo/services/link/link_client_api.dart';
+import 'package:mornye_neo/services/link/link_host_router.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/link/sync/link_sound_sync_handlers.dart';
+import 'package:mornye_neo/services/link/sync/link_sound_sync_protocol.dart';
+import 'package:mornye_neo/services/link/sync/link_sound_sync_runner.dart';
+import 'package:mornye_neo/services/link/sync/link_sound_sync_store.dart';
 
 import 'support/link_sync_support.dart';
 
@@ -522,9 +522,8 @@ void main() {
       phone.access.setSong(_songA, 0, clock.now);
       await _exchange(phone.sync, desk.sync);
       expect(desk.access.songs, isEmpty);
-      final tombstone = (await desk.sync.exchange(
-        const [],
-      )).items.singleWhere((item) => item.id == _song(_songA));
+      final tombstone = (await desk.sync.exchange(const [])).items
+          .singleWhere((item) => item.id == _song(_songA));
       expect(tombstone.deleted, isTrue);
 
       // The other phone still holds the old offset and offers it.

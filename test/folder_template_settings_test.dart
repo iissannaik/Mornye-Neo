@@ -7,19 +7,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/files_settings_page.dart';
-import 'package:mornye/services/backend/native_backend_transport.dart';
-import 'package:mornye/services/backend/rust_ffi_backend.dart';
-import 'package:mornye/services/library_reorganizer.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/settings_form.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/settings/files_settings_page.dart';
+import 'package:mornye_neo/services/backend/native_backend_transport.dart';
+import 'package:mornye_neo/services/backend/rust_ffi_backend.dart';
+import 'package:mornye_neo/services/library_reorganizer.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/settings_search_catalog.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -93,13 +93,9 @@ void main() {
       notifier.setFolderPathTemplate('../{album}');
       expect(container.read(settingsProvider), same(settings));
       await pumpEventQueue();
-      final saved =
-          jsonDecode(
-                (await SharedPreferences.getInstance()).getString(
-                  'app_settings',
-                )!,
-              )
-              as Map<String, dynamic>;
+      final saved = jsonDecode(
+        (await SharedPreferences.getInstance()).getString('app_settings')!,
+      ) as Map<String, dynamic>;
       expect(
         AppSettings.fromJson(saved).folderPathTemplate,
         settings.folderPathTemplate,
@@ -109,7 +105,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets(
-      '${mornye ? 'Mornye' : 'Material'} edits, validates and previews folder templates',
+      '${mornye ? 'Mornye Neo' : 'Material'} edits, validates and previews folder templates',
       (tester) async {
         final desktop = const {
           TargetPlatform.windows,
@@ -122,7 +118,7 @@ void main() {
             : const Size(430, 932);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
-        const channel = MethodChannel('com.zarz.mornye/backend');
+        const channel = MethodChannel('com.mornye.neo/backend');
         final messenger = tester.binding.defaultBinaryMessenger;
         messenger.setMockMethodCallHandler(
           channel,
@@ -146,7 +142,7 @@ void main() {
             container: container,
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.light)
+                  ? MornyeNeoTheme.build(Brightness.light)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -209,7 +205,7 @@ void main() {
     tester.view.physicalSize = const Size(430, 932);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.mornye.neo/backend');
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(
       channel,
@@ -257,9 +253,8 @@ void main() {
       tester.element(find.byType(FilesSettingsPage)),
     );
     expect(
-      SettingsSearchCatalog(
-        l10n,
-      ).files.any((entry) => entry.title == l10n.removeEmptyFoldersTitle),
+      SettingsSearchCatalog(l10n).files
+          .any((entry) => entry.title == l10n.removeEmptyFoldersTitle),
       isTrue,
     );
     await tester.pumpWidget(const SizedBox());
@@ -273,7 +268,7 @@ void main() {
     tester.view.physicalSize = const Size(1200, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.mornye.neo/backend');
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(
       channel,
@@ -296,11 +291,11 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: MornyeSettingsForm(
+            body: MornyeNeoSettingsForm(
               child: Navigator(
                 onGenerateRoute: (_) => MaterialPageRoute<void>(
                   builder: (_) => const FilesSettingsPage(),
@@ -401,68 +396,71 @@ void main() {
     }
     await tester.tap(row.last);
     await tester.pumpAndSettle();
-    expect(find.text('Mornye/Nama Artis/Lagu.flac'), findsOneWidget);
-    expect(find.text('Mornye/Artis/Album/Lagu.flac'), findsOneWidget);
+    expect(find.text('Mornye Neo/Nama Artis/Lagu.flac'), findsOneWidget);
+    expect(find.text('Mornye Neo/Artis/Album/Lagu.flac'), findsOneWidget);
     expect(find.textContaining('Artist Name'), findsNothing);
     await tester.pumpWidget(const SizedBox());
     await tester.pumpAndSettle();
   });
 
   for (final mornye in [false, true]) {
-    testWidgets('${mornye ? 'Mornye' : 'Material'} refuses an empty filename '
-        'format or an unknown tag', (tester) async {
-      tester.view.physicalSize = const Size(430, 932);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      final container = ProviderContainer(
-        overrides: [settingsProvider.overrideWith(FixedSettingsNotifier.new)],
-      );
-      addTearDown(container.dispose);
-      await tester.pumpWidget(
-        UncontrolledProviderScope(
-          container: container,
-          child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.light)
-                : AppTheme.light(),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: const FilesSettingsPage(),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Filename Format'));
-      await tester.pumpAndSettle();
-      final input = find.byType(EditableText);
-      final save = find.widgetWithText(AppDialogAction, 'Save');
-      final error = find.textContaining('Enter a filename using the tags');
-
-      for (final format in ['  ', '{artsit} - {title}', '{title} - {album']) {
-        await tester.enterText(input, format);
-        await tester.pumpAndSettle();
-        expect(tester.widget<AppDialogAction>(save).onPressed, isNull);
-        expect(error, findsOneWidget);
-        // The whole reason shows, not one line ending in an ellipsis.
-        expect(
-          tester.renderObject<RenderParagraph>(error).didExceedMaxLines,
-          isFalse,
+    testWidgets(
+      '${mornye ? 'Mornye Neo' : 'Material'} refuses an empty filename '
+      'format or an unknown tag',
+      (tester) async {
+        tester.view.physicalSize = const Size(430, 932);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final container = ProviderContainer(
+          overrides: [settingsProvider.overrideWith(FixedSettingsNotifier.new)],
         );
-      }
+        addTearDown(container.dispose);
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: MaterialApp(
+              theme: mornye
+                  ? MornyeNeoTheme.build(Brightness.light)
+                  : AppTheme.light(),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const FilesSettingsPage(),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Filename Format'));
+        await tester.pumpAndSettle();
+        final input = find.byType(EditableText);
+        final save = find.widgetWithText(AppDialogAction, 'Save');
+        final error = find.textContaining('Enter a filename using the tags');
 
-      await tester.enterText(input, '{track:02} - {title} ({date:%Y})');
-      await tester.pumpAndSettle();
-      expect(error, findsNothing);
-      await tester.ensureVisible(save);
-      await tester.pumpAndSettle();
-      await tester.tap(save);
-      await tester.pumpAndSettle();
-      expect(
-        container.read(settingsProvider).filenameFormat,
-        '{track:02} - {title} ({date:%Y})',
-      );
-      await tester.pumpWidget(const SizedBox());
-      await tester.pumpAndSettle();
-    });
+        for (final format in ['  ', '{artsit} - {title}', '{title} - {album']) {
+          await tester.enterText(input, format);
+          await tester.pumpAndSettle();
+          expect(tester.widget<AppDialogAction>(save).onPressed, isNull);
+          expect(error, findsOneWidget);
+          // The whole reason shows, not one line ending in an ellipsis.
+          expect(
+            tester.renderObject<RenderParagraph>(error).didExceedMaxLines,
+            isFalse,
+          );
+        }
+
+        await tester.enterText(input, '{track:02} - {title} ({date:%Y})');
+        await tester.pumpAndSettle();
+        expect(error, findsNothing);
+        await tester.ensureVisible(save);
+        await tester.pumpAndSettle();
+        await tester.tap(save);
+        await tester.pumpAndSettle();
+        expect(
+          container.read(settingsProvider).filenameFormat,
+          '{track:02} - {title} ({date:%Y})',
+        );
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpAndSettle();
+      },
+    );
   }
 }

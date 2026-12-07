@@ -4,11 +4,11 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/services/backend/backend_channel.dart';
-import 'package:mornye/services/backend/ffi_backend_transport.dart';
-import 'package:mornye/services/backend/native_backend_transport.dart';
-import 'package:mornye/services/ffmpeg_desktop.dart';
+import 'package:mornye_neo/constants/app_info.dart';
+import 'package:mornye_neo/services/backend/backend_channel.dart';
+import 'package:mornye_neo/services/backend/ffi_backend_transport.dart';
+import 'package:mornye_neo/services/backend/native_backend_transport.dart';
+import 'package:mornye_neo/services/ffmpeg_desktop.dart';
 import 'package:path_provider/path_provider.dart';
 
 /// Error code of calls made while the desktop library cannot be loaded.
@@ -255,7 +255,7 @@ class RustFfiBackend extends BackendChannel {
     } on Object catch (error) {
       throw PlatformException(
         code: desktopBackendUnavailableCode,
-        message: 'The Mornye desktop backend library could not be loaded',
+        message: 'The Mornye Neo desktop backend library could not be loaded',
         details: error.toString(),
       );
     }

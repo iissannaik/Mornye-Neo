@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
+import 'package:mornye_neo/services/cover_cache_manager.dart';
 
 import 'support/async_utils.dart' show until;
 

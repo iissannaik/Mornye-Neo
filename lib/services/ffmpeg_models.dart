@@ -1,1 +1,1 @@
-export 'package:mornye/models/ffmpeg_models.dart';
+export 'package:mornye_neo/models/ffmpeg_models.dart';

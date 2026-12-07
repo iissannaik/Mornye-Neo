@@ -4,36 +4,37 @@ import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/screens/podcasts/podcast_downloads_screen.dart';
-import 'package:mornye/screens/podcasts/podcast_list_screens.dart';
-import 'package:mornye/services/podcasts/podcast_opml.dart'
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/podcast_provider.dart';
+import 'package:mornye_neo/screens/podcasts/podcast_downloads_screen.dart';
+import 'package:mornye_neo/screens/podcasts/podcast_list_screens.dart';
+import 'package:mornye_neo/services/podcasts/podcast_opml.dart'
     show PodcastOpmlException;
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/browse_widgets.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_row_grid.dart';
-import 'package:mornye/widgets/podcasts/podcast_common.dart';
-import 'package:mornye/widgets/podcasts/podcast_episode_row.dart'
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/app_refresh_indicator.dart';
+import 'package:mornye_neo/widgets/app_search_field.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/browse_widgets.dart';
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_row_grid.dart';
+import 'package:mornye_neo/widgets/podcasts/podcast_common.dart';
+import 'package:mornye_neo/widgets/podcasts/podcast_episode_row.dart'
     show PodcastEpisodeGridCell;
-import 'package:mornye/widgets/podcasts/podcast_shelves.dart';
-import 'package:mornye/widgets/podcasts/podcast_show_tiles.dart';
-import 'package:mornye/widgets/radio/radio_common.dart' show radioDesktopShift;
-import 'package:mornye/widgets/radio/radio_tab_toolbar.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/widgets/podcasts/podcast_shelves.dart';
+import 'package:mornye_neo/widgets/podcasts/podcast_show_tiles.dart';
+import 'package:mornye_neo/widgets/radio/radio_common.dart'
+    show radioDesktopShift;
+import 'package:mornye_neo/widgets/radio/radio_tab_toolbar.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 
 /// Rows the main view shows of Continue listening and of New episodes.
 const _continueLimit = 3;
@@ -366,7 +367,7 @@ class _PodcastsViewState extends ConsumerState<PodcastsView> {
     final latest = hasShows
         ? ref.watch(podcastLatestProvider).value ?? const []
         : const <PodcastEpisodeView>[];
-    // A Mornye computer sets episodes in the station grid's three rows.
+    // A Mornye Neo computer sets episodes in the station grid's three rows.
     final grid = context.isMornye && isDesktopPlatform;
     // No search row parts the first heading from the large title.
     final underTitle = inRadioTabToolbar(context);

@@ -2,26 +2,26 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/lyrics_ai_translation_page.dart';
-import 'package:mornye/screens/settings/lyrics_provider_priority_page.dart';
-import 'package:mornye/services/lyrics_ai_client.dart';
-import 'package:mornye/widgets/settings_choice_item.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/lyrics_provider_names.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/lyrics_options_button.dart';
-import 'package:mornye/widgets/lyrics_size_setting.dart';
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/lyrics_translation_provider.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/settings/lyrics_ai_translation_page.dart';
+import 'package:mornye_neo/screens/settings/lyrics_provider_priority_page.dart';
+import 'package:mornye_neo/services/lyrics_ai_client.dart';
+import 'package:mornye_neo/widgets/settings_choice_item.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/app_text_field.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/lyrics_provider_names.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/lyrics_options_button.dart';
+import 'package:mornye_neo/widgets/lyrics_size_setting.dart';
 
 class LyricsSettingsPage extends ConsumerWidget {
   const LyricsSettingsPage({super.key});
@@ -97,7 +97,7 @@ class LyricsSettingsPage extends ConsumerWidget {
                           .read(settingsProvider.notifier)
                           .setLockScreenLyricsKeepTitle(value),
                     ),
-                  // iOS shows the line wherever Mornye is in the background.
+                  // iOS shows the line wherever Mornye Neo is in the background.
                   if (Platform.isAndroid)
                     SettingsSwitchItem(
                       key: const ValueKey('lock-screen-lyrics-notification'),

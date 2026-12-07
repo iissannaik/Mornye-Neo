@@ -4,31 +4,31 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/artist_concert.dart';
-import 'package:mornye/screens/playlist_screen.dart';
-import 'package:mornye/services/concert_calendar_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/desktop/artist_album_sections.dart';
-import 'package:mornye/widgets/desktop/detail_header.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/mornye_squircle_border.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/shelf_tile_ink.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/artist_concert.dart';
+import 'package:mornye_neo/screens/playlist_screen.dart';
+import 'package:mornye_neo/services/concert_calendar_service.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/shell_navigation_service.dart';
+import 'package:mornye_neo/theme/cover_palette.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_shape.dart';
+import 'package:mornye_neo/widgets/desktop/artist_album_sections.dart';
+import 'package:mornye_neo/widgets/desktop/detail_header.dart';
+import 'package:mornye_neo/widgets/desktop/track_table.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_squircle_border.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/shelf_tile_ink.dart';
 
 class ConcertDetailScreen extends StatefulWidget {
   const ConcertDetailScreen({
@@ -114,7 +114,10 @@ class _ConcertDetailScreenState extends State<ConcertDetailScreen> {
       // cover-derived palette.
       return _materialPage(context, source);
     }
-    final base = MornyeTheme.fromContext(context, brightness: Brightness.dark);
+    final base = MornyeNeoTheme.fromContext(
+      context,
+      brightness: Brightness.dark,
+    );
     return Theme(
       data: base,
       child: CoverSourceColorBuilder(
@@ -237,9 +240,9 @@ class _ConcertDetailScreenState extends State<ConcertDetailScreen> {
                             width: 64,
                             padding: const EdgeInsets.symmetric(vertical: 4),
                             decoration: BoxDecoration(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.surfaceContainer,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .surfaceContainer,
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(color: Colors.white24),
                             ),
@@ -460,7 +463,7 @@ class _ConcertDetailScreenState extends State<ConcertDetailScreen> {
     );
   }
 
-  /// A Mornye computer sets the concert as an artist page: the photo beside
+  /// A Mornye Neo computer sets the concert as an artist page: the photo beside
   /// the name, place and date, its actions under them, then the set list.
   Widget _desktopPage(BuildContext context, String? source) {
     final theme = Theme.of(context);
@@ -558,9 +561,8 @@ class _ConcertDetailScreenState extends State<ConcertDetailScreen> {
               venue,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: desktopDetailSubtitleStyle(
-                context,
-              ).copyWith(color: scheme.onSurfaceVariant),
+              style: desktopDetailSubtitleStyle(context)
+                  .copyWith(color: scheme.onSurfaceVariant),
             ),
             meta: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -639,7 +641,7 @@ class _ConcertDetailScreenState extends State<ConcertDetailScreen> {
                           children: [
                             ClipPath(
                               clipper: const ShapeBorderClipper(
-                                shape: MornyeSquircleBorder(4),
+                                shape: MornyeNeoSquircleBorder(4),
                               ),
                               child: SizedBox.square(
                                 dimension: 34,
@@ -1113,7 +1115,7 @@ class _ConcertDetailScreenState extends State<ConcertDetailScreen> {
     }
   }
 
-  void _error(String message) => ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text(message)));
+  void _error(String message) =>
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
 }

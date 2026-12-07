@@ -4,9 +4,9 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/collection_scaffold.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/collection_scaffold.dart';
 
 void main() {
   for (final brightness in Brightness.values) {
@@ -22,13 +22,12 @@ void main() {
       Future<void> pumpPage({required bool explicitInset}) async {
         await tester.pumpWidget(
           MaterialApp(
-            theme: MornyeTheme.build(brightness),
+            theme: MornyeNeoTheme.build(brightness),
             home: ValueListenableBuilder<double>(
               valueListenable: inset,
               builder: (context, value, child) => MediaQuery(
-                data: MediaQuery.of(
-                  context,
-                ).copyWith(padding: EdgeInsets.only(top: 24, bottom: value)),
+                data: MediaQuery.of(context)
+                    .copyWith(padding: EdgeInsets.only(top: 24, bottom: value)),
                 child: child!,
               ),
               child: RepaintBoundary(

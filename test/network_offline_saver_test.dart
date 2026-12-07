@@ -3,13 +3,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/services/network_offline_saver.dart';
-import 'package:mornye/services/network_storage_service.dart';
+import 'package:mornye_neo/models/download_history.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/services/link/features/link_save_offline.dart';
+import 'package:mornye_neo/services/network_offline_saver.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
 
 LocalLibraryItem song(String path) => LocalLibraryItem(
   id: 'server-song',
@@ -60,26 +60,23 @@ void main() {
     },
   );
 
-  test(
-    'original layout preserves Unicode, percent and filename, rejects traversal',
-    () {
-      final item = song('network://nas/Artist/Album/01.flac');
-      final layout = networkOfflineLayout(
-        item,
-        '/Артист/Album 100%/01 Hello.flac',
-      );
-      expect(layout.relativeDir, 'Артист/Album 100%');
-      expect(layout.fileName, '01 Hello.flac');
-      for (final path in [
-        '../outside.flac',
-        'Album/../../outside.flac',
-        r'Album\..\outside.flac',
-      ]) {
-        expect(() => networkOfflineLayout(item, path), throwsFormatException);
-      }
-      expect(networkOfflineLayout(item, null).fileName, 'Song - Artist.flac');
-    },
-  );
+  test('original layout preserves Unicode, percent and filename, rejects traversal', () {
+    final item = song('network://nas/Artist/Album/01.flac');
+    final layout = networkOfflineLayout(
+      item,
+      '/Артист/Album 100%/01 Hello.flac',
+    );
+    expect(layout.relativeDir, 'Артист/Album 100%');
+    expect(layout.fileName, '01 Hello.flac');
+    for (final path in [
+      '../outside.flac',
+      'Album/../../outside.flac',
+      r'Album\..\outside.flac',
+    ]) {
+      expect(() => networkOfflineLayout(item, path), throwsFormatException);
+    }
+    expect(networkOfflineLayout(item, null).fileName, 'Song - Artist.flac');
+  });
 
   for (final protocol in [
     NetworkProtocol.http,
@@ -253,71 +250,68 @@ void main() {
     expect(await File('${temp.path}/a.flac').exists(), isFalse);
   });
 
-  test(
-    'cancel interrupts a stalled read and never records or publishes a partial song',
-    () async {
-      final temp = await Directory.systemTemp.createTemp(
-        'network_offline_cancel_',
-      );
-      addTearDown(() => temp.delete(recursive: true));
-      final staged = await Directory('${temp.path}/stage').create();
-      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
-      addTearDown(() => server.close(force: true));
-      final started = Completer<void>();
-      final release = Completer<void>();
-      addTearDown(() {
-        if (!release.isCompleted) release.complete();
-      });
-      server.listen((request) async {
-        request.response.headers.contentType = ContentType('audio', 'flac');
-        request.response.contentLength = 1000;
-        request.response.add(List.filled(10, 1));
-        await request.response.flush();
-        started.complete();
-        await release.future;
-        try {
-          await request.response.close();
-        } catch (_) {}
-      });
-      final storage = NetworkStorageService(
-        read: () async => null,
-        write: (_) async {},
-        ensureAccess: (_) async {},
-      );
-      addTearDown(storage.dispose);
-      await storage.save(
-        NetworkConnection(
-          id: 'nas',
-          name: 'NAS',
-          protocol: NetworkProtocol.http,
-          address: 'http://127.0.0.1:${server.port}/',
-        ),
-      );
-      final transport = NetworkOfflineTransport(storage: storage);
-      final cancel = LinkOfflineCancel();
-      final source = NetworkStorageService.source('nas', 'a.flac');
-      final recorded = <DownloadHistoryItem>[];
-      final saved =
-          LinkOfflineSaver(
-            serverId: 'network',
-            openTransport: () => transport,
-            prepareSong: transport.prepare,
-            destination: LinkDownloadFolderDestination(
-              AppSettings(downloadDirectory: '${temp.path}/downloads'),
-            ),
-            record: (item) async => recorded.add(item),
-            temporaryDirectory: () async => staged,
-          ).save([
-            LinkOfflineSong(item: song(source), songId: source),
-          ], cancel: cancel);
-      await started.future;
-      cancel.cancel();
-      final result = await saved.timeout(const Duration(seconds: 3));
-      expect(result.cancelled, isTrue);
-      expect(result.saved, 0);
-      expect(recorded, isEmpty);
-      expect(await staged.list().toList(), isEmpty);
-      expect(await Directory('${temp.path}/downloads').exists(), isFalse);
-    },
-  );
+  test('cancel interrupts a stalled read and never records or publishes a partial song', () async {
+    final temp = await Directory.systemTemp.createTemp(
+      'network_offline_cancel_',
+    );
+    addTearDown(() => temp.delete(recursive: true));
+    final staged = await Directory('${temp.path}/stage').create();
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+    final started = Completer<void>();
+    final release = Completer<void>();
+    addTearDown(() {
+      if (!release.isCompleted) release.complete();
+    });
+    server.listen((request) async {
+      request.response.headers.contentType = ContentType('audio', 'flac');
+      request.response.contentLength = 1000;
+      request.response.add(List.filled(10, 1));
+      await request.response.flush();
+      started.complete();
+      await release.future;
+      try {
+        await request.response.close();
+      } catch (_) {}
+    });
+    final storage = NetworkStorageService(
+      read: () async => null,
+      write: (_) async {},
+      ensureAccess: (_) async {},
+    );
+    addTearDown(storage.dispose);
+    await storage.save(
+      NetworkConnection(
+        id: 'nas',
+        name: 'NAS',
+        protocol: NetworkProtocol.http,
+        address: 'http://127.0.0.1:${server.port}/',
+      ),
+    );
+    final transport = NetworkOfflineTransport(storage: storage);
+    final cancel = LinkOfflineCancel();
+    final source = NetworkStorageService.source('nas', 'a.flac');
+    final recorded = <DownloadHistoryItem>[];
+    final saved =
+        LinkOfflineSaver(
+          serverId: 'network',
+          openTransport: () => transport,
+          prepareSong: transport.prepare,
+          destination: LinkDownloadFolderDestination(
+            AppSettings(downloadDirectory: '${temp.path}/downloads'),
+          ),
+          record: (item) async => recorded.add(item),
+          temporaryDirectory: () async => staged,
+        ).save([
+          LinkOfflineSong(item: song(source), songId: source),
+        ], cancel: cancel);
+    await started.future;
+    cancel.cancel();
+    final result = await saved.timeout(const Duration(seconds: 3));
+    expect(result.cancelled, isTrue);
+    expect(result.saved, 0);
+    expect(recorded, isEmpty);
+    expect(await staged.list().toList(), isEmpty);
+    expect(await Directory('${temp.path}/downloads').exists(), isFalse);
+  });
 }

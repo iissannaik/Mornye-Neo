@@ -3,30 +3,30 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoIcons, CupertinoTextField;
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_text_field.dart';
+import 'package:mornye_neo/widgets/app_switch.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/controllers/extension_action_forms.dart';
-import 'package:mornye/controllers/extension_auth_launcher.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/utils/extension_country_name.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/extension_health.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/extension_icon_image.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/repo_provider.dart';
+import 'package:mornye_neo/controllers/extension_action_forms.dart';
+import 'package:mornye_neo/controllers/extension_auth_launcher.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/utils/extension_country_name.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/extension_health.dart';
+import 'package:mornye_neo/widgets/sliver_layout_info_builder.dart';
+import 'package:mornye_neo/widgets/extension_icon_image.dart';
 
 part 'extension_detail_page_widgets.dart';
 
@@ -104,7 +104,7 @@ class _ExtensionDetailPageState extends ConsumerState<ExtensionDetailPage> {
     final hasError = extension.status == 'error';
     final healthStatus = extState.healthStatuses[extension.id];
 
-    return MornyeSettingsTheme(
+    return MornyeNeoSettingsTheme(
       child: PopScope(
         canPop: true,
         child: Scaffold(
@@ -132,7 +132,7 @@ class _ExtensionDetailPageState extends ConsumerState<ExtensionDetailPage> {
                                 height: 56,
                                 decoration: BoxDecoration(
                                   color: context.isMornye
-                                      ? MornyeTheme.controlFill(context)
+                                      ? MornyeNeoTheme.controlFill(context)
                                       : hasError
                                       ? colorScheme.errorContainer
                                       : colorScheme.primaryContainer,
@@ -250,7 +250,9 @@ class _ExtensionDetailPageState extends ConsumerState<ExtensionDetailPage> {
                           const SizedBox(height: 16),
                           if (context.isMornye)
                             Divider(
-                              color: MornyeTheme.metadataDividerColor(context),
+                              color: MornyeNeoTheme.metadataDividerColor(
+                                context,
+                              ),
                             ),
                           _InfoRow(
                             label: context.l10n.extensionId,

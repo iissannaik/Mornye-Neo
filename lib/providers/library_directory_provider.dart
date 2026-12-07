@@ -1,14 +1,14 @@
 import 'dart:isolate';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_directory_index.dart';
-import 'package:mornye/services/network_storage_service.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/library_directory_index.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
 
 /// Libraries up to this many songs are arranged on the UI isolate, where a
 /// background isolate would cost more than the work itself.
@@ -55,10 +55,9 @@ final libraryDirectoryIndexProvider =
     });
 
 /// Reads the Library records of folder songs, in the order given.
-typedef LibraryDirectoryItemsLoader =
-    Future<List<UnifiedLibraryItem>> Function(
-      Iterable<LibraryDirectoryTrack> tracks,
-    );
+typedef LibraryDirectoryItemsLoader = Future<List<UnifiedLibraryItem>> Function(
+  Iterable<LibraryDirectoryTrack> tracks,
+);
 
 /// How folder songs are read: from the history and Library databases.
 final libraryDirectoryItemsLoaderProvider =

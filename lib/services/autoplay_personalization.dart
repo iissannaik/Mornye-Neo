@@ -5,8 +5,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/services/preference_blob_store.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/preference_blob_store.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('AutoplayLearning');
 const _modelKey = 'autoplay_learning_model_v1';
@@ -523,9 +523,8 @@ class AutoplayPersonalization {
       : null;
 
   static Future<String?> _loadPreferences() async =>
-      (await _modelStore.read(
-            await SharedPreferences.getInstance(),
-          )).values[_modelKey]
+      (await _modelStore.read(await SharedPreferences.getInstance()))
+              .values[_modelKey]
           as String?;
 
   static Future<void> _savePreferences(String value) async {

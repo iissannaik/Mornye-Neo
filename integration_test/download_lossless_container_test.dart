@@ -10,15 +10,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/app_state_database.dart';
-import 'package:mornye/services/ffmpeg_probe.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/app_state_database.dart';
+import 'package:mornye_neo/services/ffmpeg_probe.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 class _Paths extends PathProviderPlatform {
   _Paths(this._path);
@@ -120,9 +120,8 @@ void main() {
           );
           samples[codec] = base64Encode(await source.readAsBytes());
         }
-        final extension = await Directory(
-          '${sources.path}/example.audio',
-        ).create();
+        final extension = await Directory('${sources.path}/example.audio')
+            .create();
         await File('${extension.path}/manifest.json').writeAsString(
           jsonEncode({
             'name': 'example.audio',

@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:mornye/services/link/client/link_client_http.dart';
-import 'package:mornye/services/link/client/link_client_pairing.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/local_network_access.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/link/client/link_client_http.dart';
+import 'package:mornye_neo/services/link/client/link_client_pairing.dart';
+import 'package:mornye_neo/services/link/link_client_api.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/local_network_access.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('LinkSession');
 
@@ -61,12 +61,11 @@ abstract interface class LinkSocket {
   Future<void> close([int? code, String? reason]);
 }
 
-typedef LinkSocketConnector =
-    Future<LinkSocket> Function(
-      Uri uri,
-      Map<String, dynamic> headers,
-      HttpClient client,
-    );
+typedef LinkSocketConnector = Future<LinkSocket> Function(
+  Uri uri,
+  Map<String, dynamic> headers,
+  HttpClient client,
+);
 
 typedef LinkTimerFactory = Timer Function(Duration delay, void Function() run);
 

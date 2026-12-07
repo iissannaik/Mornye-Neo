@@ -5,14 +5,14 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/services/link/desktop/link_catalog_index.dart'
+import 'package:mornye_neo/services/link/desktop/link_catalog_index.dart'
     show linkDurationToleranceMs, linkMatchKey;
-import 'package:mornye/services/link/desktop/link_web_covers.dart';
-import 'package:mornye/services/link/link_cover_shrink.dart';
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/utils/isrc_utils.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/link/desktop/link_web_covers.dart';
+import 'package:mornye_neo/services/link/link_cover_shrink.dart';
+import 'package:mornye_neo/services/link/link_host_router.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/utils/isrc_utils.dart';
+import 'package:mornye_neo/utils/logger.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -257,9 +257,8 @@ class LinkPhoneCatalogs {
   Future<void> _pruneDropped(String sourceId) async {
     final DateTime committed;
     try {
-      committed = await File(
-        '${await _folder(sourceId)}/$_catalogName',
-      ).lastModified();
+      committed = await File('${await _folder(sourceId)}/$_catalogName')
+          .lastModified();
     } on FileSystemException {
       // Nothing committed yet.
       return;
@@ -444,9 +443,8 @@ class LinkPhoneCatalogs {
     if (_versions.containsKey(sourceId)) return _versions[sourceId];
     String? version;
     try {
-      final file = await File(
-        '${await _folder(sourceId)}/$_catalogName',
-      ).open();
+      final file = await File('${await _folder(sourceId)}/$_catalogName')
+          .open();
       try {
         final head = await file.read(1024);
         final end = head.indexOf(_newline);
@@ -479,9 +477,8 @@ class LinkPhoneCatalogs {
   Stream<LinkPhoneSong> _readSongs(String sourceId) async* {
     final Uint8List bytes;
     try {
-      bytes = await File(
-        '${await _folder(sourceId)}/$_catalogName',
-      ).readAsBytes();
+      bytes = await File('${await _folder(sourceId)}/$_catalogName')
+          .readAsBytes();
     } on FileSystemException {
       return;
     }
@@ -503,9 +500,8 @@ class LinkPhoneCatalogs {
     if ((await _deletedSongs(sourceId)).contains(fileId)) return null;
     final Uint8List bytes;
     try {
-      bytes = await File(
-        '${await _folder(sourceId)}/$_catalogName',
-      ).readAsBytes();
+      bytes = await File('${await _folder(sourceId)}/$_catalogName')
+          .readAsBytes();
     } on FileSystemException {
       return null;
     }

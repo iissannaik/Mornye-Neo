@@ -5,18 +5,18 @@ import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/lyrics_editor_sheet.dart';
-import 'package:mornye/widgets/mornye_player_slider.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/services/source_metadata_events.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/lyrics_editor_sheet.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_slider.dart';
+import 'package:mornye_neo/widgets/playback_seek_slider.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -103,7 +103,7 @@ void main() {
           musicPlayerControllerProvider.overrideWithValue(player),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(brightness) : AppTheme.dark(),
+          theme: mornye ? MornyeNeoTheme.build(brightness) : AppTheme.dark(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -197,58 +197,61 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    testWidgets('sync controls only affect the edited song (Mornye: $mornye)', (
-      tester,
-    ) async {
-      final metadata = await open(
-        tester,
-        '[00:01.00]Original lyrics',
-        mornye: mornye,
-      );
-      const notPlaying = 'This song is no longer playing';
-      expect(find.textContaining(notPlaying), findsNothing);
-      await metadata.load(
-        _item.copyWith(
-          id: 'next',
-          title: 'Next song',
-          extras: const {'source': '/music/next.flac'},
-        ),
-      );
-      playback.add(PlaybackState(updatePosition: const Duration(seconds: 90)));
-      await tester.pumpAndSettle();
-      // The greyed sync tools say why.
-      expect(find.textContaining(notPlaying), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('lyrics-editor-set-time')));
-      await tester.tap(find.text('00:01.00'));
-      await tester.tap(findByTooltip('Play'));
-      await tester.pump();
-      expect(find.text('00:01.00'), findsOneWidget);
-      expect(find.text('01:30.00'), findsNothing);
-      expect(player.seeks, isEmpty);
-      expect(player.playPauseCalls, 0);
-      final seek = tester.widget<PlaybackSeekSlider>(
-        find.byType(PlaybackSeekSlider),
-      );
-      expect(seek.duration, Duration.zero);
-      // A gesture that began before the change cannot seek the next song.
-      await seek.onSeek(const Duration(seconds: 25));
-      expect(player.seeks, isEmpty);
-      // Manual timestamp adjustments and text edits remain usable.
-      await tester.tap(find.text('+0.1'));
-      await tester.pump();
-      expect(find.text('00:01.10'), findsOneWidget);
-      await metadata.load(_item);
-      await tester.pumpAndSettle();
-      expect(find.textContaining(notPlaying), findsNothing);
-      await tester.tap(find.text('00:01.10'));
-      await tester.tap(find.byKey(const ValueKey('lyrics-editor-set-time')));
-      await tester.pump();
-      expect(player.seeks, [const Duration(milliseconds: 1100)]);
-      expect(find.text('01:30.00'), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('lyrics-editor-save')));
-      await tester.pumpAndSettle();
-      expect(savedSources, [_source]);
-    });
+    testWidgets(
+      'sync controls only affect the edited song (Mornye Neo: $mornye)',
+      (tester) async {
+        final metadata = await open(
+          tester,
+          '[00:01.00]Original lyrics',
+          mornye: mornye,
+        );
+        const notPlaying = 'This song is no longer playing';
+        expect(find.textContaining(notPlaying), findsNothing);
+        await metadata.load(
+          _item.copyWith(
+            id: 'next',
+            title: 'Next song',
+            extras: const {'source': '/music/next.flac'},
+          ),
+        );
+        playback.add(
+          PlaybackState(updatePosition: const Duration(seconds: 90)),
+        );
+        await tester.pumpAndSettle();
+        // The greyed sync tools say why.
+        expect(find.textContaining(notPlaying), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('lyrics-editor-set-time')));
+        await tester.tap(find.text('00:01.00'));
+        await tester.tap(findByTooltip('Play'));
+        await tester.pump();
+        expect(find.text('00:01.00'), findsOneWidget);
+        expect(find.text('01:30.00'), findsNothing);
+        expect(player.seeks, isEmpty);
+        expect(player.playPauseCalls, 0);
+        final seek = tester.widget<PlaybackSeekSlider>(
+          find.byType(PlaybackSeekSlider),
+        );
+        expect(seek.duration, Duration.zero);
+        // A gesture that began before the change cannot seek the next song.
+        await seek.onSeek(const Duration(seconds: 25));
+        expect(player.seeks, isEmpty);
+        // Manual timestamp adjustments and text edits remain usable.
+        await tester.tap(find.text('+0.1'));
+        await tester.pump();
+        expect(find.text('00:01.10'), findsOneWidget);
+        await metadata.load(_item);
+        await tester.pumpAndSettle();
+        expect(find.textContaining(notPlaying), findsNothing);
+        await tester.tap(find.text('00:01.10'));
+        await tester.tap(find.byKey(const ValueKey('lyrics-editor-set-time')));
+        await tester.pump();
+        expect(player.seeks, [const Duration(milliseconds: 1100)]);
+        expect(find.text('01:30.00'), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('lyrics-editor-save')));
+        await tester.pumpAndSettle();
+        expect(savedSources, [_source]);
+      },
+    );
   }
 
   testWidgets('a draft can be saved after the queue is cleared', (
@@ -365,25 +368,26 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a light Mornye editor draws its seek bar in the panel\'s ink', (
-    tester,
-  ) async {
-    await open(
-      tester,
-      'First line',
-      desktop: true,
-      mornye: true,
-      brightness: Brightness.light,
-    );
-    final slider = find.byType(MornyePlayerSlider);
-    final ink = Theme.of(tester.element(slider)).colorScheme.onSurface;
-    // White, the player's color, would not show on the light panel.
-    expect(tester.widget<MornyePlayerSlider>(slider).activeColor, ink);
-    expect(ink, isNot(Colors.white));
-    expect(tester.takeException(), isNull);
-  });
+  testWidgets(
+    'a light Mornye Neo editor draws its seek bar in the panel\'s ink',
+    (tester) async {
+      await open(
+        tester,
+        'First line',
+        desktop: true,
+        mornye: true,
+        brightness: Brightness.light,
+      );
+      final slider = find.byType(MornyeNeoPlayerSlider);
+      final ink = Theme.of(tester.element(slider)).colorScheme.onSurface;
+      // White, the player's color, would not show on the light panel.
+      expect(tester.widget<MornyeNeoPlayerSlider>(slider).activeColor, ink);
+      expect(ink, isNot(Colors.white));
+      expect(tester.takeException(), isNull);
+    },
+  );
 
-  testWidgets('a Mornye computer edits lines as plain rows with capsules', (
+  testWidgets('a Mornye Neo computer edits lines as plain rows with capsules', (
     tester,
   ) async {
     await open(tester, 'First line\nSecond line', desktop: true, mornye: true);
@@ -422,23 +426,24 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a Mornye computer deletes a line from its small menu button', (
-    tester,
-  ) async {
-    await open(
-      tester,
-      '[00:01.00]One\n[00:02.00]Two',
-      desktop: true,
-      mornye: true,
-    );
-    await tester.tap(findByTooltip('Line actions').first);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Delete line'));
-    await tester.pumpAndSettle();
-    expect(find.text('One'), findsNothing);
-    await tester.tap(find.text('Cancel'));
-    await tester.pumpAndSettle();
-    expect(find.text('Discard Changes?'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
+  testWidgets(
+    'a Mornye Neo computer deletes a line from its small menu button',
+    (tester) async {
+      await open(
+        tester,
+        '[00:01.00]One\n[00:02.00]Two',
+        desktop: true,
+        mornye: true,
+      );
+      await tester.tap(findByTooltip('Line actions').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Delete line'));
+      await tester.pumpAndSettle();
+      expect(find.text('One'), findsNothing);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(find.text('Discard Changes?'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

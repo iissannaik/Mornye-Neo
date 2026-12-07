@@ -5,10 +5,10 @@ import 'dart:async';
 
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/autoplay_personalization.dart'
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/services/autoplay_personalization.dart'
     show AutoplayOutput;
-import 'package:mornye/services/playback_automation.dart';
+import 'package:mornye_neo/services/playback_automation.dart';
 
 AudioDevice device(String id, AudioDeviceType type, {bool output = true}) =>
     AudioDevice(
@@ -395,19 +395,15 @@ void main() {
         'after_disconnect',
       );
       expect(
-        read({
-          'headphoneResume': 'off',
-          'playOnHeadphonesConnected': true,
-        }).headphoneResume,
+        read({'headphoneResume': 'off', 'playOnHeadphonesConnected': true})
+            .headphoneResume,
         'off',
       );
       // Unknown values fall back to the old keys, then off.
       expect(read({'headphoneResume': 'sometimes'}).headphoneResume, 'off');
       expect(
-        read({
-          'headphoneResume': 42,
-          'playOnHeadphonesConnected': true,
-        }).headphoneResume,
+        read({'headphoneResume': 42, 'playOnHeadphonesConnected': true})
+            .headphoneResume,
         'always',
       );
     });

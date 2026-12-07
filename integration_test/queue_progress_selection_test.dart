@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/providers/download_queue_state.dart';
-import 'package:mornye/utils/chunked_list.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/providers/download_queue_state.dart';
+import 'package:mornye_neo/utils/chunked_list.dart';
 
 import '../test/support/queue_removal_benchmark.dart';
 
@@ -88,8 +88,7 @@ void main() {
     binding.reportData!['queue_progress_selection'] = {
       'platform': Platform.operatingSystem,
       'completed_cases': cases.length,
-      'note':
-          'Five alternating pairs after warming both methods: 10000 sparse progress snapshots for front candidates, 500 for tail candidates. Both use the current index update; legacy selection scans items, current selection reads cached first positions. Setup excluded. CPU only, not rendered frames or download speed. iOS debug correctness only.',
+      'note': 'Five alternating pairs after warming both methods: 10000 sparse progress snapshots for front candidates, 500 for tail candidates. Both use the current index update; legacy selection scans items, current selection reads cached first positions. Setup excluded. CPU only, not rendered frames or download speed. iOS debug correctness only.',
       'cases': cases,
     };
   });

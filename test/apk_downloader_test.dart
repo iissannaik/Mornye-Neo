@@ -7,11 +7,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/services/apk_downloader.dart';
+import 'package:mornye_neo/services/apk_downloader.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, null);
@@ -109,13 +109,12 @@ void main() {
       ...List.generate(64, (i) => i),
     ];
     const version = '5.0.0';
-    const url = 'https://updates.example.test/Mornye.apk';
-    final finalPath = p.join(directory.path, 'Mornye-$version.apk');
+    const url = 'https://updates.example.test/Mornye Neo.apk';
+    final finalPath = p.join(directory.path, 'MornyeNeo-$version.apk');
     final part = File('$finalPath.part');
     await part.writeAsBytes(payload.sublist(0, 12));
-    await File(
-      '$finalPath.part.json',
-    ).writeAsString(jsonEncode({'url': url, 'etag': '"release-1"'}));
+    await File('$finalPath.part.json')
+        .writeAsString(jsonEncode({'url': url, 'etag': '"release-1"'}));
 
     final client = MockClient((request) async {
       expect(request.headers['range'], 'bytes=12-');
@@ -200,11 +199,11 @@ void main() {
       expect(rejected, isNull);
       expect(hashes, 2);
       expect(
-        await File('${directory.path}/Mornye-mismatch.apk').exists(),
+        await File('${directory.path}/MornyeNeo-mismatch.apk').exists(),
         false,
       );
       expect(
-        await File('${directory.path}/Mornye-mismatch.apk.part').exists(),
+        await File('${directory.path}/MornyeNeo-mismatch.apk.part').exists(),
         false,
       );
     },

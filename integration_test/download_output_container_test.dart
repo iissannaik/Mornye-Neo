@@ -6,18 +6,18 @@ import 'package:ffmpeg_kit_flutter_new_audio/return_code.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mornye/models/download_result.dart';
-import 'package:mornye/models/extension.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/download_metadata_embedding.dart';
-import 'package:mornye/services/download_request_payload.dart';
-import 'package:mornye/services/ffmpeg_probe.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/models/download_result.dart';
+import 'package:mornye_neo/models/extension.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/services/download_metadata_embedding.dart';
+import 'package:mornye_neo/services/download_request_payload.dart';
+import 'package:mornye_neo/services/ffmpeg_probe.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
   late Directory root;
   late Directory output;
   late Directory sources;
@@ -80,9 +80,8 @@ void main() {
             reason: await session.getOutput(),
           );
           final audio = await fixture.readAsBytes();
-          final provider = await Directory(
-            '${sources.path}/example.audio',
-          ).create();
+          final provider = await Directory('${sources.path}/example.audio')
+              .create();
           await File('${provider.path}/manifest.json').writeAsString(
             jsonEncode({
               'name': 'example.audio',

@@ -1,17 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/link/link_transfers.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/desktop_download_row.dart';
-import 'package:mornye/widgets/error_card.dart' show EmptyState;
-import 'package:mornye/widgets/link/link_transfer_tile.dart';
-import 'package:mornye/widgets/link/link_transfers_view.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/services/link/link_transfers.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_download_row.dart';
+import 'package:mornye_neo/widgets/error_card.dart' show EmptyState;
+import 'package:mornye_neo/widgets/link/link_transfer_tile.dart';
+import 'package:mornye_neo/widgets/link/link_transfers_view.dart';
+import 'package:mornye_neo/widgets/sliver_layout_info_builder.dart';
 
 final _l10n = lookupAppLocalizations(const Locale('en'));
 
@@ -110,7 +110,7 @@ final _failed = LinkTransfer(
 final _all = [_queued, _running, _done, _cancelled, _failed];
 
 ThemeData _theme(bool mornye) =>
-    mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light();
+    mornye ? MornyeNeoTheme.build(Brightness.light) : AppTheme.light();
 
 /// Pumps [home] (the Transfers page by default) over a store holding
 /// [transfers]; cancel requests land in [cancelled].
@@ -139,9 +139,8 @@ Future<ProviderContainer> _pump(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(
-            context,
-          ).copyWith(disableAnimations: reduceMotion),
+          data: MediaQuery.of(context)
+              .copyWith(disableAnimations: reduceMotion),
           child: child!,
         ),
         home: home,
@@ -313,7 +312,7 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     testWidgets('$style: lists transfers in progress, then finished ones', (
       tester,
@@ -543,7 +542,7 @@ void main() {
     tearDown(() => debugDesktopPlatformOverride = null);
 
     for (final mornye in [false, true]) {
-      final style = mornye ? 'Mornye' : 'Material';
+      final style = mornye ? 'Mornye Neo' : 'Material';
 
       testWidgets('$style: opens the list in a dialog', (tester) async {
         final container = await _pump(

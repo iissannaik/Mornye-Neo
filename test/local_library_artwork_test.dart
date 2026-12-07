@@ -7,21 +7,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/screens/mornye_library_screen.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/local_library_artwork_builder.dart';
-import 'package:mornye/widgets/mornye_artist_header.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/library_browse_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/local_album_screen.dart';
+import 'package:mornye_neo/screens/mornye_neo_library_screen.dart';
+import 'package:mornye_neo/services/downloaded_embedded_cover_resolver.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/local_library_artwork_builder.dart';
+import 'package:mornye_neo/widgets/mornye_neo_artist_header.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -32,7 +32,7 @@ class _History extends DownloadHistoryNotifier {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   final png = base64Decode(
@@ -89,7 +89,7 @@ void main() {
       ),
     ],
     child: MaterialApp(
-      theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+      theme: mornye ? MornyeNeoTheme.build(Brightness.light) : AppTheme.light(),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: home,
@@ -304,7 +304,9 @@ void main() {
       expect(
         mornye
             ? tester
-                  .widget<MornyeArtistSurface>(find.byType(MornyeArtistSurface))
+                  .widget<MornyeNeoArtistSurface>(
+                    find.byType(MornyeNeoArtistSurface),
+                  )
                   .imageSource
             : tester
                   .widget<AlbumDetailHeader>(find.byType(AlbumDetailHeader))
@@ -353,8 +355,8 @@ void main() {
           tester,
           () => mornye
               ? tester
-                        .widget<MornyeArtistSurface>(
-                          find.byType(MornyeArtistSurface),
+                        .widget<MornyeNeoArtistSurface>(
+                          find.byType(MornyeNeoArtistSurface),
                         )
                         .imageSource ==
                     preview
@@ -371,7 +373,9 @@ void main() {
     }
   }
 
-  testWidgets('Mornye album grid replaces a stale scan path', (tester) async {
+  testWidgets('Mornye Neo album grid replaces a stale scan path', (
+    tester,
+  ) async {
     final preview = await playerPreview(tester);
     await tester.runAsync(() async {
       await tester.pumpWidget(
@@ -398,12 +402,12 @@ void main() {
             ),
           ],
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.light),
+            theme: MornyeNeoTheme.build(Brightness.light),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
-              body: MornyeLibraryScreen(
-                page: MornyeLibraryPage.albums,
+              body: MornyeNeoLibraryScreen(
+                page: MornyeNeoLibraryPage.albums,
                 onOpenSection: (_) {},
               ),
             ),

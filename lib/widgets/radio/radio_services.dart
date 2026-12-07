@@ -5,25 +5,25 @@ import 'dart:ui' show Rect;
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/music_player_runtime.dart';
-import 'package:mornye/services/streaming/relay_stream_gateway.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/radio_provider.dart';
+import 'package:mornye_neo/services/media_kind.dart';
+import 'package:mornye_neo/services/music_player_runtime.dart';
+import 'package:mornye_neo/services/streaming/relay_stream_gateway.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 import 'package:share_plus/share_plus.dart';
 
-export 'package:mornye/services/streaming/relay_stream_gateway.dart'
+export 'package:mornye_neo/services/streaming/relay_stream_gateway.dart'
     show
         StreamProbe,
         AudioStreamProbe,
         HlsStreamProbe,
         PlaylistStreamProbe,
         FailedStreamProbe;
-export 'package:mornye/services/streaming/icy.dart' show IcyHeaders;
-export 'package:mornye/services/streaming/stream_playlist.dart'
+export 'package:mornye_neo/services/streaming/icy.dart' show IcyHeaders;
+export 'package:mornye_neo/services/streaming/stream_playlist.dart'
     show StreamCandidate;
-export 'package:mornye/services/streaming/stream_resolver.dart'
+export 'package:mornye_neo/services/streaming/stream_resolver.dart'
     show StreamOpenException, StreamOpenFailure;
 
 /// Reads what a station link leads to, for the Add a station sheet.

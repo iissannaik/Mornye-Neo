@@ -5,18 +5,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/services/audio_route_info.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/services/saf_siblings.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/audio_info_sheet.dart';
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/equalizer_settings.dart';
+import 'package:mornye_neo/services/audio_route_info.dart';
+import 'package:mornye_neo/services/music_playback_deck.dart';
+import 'package:mornye_neo/services/playback_deck.dart';
+import 'package:mornye_neo/services/playback_equalizer.dart';
+import 'package:mornye_neo/services/saf_siblings.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/audio_info_sheet.dart';
 
-const _route = MethodChannel('com.zarz.mornye/audio_route');
+const _route = MethodChannel('com.mornye.neo/audio_route');
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -119,7 +119,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets(
-      'exclusive path and bit-perfect facts stay consistent (Mornye=$mornye)',
+      'exclusive path and bit-perfect facts stay consistent (Mornye Neo=$mornye)',
       (tester) async {
         playbackExclusiveOutput.value = true;
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -152,7 +152,9 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: mornye
+                  ? MornyeNeoTheme.build(Brightness.dark)
+                  : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Builder(
@@ -253,7 +255,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets(
-      'Bluetooth transport is separate from PCM defaults (Mornye=$mornye)',
+      'Bluetooth transport is separate from PCM defaults (Mornye Neo=$mornye)',
       (tester) async {
         tester.view.physicalSize = const Size(390, 844);
         tester.view.devicePixelRatio = 1;
@@ -293,7 +295,9 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: mornye
+                  ? MornyeNeoTheme.build(Brightness.dark)
+                  : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Builder(
@@ -500,58 +504,64 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    testWidgets('USB changes refresh an open audio sheet (Mornye=$mornye)', (
-      tester,
-    ) async {
-      var device = 'First DAC';
-      var reads = 0;
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(_route, (call) async {
-            reads++;
-            return {
-              'platform': 'android',
-              'device': {'type': 'usb', 'name': device},
-            };
-          });
-      final metadata = PlayerMetadataController();
-      addTearDown(metadata.dispose);
-      await metadata.load(
-        const MediaItem(
-          id: 'track',
-          title: 'Track',
-          extras: {
-            'source': 'https://example.test/track.flac',
-            'format': 'flac',
-          },
-        ),
-      );
-      await tester.pumpWidget(
-        ProviderScope(
-          child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: Builder(
-              builder: (context) => TextButton(
-                onPressed: () =>
-                    showAudioInfoSheet(context, metadata: metadata),
-                child: const Text('open'),
+    testWidgets(
+      'USB changes refresh an open audio sheet (Mornye Neo=$mornye)',
+      (tester) async {
+        var device = 'First DAC';
+        var reads = 0;
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(_route, (call) async {
+              reads++;
+              return {
+                'platform': 'android',
+                'device': {'type': 'usb', 'name': device},
+              };
+            });
+        final metadata = PlayerMetadataController();
+        addTearDown(metadata.dispose);
+        await metadata.load(
+          const MediaItem(
+            id: 'track',
+            title: 'Track',
+            extras: {
+              'source': 'https://example.test/track.flac',
+              'format': 'flac',
+            },
+          ),
+        );
+        await tester.pumpWidget(
+          ProviderScope(
+            child: MaterialApp(
+              theme: mornye
+                  ? MornyeNeoTheme.build(Brightness.dark)
+                  : ThemeData(),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: Builder(
+                builder: (context) => TextButton(
+                  onPressed: () =>
+                      showAudioInfoSheet(context, metadata: metadata),
+                  child: const Text('open'),
+                ),
               ),
             ),
           ),
-        ),
-      );
-      await tester.tap(find.text('open'));
-      await tester.pumpAndSettle();
-      final before = reads;
-      device = 'Second DAC';
-      usbAudioStatus.value = const UsbAudioStatus(reason: 'route_changed');
-      await tester.pumpAndSettle();
-      expect(reads, greaterThan(before));
-      await tester.scrollUntilVisible(find.text('USB audio · Second DAC'), 200);
-      expect(find.text('USB audio · First DAC'), findsNothing);
-      await tester.pumpWidget(const SizedBox());
-    });
+        );
+        await tester.tap(find.text('open'));
+        await tester.pumpAndSettle();
+        final before = reads;
+        device = 'Second DAC';
+        usbAudioStatus.value = const UsbAudioStatus(reason: 'route_changed');
+        await tester.pumpAndSettle();
+        expect(reads, greaterThan(before));
+        await tester.scrollUntilVisible(
+          find.text('USB audio · Second DAC'),
+          200,
+        );
+        expect(find.text('USB audio · First DAC'), findsNothing);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
   }
 
   testWidgets('a song from a paired device shows where it plays from', (
@@ -590,12 +600,12 @@ void main() {
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Studio Mac via Mornye Link'), findsOneWidget);
+    expect(find.text('Studio Mac via Mornye Neo Link'), findsOneWidget);
     expect(find.text('Network storage'), findsNothing);
   });
 
   for (final mornye in [false, true]) {
-    testWidgets('Copy report confirms on its button (Mornye=$mornye)', (
+    testWidgets('Copy report confirms on its button (Mornye Neo=$mornye)', (
       tester,
     ) async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -625,7 +635,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+            theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Builder(
@@ -657,13 +667,13 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets(
-      'SAF ReplayGain is loaded on opening Audio info (Mornye=$mornye)',
+      'SAF ReplayGain is loaded on opening Audio info (Mornye Neo=$mornye)',
       (tester) async {
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(_route, (call) async => null);
         // The song has no .lrc file. An unanswered platform call never
         // completes under fake time and would keep the tags loading.
-        const backend = MethodChannel('com.zarz.mornye/backend');
+        const backend = MethodChannel('com.mornye.neo/backend');
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(backend, (call) async => null);
         addTearDown(
@@ -698,7 +708,9 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: mornye
+                  ? MornyeNeoTheme.build(Brightness.dark)
+                  : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Builder(

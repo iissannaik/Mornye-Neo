@@ -5,14 +5,14 @@ import 'dart:ui' as ui;
 import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/mornye_player_artwork.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/player_track_crossfade.dart';
+import 'package:mornye_neo/routes/now_playing_route.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/player_artwork_theme.dart';
+import 'package:mornye_neo/utils/raster_snapshots.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_artwork.dart';
+import 'package:mornye_neo/widgets/player_artwork.dart';
+import 'package:mornye_neo/widgets/player_track_crossfade.dart';
 
 /// Full-screen cover style for the Material player: the cover fills the top
 /// of the page edge to edge, then fades into a blurred copy of itself.
@@ -120,7 +120,7 @@ class MaterialPlayerBackdrop extends StatelessWidget {
                     // Paused while hidden behind lyrics.
                     : TickerMode(
                         enabled: showArtwork,
-                        child: MornyePlayerArtwork(
+                        child: MornyeNeoPlayerArtwork(
                           mediaItem: mediaItem,
                           videoUrl: videoUrl,
                           resolvingVideo: resolvingVideo,
@@ -294,9 +294,8 @@ class _RenderFadeBand extends RenderProxyBox {
     // The layer draws the shader from the band's corner, so the gradient's
     // box starts above it, where the cover's box starts.
     layer = (layer ?? ShaderMaskLayer())
-      ..shader = _fade(
-        _fadeStart,
-      ).createShader(Rect.fromLTWH(0, -top, size.width, size.height))
+      ..shader = _fade(_fadeStart)
+          .createShader(Rect.fromLTWH(0, -top, size.width, size.height))
       ..maskRect = band.shift(offset)
       ..blendMode = BlendMode.dstIn;
     context.pushLayer(layer!, (context, offset) {

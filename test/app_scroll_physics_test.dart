@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_scroll_physics.dart';
+import 'package:mornye_neo/theme/app_scroll_physics.dart';
 
 void main() {
   const physics = AndroidGlideScrollPhysics();

@@ -4,26 +4,26 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/radio/radio_screen.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/browse_widgets.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
-import 'package:mornye/widgets/radio/radio_common.dart';
-import 'package:mornye/widgets/radio/radio_services.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/radio/radio_station_cards.dart';
-import 'package:mornye/widgets/radio/radio_tab_toolbar.dart';
-import 'package:mornye/widgets/radio/radio_view.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/radio_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/radio/radio_screen.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_search_field.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/browse_widgets.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/now_playing_indicator.dart';
+import 'package:mornye_neo/widgets/radio/radio_common.dart';
+import 'package:mornye_neo/widgets/radio/radio_services.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/radio/radio_station_cards.dart';
+import 'package:mornye_neo/widgets/radio/radio_tab_toolbar.dart';
+import 'package:mornye_neo/widgets/radio/radio_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -210,7 +210,9 @@ Future<void> _pump(
         playbackLoadingProvider.overrideWith((ref) => false),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.dark)
+            : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         // Still skeletons and indicators, so the tree settles.
@@ -258,7 +260,7 @@ Future<void> _openMore(WidgetTester tester) async {
 
 void main() {
   for (final mornye in [false, true]) {
-    group(mornye ? 'Mornye' : 'Material', () {
+    group(mornye ? 'Mornye Neo' : 'Material', () {
       testWidgets('explains an empty Your stations', (tester) async {
         await _pump(tester, mornye: mornye, radio: _Radio());
         expect(find.text('Live radio'), findsWidgets);
@@ -270,7 +272,7 @@ void main() {
         expect(find.text('Popular near you'), findsOneWidget);
         // A row of the country's list and a card of the world's.
         expect(find.text('Station A'), findsNWidgets(2));
-        // Mornye captions a card's cover in small regular type.
+        // Mornye Neo captions a card's cover in small regular type.
         final caption = tester.widget<Text>(
           find.descendant(
             of: find.byType(RadioStationShelf),
@@ -298,7 +300,7 @@ void main() {
           ),
           findsOneWidget,
         );
-        // Mornye lists them as plain rows over hairlines, Material as tiles.
+        // Mornye Neo lists them as plain rows over hairlines, Material as tiles.
         expect(
           find.descendant(
             of: find.byType(BrowseTileGrid),
@@ -308,7 +310,7 @@ void main() {
         );
       });
 
-      testWidgets('the country button ends the heading in Mornye and leads '
+      testWidgets('the country button ends the heading in Mornye Neo and leads '
           'the chips in Material', (tester) async {
         await _pump(tester, mornye: mornye, radio: _Radio());
         final button = find.byType(ExpressiveButton);
@@ -327,7 +329,7 @@ void main() {
           ),
           mornye ? findsOneWidget : findsNothing,
         );
-        // A heading that opens a list is marked with a chevron in Mornye.
+        // A heading that opens a list is marked with a chevron in Mornye Neo.
         expect(
           find.descendant(
             of: heading,
@@ -684,7 +686,7 @@ void main() {
         final context = tester.element(find.text('Station A'));
         final colors = Theme.of(context).colorScheme;
         if (mornye) {
-          // Mornye marks the current row by the accent title alone.
+          // Mornye Neo marks the current row by the accent title alone.
           final style = tester.widget<Text>(find.text('Station A')).style;
           final other = tester.widget<Text>(find.text('Station B')).style;
           expect(style?.color, colors.primary);
@@ -739,7 +741,7 @@ void main() {
     });
   }
 
-  group('Mornye computer', () {
+  group('Mornye Neo computer', () {
     setUp(() => debugDesktopPlatformOverride = true);
     tearDown(() => debugDesktopPlatformOverride = null);
 
@@ -799,7 +801,7 @@ void main() {
         inTab: true,
       );
       for (final part in [
-        find.byType(MornyeSegmentedControl),
+        find.byType(MornyeNeoSegmentedControl),
         find.byType(AppSearchField),
         findByTooltip('Add a station'),
         findByTooltip('More'),

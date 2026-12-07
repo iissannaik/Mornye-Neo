@@ -4,12 +4,12 @@ import 'dart:typed_data';
 
 import 'package:ffmpeg_kit_flutter_new_audio/media_information.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/audio_analysis_ffmpeg.dart';
-import 'package:mornye/services/audio_analysis_jobs.dart';
-import 'package:mornye/services/audio_compare_dsp.dart';
-import 'package:mornye/services/audio_compare_engine.dart';
-import 'package:mornye/services/ffmpeg_desktop.dart';
-import 'package:mornye/services/ffmpeg_models.dart';
+import 'package:mornye_neo/services/audio_analysis_ffmpeg.dart';
+import 'package:mornye_neo/services/audio_analysis_jobs.dart';
+import 'package:mornye_neo/services/audio_compare_dsp.dart';
+import 'package:mornye_neo/services/audio_compare_engine.dart';
+import 'package:mornye_neo/services/ffmpeg_desktop.dart';
+import 'package:mornye_neo/services/ffmpeg_models.dart';
 
 MediaInformation _media({
   String codec = 'flac',
@@ -139,9 +139,8 @@ void main() {
       ..autoComplete = true
       ..returnCode = 1;
     await expectLater(
-      engine(
-        ffmpeg,
-      ).compare(referencePath: '/music/a.flac', otherPath: '/music/b.mp3'),
+      engine(ffmpeg)
+          .compare(referencePath: '/music/a.flac', otherPath: '/music/b.mp3'),
       throwsA(
         isA<AudioCompareException>().having(
           (e) => e.failure,

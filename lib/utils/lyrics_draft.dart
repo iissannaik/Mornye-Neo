@@ -1,5 +1,5 @@
-import 'package:mornye/utils/lyric_supplement_tags.dart';
-import 'package:mornye/utils/lyrics_parser.dart' show LyricWord;
+import 'package:mornye_neo/utils/lyric_supplement_tags.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart' show LyricWord;
 
 /// One line of a [LyricsDraft]: its time, its text, and the raw LRC that
 /// rides along with it (word timing, a singer prefix, translations and

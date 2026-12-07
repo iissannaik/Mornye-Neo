@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/playback_seek_slider.dart';
 
-import 'mornye_artwork_performance_test.dart' as artwork;
-import 'mornye_lyrics_performance_test.dart' as lyrics;
+import 'mornye_neo_artwork_performance_test.dart' as artwork;
+import 'mornye_neo_lyrics_performance_test.dart' as lyrics;
 import 'performance_probe.dart';
 
 void main() {
@@ -23,7 +23,9 @@ void main() {
       addTearDown(playing.dispose);
       await tester.pumpWidget(
         MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+          theme: mornye
+              ? MornyeNeoTheme.build(Brightness.dark)
+              : AppTheme.dark(),
           home: Scaffold(
             body: Center(
               child: ValueListenableBuilder<bool>(
@@ -42,7 +44,7 @@ void main() {
       await probe.measure(
         'playing_track_fixed_position',
         () => probe.wait(const Duration(milliseconds: 1500)),
-        // A fixed Mornye progress track has no decorative animation.
+        // A fixed Mornye Neo progress track has no decorative animation.
         allowIdle: true,
       );
       await probe.measure('seek_drag', () async {

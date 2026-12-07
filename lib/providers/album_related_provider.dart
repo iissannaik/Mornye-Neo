@@ -1,17 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/library_collections.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_genres_provider.dart';
-import 'package:mornye/providers/library_song_reads.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/track_provider.dart' show ArtistAlbum;
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/sqlite_helpers.dart' show normalizeLookupText;
-import 'package:mornye/utils/artist_album_sort.dart';
-import 'package:mornye/utils/genre_tags.dart';
-import 'package:mornye/utils/provider_resource_ids.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:mornye_neo/models/library_collections.dart';
+import 'package:mornye_neo/providers/library_browse_provider.dart';
+import 'package:mornye_neo/providers/library_genres_provider.dart';
+import 'package:mornye_neo/providers/library_song_reads.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/track_provider.dart' show ArtistAlbum;
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/sqlite_helpers.dart'
+    show normalizeLookupText;
+import 'package:mornye_neo/utils/artist_album_sort.dart';
+import 'package:mornye_neo/utils/genre_tags.dart';
+import 'package:mornye_neo/utils/provider_resource_ids.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
 
 /// The most covers a shelf under an album shows.
 const albumRelatedShelfLimit = 12;

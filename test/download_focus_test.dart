@@ -1,16 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/home_shortcut.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/lyrics_settings_page.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/home_shortcut.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/theme_settings.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/settings/lyrics_settings_page.dart';
+import 'package:mornye_neo/screens/settings/playback_settings_page.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/settings_search_catalog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _external = AppSettings(playerMode: 'external');
@@ -34,7 +34,10 @@ Future<void> _pump(
       container: container,
       child: MaterialApp(
         theme: mornye
-            ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+            ? MornyeNeoTheme.build(
+                Brightness.dark,
+                accent: MornyeNeoAccent.blue,
+              )
             : AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: appLocalizationsDelegates,
@@ -127,7 +130,7 @@ void main() {
   group('Playback settings', () {
     for (final mornye in [false, true]) {
       testWidgets('another app leaves only the player choice '
-          '(Mornye=$mornye)', (tester) async {
+          '(Mornye Neo=$mornye)', (tester) async {
         await _pump(
           tester,
           const PlaybackSettingsPage(),

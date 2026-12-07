@@ -3,21 +3,21 @@ import 'dart:math' as math;
 import 'package:flutter/rendering.dart' show OverflowBoxFit;
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_window.dart'
     show desktopWindowActive;
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/mornye_page_sheet.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/app_bar_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/header_toolbar_actions.dart';
+import 'package:mornye_neo/widgets/mornye_neo_page_sheet.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/app_bar_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
-/// The fade a Mornye phone tab root lays over the status bar's band.
+/// The fade a Mornye Neo phone tab root lays over the status bar's band.
 const statusBarFadeKey = ValueKey('app-sliver-header-status-bar-fade');
 
 /// The collapsing header used by every top-level tab and every settings-style
@@ -77,7 +77,7 @@ class AppSliverHeader extends StatelessWidget {
   /// What the default back button does, in place of popping the page.
   final VoidCallback? onBack;
 
-  /// Mornye desktop: sets the toolbar on a lighter band with a hairline
+  /// Mornye Neo desktop: sets the toolbar on a lighter band with a hairline
   /// under it, as the reference app's album grid does. Other pages keep the
   /// page color.
   final bool desktopBand;
@@ -89,7 +89,7 @@ class AppSliverHeader extends StatelessWidget {
   /// The content's own side inset, when it is not [wideListInset].
   final double? contentInset;
 
-  /// A Mornye computer's tab root: a pinned toolbar row over the large
+  /// A Mornye Neo computer's tab root: a pinned toolbar row over the large
   /// title, which scrolls away under it.
   final Widget? desktopToolbar;
 
@@ -105,13 +105,13 @@ class AppSliverHeader extends StatelessWidget {
   /// Square slot for [titleTrailing]: a 44pt avatar in a 56pt touch target.
   static const double _titleTrailingExtent = 56;
 
-  /// Air between the status bar and a Mornye tab root's large title.
+  /// Air between the status bar and a Mornye Neo tab root's large title.
   static const double _tabRootTopGap = 6;
 
   /// Air between the Settings tab band and its form, as measured.
   static const double _formTopGap = 20;
 
-  /// How much higher a Mornye desktop tab root sets its large title, to sit
+  /// How much higher a Mornye Neo desktop tab root sets its large title, to sit
   /// where the reference app's does.
   static const double _mornyeDesktopRootLift = 11.5;
 
@@ -163,7 +163,7 @@ class AppSliverHeader extends StatelessWidget {
         child: child,
       );
 
-  /// A glass toolbar button's size on a Mornye phone.
+  /// A glass toolbar button's size on a Mornye Neo phone.
   static const double _barButton = 44;
 
   /// [child] on a round glass disc when [glass].
@@ -199,8 +199,8 @@ class AppSliverHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     // Pages inside a page sheet take its fixed header. A custom [leading]
     // gives way to the sheet's Back, which still runs the page's PopScope.
-    if (_showLeading && MornyePageSheetScope.maybeOf(context) != null) {
-      return MornyePageSheetHeader(
+    if (_showLeading && MornyeNeoPageSheetScope.maybeOf(context) != null) {
+      return MornyeNeoPageSheetHeader(
         title: title,
         actions: actions,
         alignToContent: alignToContent,
@@ -219,7 +219,7 @@ class AppSliverHeader extends StatelessWidget {
     // it; only its actions stay, at the column's trailing end.
     if (_showLeading &&
         leading == null &&
-        MornyeSettingsForm.of(context) &&
+        MornyeNeoSettingsForm.of(context) &&
         _isNestedNavigatorRoot(context)) {
       final actions = this.actions;
       return SliverToBoxAdapter(
@@ -245,7 +245,7 @@ class AppSliverHeader extends StatelessWidget {
     }
     // A page pushed inside the Settings form keeps the band as its toolbar:
     // a small back button and its title start the column instead.
-    if (showLeading && leading == null && MornyeSettingsForm.of(context)) {
+    if (showLeading && leading == null && MornyeNeoSettingsForm.of(context)) {
       final actions = this.actions;
       return SliverToBoxAdapter(
         child: LayoutBuilder(
@@ -264,9 +264,8 @@ class AppSliverHeader extends StatelessWidget {
                   spacing: 4,
                   children: [
                     AppIconButton(
-                      tooltip: MaterialLocalizations.of(
-                        context,
-                      ).backButtonTooltip,
+                      tooltip: MaterialLocalizations.of(context)
+                          .backButtonTooltip,
                       onPressed: onBack ?? () => Navigator.maybePop(context),
                       icon: const AppIcon.adaptive(Icons.arrow_back),
                     ),
@@ -287,7 +286,7 @@ class AppSliverHeader extends StatelessWidget {
         ),
       );
     }
-    // Mornye desktop pages take a 52pt toolbar with a small title.
+    // Mornye Neo desktop pages take a 52pt toolbar with a small title.
     if (_showLeading && context.isMornye && isDesktopPlatform) {
       return _MornyeDesktopToolbar(
         title: title,
@@ -295,10 +294,9 @@ class AppSliverHeader extends StatelessWidget {
         band: desktopBand,
         leading: showLeading
             ? leading ??
-                  MornyeToolbarDisc(
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).backButtonTooltip,
+                  MornyeNeoToolbarDisc(
+                    tooltip: MaterialLocalizations.of(context)
+                        .backButtonTooltip,
                     icon: Icons.arrow_back,
                     onPressed: onBack ?? () => Navigator.pop(context),
                   )
@@ -318,7 +316,7 @@ class AppSliverHeader extends StatelessWidget {
     final expandedTitleStyle = TextStyle(
       fontSize: tokens.headerExpandedTitleSize,
       fontWeight: FontWeight.bold,
-      // A Mornye computer spaces the title as the reference app's (+0.4pt).
+      // A Mornye Neo computer spaces the title as the reference app's (+0.4pt).
       letterSpacing: !context.isMornye
           ? null
           : isDesktopPlatform
@@ -326,7 +324,7 @@ class AppSliverHeader extends StatelessWidget {
           : -0.7,
       color: colorScheme.onSurface,
     );
-    // A Mornye tab root on a phone has nothing in its toolbar row, so the
+    // A Mornye Neo tab root on a phone has nothing in its toolbar row, so the
     // large title starts right under the status bar, as on iOS.
     final titleLed =
         context.isMornye &&
@@ -347,7 +345,7 @@ class AppSliverHeader extends StatelessWidget {
         : context.isMornye && isDesktopPlatform
         ? shortened - _mornyeDesktopRootLift
         : shortened;
-    // A Mornye computer's tab root keeps no bar either: its title leaves
+    // A Mornye Neo computer's tab root keeps no bar either: its title leaves
     // with the page, as on the reference app's Home and Radio.
     final desktopRoot =
         context.isMornye &&
@@ -369,7 +367,7 @@ class AppSliverHeader extends StatelessWidget {
         (titleLed || desktopRoot) &&
         (toolbar != null || !isShortWindow(screenSize));
     final edgeInset = detailHeaderEdgeInset(context);
-    // A Mornye phone's page controls float on glass with plain glyphs, as
+    // A Mornye Neo phone's page controls float on glass with plain glyphs, as
     // the system's toolbar buttons do.
     final barGlass = _showLeading && context.isMornye && !isDesktopPlatform;
     final contentOffset = alignToContent
@@ -420,9 +418,8 @@ class AppSliverHeader extends StatelessWidget {
                   },
                   child: Text(
                     title,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.titleLarge!.merge(expandedTitleStyle),
+                    style: Theme.of(context).textTheme.titleLarge!
+                        .merge(expandedTitleStyle),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -515,17 +512,15 @@ class AppSliverHeader extends StatelessWidget {
                 leading ??
                     (context.isMornye
                         ? AppIconButton(
-                            tooltip: MaterialLocalizations.of(
-                              context,
-                            ).backButtonTooltip,
+                            tooltip: MaterialLocalizations.of(context)
+                                .backButtonTooltip,
                             icon: const AppIcon.adaptive(Icons.arrow_back),
                             onPressed: onBack ?? () => Navigator.pop(context),
                           )
                         // Expressive app bars hold navigation in a tonal circle.
                         : AppIconButton.filledTonal(
-                            tooltip: MaterialLocalizations.of(
-                              context,
-                            ).backButtonTooltip,
+                            tooltip: MaterialLocalizations.of(context)
+                                .backButtonTooltip,
                             icon: const AppIcon(Icons.arrow_back),
                             style: ButtonStyle(
                               backgroundColor: WidgetStatePropertyAll(
@@ -684,7 +679,7 @@ class SidebarRootPage extends InheritedWidget {
   bool updateShouldNotify(SidebarRootPage oldWidget) => false;
 }
 
-/// The Mornye desktop page toolbar, as in the reference app: a pinned 52pt
+/// The Mornye Neo desktop page toolbar, as in the reference app: a pinned 52pt
 /// row, optionally on a band a step lighter than the page with a hairline
 /// under it, a 13pt secondary title and round glass buttons.
 class _MornyeDesktopToolbar extends StatelessWidget {
@@ -714,9 +709,8 @@ class _MornyeDesktopToolbar extends StatelessWidget {
     // that never ends hides them and, unlike TooltipVisibility, keeps their
     // labels for screen readers.
     return TooltipTheme(
-      data: TooltipTheme.of(
-        context,
-      ).copyWith(waitDuration: const Duration(days: 1)),
+      data: TooltipTheme.of(context)
+          .copyWith(waitDuration: const Duration(days: 1)),
       child: _bar(context, colorScheme, active),
     );
   }
@@ -743,7 +737,7 @@ class _MornyeDesktopToolbar extends StatelessWidget {
               ),
             )
           : null,
-      leadingWidth: leading == null ? 0 : 8 + MornyeToolbarDisc.size + 4,
+      leadingWidth: leading == null ? 0 : 8 + MornyeNeoToolbarDisc.size + 4,
       leading: leading == null
           ? null
           : Padding(
@@ -774,7 +768,10 @@ class _MornyeDesktopToolbar extends StatelessWidget {
           : [
               IconButtonTheme(
                 data: IconButtonThemeData(
-                  style: MornyeToolbarDisc.style(colorScheme, active: active),
+                  style: MornyeNeoToolbarDisc.style(
+                    colorScheme,
+                    active: active,
+                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -791,7 +788,7 @@ class _MornyeDesktopToolbar extends StatelessWidget {
   }
 }
 
-/// Toolbar controls of a Mornye phone page on one glass shape, round for a
+/// Toolbar controls of a Mornye Neo phone page on one glass shape, round for a
 /// single control, with their glyphs in the page's text color.
 class _BarGlass extends StatelessWidget {
   const _BarGlass({required this.children});
@@ -808,16 +805,16 @@ class _BarGlass extends StatelessWidget {
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ).merge(IconButtonTheme.of(context).style),
     ),
-    child: MornyeActionCapsule(
+    child: MornyeNeoActionCapsule(
       inset: children.length > 1 ? 2 : 0,
       children: children,
     ),
   );
 }
 
-/// A round glass toolbar button of the Mornye desktop toolbar.
-class MornyeToolbarDisc extends StatelessWidget {
-  const MornyeToolbarDisc({
+/// A round glass toolbar button of the Mornye Neo desktop toolbar.
+class MornyeNeoToolbarDisc extends StatelessWidget {
+  const MornyeNeoToolbarDisc({
     super.key,
     required this.tooltip,
     required this.icon,

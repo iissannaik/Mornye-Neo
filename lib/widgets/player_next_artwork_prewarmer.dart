@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/player_artwork_video_provider.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/player_artwork_video_provider.dart';
+import 'package:mornye_neo/providers/player_motion_artwork_provider.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/media_kind.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
 
 /// Readies the next song's cover while the full player shows the current
 /// one: its picture at the player's size and, where the player shows them,

@@ -4,22 +4,22 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/services/link/together/link_together_controller.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/beta_badge.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/download_state_switcher.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/slider_value_header.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/services/link/features/link_phone_client.dart';
+import 'package:mornye_neo/services/link/together/link_together_controller.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/app_slider.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/beta_badge.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_plain_row.dart';
+import 'package:mornye_neo/widgets/download_state_switcher.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/slider_value_header.dart';
 
 /// The Play together choice of the Devices sheet, a [SettingsItem] so it
 /// joins the device choices' group: [check]ed while it runs, a spinner while
@@ -94,9 +94,8 @@ Future<void> linkStartPlayTogether(BuildContext context, WidgetRef ref) async {
 /// The phone timing as the slider shows it: signed with a real minus sign,
 /// in milliseconds.
 String linkPlayTogetherTimingLabel(AppLocalizations l10n, int shiftMs) {
-  final digits = NumberFormat.decimalPattern(
-    l10n.localeName,
-  ).format(shiftMs.abs());
+  final digits = NumberFormat.decimalPattern(l10n.localeName)
+      .format(shiftMs.abs());
   final sign = shiftMs > 0
       ? '+'
       : shiftMs < 0
@@ -138,7 +137,7 @@ class LinkDesktopPlayTogether extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final name = this.name;
-    // Mornye on a computer: a plain row under the devices, no card.
+    // Mornye Neo on a computer: a plain row under the devices, no card.
     if (name != null && context.isMornye && isDesktopPlatform) {
       return LinkTogetherReveal(
         child: Column(

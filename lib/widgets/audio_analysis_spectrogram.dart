@@ -291,10 +291,13 @@ class _SpectrogramView extends StatelessWidget {
       ),
     );
     // The plot stays black in both appearances; its controls need matching
-    // contrast even when the surrounding Mornye page uses the light theme.
+    // contrast even when the surrounding Mornye Neo page uses the light theme.
     return context.isMornye
         ? Theme(
-            data: MornyeTheme.fromContext(context, brightness: Brightness.dark),
+            data: MornyeNeoTheme.fromContext(
+              context,
+              brightness: Brightness.dark,
+            ),
             child: card,
           )
         : card;
@@ -562,9 +565,8 @@ Future<Uint8List> renderAudioSpectrogramPng({
   canvas.drawRRect(
     RRect.fromRectAndRadius(bar, const Radius.circular(4)),
     Paint()
-      ..shader = LinearGradient(
-        colors: _SpectrogramView._legendColors(),
-      ).createShader(bar),
+      ..shader = LinearGradient(colors: _SpectrogramView._legendColors())
+          .createShader(bar),
   );
 
   final picture = recorder.endRecording();

@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/library_row_mapper.dart';
-import 'package:mornye/services/library_schema.dart';
-import 'package:mornye/utils/path_match_keys.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/services/library_row_mapper.dart';
+import 'package:mornye_neo/services/library_schema.dart';
+import 'package:mornye_neo/utils/path_match_keys.dart';
 import 'package:sqflite/sqflite.dart';
 // ignore: depend_on_referenced_packages
 import 'package:sqflite_common/sqflite_logger.dart';

@@ -1,16 +1,16 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/expressive_button_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/expressive_button_group.dart';
 
 /// Love all, download all and add to playlist buttons of a track collection
-/// header, laid out for desktop, Mornye or Material. All three are disabled
+/// header, laid out for desktop, Mornye Neo or Material. All three are disabled
 /// while [tracks] is empty.
 class CollectionHeaderActions extends StatelessWidget {
   const CollectionHeaderActions({
@@ -27,7 +27,7 @@ class CollectionHeaderActions extends StatelessWidget {
   final List<Track> tracks;
   final VoidCallback onLoveAll;
 
-  /// The Material download glyph; Mornye uses its filled arrow.
+  /// The Material download glyph; Mornye Neo uses its filled arrow.
   final IconData downloadIcon;
   final VoidCallback onDownloadAll;
   final bool tonalDownload;

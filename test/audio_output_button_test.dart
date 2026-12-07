@@ -5,18 +5,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/services/cast_output.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/audio_output_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/output_waves_glyph.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/services/cast_output.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/audio_output_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/output_waves_glyph.dart';
 
 import 'support/tooltip_finder.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/audio_output');
+  const channel = MethodChannel('com.mornye.neo/audio_output');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
@@ -214,14 +214,14 @@ void main() {
     expect(find.text('Unable to open audio output settings.'), findsOneWidget);
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
-  testWidgets('Android draws the pointer under rings in Mornye and the '
+  testWidgets('Android draws the pointer under rings in Mornye Neo and the '
       'speakers in Material, on the button and its sheet row', (tester) async {
     for (final mornye in [false, true]) {
       await tester.pumpWidget(
         ProviderScope(
           key: ValueKey(mornye),
           child: app(
-            theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+            theme: mornye ? MornyeNeoTheme.build(Brightness.light) : null,
           ),
         ),
       );
@@ -251,7 +251,7 @@ void main() {
         ProviderScope(
           key: ValueKey(mornye),
           child: app(
-            theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+            theme: mornye ? MornyeNeoTheme.build(Brightness.light) : null,
           ),
         ),
       );
@@ -265,10 +265,12 @@ void main() {
     }
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
-  testWidgets('a failed picker shows the Mornye message look', (tester) async {
+  testWidgets('a failed picker shows the Mornye Neo message look', (
+    tester,
+  ) async {
     messenger.setMockMethodCallHandler(channel, (_) async => false);
     await tester.pumpWidget(
-      ProviderScope(child: app(theme: MornyeTheme.build(Brightness.light))),
+      ProviderScope(child: app(theme: MornyeNeoTheme.build(Brightness.light))),
     );
     await tester.tap(findByTooltip('Audio Output'));
     await tester.pumpAndSettle();
@@ -277,7 +279,7 @@ void main() {
     final message = find.text('Unable to open audio output settings.');
     expect(message, findsOneWidget);
     expect(
-      find.ancestor(of: message, matching: find.byType(MornyeGlassPanel)),
+      find.ancestor(of: message, matching: find.byType(MornyeNeoGlassPanel)),
       findsOneWidget,
     );
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));

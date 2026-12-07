@@ -4,19 +4,19 @@ import 'package:flutter/physics.dart';
 import 'package:material_3_expressive/material_3_expressive.dart'
     show M3EMotion;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
-import 'package:mornye/widgets/repainting_shader_mask.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/page_transitions.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/decorative_phase.dart';
+import 'package:mornye_neo/widgets/desktop/track_table.dart';
+import 'package:mornye_neo/widgets/loaded_sliver_fade_in.dart';
+import 'package:mornye_neo/widgets/repainting_shader_mask.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 
 /// Wraps a child in a staggered fade-in + slide-up animation.
 ///
@@ -275,7 +275,7 @@ class SkeletonBox extends StatelessWidget {
 class TrackListSkeleton extends StatelessWidget {
   final int itemCount;
 
-  /// Mornye only; Material loading screens show the real header.
+  /// Mornye Neo only; Material loading screens show the real header.
   final bool showCoverHeader;
 
   /// The Material rows start below a collection header, as on a playlist
@@ -336,9 +336,8 @@ class _MaterialTrackSkeletonRun extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
     physics: const NeverScrollableScrollPhysics(),
-    padding: EdgeInsets.symmetric(
-      horizontal: wideListInset(context),
-    ).copyWith(top: underHeader ? collectionRunTopGap(context) : 0),
+    padding: EdgeInsets.symmetric(horizontal: wideListInset(context))
+        .copyWith(top: underHeader ? collectionRunTopGap(context) : 0),
     child: Column(
       children: [
         for (var index = 0; index < itemCount; index++)
@@ -450,7 +449,7 @@ class AlbumTrackListSkeleton extends StatelessWidget {
   final bool showArtistLine;
   final bool showDuration;
 
-  /// Mornye only; Material loading screens show the real header.
+  /// Mornye Neo only; Material loading screens show the real header.
   final bool showCoverHeader;
 
   const AlbumTrackListSkeleton({
@@ -504,7 +503,7 @@ class AlbumTrackListSkeleton extends StatelessWidget {
 }
 
 /// Uses the loaded desktop table's columns and row density. The collection
-/// header is already visible above these rows, including in the Mornye style.
+/// header is already visible above these rows, including in the Mornye Neo style.
 class _DesktopTrackListSkeleton extends StatelessWidget {
   const _DesktopTrackListSkeleton({
     required this.itemCount,
@@ -715,7 +714,7 @@ class _DesktopTrackListSkeleton extends StatelessWidget {
   }
 }
 
-/// Mirrors Mornye's collection header: full-width square artwork and a
+/// Mirrors Mornye Neo's collection header: full-width square artwork and a
 /// compact primary action between two circular controls. Material loading
 /// screens show the real [AlbumDetailHeader] instead.
 class _CollectionHeaderSkeleton extends StatelessWidget {
@@ -823,9 +822,8 @@ class CollectionHeaderSkeletonRows {
   static Widget subtitle(BuildContext context) => ShimmerLoading(
     child: SkeletonBox(
       width: 140,
-      height: MediaQuery.textScalerOf(
-        context,
-      ).scale(isDesktopPlatform ? 24 : 18),
+      height: MediaQuery.textScalerOf(context)
+          .scale(isDesktopPlatform ? 24 : 18),
       borderRadius: 4,
     ),
   );
@@ -952,9 +950,8 @@ class ArtistScreenSkeleton extends StatelessWidget {
                               colors: [
                                 SkeletonBox.colorFor(context),
                                 SkeletonBox.colorFor(context),
-                                SkeletonBox.colorFor(
-                                  context,
-                                ).withValues(alpha: 0),
+                                SkeletonBox.colorFor(context)
+                                    .withValues(alpha: 0),
                               ],
                             ),
                           ),
@@ -983,9 +980,8 @@ class ArtistScreenSkeleton extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: Theme.of(
-                      context,
-                    ).colorScheme.onSurface.withValues(alpha: 0.10),
+                    color: Theme.of(context).colorScheme.onSurface
+                        .withValues(alpha: 0.10),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: const Row(
@@ -1426,7 +1422,7 @@ class HomeSearchSkeleton extends StatelessWidget {
         ),
       );
     });
-    // Material uses the result groups' own container tier; Mornye's glass
+    // Material uses the result groups' own container tier; Mornye Neo's glass
     // results keep a faint neutral wash.
     final groupColor = mornye
         ? colorScheme.surfaceContainerHighest.withValues(alpha: 0.3)
@@ -1619,7 +1615,7 @@ class _CoverShelfSkeleton extends StatelessWidget {
   }
 }
 
-/// Flat search result rows on a Mornye computer while the search loads: a
+/// Flat search result rows on a Mornye Neo computer while the search loads: a
 /// 34 pt cover and two lines over a rule, in [columns].
 class _DesktopRowsSkeleton extends StatelessWidget {
   const _DesktopRowsSkeleton({required this.columns, required this.rows});
@@ -1629,12 +1625,10 @@ class _DesktopRowsSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final rule = Theme.of(
-      context,
-    ).colorScheme.onSurface.withValues(alpha: 0.15);
-    final height = MediaQuery.textScalerOf(
-      context,
-    ).scale(searchDesktopRowHeight);
+    final rule = Theme.of(context).colorScheme.onSurface
+        .withValues(alpha: 0.15);
+    final height = MediaQuery.textScalerOf(context)
+        .scale(searchDesktopRowHeight);
     Widget row(int index) => SizedBox(
       height: height,
       child: Stack(
@@ -1691,16 +1685,15 @@ class _DesktopRowsSkeleton extends StatelessWidget {
   }
 }
 
-/// Mornye's mixed result preview cards while the search loads.
+/// Mornye Neo's mixed result preview cards while the search loads.
 class _TopResultsSkeleton extends StatelessWidget {
   const _TopResultsSkeleton();
 
   @override
   Widget build(BuildContext context) {
     final edge = searchCoverEdge(context);
-    final fill = Theme.of(
-      context,
-    ).colorScheme.onSurface.withValues(alpha: 0.08);
+    final fill = Theme.of(context).colorScheme.onSurface
+        .withValues(alpha: 0.08);
     // A computer's picks are flat rows, so their placeholders are too.
     if (searchMornyeDesktop(context)) {
       return Padding(
@@ -1718,9 +1711,8 @@ class _TopResultsSkeleton extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final columns = searchTopResultColumns(constraints.maxWidth);
-          final height = MediaQuery.textScalerOf(
-            context,
-          ).scale(searchTopResultHeight);
+          final height = MediaQuery.textScalerOf(context)
+              .scale(searchTopResultHeight);
           return ExcludeSemantics(
             child: Column(
               spacing: searchCoverGap,
@@ -1866,7 +1858,7 @@ class AnimatedSelectionCheckbox extends StatelessWidget {
 ///
 /// The bump is a push on a spring at rest at scale 1: it rises to about
 /// 1.15 and settles back, on Material's fast spatial spring (which dips
-/// slightly below 1 on the way) or on Mornye's fast spring (which does
+/// slightly below 1 on the way) or on Mornye Neo's fast spring (which does
 /// not). A count that grows again mid-bump pushes from the scale and speed
 /// on screen instead of starting over. Reduced motion shows the new count
 /// without one.
@@ -1923,7 +1915,7 @@ class _AnimatedBadgeState extends State<AnimatedBadge>
         !MediaQuery.disableAnimationsOf(context)) {
       final mornye = context.isMornye;
       final spring = mornye
-          ? MornyeMotion.fastSpring
+          ? MornyeNeoMotion.fastSpring
           : MotionPace.spring(_materialSpring);
       final push = _pushes[(mornye, MotionPace.timeScale)] ??= _pushFor(spring);
       // A badge already rising faster than a push keeps its speed.

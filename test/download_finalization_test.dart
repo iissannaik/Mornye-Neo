@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/utils/audio_format_utils.dart';
+import 'package:mornye_neo/utils/file_access.dart';
 
 void main() {
   group('Finalized SAF audio names', () {
@@ -97,8 +97,7 @@ void main() {
       );
       expect(
         isStorageWriteFailure(
-          errorMessage:
-              'Native finalization failed: failed to publish deferred SAF output',
+          errorMessage: 'Native finalization failed: failed to publish deferred SAF output',
         ),
         isTrue,
       );

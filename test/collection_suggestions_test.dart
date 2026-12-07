@@ -1,9 +1,9 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/extension.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/collection_suggestions.dart';
+import 'package:mornye_neo/models/extension.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/services/collection_suggestions.dart';
 
 Track _track(
   String name,

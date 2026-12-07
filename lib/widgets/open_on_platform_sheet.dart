@@ -1,16 +1,16 @@
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoColors, CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Bottom sheet listing every streaming platform song.link resolves for a
@@ -122,7 +122,7 @@ class _OpenOnPlatformSheetState extends State<OpenOnPlatformSheet> {
     if (mounted && !opened) setState(() => _openFailed = true);
   }
 
-  /// Mornye on a computer: 13 pt rows with hairlines and an arrow, quiet
+  /// Mornye Neo on a computer: 13 pt rows with hairlines and an arrow, quiet
   /// gray notes, and push buttons at the bottom end.
   Widget _buildDesktop(
     BuildContext context,
@@ -232,9 +232,8 @@ class _OpenOnPlatformSheetState extends State<OpenOnPlatformSheet> {
               children: [
                 Text(
                   context.l10n.trackOpenOnLoadFailed,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                  ),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: colorScheme.onSurfaceVariant),
                 ),
                 const SizedBox(height: 16),
                 ExpressiveButton(
@@ -251,9 +250,8 @@ class _OpenOnPlatformSheetState extends State<OpenOnPlatformSheet> {
             padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
             child: Text(
               context.l10n.trackOpenOnNoLinks,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: colorScheme.onSurfaceVariant),
             ),
           );
         }
@@ -285,9 +283,8 @@ class _OpenOnPlatformSheetState extends State<OpenOnPlatformSheet> {
                     child: Text(
                       context.l10n.announcementUnableToOpenLink,
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: colorScheme.error,
-                      ),
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(color: colorScheme.error),
                     ),
                   ),
                 ),

@@ -50,7 +50,7 @@ class AndroidBuildScriptTest(unittest.TestCase):
         (self.project / "scripts").mkdir()
         shutil.copyfile(Path(__file__).with_name("build_android.sh"), self.project / "scripts/build_android.sh")
         (self.project / ".fvmrc").write_text('{"flutter":"3.47.5"}')
-        sdk = self.project / "third_party/mornye_discord/sdk"
+        sdk = self.project / "third_party/mornye_neo_discord/sdk"
         sdk.mkdir(parents=True)
         (sdk / "discord_partner_sdk.aar").write_bytes(b"staged fixture")
         for name in (
@@ -165,7 +165,7 @@ class AndroidBuildScriptTest(unittest.TestCase):
         self.assertFalse(self.log.exists())
 
     def test_production_missing_sdk_components_stops_before_flutter(self):
-        sdk = self.project / "third_party/mornye_discord/sdk"
+        sdk = self.project / "third_party/mornye_neo_discord/sdk"
         for name in (
             "discord_partner_sdk.aar", "notices/Discord-License-Notices.txt",
             "android/prefab/modules/discord_partner_sdk/include/discordpp.h",

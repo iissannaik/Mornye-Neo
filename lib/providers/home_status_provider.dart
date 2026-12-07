@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// When a session of the app last saw Home.
@@ -109,9 +109,8 @@ final homeVisitWindowProvider = FutureProvider<HomeVisitWindow>((ref) async {
   DateTime? previous;
   try {
     final prefs = await SharedPreferences.getInstance();
-    previous = DateTime.tryParse(
-      prefs.getString(homeLastVisitKey) ?? '',
-    )?.toLocal();
+    previous = DateTime.tryParse(prefs.getString(homeLastVisitKey) ?? '')
+        ?.toLocal();
     await prefs.setString(homeLastVisitKey, now.toUtc().toIso8601String());
   } catch (_) {
     // Without storage every visit is a first one.

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/playable_media.dart';
+import 'package:mornye_neo/services/media_kind.dart';
+import 'package:mornye_neo/services/playable_media.dart';
 
 /// One chapter inside a queue item.
 @immutable
@@ -22,8 +22,9 @@ class MediaChapter {
   final String? link;
 }
 
-typedef MediaChapterLoader =
-    Future<List<MediaChapter>> Function(PlayableMedia media);
+typedef MediaChapterLoader = Future<List<MediaChapter>> Function(
+  PlayableMedia media,
+);
 
 /// The chapters of queue items. Each kind registers how its own are read.
 class MediaChapters {

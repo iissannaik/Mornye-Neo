@@ -1,51 +1,51 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/controllers/local_track_batch_actions.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/library_search_provider.dart';
-import 'package:mornye/providers/library_lyrics_search_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/downloaded_album_screen.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/batch_track_actions.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/services/local_track_redownload_service.dart';
-import 'package:mornye/services/playable_media.dart' show PlayableMedia;
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_album_grid.dart';
-import 'package:mornye/widgets/desktop/desktop_media_row.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/hover_play_button.dart';
-import 'package:mornye/widgets/desktop/library_track_menu.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/library_track_selection_bar.dart';
-import 'package:mornye/widgets/library_selection_playback_actions.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/song_row_tap.dart';
-import 'package:mornye/widgets/track_card.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/controllers/local_track_batch_actions.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/library_search_provider.dart';
+import 'package:mornye_neo/providers/library_lyrics_search_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/playback_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/downloaded_album_screen.dart';
+import 'package:mornye_neo/screens/library_tracks_folder_screen.dart';
+import 'package:mornye_neo/screens/local_album_screen.dart';
+import 'package:mornye_neo/screens/track_metadata_screen.dart';
+import 'package:mornye_neo/services/batch_track_actions.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/library_search.dart';
+import 'package:mornye_neo/services/local_track_redownload_service.dart';
+import 'package:mornye_neo/services/playable_media.dart' show PlayableMedia;
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/android_tv.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_choice_chip.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_album_grid.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_media_row.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/desktop/hover_play_button.dart';
+import 'package:mornye_neo/widgets/desktop/library_track_menu.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/library_track_selection_bar.dart';
+import 'package:mornye_neo/widgets/library_selection_playback_actions.dart';
+import 'package:mornye_neo/widgets/queue_swipe.dart';
+import 'package:mornye_neo/widgets/selection_bottom_bar.dart';
+import 'package:mornye_neo/widgets/sliver_layout_info_builder.dart';
+import 'package:mornye_neo/widgets/song_row_tap.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
 
-/// Slivers shared by Material's Library and Mornye's Library/Songs screens.
+/// Slivers shared by Material's Library and Mornye Neo's Library/Songs screens.
 /// Only the current query's provider families are watched; late results from
 /// an earlier query cannot replace what the user is currently searching for.
 class LibrarySearchResults extends ConsumerStatefulWidget {
@@ -640,7 +640,7 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults> {
     );
   }
 
-  /// A kind's heading above its rows on a Mornye computer: 15 pt semibold,
+  /// A kind's heading above its rows on a Mornye Neo computer: 15 pt semibold,
   /// with a small gray chevron while it opens that kind alone.
   Widget _desktopHeading(LibrarySearchKind kind, Widget? viewToggle) {
     final theme = Theme.of(context);
@@ -730,9 +730,8 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults> {
               children: [
                 Text(
                   _label(kind),
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 Icon(
                   Icons.chevron_right,
@@ -766,7 +765,7 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults> {
     final scaler = MediaQuery.textScalerOf(context);
     double line(TextStyle? style, double fontSize) =>
         scaler.scale(style?.fontSize ?? fontSize) * (style?.height ?? 1.3);
-    // A Mornye computer sets the Library album grid's two 13 pt lines.
+    // A Mornye Neo computer sets the Library album grid's two 13 pt lines.
     if (context.isMornye && isDesktopPlatform) {
       return scaler.scale(13) * 16 / 13 * (artist ? 1 : 2);
     }
@@ -804,7 +803,7 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults> {
       key: ValueKey('${hit.kind.name}:${hit.source}:${hit.id}'),
       width: size,
       // On a computer the shared region opens the menu (on the press in
-      // Mornye) and takes the menu key.
+      // Mornye Neo) and takes the menu key.
       child: DesktopContextMenuRegion(
         onContextMenu: (position) => _showHitMenu(hit, position),
         child: GestureDetector(
@@ -914,7 +913,7 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults> {
 
   Widget _shelf(LibrarySearchKind kind, List<LibrarySearchHit> hits) {
     final artist = kind == LibrarySearchKind.artists;
-    // A Mornye computer takes the online search's shelf covers (Home's).
+    // A Mornye Neo computer takes the online search's shelf covers (Home's).
     final size = context.isMornye && isDesktopPlatform
         ? searchShelfExtentFor(context, 0, round: artist)
         : (artist ? 160.0 : 180.0);
@@ -947,7 +946,7 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults> {
       sliver: SliverLayoutInfoBuilder<double>(
         select: (constraints) => constraints.crossAxisExtent,
         builder: (context, width) {
-          // A Mornye computer takes the Library album grid's columns.
+          // A Mornye Neo computer takes the Library album grid's columns.
           final desktop = context.isMornye && isDesktopPlatform;
           final columns = desktop
               ? DesktopAlbumGrid.columns(width)
@@ -1213,7 +1212,7 @@ class _LibrarySearchResultsState extends ConsumerState<LibrarySearchResults> {
           slivers.add(
             SliverToBoxAdapter(
               child: Center(
-                // A Mornye computer draws it as a small push button.
+                // A Mornye Neo computer draws it as a small push button.
                 child: DesktopPushButtonScope(
                   child: ExpressiveButton(
                     text: true,

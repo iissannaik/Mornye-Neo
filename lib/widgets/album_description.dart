@@ -1,16 +1,16 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:html/dom.dart' as dom;
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/editorial_notes.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/editorial_notes.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart'
     show DesktopHairline, DesktopTextAction;
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart'
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart'
     show DesktopSheetButtons;
 
 /// A short editorial preview below the album controls, with a full reading sheet.
@@ -26,7 +26,7 @@ class AlbumDescription extends StatefulWidget {
   final String title;
   final String description;
 
-  /// Mornye on a computer: up to three lines in the header over its
+  /// Mornye Neo on a computer: up to three lines in the header over its
   /// actions, the last fading out before a MORE label, as in the reference.
   final bool inHeader;
 
@@ -132,9 +132,8 @@ class _AlbumDescriptionState extends State<AlbumDescription> {
                         icon: context.isMornye
                             ? CupertinoIcons.xmark
                             : Icons.close,
-                        tooltip: MaterialLocalizations.of(
-                          context,
-                        ).closeButtonTooltip,
+                        tooltip: MaterialLocalizations.of(context)
+                            .closeButtonTooltip,
                         onPressed: () => Navigator.of(context).pop(),
                       ),
                       Expanded(

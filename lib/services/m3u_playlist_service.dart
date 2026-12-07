@@ -4,10 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('M3uPlaylist');
 

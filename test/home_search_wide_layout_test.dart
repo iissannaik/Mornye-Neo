@@ -3,11 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart'
     show M3EButton;
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_scroll_arrows.dart';
 
 import 'support/search_results_fixture.dart';
 
@@ -21,7 +21,7 @@ const _grid = AppSettings(
   searchViewMode: 'grid',
 );
 
-/// The list or grid view tool: a labeled glyph without a tooltip on a Mornye
+/// The list or grid view tool: a labeled glyph without a tooltip on a Mornye Neo
 /// computer, a tool in the grouped toolbar on Material.
 Finder _viewTool(String tooltip) => find
     .byWidgetPredicate(
@@ -31,7 +31,7 @@ Finder _viewTool(String tooltip) => find
     )
     .hitTestable();
 
-/// The Mornye desktop filter menu glyph, read by its label.
+/// The Mornye Neo desktop filter menu glyph, read by its label.
 Finder _filtersButton() => find.bySemanticsLabel('Filters').hitTestable();
 
 Future<void> _rightClick(WidgetTester tester, Finder finder) async {
@@ -66,14 +66,13 @@ Finder _songCell(int index) => find.byWidgetPredicate((widget) {
 });
 
 Future<void> _dismissSnackBars(WidgetTester tester) async {
-  ScaffoldMessenger.of(
-    tester.element(find.byType(Scaffold).first),
-  ).clearSnackBars();
+  ScaffoldMessenger.of(tester.element(find.byType(Scaffold).first))
+      .clearSnackBars();
   await tester.pumpAndSettle();
 }
 
 void main() {
-  testWidgets('Mornye desktop results move between kinds without chips', (
+  testWidgets('Mornye Neo desktop results move between kinds without chips', (
     tester,
   ) async {
     final results = SearchFixtureResults(count: 3, songCount: 8);
@@ -101,7 +100,7 @@ void main() {
   });
 
   for (final view in ['list', 'grid']) {
-    testWidgets('Mornye $view keeps custom and empty filters reachable', (
+    testWidgets('Mornye Neo $view keeps custom and empty filters reachable', (
       tester,
     ) async {
       final results = SearchFixtureResults(count: 0, songCount: 2);
@@ -137,7 +136,7 @@ void main() {
     });
   }
 
-  testWidgets('Mornye All view opens with Search Results cards', (
+  testWidgets('Mornye Neo All view opens with Search Results cards', (
     tester,
   ) async {
     await pumpSearchFixture(
@@ -172,7 +171,7 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     testWidgets('$style wide results keep the rows until grid is picked', (
       tester,
@@ -334,7 +333,7 @@ void main() {
       );
       expect(results.requestedFilters, [null]);
 
-      // Material opens with songs, as covers like every other kind. Mornye
+      // Material opens with songs, as covers like every other kind. Mornye Neo
       // opens with a mixed preview, and songs follow the albums.
       final headers = [
         for (final title in [
@@ -387,7 +386,7 @@ void main() {
         );
       }
       expect(find.byType(DesktopScrollArrows), findsNWidgets(4));
-      // Only Mornye's mixed preview cards form a grid.
+      // Only Mornye Neo's mixed preview cards form a grid.
       expect(find.byType(SliverGrid), mornye ? findsOneWidget : findsNothing);
 
       // Show all switches to that kind's filter.

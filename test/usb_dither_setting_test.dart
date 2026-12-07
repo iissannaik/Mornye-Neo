@@ -2,17 +2,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/dither_type_choice.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/settings/playback_settings_page.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/dither_type_choice.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _title = 'Dither type';
-const _spatial = EventChannel('com.zarz.mornye/spatial_audio');
+const _spatial = EventChannel('com.mornye.neo/spatial_audio');
 
 Future<ProviderContainer> _pumpPage(
   WidgetTester tester, {
@@ -39,7 +39,9 @@ Future<ProviderContainer> _pumpPage(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.dark)
+            : AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -55,7 +57,7 @@ void main() {
   tearDown(() => debugAndroidAudioSettingsOverride = null);
 
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     testWidgets('$style: the direct USB driver offers plain or high-pass '
         'dither', (tester) async {

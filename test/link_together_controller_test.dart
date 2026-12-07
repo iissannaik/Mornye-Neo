@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/link/features/link_handoff.dart';
-import 'package:mornye/services/link/features/link_phone_features.dart';
-import 'package:mornye/services/link/features/link_phone_player.dart';
-import 'package:mornye/services/link/features/link_remote_playback.dart';
-import 'package:mornye/services/link/features/link_track_resolver.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/link/together/link_together_controller.dart';
-import 'package:mornye/services/link/together/link_together_protocol.dart';
+import 'package:mornye_neo/services/link/features/link_handoff.dart';
+import 'package:mornye_neo/services/link/features/link_phone_features.dart';
+import 'package:mornye_neo/services/link/features/link_phone_player.dart';
+import 'package:mornye_neo/services/link/features/link_remote_playback.dart';
+import 'package:mornye_neo/services/link/features/link_track_resolver.dart';
+import 'package:mornye_neo/services/link/link_client_api.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/link/together/link_together_controller.dart';
+import 'package:mornye_neo/services/link/together/link_together_protocol.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/link_fakes.dart';
@@ -33,9 +33,8 @@ const _desktopSong = TrackRef(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  final phoneItem = linkMediaItem(
-    linkLocalMedia('a', title: 'Phone Song'),
-  ).copyWith(extras: const {'source': 'content://audio/document/a.flac'});
+  final phoneItem = linkMediaItem(linkLocalMedia('a', title: 'Phone Song'))
+      .copyWith(extras: const {'source': 'content://audio/document/a.flac'});
 
   /// The computer as the phone reaches it: [desktopPlays] says whether its
   /// player runs. Play together ops answer as a computer that has them, or
@@ -217,9 +216,9 @@ void main() {
       expect(old.container.read(linkPlayTogetherProvider).active, isFalse);
 
       final client = FakeLinkClient(
-        onGet: (op, query) => LinkTogetherReport(
-          nowMs: DateTime.now().millisecondsSinceEpoch,
-        ).toJson(),
+        onGet: (op, query) =>
+            LinkTogetherReport(nowMs: DateTime.now().millisecondsSinceEpoch)
+                .toJson(),
       );
       final empty = phone(client);
       empty.deck.load(const [], const []);

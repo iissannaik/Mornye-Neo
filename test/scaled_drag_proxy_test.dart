@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/scaled_drag_proxy.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/widgets/scaled_drag_proxy.dart';
 
 Widget _app(double scale, {ReorderItemProxyDecorator? proxy}) => MaterialApp(
   builder: (context, child) =>

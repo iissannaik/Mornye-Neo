@@ -5,16 +5,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_lyrics_translation_provider.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/lyrics_sidecar.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/services/lyrics_translation_alignment.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/download_lyrics_translation_provider.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/lyrics_translation_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/lyrics_sidecar.dart';
+import 'package:mornye_neo/services/lyrics_translation.dart';
+import 'package:mornye_neo/services/lyrics_translation_alignment.dart';
+import 'package:mornye_neo/services/source_metadata_events.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _song = (
@@ -208,9 +208,8 @@ void main() {
         .read(lyricsTranslationCacheProvider)
         .write(
           lyricsTranslationCacheKey(
-            sourceHash: LyricsTranslationSource.of(
-              LyricsParser.parse(timed),
-            ).hash,
+            sourceHash: LyricsTranslationSource.of(LyricsParser.parse(timed))
+                .hash,
             language: 'es',
             config: lyricsAiConfigFor(_settings),
           ),

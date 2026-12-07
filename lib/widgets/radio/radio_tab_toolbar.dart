@@ -3,19 +3,21 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart' show CompactMenuPress;
-import 'package:mornye/widgets/desktop/context_menu.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/desktop/compact_menu.dart'
+    show CompactMenuPress;
+import 'package:mornye_neo/widgets/desktop/context_menu.dart'
     show ContextMenuAction;
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:mornye_neo/widgets/desktop/desktop_window.dart'
     show desktopWindowActive;
-import 'package:mornye/widgets/header_toolbar_actions.dart' show showHeaderMenu;
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:mornye_neo/widgets/header_toolbar_actions.dart'
+    show showHeaderMenu;
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
 
-/// Set by the Radio tab on a Mornye computer. Each of its pages then leads
+/// Set by the Radio tab on a Mornye Neo computer. Each of its pages then leads
 /// with [radioTabHeader], whose toolbar holds the page switcher.
 class RadioTabScope extends InheritedWidget {
   const RadioTabScope({
@@ -43,7 +45,7 @@ class RadioTabScope extends InheritedWidget {
 bool inRadioTabToolbar(BuildContext context) =>
     context.getInheritedWidgetOfExactType<RadioTabScope>() != null;
 
-/// The header of a Radio tab page on a Mornye computer: one pinned toolbar
+/// The header of a Radio tab page on a Mornye Neo computer: one pinned toolbar
 /// with the page switcher in the middle and [buttons], then [search], at
 /// the end, as a Library section's toolbar, over the large title. Null
 /// elsewhere, where the page keeps its own search row.
@@ -98,9 +100,8 @@ class _RadioTabToolbar extends StatelessWidget {
 
   /// Equal segments as wide as the longest label with room around it.
   static double _switcherWidth(BuildContext context, List<String> labels) {
-    final style = Theme.of(
-      context,
-    ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600);
+    final style = Theme.of(context).textTheme.bodyMedium
+        ?.copyWith(fontWeight: FontWeight.w600);
     var widest = 0.0;
     for (final label in labels) {
       final painter = TextPainter(
@@ -143,12 +144,11 @@ class _RadioTabToolbar extends StatelessWidget {
       // No tooltips, as on the other toolbars: a hover delay that never
       // ends keeps the labels for screen readers.
       builder: (context, active, _) => TooltipTheme(
-        data: TooltipTheme.of(
-          context,
-        ).copyWith(waitDuration: const Duration(days: 1)),
+        data: TooltipTheme.of(context)
+            .copyWith(waitDuration: const Duration(days: 1)),
         child: IconButtonTheme(
           data: IconButtonThemeData(
-            style: MornyeToolbarDisc.style(colorScheme, active: active),
+            style: MornyeNeoToolbarDisc.style(colorScheme, active: active),
           ),
           child: CustomMultiChildLayout(
             delegate: _RadioTabToolbarLayout(Directionality.of(context)),
@@ -157,7 +157,7 @@ class _RadioTabToolbar extends StatelessWidget {
                 id: _Slot.switcher,
                 child: SizedBox(
                   width: _switcherWidth(context, scope.labels),
-                  child: MornyeSegmentedControl(
+                  child: MornyeNeoSegmentedControl(
                     labels: scope.labels,
                     selectedIndex: scope.selected,
                     compact: true,

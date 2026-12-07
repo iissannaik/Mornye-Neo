@@ -6,15 +6,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
-import 'package:mornye/widgets/player_lyrics_section.dart';
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
+import 'package:mornye_neo/utils/playback_seek_preview.dart';
+import 'package:mornye_neo/widgets/player_lyrics.dart';
+import 'package:mornye_neo/widgets/player_lyrics_section.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 // Invented lines: "a small cat on the window", "a small cat", "the blue
@@ -34,7 +34,7 @@ LyricWord _word(String text, int from, int to) => LyricWord(
 );
 
 ThemeData _theme(bool mornye) =>
-    mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark();
+    mornye ? MornyeNeoTheme.build(Brightness.dark) : AppTheme.dark();
 
 Future<void> _pumpLyrics(
   WidgetTester tester,
@@ -202,7 +202,7 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   for (final mornye in [true, false]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
     // Spaces lead the next word, so each word's box holds only letters.
     final mixedLine = LyricLine(
       time: Duration.zero,

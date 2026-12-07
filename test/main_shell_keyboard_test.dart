@@ -6,32 +6,32 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/main_shell.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/tv_navigation.dart';
-import 'package:mornye/widgets/tv_shell.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
-import 'package:mornye/widgets/mornye_bottom_bar.dart';
-import 'package:mornye/widgets/mini_player.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/explore_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/recent_access_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/routes/now_playing_route.dart';
+import 'package:mornye_neo/screens/home_tab.dart';
+import 'package:mornye_neo/screens/main_shell.dart';
+import 'package:mornye_neo/services/playable_media.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/utils/android_tv.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/widgets/tv_navigation.dart';
+import 'package:mornye_neo/widgets/tv_shell.dart';
+import 'package:mornye_neo/widgets/expressive_navigation_bar.dart';
+import 'package:mornye_neo/widgets/mornye_neo_bottom_bar.dart';
+import 'package:mornye_neo/widgets/mini_player.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.mornye.neo/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   final languageTags = <Object?>[];
@@ -104,13 +104,12 @@ void main() {
           valueListenable: locale,
           builder: (context, value, _) => MaterialApp.router(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : AppTheme.dark(),
             builder: tv
                 ? (context, child) => MediaQuery(
-                    data: MediaQuery.of(
-                      context,
-                    ).copyWith(navigationMode: NavigationMode.directional),
+                    data: MediaQuery.of(context)
+                        .copyWith(navigationMode: NavigationMode.directional),
                     child: AdaptiveUiScaler(
                       child: SafeArea(
                         minimum: const EdgeInsets.symmetric(
@@ -135,8 +134,9 @@ void main() {
     return locale;
   }
 
-  bool collapsed(WidgetTester tester) =>
-      tester.widget<MornyeBottomBar>(find.byType(MornyeBottomBar)).collapsed;
+  bool collapsed(WidgetTester tester) => tester
+      .widget<MornyeNeoBottomBar>(find.byType(MornyeNeoBottomBar))
+      .collapsed;
 
   testWidgets(
     'Material restores its viewport and navigation after the player',
@@ -316,11 +316,11 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets(
-      'TV remote opens Settings and Back returns Home, Mornye: $mornye',
+      'TV remote opens Settings and Back returns Home, Mornye Neo: $mornye',
       (tester) async {
         await pumpShell(tester, tv: true, mornye: mornye);
         await tester.pump(const Duration(milliseconds: 200));
-        expect(find.byType(MornyeBottomBar), findsNothing);
+        expect(find.byType(MornyeNeoBottomBar), findsNothing);
         final tvShell = tester.widget<TvShell>(find.byType(TvShell));
         for (var i = 1; i < tvShell.destinations.length; i++) {
           await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);

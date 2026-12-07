@@ -1,49 +1,50 @@
 import 'dart:async';
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/theme/mornye_icons.dart' show mornyeArrowForward;
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_switch.dart';
+import 'package:mornye_neo/widgets/app_text_field.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_choice_chip.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart' show mornyeArrowForward;
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/network_storage_screen.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart'
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/screens/network_storage_screen.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart'
     show playbackResumeProvider;
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/folder_path_template.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/saf_download_tree.dart';
-import 'package:mornye/widgets/settings_choice_item.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/batch_progress_dialog.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/folder_path_template.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_folders.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/saf_download_tree.dart';
+import 'package:mornye_neo/widgets/settings_choice_item.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_form_choice.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/batch_progress_dialog.dart';
 
 part 'files_settings_page_widgets.dart';
 part 'files_settings_page_reorganize.dart';
@@ -150,7 +151,7 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
                             ? context.l10n.setupAppDocumentsFolder
                             : isDesktopPlatform
                             ? 'Music/$desktopOutputFolderName'
-                            : 'Download/Mornye')
+                            : 'Download/Mornye Neo')
                       : settings.downloadDirectory,
                   onTap: () => _pickDirectory(context, ref),
                 ),
@@ -320,7 +321,8 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
                         .read(settingsProvider.notifier)
                         .setAlbumFolderStructure,
                   ),
-                if (!settings.separateSingles && MornyeSettingsForm.of(context))
+                if (!settings.separateSingles &&
+                    MornyeNeoSettingsForm.of(context))
                   _folderOrganizationFormRow(context, settings)
                 else if (!settings.separateSingles)
                   SettingsItem(
@@ -362,7 +364,7 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
                 ),
                 // The desktop form shows both filters as checkboxes, with no
                 // row to fold them away.
-                if (!MornyeSettingsForm.of(context))
+                if (!MornyeNeoSettingsForm.of(context))
                   SettingsItem(
                     icon: Icons.filter_alt_outlined,
                     title: context.l10n.downloadArtistNameFilters,
@@ -384,7 +386,7 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
                     showDivider: !_artistFolderFiltersExpanded,
                   ),
                 if (_artistFolderFiltersExpanded ||
-                    MornyeSettingsForm.of(context)) ...[
+                    MornyeNeoSettingsForm.of(context)) ...[
                   SettingsSwitchItem(
                     icon: Icons.person_outline,
                     title: context.l10n.downloadUsePrimaryArtistOnly,
@@ -595,7 +597,7 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
   }
 
   Future<String> _getDefaultAndroidDirectory() async {
-    const directDownloadPath = '/storage/emulated/0/Download/Mornye';
+    const directDownloadPath = '/storage/emulated/0/Download/Mornye Neo';
     try {
       final downloadDir = Directory(directDownloadPath);
       if (!await downloadDir.exists()) {
@@ -607,7 +609,7 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
       final externalDir = await getExternalStorageDirectory();
       if (externalDir != null) {
         final downloadDir = Directory(
-          '${externalDir.parent.parent.parent.parent.path}/Download/Mornye',
+          '${externalDir.parent.parent.parent.parent.path}/Download/Mornye Neo',
         );
         if (!await downloadDir.exists()) {
           await downloadDir.create(recursive: true);
@@ -616,7 +618,7 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
       }
     } catch (_) {}
     final appDir = await getApplicationDocumentsDirectory();
-    final fallbackDir = Directory('${appDir.path}/Mornye');
+    final fallbackDir = Directory('${appDir.path}/Mornye Neo');
     if (!await fallbackDir.exists()) await fallbackDir.create(recursive: true);
     return fallbackDir.path;
   }
@@ -740,9 +742,9 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
                                 context.friendlyError(e),
                               ),
                             ),
-                            backgroundColor: Theme.of(
-                              context,
-                            ).colorScheme.error,
+                            backgroundColor: Theme.of(context)
+                                .colorScheme
+                                .error,
                             duration: const Duration(seconds: 4),
                           ),
                         );
@@ -763,9 +765,9 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
                               validation.errorReason ??
                                   context.l10n.setupIcloudNotSupported,
                             ),
-                            backgroundColor: Theme.of(
-                              context,
-                            ).colorScheme.error,
+                            backgroundColor: Theme.of(context)
+                                .colorScheme
+                                .error,
                             duration: const Duration(seconds: 4),
                           ),
                         );
@@ -947,31 +949,31 @@ class _FilesSettingsPageState extends ConsumerState<FilesSettingsPage> {
                     'none',
                     context.l10n.folderOrganizationNone,
                     context.l10n.folderOrganizationNoneSubtitle,
-                    'Mornye/$track',
+                    'Mornye Neo/$track',
                   ),
                   (
                     'playlist',
                     context.l10n.folderOrganizationByPlaylist,
                     context.l10n.folderOrganizationByPlaylistSubtitle,
-                    'Mornye/${l10n.folderExamplePlaylistName}/$track',
+                    'Mornye Neo/${l10n.folderExamplePlaylistName}/$track',
                   ),
                   (
                     'artist',
                     context.l10n.folderOrganizationByArtist,
                     context.l10n.folderOrganizationByArtistSubtitle,
-                    'Mornye/${l10n.folderExampleArtistName}/$track',
+                    'Mornye Neo/${l10n.folderExampleArtistName}/$track',
                   ),
                   (
                     'album',
                     context.l10n.folderOrganizationByAlbum,
                     context.l10n.folderOrganizationByAlbumSubtitle,
-                    'Mornye/${l10n.folderExampleAlbumName}/$track',
+                    'Mornye Neo/${l10n.folderExampleAlbumName}/$track',
                   ),
                   (
                     'artist_album',
                     context.l10n.folderOrganizationByArtistAlbum,
                     context.l10n.folderOrganizationByArtistAlbumSubtitle,
-                    'Mornye/${l10n.trackArtist}/${l10n.trackAlbum}/$track',
+                    'Mornye Neo/${l10n.trackArtist}/${l10n.trackAlbum}/$track',
                   ),
                   (
                     'custom',

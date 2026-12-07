@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 /// A file to place in a song's folder under [name].
 typedef SongFolderContent = ({File file, String name, String mimeType});

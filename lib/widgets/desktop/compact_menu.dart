@@ -7,8 +7,8 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 /// Height of one row of a [CompactMenu].
 const double compactMenuRowHeight = 24;
@@ -32,10 +32,10 @@ const double _windowMargin = 4;
 /// Gap between a control and the menu that opens under it.
 const double _controlGap = 4;
 
-/// A Mornye menu fades out over 11 frames, as measured.
+/// A Mornye Neo menu fades out over 11 frames, as measured.
 const Duration _dismissFade = Duration(milliseconds: 190);
 
-/// A chosen Mornye row loses its highlight for four frames and has it back
+/// A chosen Mornye Neo row loses its highlight for four frames and has it back
 /// for three before the menu fades, as measured.
 const Duration _blinkOff = Duration(milliseconds: 67);
 const Duration _blinkOn = Duration(milliseconds: 50);
@@ -99,7 +99,7 @@ class CompactMenuScope extends InheritedWidget {
   bool updateShouldNotify(CompactMenuScope oldWidget) => false;
 }
 
-/// On a Mornye computer, opens a button's menu as the button is pressed, as
+/// On a Mornye Neo computer, opens a button's menu as the button is pressed, as
 /// the reference app's pull-down buttons do, and drops the click that ends
 /// the press. [builder] gets the callback to give the button, which is
 /// [onOpen] itself anywhere else.
@@ -147,11 +147,11 @@ class _CompactMenuPressState extends State<CompactMenuPress> {
 }
 
 /// Shows the menu [builder] returns as a compact desktop menu, which opens
-/// in one frame and leaves in one. In Mornye a chosen row blinks first, and
+/// in one frame and leaves in one. In Mornye Neo a chosen row blinks first, and
 /// the menu fades out however it closes. Its top-left corner sits at the
 /// bottom-left of [anchor], or above it with [preferAbove] or when there is
 /// no room below; a zero-size anchor is the pointer. [anchor] is a control's
-/// top left on screen with its size in layout pixels, as Mornye menus take
+/// top left on screen with its size in layout pixels, as Mornye Neo menus take
 /// it. Null centers the menu. Rows pop the menu's route with their value,
 /// and the future completes in the frame after the menu starts to leave.
 Future<T?> showCompactMenu<T>({
@@ -407,7 +407,7 @@ class _CompactMenuState extends State<CompactMenu>
     }
   }
 
-  /// Runs a row's action; in Mornye the row blinks first, as measured.
+  /// Runs a row's action; in Mornye Neo the row blinks first, as measured.
   void _choose(int index) {
     final onPressed = _items[index].onPressed;
     if (onPressed == null || _chosen != null) return;
@@ -527,9 +527,8 @@ class _CompactMenuState extends State<CompactMenu>
                   child: ColoredBox(
                     color: palette.fill,
                     child: ScrollConfiguration(
-                      behavior: ScrollConfiguration.of(
-                        context,
-                      ).copyWith(scrollbars: false),
+                      behavior: ScrollConfiguration.of(context)
+                          .copyWith(scrollbars: false),
                       child: SingleChildScrollView(
                         child: Column(
                           mainAxisSize: MainAxisSize.min,

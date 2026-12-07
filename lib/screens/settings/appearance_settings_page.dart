@@ -1,32 +1,32 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/constants/language_choices.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/screens/settings/home_layout_page.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/settings_choice_item.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_percent_slider.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/beta_badge.dart';
-import 'package:mornye/widgets/custom_font_setting.dart';
-import 'package:mornye/widgets/desktop/desktop_window_controls.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/constants/language_choices.dart';
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/theme_provider.dart';
+import 'package:mornye_neo/screens/settings/home_layout_page.dart';
+import 'package:mornye_neo/models/theme_settings.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_slider.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/settings_choice_item.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_form_choice.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/settings_percent_slider.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/beta_badge.dart';
+import 'package:mornye_neo/widgets/custom_font_setting.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_window_controls.dart';
 
 part 'appearance_settings_page_widgets.dart';
 
@@ -58,7 +58,7 @@ class AppearanceSettingsPage extends ConsumerWidget {
                   // Settings row.
                   SettingsItem(
                     title: style == AppThemeStyle.mornye
-                        ? 'Mornye'
+                        ? 'Mornye Neo'
                         : 'Material',
                     titleTrailing: style == AppThemeStyle.mornye
                         ? const BetaBadge()
@@ -80,8 +80,8 @@ class AppearanceSettingsPage extends ConsumerWidget {
 
             // The preview draws a phone's tab bar, which the desktop window
             // does not have, so a computer's Settings leaves it out.
-            if (!MornyeSettingsForm.of(context) &&
-                !MornyeSettingsTheme.desktopList(context))
+            if (!MornyeNeoSettingsForm.of(context) &&
+                !MornyeNeoSettingsTheme.desktopList(context))
               SliverToBoxAdapter(
                 child: Padding(
                   padding: EdgeInsets.symmetric(
@@ -157,7 +157,7 @@ class AppearanceSettingsPage extends ConsumerWidget {
                   onChanged: (mode) =>
                       ref.read(themeProvider.notifier).setThemeMode(mode),
                 ),
-                // Mornye phones are black in the dark already; a Mornye
+                // Mornye Neo phones are black in the dark already; a Mornye Neo
                 // computer is graphite unless this is on.
                 if ((themeSettings.style == AppThemeStyle.material ||
                         isDesktopPlatform) &&
@@ -247,7 +247,7 @@ class AppearanceSettingsPage extends ConsumerWidget {
                       .read(settingsProvider.notifier)
                       .setHistoryViewMode(mode),
                 ),
-                // Only Mornye on a computer has the striped Songs table.
+                // Only Mornye Neo on a computer has the striped Songs table.
                 if (isDesktopPlatform && context.isMornye)
                   SettingsSwitchItem(
                     key: const ValueKey('desktop-songs-table'),

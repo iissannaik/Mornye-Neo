@@ -3,16 +3,16 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/cast_output.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/cast_device_picker.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/theme_settings.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/cast_output.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/cast_device_picker.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
 
 /// A sender whose `connect` reports a session of the chosen device's kind.
 class _FakeSender implements CastTransport {
@@ -88,7 +88,7 @@ void main() {
     tester.view.physicalSize = const Size(420, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    // Mornye's glass reads the settings.
+    // Mornye Neo's glass reads the settings.
     final container = ProviderContainer(
       overrides: [
         initialSettingsProvider.overrideWithValue(const AppSettings()),
@@ -100,7 +100,10 @@ void main() {
         container: container,
         child: MaterialApp(
           theme: mornye
-              ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+              ? MornyeNeoTheme.build(
+                  Brightness.dark,
+                  accent: MornyeNeoAccent.blue,
+                )
               : AppTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -131,7 +134,7 @@ void main() {
       sender.calls.lastWhere((call) => call.$1 == method).$2;
 
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     testWidgets('$style lists every kind, connects and stops', (tester) async {
       await open(tester, mornye: mornye);
@@ -219,8 +222,8 @@ void main() {
   for (final computer in [true, false]) {
     testWidgets(
       computer
-          ? 'a Mornye computer panel searches quietly and ends in Done'
-          : 'a Mornye phone keeps its searching row',
+          ? 'a Mornye Neo computer panel searches quietly and ends in Done'
+          : 'a Mornye Neo phone keeps its searching row',
       (tester) async {
         debugDesktopPlatformOverride = computer;
         addTearDown(() => debugDesktopPlatformOverride = null);
@@ -298,7 +301,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('a failed connect stays open and says so in the sheet '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
+        '(${mornye ? 'Mornye Neo' : 'Material'})', (tester) async {
       output.dispose();
       final failing = output = CastOutput(
         transport: _FailingConnect(sender),

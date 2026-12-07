@@ -4,14 +4,14 @@ import 'dart:io';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_collections_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/services/media_library_browser.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/services/cover_store.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/library_collections_database.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/library_search.dart';
+import 'package:mornye_neo/services/media_library_browser.dart';
 import 'package:path/path.dart' as p;
 
 const _added = '2026-01-01T00:00:00.000Z';
@@ -405,9 +405,8 @@ void main() {
       ],
     );
     final browser = _browser(library: library);
-    final artist = (await browser.children(
-      MediaLibraryBrowser.artistsId,
-    )).single;
+    final artist = (await browser.children(MediaLibraryBrowser.artistsId))
+        .single;
     for (final parent in [MediaLibraryBrowser.albumsId, artist.id]) {
       final first = await browser.children(parent);
       expect(first.first.title, 'Album 000');
@@ -460,9 +459,8 @@ void main() {
           album: [for (var i = 0; i < 123; i++) _download('t$i', track: i + 1)],
         ),
       );
-      final album = (await browser.children(
-        MediaLibraryBrowser.albumsId,
-      )).single;
+      final album = (await browser.children(MediaLibraryBrowser.albumsId))
+          .single;
       final first = await browser.children(album.id);
       expect(first, hasLength(51));
       expect(first.last.playable, isFalse);
@@ -710,9 +708,9 @@ void main() {
         coverProvider: () async => null,
       );
       expect(
-        art(
-          await without.children(MediaLibraryBrowser.albumsId),
-        ).values.nonNulls,
+        art(await without.children(MediaLibraryBrowser.albumsId))
+            .values
+            .nonNulls,
         ['https://covers.example/w.jpg'],
       );
     });
@@ -729,9 +727,9 @@ void main() {
           return answer as BrowserCoverProvider?;
         },
       );
-      Future<String?> shown() async => (await browser.children(
-        MediaLibraryBrowser.albumsId,
-      )).single.artUri?.toString();
+      Future<String?> shown() async =>
+          (await browser.children(MediaLibraryBrowser.albumsId)).single.artUri
+              ?.toString();
 
       expect(await shown(), isNull);
       expect(await shown(), isNull);

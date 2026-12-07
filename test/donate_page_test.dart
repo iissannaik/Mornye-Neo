@@ -2,13 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/settings/donate_page.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/settings_form.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/screens/settings/donate_page.dart';
+import 'package:mornye_neo/services/app_remote_config_service.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
 
 /// Keeps the built-in methods: no cache, no network.
 class _OfflineConfig extends AppRemoteConfigService {
@@ -102,9 +102,8 @@ void main() {
     expect(copied, [method.walletAddress]);
     expect(
       find.text(
-        lookupAppLocalizations(
-          const Locale('id'),
-        ).donateAddressCopied(method.title),
+        lookupAppLocalizations(const Locale('id'))
+            .donateAddressCopied(method.title),
       ),
       findsOneWidget,
     );
@@ -133,11 +132,11 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: MornyeSettingsForm(
+            body: MornyeNeoSettingsForm(
               child: Navigator(
                 onGenerateRoute: (_) => MaterialPageRoute<void>(
                   builder: (_) =>

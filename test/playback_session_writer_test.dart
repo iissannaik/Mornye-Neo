@@ -4,9 +4,9 @@ import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/app_state_database.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/playback_session_writer.dart';
+import 'package:mornye_neo/services/app_state_database.dart';
+import 'package:mornye_neo/services/playable_media.dart';
+import 'package:mornye_neo/services/playback_session_writer.dart';
 
 class _Database extends Fake implements AppStateDatabase {
   Map<String, dynamic>? row;
@@ -184,28 +184,21 @@ void main() {
     expect(database.row?['positionMs'], 3000);
   });
 
-  test(
-    'dismiss archives after pending writes and recreates active state on resume',
-    () async {
-      final ready = Completer<void>();
-      database.beforeSave = () => ready.future;
-      final save = _persist(
-        writer,
-        () => _queue([_song('track')]),
-        seconds: 23,
-      );
-      final dismiss = writer.clear(resumeMedia: {'id': 'track'});
-      ready.complete();
-      await Future.wait([save, dismiss]);
-      expect(database.operations, ['save', 'archive']);
-      expect(database.row, isNull);
-      expect(database.archived?['positionMs'], 23000);
-      expect(database.preview?['id'], 'track');
-      await _persist(writer, () => _queue([_song('track')]), seconds: 24);
-      expect(database.operations, ['save', 'archive', 'save']);
-      expect(database.row?['positionMs'], 24000);
-    },
-  );
+  test('dismiss archives after pending writes and recreates active state on resume', () async {
+    final ready = Completer<void>();
+    database.beforeSave = () => ready.future;
+    final save = _persist(writer, () => _queue([_song('track')]), seconds: 23);
+    final dismiss = writer.clear(resumeMedia: {'id': 'track'});
+    ready.complete();
+    await Future.wait([save, dismiss]);
+    expect(database.operations, ['save', 'archive']);
+    expect(database.row, isNull);
+    expect(database.archived?['positionMs'], 23000);
+    expect(database.preview?['id'], 'track');
+    await _persist(writer, () => _queue([_song('track')]), seconds: 24);
+    expect(database.operations, ['save', 'archive', 'save']);
+    expect(database.row?['positionMs'], 24000);
+  });
 
   test('missing row is recreated from the matching live queue', () async {
     var serialized = 0;

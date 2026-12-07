@@ -4,18 +4,18 @@ import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
-import 'package:mornye/widgets/player_lyrics_section.dart';
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/utils/playback_seek_preview.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/player_lyrics.dart';
+import 'package:mornye_neo/widgets/player_lyrics_section.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/empty_lyrics_sidecar.dart';
@@ -76,7 +76,7 @@ void main() {
   for (final desktop in [false, true]) {
     for (final mornye in [false, true]) {
       testWidgets(
-        'Search online saves found lyrics and reports write failure (desktop=$desktop, Mornye=$mornye)',
+        'Search online saves found lyrics and reports write failure (desktop=$desktop, Mornye Neo=$mornye)',
         (tester) async {
           debugDesktopPlatformOverride = desktop;
           addTearDown(() => debugDesktopPlatformOverride = null);
@@ -109,7 +109,7 @@ void main() {
             ProviderScope(
               child: MaterialApp(
                 theme: mornye
-                    ? MornyeTheme.build(Brightness.dark)
+                    ? MornyeNeoTheme.build(Brightness.dark)
                     : AppTheme.light(),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
@@ -140,47 +140,48 @@ void main() {
     }
   }
 
-  testWidgets('a Mornye computer says no lyrics in a gray line and capsules', (
-    tester,
-  ) async {
-    debugDesktopPlatformOverride = true;
-    addTearDown(() => debugDesktopPlatformOverride = null);
-    final metadata = _NoLyrics();
-    final preview = PlaybackSeekPreview();
-    addTearDown(metadata.dispose);
-    addTearDown(preview.dispose);
-    await tester.pumpWidget(
-      ProviderScope(
-        child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(
-            body: PlayerLyricsSection(
-              metadata: metadata,
-              seekPreview: preview,
-              colorScheme: const ColorScheme.dark(),
-              isActive: true,
+  testWidgets(
+    'a Mornye Neo computer says no lyrics in a gray line and capsules',
+    (tester) async {
+      debugDesktopPlatformOverride = true;
+      addTearDown(() => debugDesktopPlatformOverride = null);
+      final metadata = _NoLyrics();
+      final preview = PlaybackSeekPreview();
+      addTearDown(metadata.dispose);
+      addTearDown(preview.dispose);
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            theme: MornyeNeoTheme.build(Brightness.dark),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: PlayerLyricsSection(
+                metadata: metadata,
+                seekPreview: preview,
+                colorScheme: const ColorScheme.dark(),
+                isActive: true,
+              ),
             ),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.byType(AppIcon), findsNothing);
-    final line = tester.widget<Text>(find.text('No lyrics in this file'));
-    expect(line.style?.fontSize, 13);
-    final capsule = find.descendant(
-      of: search,
-      matching: find.byType(DesktopPushButton),
-    );
-    expect(capsule, findsOneWidget);
-    expect(tester.getSize(capsule).height, DesktopPushButton.height);
-    await tester.tap(search);
-    await tester.pumpAndSettle();
-    expect(metadata.searches, 1);
-  });
+      expect(find.byType(AppIcon), findsNothing);
+      final line = tester.widget<Text>(find.text('No lyrics in this file'));
+      expect(line.style?.fontSize, 13);
+      final capsule = find.descendant(
+        of: search,
+        matching: find.byType(DesktopPushButton),
+      );
+      expect(capsule, findsOneWidget);
+      expect(tester.getSize(capsule).height, DesktopPushButton.height);
+      await tester.tap(search);
+      await tester.pumpAndSettle();
+      expect(metadata.searches, 1);
+    },
+  );
 
   testWidgets('no-lyrics state centers above the covered controls', (
     tester,

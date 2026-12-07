@@ -4,10 +4,10 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_refresh_indicator.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
 
 void main() {
   final macOS = TargetPlatformVariant.only(TargetPlatform.macOS);
@@ -125,7 +125,7 @@ void main() {
     expect(refreshes, 1);
   }, variant: macOS);
 
-  group('Mornye', () {
+  group('Mornye Neo', () {
     Future<void> pumpMornye(
       WidgetTester tester, {
       required bool bounces,
@@ -133,11 +133,11 @@ void main() {
     }) async {
       refreshes = 0;
       await tester.pumpWidget(
-        // A Mornye phone page puts its back button on glass, which reads
+        // A Mornye Neo phone page puts its back button on glass, which reads
         // the glass settings.
         ProviderScope(
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+            theme: mornye ? MornyeNeoTheme.build(Brightness.light) : null,
             // Phones bounce unless the low-end profile turns overscroll off.
             scrollBehavior: const MaterialScrollBehavior().copyWith(
               physics: bounces

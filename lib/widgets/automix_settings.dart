@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/automix_options.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/settings_choice_item.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/slider_value_header.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/automix_options.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_slider.dart';
+import 'package:mornye_neo/widgets/settings_choice_item.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/slider_value_header.dart';
 
 class AutoMixSettings extends ConsumerStatefulWidget {
   const AutoMixSettings({super.key});
@@ -196,7 +196,7 @@ class _AutoMixSettingsState extends ConsumerState<AutoMixSettings> {
           onSelected: notifier.setAutoMixMatching,
         ),
         // The form picks the effect from a pop-up; phones keep their sheet.
-        if (MornyeSettingsForm.of(context))
+        if (MornyeNeoSettingsForm.of(context))
           SettingsChoiceItem<AutoMixEffect>(
             icon: Icons.tune,
             title: l10n.autoMixEffect,

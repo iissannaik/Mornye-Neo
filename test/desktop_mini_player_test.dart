@@ -8,20 +8,20 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart';
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/theme_provider.dart';
+import 'package:mornye_neo/services/shell_navigation_service.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_commands.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_navigation.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_player_bar.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_window.dart';
+import 'package:mornye_neo/widgets/player_lyrics.dart';
 
 const _track = MediaItem(
   id: 'track',
@@ -44,7 +44,7 @@ const _ttml =
     '<span begin="12s" end="14s">words</span></p>'
     '</div></body></tt>';
 
-const _channel = MethodChannel('com.zarz.mornye/window');
+const _channel = MethodChannel('com.mornye.neo/window');
 
 Future<List<int>> _wordPixels(WidgetTester tester) async {
   final paint = find.descendant(
@@ -181,7 +181,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('lyrics with nothing loaded say nothing plays '
-        '(Mornye: $mornye)', (tester) async {
+        '(Mornye Neo: $mornye)', (tester) async {
       tester.view.physicalSize = const Size(360, 248);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -200,7 +200,7 @@ void main() {
           ],
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -278,7 +278,7 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     for (final hiddenByLifecycle in [false, true]) {
       testWidgets(
@@ -318,7 +318,7 @@ void main() {
                 ],
                 child: MaterialApp(
                   theme: mornye
-                      ? MornyeTheme.build(Brightness.dark)
+                      ? MornyeNeoTheme.build(Brightness.dark)
                       : AppTheme.dark(),
                   localizationsDelegates:
                       AppLocalizations.localizationsDelegates,
@@ -399,7 +399,7 @@ void main() {
             ],
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.light)
+                  ? MornyeNeoTheme.build(Brightness.light)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -473,7 +473,7 @@ void main() {
             ],
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : AppTheme.dark(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -531,7 +531,7 @@ void main() {
           ],
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+                ? MornyeNeoTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -664,7 +664,7 @@ void main() {
           ],
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+                ? MornyeNeoTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,

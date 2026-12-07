@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/radio_tab.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/radio/radio_tab_toolbar.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/screens/radio_tab.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/radio/radio_tab_toolbar.dart';
 
 /// A stand-in page that scrolls like the real ones, led by a computer's
 /// toolbar with [buttons] and [search] where the tab gives one.
@@ -58,7 +58,9 @@ Future<AppLocalizations> _pump(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.dark)
+            : AppTheme.light(),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: RadioTab(
@@ -73,18 +75,18 @@ Future<AppLocalizations> _pump(
 
 void main() {
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     testWidgets('Radio switches between its three pages ($style)', (
       tester,
     ) async {
       final l10n = await _pump(tester, mornye: mornye);
       final switcher = mornye
-          ? find.byType(MornyeSegmentedControl)
+          ? find.byType(MornyeNeoSegmentedControl)
           : find.byType(TabBar);
       expect(switcher, findsOneWidget);
       expect(
-        find.byType(mornye ? TabBar : MornyeSegmentedControl),
+        find.byType(mornye ? TabBar : MornyeNeoSegmentedControl),
         findsNothing,
       );
       expect(find.text(l10n.navRadio), findsWidgets);
@@ -109,11 +111,13 @@ void main() {
     });
   }
 
-  testWidgets('Mornye pages follow a swipe, and the selection moves as the '
+  testWidgets('Mornye Neo pages follow a swipe, and the selection moves as the '
       'page passes halfway', (tester) async {
     await _pump(tester, mornye: true);
     int selected() => tester
-        .widget<MornyeSegmentedControl>(find.byType(MornyeSegmentedControl))
+        .widget<MornyeNeoSegmentedControl>(
+          find.byType(MornyeNeoSegmentedControl),
+        )
         .selectedIndex;
     final finger = await tester.startGesture(
       tester.getCenter(find.text('station 2')),
@@ -146,7 +150,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a short Mornye swipe goes back to the page it left', (
+  testWidgets('a short Mornye Neo swipe goes back to the page it left', (
     tester,
   ) async {
     await _pump(tester, mornye: true);
@@ -157,13 +161,15 @@ void main() {
     expect(radioTabPage.value, RadioTabPage.stations);
     expect(
       tester
-          .widget<MornyeSegmentedControl>(find.byType(MornyeSegmentedControl))
+          .widget<MornyeNeoSegmentedControl>(
+            find.byType(MornyeNeoSegmentedControl),
+          )
           .selectedIndex,
       0,
     );
   });
 
-  testWidgets('on a desktop, Mornye pages change only by the segmented '
+  testWidgets('on a desktop, Mornye Neo pages change only by the segmented '
       'control', (tester) async {
     debugDesktopPlatformOverride = true;
     addTearDown(() => debugDesktopPlatformOverride = null);
@@ -174,7 +180,7 @@ void main() {
     expect(radioTabPage.value, RadioTabPage.stations);
   });
 
-  testWidgets('a Mornye computer takes a compact control, centered', (
+  testWidgets('a Mornye Neo computer takes a compact control, centered', (
     tester,
   ) async {
     debugDesktopPlatformOverride = true;
@@ -182,8 +188,8 @@ void main() {
     await _pump(tester, mornye: true);
     tester.view.physicalSize = const Size(1000, 900);
     await tester.pumpAndSettle();
-    final control = find.byType(MornyeSegmentedControl);
-    expect(tester.widget<MornyeSegmentedControl>(control).compact, isTrue);
+    final control = find.byType(MornyeNeoSegmentedControl);
+    expect(tester.widget<MornyeNeoSegmentedControl>(control).compact, isTrue);
     final rect = tester.getRect(control);
     expect(rect.height, 36);
     // As wide as its labels, not the page.
@@ -191,7 +197,7 @@ void main() {
     expect(rect.center.dx, closeTo(500, 0.5));
   });
 
-  testWidgets('on a Mornye computer the title leaves with the page', (
+  testWidgets('on a Mornye Neo computer the title leaves with the page', (
     tester,
   ) async {
     debugDesktopPlatformOverride = true;
@@ -209,7 +215,7 @@ void main() {
     // No bar keeps a small title, as on the reference app's Radio page.
     expect(find.text(l10n.navRadio).hitTestable(), findsNothing);
     // The toolbar stays, and with it the switcher.
-    final control = find.byType(MornyeSegmentedControl);
+    final control = find.byType(MornyeNeoSegmentedControl);
     expect(tester.getRect(control).center.dy, closeTo(26, 0.5));
     await tester.tap(
       find.descendant(of: control, matching: find.text(l10n.libraryPodcasts)),
@@ -218,7 +224,7 @@ void main() {
     expect(radioTabPage.value, RadioTabPage.podcasts);
   });
 
-  testWidgets('a Mornye computer sets the page tools in the toolbar, after '
+  testWidgets('a Mornye Neo computer sets the page tools in the toolbar, after '
       'the switcher', (tester) async {
     debugDesktopPlatformOverride = true;
     addTearDown(() => debugDesktopPlatformOverride = null);
@@ -246,7 +252,7 @@ void main() {
     );
     tester.view.physicalSize = const Size(1400, 900);
     await tester.pumpAndSettle();
-    final control = tester.getRect(find.byType(MornyeSegmentedControl));
+    final control = tester.getRect(find.byType(MornyeNeoSegmentedControl));
     final button = tester.getRect(find.byKey(add));
     final field = tester.getRect(find.byKey(search));
     expect(control.center.dx, closeTo(700, 0.5));
@@ -262,13 +268,13 @@ void main() {
     // A narrow window moves the switcher off the tools.
     tester.view.physicalSize = const Size(640, 900);
     await tester.pumpAndSettle();
-    final narrow = tester.getRect(find.byType(MornyeSegmentedControl));
+    final narrow = tester.getRect(find.byType(MornyeNeoSegmentedControl));
     expect(narrow.right, lessThan(tester.getRect(find.byKey(add)).left));
     expect(tester.takeException(), isNull);
     // A Mac's density: buttons keep no touch padding.
   }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
 
-  testWidgets('a Mornye page left and returned to is not built again', (
+  testWidgets('a Mornye Neo page left and returned to is not built again', (
     tester,
   ) async {
     final created = <String>[];
@@ -295,7 +301,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a kept Mornye page stays where it was scrolled', (tester) async {
+  testWidgets('a kept Mornye Neo page stays where it was scrolled', (
+    tester,
+  ) async {
     await _pump(tester, mornye: true);
     // A link can open another page while the header is folded away.
     Future<void> open(RadioTabPage page) async {

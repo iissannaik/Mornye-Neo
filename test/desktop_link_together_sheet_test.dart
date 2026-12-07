@@ -1,17 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_link_devices_button.dart';
-import 'package:mornye/widgets/desktop/desktop_link_devices_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/services/link/desktop/link_desktop_backend.dart';
+import 'package:mornye_neo/services/link/desktop/link_desktop_host.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_link_devices_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_link_devices_sheet.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_plain_row.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -72,7 +72,7 @@ void main() {
 
   Finder row(String key) => find.byKey(ValueKey(key));
   Finder together() => row('desktop-link-together');
-  // Mornye on a computer draws plain rows; Material keeps settings rows.
+  // Mornye Neo on a computer draws plain rows; Material keeps settings rows.
   ({bool selected, VoidCallback? onTap, Widget? trailing}) rowOf(
     Widget widget,
   ) => switch (widget) {
@@ -109,14 +109,13 @@ void main() {
         overrides: [linkDesktopHostProvider.overrideWith(() => host)],
         child: MaterialApp(
           theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+              ? MornyeNeoTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(disableAnimations: reduceMotion),
+            data: MediaQuery.of(context)
+                .copyWith(disableAnimations: reduceMotion),
             child: child!,
           ),
           home: Scaffold(body: body),
@@ -128,7 +127,7 @@ void main() {
   }
 
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     testWidgets('$style: alone, this computer is checked and nothing says '
         'Play together', (tester) async {
@@ -164,7 +163,7 @@ void main() {
           ),
         ),
       );
-      // No card around the rows on a Mornye computer.
+      // No card around the rows on a Mornye Neo computer.
       expect(
         find.descendant(
           of: row('desktop-link-devices-sheet'),
@@ -283,7 +282,7 @@ void main() {
     expect(color(tester), scheme.primary);
   });
 
-  testWidgets('Mornye keeps the player bar button in neutral ink', (
+  testWidgets('Mornye Neo keeps the player bar button in neutral ink', (
     tester,
   ) async {
     await pump(

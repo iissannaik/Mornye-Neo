@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/motion_artwork_proxy.dart';
+import 'package:mornye_neo/services/motion_artwork_proxy.dart';
 
 void main() {
   late HttpClient reader;
@@ -177,9 +177,10 @@ two.ts
       expect(media, isNot(contains('https:')));
       expect(media, contains('#EXT-X-BYTERANGE:2@1'));
       expect(media, contains('BYTERANGE="2@0"'));
-      final attributes = RegExp(
-        r'URI="([^"]+)"',
-      ).allMatches(media).map((match) => Uri.parse(match[1]!)).toList();
+      final attributes = RegExp(r'URI="([^"]+)"')
+          .allMatches(media)
+          .map((match) => Uri.parse(match[1]!))
+          .toList();
       final segments = const LineSplitter()
           .convert(media)
           .where((line) => line.isNotEmpty && !line.startsWith('#'))

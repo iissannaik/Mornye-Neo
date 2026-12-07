@@ -7,21 +7,23 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/history_row_mapper.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_schema.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
-import 'package:mornye/services/sqlite_native_snapshot.dart';
-import 'package:mornye/services/user_profile_store.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/native_platform_name.dart';
+import 'package:mornye_neo/constants/app_info.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/history_row_mapper.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/library_schema.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/sqlite_helpers.dart' as sqlite;
+import 'package:mornye_neo/services/sqlite_native_snapshot.dart';
+import 'package:mornye_neo/services/user_profile_store.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/native_platform_name.dart';
 
-typedef BackupHistoryPageLoader =
-    Future<List<Map<String, dynamic>>> Function(int limit, int offset);
+typedef BackupHistoryPageLoader = Future<List<Map<String, dynamic>>> Function(
+  int limit,
+  int offset,
+);
 
 Future<void> _writeBackupMetadataInBackground(
   String path,
@@ -714,11 +716,9 @@ class BackupService {
       // ZIP decompression and large payloads remain native/on disk; only the
       // bounded metadata is hydrated into Flutter models on a Dart worker.
       return await Isolate.run(() {
-        final root =
-            jsonDecode(
-                  File(result['metadata_path'] as String).readAsStringSync(),
-                )
-                as Map;
+        final root = jsonDecode(
+          File(result['metadata_path'] as String).readAsStringSync(),
+        ) as Map;
         final data = root['data'] as Map;
         final rawProfile = data['profile'] as Map?;
         final historyPath = result['history_path'] as String?;

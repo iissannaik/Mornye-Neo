@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mornye/services/network_library_scanner.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/utils/lyrics_metadata_helper.dart';
+import 'package:mornye_neo/services/network_library_scanner.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/utils/lyrics_metadata_helper.dart';
 
 import '../test/support/library_collections_benchmark.dart';
 import '../test/support/lyrics_usability_benchmark.dart';
@@ -38,8 +38,7 @@ void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   final report = <String, dynamic>{
     'platform': Platform.operatingSystem,
-    'note':
-        'Controlled metadata callback isolates Dart/filesystem overhead; not live NAS throughput or FPS.',
+    'note': 'Controlled metadata callback isolates Dart/filesystem overhead; not live NAS throughput or FPS.',
   };
   var completed = 0;
   tearDownAll(() {
@@ -87,9 +86,8 @@ void main() {
           'current': candidate,
         };
       }
-      final file = await File(
-        '${root.path}/writes.ndjson',
-      ).open(mode: FileMode.write);
+      final file = await File('${root.path}/writes.ndjson')
+          .open(mode: FileMode.write);
       try {
         final row =
             '${jsonEncode({'title': 'Example track', 'artist': 'Example', 'album': 'Album', 'padding': List.filled(300, 'x').join()})}\n';

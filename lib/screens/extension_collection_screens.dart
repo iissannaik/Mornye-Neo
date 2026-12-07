@@ -1,34 +1,35 @@
 import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/mornye_artist_header.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/mornye_neo_artist_header.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/utils/album_track_metadata.dart';
-import 'package:mornye/models/artist_concert.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/album_screen.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/controllers/collapsing_header_scroll_mixin.dart';
-import 'package:mornye/controllers/extension_auth_launcher.dart';
-import 'package:mornye/screens/artist_screen.dart';
-import 'package:mornye/services/artist_snapshot_store.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/utils/album_track_metadata.dart';
+import 'package:mornye_neo/models/artist_concert.dart';
+import 'package:mornye_neo/providers/track_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/album_screen.dart';
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/controllers/collapsing_header_scroll_mixin.dart';
+import 'package:mornye_neo/controllers/extension_auth_launcher.dart';
+import 'package:mornye_neo/screens/artist_screen.dart';
+import 'package:mornye_neo/services/artist_snapshot_store.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart'
     show DesktopTextAction;
-import 'package:mornye/widgets/desktop/detail_header.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/utils/editorial_notes.dart';
-import 'package:mornye/screens/playlist_screen.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/desktop/detail_header.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
+import 'package:mornye_neo/utils/editorial_notes.dart';
+import 'package:mornye_neo/screens/playlist_screen.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
 
 /// Legacy `duration_ms` parsing used by extension album/playlist/artist track
 /// parsing, kept separate from [extractDurationMs] which also falls back to
@@ -72,7 +73,7 @@ class _LoadingOrErrorScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     if (isLoading) {
       if (context.isMornye && collectionHeader && !isDesktopPlatform) {
-        return MornyeArtistSurface(
+        return MornyeNeoArtistSurface(
           imageSource: coverUrl,
           neutralActions: true,
           child: Builder(
@@ -87,9 +88,8 @@ class _LoadingOrErrorScaffold extends StatelessWidget {
                   padding: const EdgeInsetsDirectional.only(start: 12),
                   child: HeaderCircleButton(
                     icon: Icons.arrow_back,
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).backButtonTooltip,
+                    tooltip: MaterialLocalizations.of(context)
+                        .backButtonTooltip,
                     onPressed: () => Navigator.pop(context),
                   ),
                 ),
@@ -161,9 +161,8 @@ class _LoadingOrErrorScaffold extends StatelessWidget {
                   padding: const EdgeInsetsDirectional.only(start: 12),
                   child: HeaderCircleButton(
                     icon: Icons.arrow_back,
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).backButtonTooltip,
+                    tooltip: MaterialLocalizations.of(context)
+                        .backButtonTooltip,
                     onPressed: () => Navigator.pop(context),
                   ),
                 )
@@ -285,7 +284,7 @@ class _ArtistLoadingScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Mornye keeps its full-pane hero on desktop too.
+    // Mornye Neo keeps its full-pane hero on desktop too.
     if (isDesktopPlatform && !context.isMornye) {
       final url = coverUrl;
       return Scaffold(
@@ -317,13 +316,13 @@ class _ArtistLoadingScaffold extends StatelessWidget {
       );
     }
     if (context.isMornye) {
-      return MornyeArtistSurface(
+      return MornyeNeoArtistSurface(
         imageSource: coverUrl,
         child: Builder(
           builder: (context) => Scaffold(
             body: CustomScrollView(
               slivers: [
-                ...MornyeArtistHeader(
+                ...MornyeNeoArtistHeader(
                   name: artistName,
                   showTitle: false,
                   artwork: coverUrl != null && coverUrl!.isNotEmpty

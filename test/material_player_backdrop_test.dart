@@ -9,10 +9,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart'
     show ClipRectLayer, PictureLayer, RenderRepaintBoundary, ShaderMaskLayer;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/material_player_backdrop.dart';
-import 'package:mornye/widgets/player_artwork.dart';
+import 'package:mornye_neo/routes/now_playing_route.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/widgets/material_player_backdrop.dart';
+import 'package:mornye_neo/widgets/player_artwork.dart';
 
 const _key = ValueKey('backdrop');
 final _cached = find.byWidgetPredicate(
@@ -264,9 +264,9 @@ Future<Uint8List> _capture(WidgetTester tester, double pixelRatio) async =>
       );
       final image = await boundary.toImage(pixelRatio: pixelRatio);
       try {
-        return (await image.toByteData(
-          format: ui.ImageByteFormat.rawRgba,
-        ))!.buffer.asUint8List();
+        return (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!
+            .buffer
+            .asUint8List();
       } finally {
         image.dispose();
       }

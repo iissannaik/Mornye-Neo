@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:mornye/utils/windows_path_identity.dart';
+import 'package:mornye_neo/utils/windows_path_identity.dart';
 
 const _androidStoragePathAliases = <String>[
   '/storage/emulated/0',
@@ -54,9 +54,8 @@ Set<String> buildPathMatchKeys(String? filePath) =>
 bool physicalFilePathsMatch(String? first, String? second) {
   final firstKeys = buildPhysicalPathMatchKeys(first);
   if (firstKeys.isEmpty) return false;
-  return buildPhysicalPathMatchKeys(
-    second,
-  ).any((key) => firstKeys.contains(key));
+  return buildPhysicalPathMatchKeys(second)
+      .any((key) => firstKeys.contains(key));
 }
 
 bool isPhysicalFileRetained(

@@ -8,18 +8,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart'
     show M3ESliderThumb, M3ESliderValueIndicator;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/playback_output_volume.dart';
-import 'package:mornye/services/remote_playback.dart';
-import 'package:mornye/services/system_volume_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/player_volume_control.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/playback_deck.dart';
+import 'package:mornye_neo/services/playback_output_volume.dart';
+import 'package:mornye_neo/services/remote_playback.dart';
+import 'package:mornye_neo/services/system_volume_service.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_slider.dart';
+import 'package:mornye_neo/widgets/player_volume_control.dart';
 
 /// Another device at 80% volume.
 class _Remote extends Fake implements RemotePlayback {
@@ -80,7 +80,7 @@ void main() {
     expect(calls, isEmpty);
   });
 
-  testWidgets('the compact Mornye capsule fits 35 pt and draws a knob', (
+  testWidgets('the compact Mornye Neo capsule fits 35 pt and draws a knob', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -89,7 +89,7 @@ void main() {
           systemVolumeProvider.overrideWith((ref) => Stream.value(1.0)),
         ],
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(
@@ -144,8 +144,8 @@ void main() {
           ),
         ],
         child: MaterialApp(
-          // The Mornye glass slider, which reports drag start itself.
-          theme: MornyeTheme.build(Brightness.dark),
+          // The Mornye Neo glass slider, which reports drag start itself.
+          theme: MornyeNeoTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(body: PlayerVolumeControl()),
@@ -214,7 +214,9 @@ void main() {
               ),
             ],
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: mornye
+                  ? MornyeNeoTheme.build(Brightness.dark)
+                  : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(

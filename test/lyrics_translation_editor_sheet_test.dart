@@ -3,20 +3,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/lyrics_translation_editor_sheet.dart';
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/lyrics_translation_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/lyrics_translation.dart';
+import 'package:mornye_neo/services/source_metadata_events.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/lyrics_translation_editor_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'lyrics_translation_provider_test.dart' show MemoryLyricsAiKeyStore;
@@ -149,7 +149,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('a Mornye computer edits a translation in plain rows', (
+  testWidgets('a Mornye Neo computer edits a translation in plain rows', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -180,7 +180,7 @@ void main() {
     );
     await tester.pumpWidget(
       _app(
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         overrides: [
           initialSettingsProvider.overrideWithValue(
             const AppSettings(lyricsTranslationLanguage: 'fa'),

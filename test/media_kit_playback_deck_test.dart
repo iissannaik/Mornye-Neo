@@ -3,12 +3,12 @@ import 'dart:ui' show AppExitResponse;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/services/alsa_output_devices.dart';
-import 'package:mornye/services/media_kit_playback_deck.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/playback_equalizer.dart';
+import 'package:mornye_neo/models/equalizer_settings.dart';
+import 'package:mornye_neo/services/alsa_output_devices.dart';
+import 'package:mornye_neo/services/media_kit_playback_deck.dart';
+import 'package:mornye_neo/services/music_playback_deck.dart';
+import 'package:mornye_neo/services/playback_deck.dart';
+import 'package:mornye_neo/services/playback_equalizer.dart';
 
 import 'support/fake_mpv_engine.dart';
 
@@ -399,9 +399,8 @@ void main() {
     addTearDown(MediaKitPlaybackDeck.debugResetMissingFilters);
     engine.missingFilters = {'volume', 'stereotools', 'alimiter'};
     await deck.setVolume(1);
-    playbackEqualizer.value = const EqualizerSettings(
-      enabled: true,
-    ).copyWith(gains: [6, 0, 0, 0, 0, 0, 0, 0, 0, 0], balance: 0.5);
+    playbackEqualizer.value = const EqualizerSettings(enabled: true)
+        .copyWith(gains: [6, 0, 0, 0, 0, 0, 0, 0, 0, 0], balance: 0.5);
     await _settle();
     final af = engine.properties['af']!;
     expect(af, contains('equalizer@band0'));
@@ -444,9 +443,8 @@ void main() {
   });
 
   test('a new sample rate rebuilds the bands', () async {
-    playbackEqualizer.value = const EqualizerSettings(
-      enabled: true,
-    ).withBandCount(31);
+    playbackEqualizer.value = const EqualizerSettings(enabled: true)
+        .withBandCount(31);
     await _settle();
     expect(engine.properties['af'], contains('f=19845'));
     engine.sampleRateEvents.add(96000);

@@ -4,17 +4,17 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/link/desktop/link_catalog_index.dart';
-import 'package:mornye/services/link/desktop/link_library_executor.dart';
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/link_library_jobs.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/link/desktop/link_catalog_index.dart';
+import 'package:mornye_neo/services/link/desktop/link_library_executor.dart';
+import 'package:mornye_neo/services/link/link_host_router.dart';
+import 'package:mornye_neo/services/link/link_library_jobs.dart';
+import 'package:mornye_neo/services/source_metadata_events.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 class _Settings extends SettingsNotifier {
   @override
@@ -77,7 +77,7 @@ class _Library extends LocalLibraryNotifier {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
   const paths = MethodChannel('plugins.flutter.io/path_provider');
   late Directory directory;
   late File audio;
@@ -89,9 +89,8 @@ void main() {
   setUp(() async {
     debugDesktopPlatformOverride = false;
     directory = await Directory.systemTemp.createTemp('link-executor-test-');
-    audio = await File(
-      '${directory.path}/Imported.flac',
-    ).writeAsString('unchanged audio');
+    audio = await File('${directory.path}/Imported.flac')
+        .writeAsString('unchanged audio');
     item = LocalLibraryItem(
       id: 'one',
       trackName: 'Song',
@@ -126,9 +125,8 @@ void main() {
           await File(args['output_path'] as String).writeAsString('picture');
           return jsonEncode({'success': true});
         case 'fetchAndSaveLyrics':
-          await File(
-            args['output_path'] as String,
-          ).writeAsString('[00:01]Words');
+          await File(args['output_path'] as String)
+              .writeAsString('[00:01]Words');
           return jsonEncode({'success': true});
       }
       return null;
@@ -203,95 +201,92 @@ void main() {
       );
       expect(await run(LinkLibraryAction.delete), {'error': 'not_found'});
       expect(
-        (container.read(downloadHistoryProvider.notifier) as _History)
-            .removed
-            .length,
+        (container.read(
+          downloadHistoryProvider.notifier,
+        ) as _History).removed.length,
         1,
       );
     },
   );
 
-  test(
-    'saved tags reach the index before notification, failed edits do not notify',
-    () async {
-      final historyItem = DownloadHistoryItem(
-        id: 'download',
-        trackName: 'Old title',
-        artistName: 'Artist',
-        albumName: 'Album',
-        filePath: audio.path,
-        service: 'provider-a',
-        downloadedAt: DateTime(2026),
-      );
-      final history =
-          container.read(downloadHistoryProvider.notifier) as _History;
-      final published = <String?>[];
-      addTearDown(
-        SourceMetadataEvents.instance.subscribe((source) async {
-          expect(source, audio.path);
-          published.add(history._savedTitle);
-        }),
-      );
-      var fail = false;
-      final tags = <String, dynamic>{'title': 'Old title', 'artist': 'Artist'};
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(channel, (call) async {
-            if (call.method == 'editFileMetadata') {
-              if (fail) return jsonEncode({'error': 'write_failed'});
-              final args = call.arguments as Map;
-              tags.addAll(
-                Map<String, dynamic>.from(
-                  jsonDecode(args['metadata_json'] as String) as Map,
-                ),
-              );
-              return jsonEncode({'success': true, 'method': 'native'});
-            }
-            if (call.method == 'extractCoverToFile') {
-              return jsonEncode({'error': 'no_cover'});
-            }
-            return jsonEncode(tags);
-          });
-      executor = LinkLibraryExecutor(
-        container: container,
-        index: () => DesktopLinkCatalogIndex(
-          serverId: 'desktop',
-          songs: [
-            LinkCatalogSong(
-              id: 'd:download',
-              title: 'Old title',
-              artist: 'Artist',
-              path: audio.path,
-            ),
-          ],
-        ),
-        readDownloadRecord: (_) async => historyItem.toJson(),
-      );
-      expect(
-        await run(
-          LinkLibraryAction.editMetadata,
-          id: 'd:download',
-          options: {
-            'metadata': {'title': 'Edited title'},
-          },
-        ),
-        isEmpty,
-      );
-      expect(published, ['Edited title']);
-      fail = true;
-      expect(
-        await run(
-          LinkLibraryAction.editMetadata,
-          id: 'd:download',
-          options: {
-            'metadata': {'title': 'Failed title'},
-          },
-        ),
-        {'error': 'metadata_failed'},
-      );
-      expect(published, ['Edited title']);
-      expect(history._savedTitle, 'Edited title');
-    },
-  );
+  test('saved tags reach the index before notification, failed edits do not notify', () async {
+    final historyItem = DownloadHistoryItem(
+      id: 'download',
+      trackName: 'Old title',
+      artistName: 'Artist',
+      albumName: 'Album',
+      filePath: audio.path,
+      service: 'provider-a',
+      downloadedAt: DateTime(2026),
+    );
+    final history =
+        container.read(downloadHistoryProvider.notifier) as _History;
+    final published = <String?>[];
+    addTearDown(
+      SourceMetadataEvents.instance.subscribe((source) async {
+        expect(source, audio.path);
+        published.add(history._savedTitle);
+      }),
+    );
+    var fail = false;
+    final tags = <String, dynamic>{'title': 'Old title', 'artist': 'Artist'};
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
+          if (call.method == 'editFileMetadata') {
+            if (fail) return jsonEncode({'error': 'write_failed'});
+            final args = call.arguments as Map;
+            tags.addAll(
+              Map<String, dynamic>.from(
+                jsonDecode(args['metadata_json'] as String) as Map,
+              ),
+            );
+            return jsonEncode({'success': true, 'method': 'native'});
+          }
+          if (call.method == 'extractCoverToFile') {
+            return jsonEncode({'error': 'no_cover'});
+          }
+          return jsonEncode(tags);
+        });
+    executor = LinkLibraryExecutor(
+      container: container,
+      index: () => DesktopLinkCatalogIndex(
+        serverId: 'desktop',
+        songs: [
+          LinkCatalogSong(
+            id: 'd:download',
+            title: 'Old title',
+            artist: 'Artist',
+            path: audio.path,
+          ),
+        ],
+      ),
+      readDownloadRecord: (_) async => historyItem.toJson(),
+    );
+    expect(
+      await run(
+        LinkLibraryAction.editMetadata,
+        id: 'd:download',
+        options: {
+          'metadata': {'title': 'Edited title'},
+        },
+      ),
+      isEmpty,
+    );
+    expect(published, ['Edited title']);
+    fail = true;
+    expect(
+      await run(
+        LinkLibraryAction.editMetadata,
+        id: 'd:download',
+        options: {
+          'metadata': {'title': 'Failed title'},
+        },
+      ),
+      {'error': 'metadata_failed'},
+    );
+    expect(published, ['Edited title']);
+    expect(history._savedTitle, 'Edited title');
+  });
 
   test('stale catalog cannot mutate a record whose path changed', () async {
     item = LocalLibraryItem.fromJson({
@@ -303,37 +298,33 @@ void main() {
     expect(calls, isEmpty);
   });
 
-  test(
-    'JPG and LRC are published beside source without moving audio or leaking temps',
-    () async {
-      expect(await run(LinkLibraryAction.saveCover), {
-        'fileName': 'Imported.jpg',
-      });
-      expect(await run(LinkLibraryAction.saveLyrics), {
-        'fileName': 'Imported.lrc',
-      });
-      expect(
-        await File('${directory.path}/Imported.jpg').readAsString(),
-        'picture',
-      );
-      expect(
-        await File('${directory.path}/Imported.lrc').readAsString(),
-        '[00:01]Words',
-      );
-      expect(await audio.readAsString(), 'unchanged audio');
-      expect(
-        await directory.list().where((entry) => entry is Directory).toList(),
-        isEmpty,
-      );
-    },
-  );
+  test('JPG and LRC are published beside source without moving audio or leaking temps', () async {
+    expect(await run(LinkLibraryAction.saveCover), {
+      'fileName': 'Imported.jpg',
+    });
+    expect(await run(LinkLibraryAction.saveLyrics), {
+      'fileName': 'Imported.lrc',
+    });
+    expect(
+      await File('${directory.path}/Imported.jpg').readAsString(),
+      'picture',
+    );
+    expect(
+      await File('${directory.path}/Imported.lrc').readAsString(),
+      '[00:01]Words',
+    );
+    expect(await audio.readAsString(), 'unchanged audio');
+    expect(
+      await directory.list().where((entry) => entry is Directory).toList(),
+      isEmpty,
+    );
+  });
 
   test(
     'unavailable cover keeps existing sidecar intact and cleans staging',
     () async {
-      final sidecar = await File(
-        '${directory.path}/Imported.jpg',
-      ).writeAsString('keep');
+      final sidecar = await File('${directory.path}/Imported.jpg')
+          .writeAsString('keep');
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(
             channel,
@@ -350,26 +341,23 @@ void main() {
     },
   );
 
-  test(
-    'metadata requests cannot inject filesystem options and apply needs a preview',
-    () async {
-      expect(
-        await run(
-          LinkLibraryAction.editMetadata,
-          options: {
-            'metadata': {'cover_path': '/another/file'},
-          },
-        ),
-        {'error': 'invalid_fields'},
-      );
-      expect(
-        await run(
-          LinkLibraryAction.reEnrich,
-          options: {'previewJobId': 'missing', 'file_path': audio.path},
-        ),
-        {'error': 'preview_expired'},
-      );
-      expect(calls, isEmpty);
-    },
-  );
+  test('metadata requests cannot inject filesystem options and apply needs a preview', () async {
+    expect(
+      await run(
+        LinkLibraryAction.editMetadata,
+        options: {
+          'metadata': {'cover_path': '/another/file'},
+        },
+      ),
+      {'error': 'invalid_fields'},
+    );
+    expect(
+      await run(
+        LinkLibraryAction.reEnrich,
+        options: {'previewJobId': 'missing', 'file_path': audio.path},
+      ),
+      {'error': 'preview_expired'},
+    );
+    expect(calls, isEmpty);
+  });
 }

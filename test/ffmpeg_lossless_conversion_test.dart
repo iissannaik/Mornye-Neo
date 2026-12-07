@@ -2,14 +2,14 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/download_result.dart';
-import 'package:mornye/services/download_file_finalizer.dart';
-import 'package:mornye/services/ffmpeg_conversion.dart';
-import 'package:mornye/models/ffmpeg_models.dart';
-import 'package:mornye/services/ffmpeg_desktop.dart';
-import 'package:mornye/services/ffmpeg_probe.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/models/download_result.dart';
+import 'package:mornye_neo/services/download_file_finalizer.dart';
+import 'package:mornye_neo/services/ffmpeg_conversion.dart';
+import 'package:mornye_neo/models/ffmpeg_models.dart';
+import 'package:mornye_neo/services/ffmpeg_desktop.dart';
+import 'package:mornye_neo/services/ffmpeg_probe.dart';
+import 'package:mornye_neo/utils/audio_conversion_utils.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -106,9 +106,8 @@ void main() {
     await ffmpeg(['-i', wav, '-c:a', 'flac', input]);
     final originalHash = await pcmHash(input, 24);
     final folder = await Directory('${directory.path}/split').create();
-    final existing = await File(
-      '${folder.path}/01 - First.flac',
-    ).writeAsString('existing split');
+    final existing = await File('${folder.path}/01 - First.flac')
+        .writeAsString('existing split');
     final paths = await FFmpegConversion.splitCueToTracks(
       audioPath: input,
       outputDir: folder.path,
@@ -465,13 +464,12 @@ void main() {
     final embedded = <String>[];
     // The same converter and probe the download queue wires in.
     final stage = DownloadFileFinalizer(
-      decryptFile:
-          ({
-            required inputPath,
-            required descriptor,
-            required deleteOriginal,
-            prepareOutput,
-          }) async => null,
+      decryptFile: ({
+        required inputPath,
+        required descriptor,
+        required deleteOriginal,
+        prepareOutput,
+      }) async => null,
       probeCodec: FFmpegProbe.audioCodec,
       repairAc4: (_, _) async {},
       convertAudio:
@@ -491,15 +489,14 @@ void main() {
             losslessQuality: losslessQuality,
             losslessProcessing: losslessProcessing,
           ),
-      replaceSafFile:
-          ({
-            required uri,
-            required treeUri,
-            required relativeDir,
-            required op,
-            avoidOverwrite = false,
-            onPublishedFileName,
-          }) async => null,
+      replaceSafFile: ({
+        required uri,
+        required treeUri,
+        required relativeDir,
+        required op,
+        avoidOverwrite = false,
+        onPublishedFileName,
+      }) async => null,
       warn: (message) => fail(message),
       info: (_) {},
     );

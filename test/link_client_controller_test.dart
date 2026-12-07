@@ -3,16 +3,16 @@ import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/client/link_client_discovery.dart';
-import 'package:mornye/services/link/client/link_client_pairing.dart';
-import 'package:mornye/services/link/client/link_client_session.dart';
-import 'package:mornye/services/link/client/link_client_store.dart';
-import 'package:mornye/services/link/features/link_phone_options.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/local_network_access.dart';
-import 'package:mornye/services/network_storage_service.dart';
+import 'package:mornye_neo/services/link/client/link_client_controller.dart';
+import 'package:mornye_neo/services/link/client/link_client_discovery.dart';
+import 'package:mornye_neo/services/link/client/link_client_pairing.dart';
+import 'package:mornye_neo/services/link/client/link_client_session.dart';
+import 'package:mornye_neo/services/link/client/link_client_store.dart';
+import 'package:mornye_neo/services/link/features/link_phone_options.dart';
+import 'package:mornye_neo/services/link/link_client_api.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/local_network_access.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/link_client_fakes.dart';
@@ -873,38 +873,32 @@ void main() {
     ]);
   });
 
-  test(
-    'connecting and reconnecting refresh missed desktop catalog changes',
-    () async {
-      final harness = await _started();
-      final record = await harness.controller.pair(
-        linkTestTarget('a'),
-        '123456',
-      );
-      await pumpEventQueue();
-      final session = harness.sessions.single;
-      session.emit(LinkConnectionState.connected);
-      await Future<void>.delayed(
-        LinkClientController.rescanDelay + const Duration(milliseconds: 200),
-      );
-      expect(harness.bridge.calls.where((c) => c.startsWith('rescan')), [
-        'rescan ${record.connectionId}',
-      ]);
-      // The server may think its push arrived before the old socket disconnected.
-      session.emit(LinkConnectionState.disconnected);
-      await pumpEventQueue();
-      session.emit(LinkConnectionState.connected);
-      await pumpEventQueue();
-      session.emit(LinkConnectionState.connected);
-      await Future<void>.delayed(
-        LinkClientController.rescanDelay + const Duration(milliseconds: 200),
-      );
-      expect(harness.bridge.calls.where((c) => c.startsWith('rescan')), [
-        'rescan ${record.connectionId}',
-        'rescan ${record.connectionId}',
-      ]);
-    },
-  );
+  test('connecting and reconnecting refresh missed desktop catalog changes', () async {
+    final harness = await _started();
+    final record = await harness.controller.pair(linkTestTarget('a'), '123456');
+    await pumpEventQueue();
+    final session = harness.sessions.single;
+    session.emit(LinkConnectionState.connected);
+    await Future<void>.delayed(
+      LinkClientController.rescanDelay + const Duration(milliseconds: 200),
+    );
+    expect(harness.bridge.calls.where((c) => c.startsWith('rescan')), [
+      'rescan ${record.connectionId}',
+    ]);
+    // The server may think its push arrived before the old socket disconnected.
+    session.emit(LinkConnectionState.disconnected);
+    await pumpEventQueue();
+    session.emit(LinkConnectionState.connected);
+    await pumpEventQueue();
+    session.emit(LinkConnectionState.connected);
+    await Future<void>.delayed(
+      LinkClientController.rescanDelay + const Duration(milliseconds: 200),
+    );
+    expect(harness.bridge.calls.where((c) => c.startsWith('rescan')), [
+      'rescan ${record.connectionId}',
+      'rescan ${record.connectionId}',
+    ]);
+  });
 
   test('a disconnect cancels a pending desktop catalog refresh', () async {
     final harness = await _started();

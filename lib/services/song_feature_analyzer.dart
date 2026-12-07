@@ -6,13 +6,13 @@ import 'dart:typed_data';
 import 'package:ffmpeg_kit_flutter_new_audio/ffmpeg_kit_config.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/services/audio_analysis_jobs.dart';
-import 'package:mornye/services/ffmpeg_support.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/song_features.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/file_access.dart' show isContentUri;
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/audio_analysis_jobs.dart';
+import 'package:mornye_neo/services/ffmpeg_support.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/song_features.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/file_access.dart' show isContentUri;
+import 'package:mornye_neo/utils/logger.dart';
 
 /// What analyzing one song found.
 class SongAnalysisResult {

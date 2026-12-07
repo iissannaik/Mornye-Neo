@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/library_row_mapper.dart';
-import 'package:mornye/services/library_schema.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/services/library_row_mapper.dart';
+import 'package:mornye_neo/services/library_schema.dart';
 
 import 'support/sqlite_process_database.dart';
 
@@ -116,62 +116,56 @@ void main() {
     }
   });
 
-  test(
-    'v20 index migration preserves rows and can run again after a downgrade',
-    () async {
-      await LibrarySchema.create(db, LibrarySchema.version);
-      const removed = {
-        'idx_library_track_artist': 'track_name, artist_name',
-        'idx_library_album': 'album_name, album_artist',
-        'idx_library_track_norm': 'track_name_norm',
-        'idx_library_artist_norm': 'artist_name_norm',
-        'idx_library_album_norm': 'album_name_norm',
-        'idx_library_scanned_at': 'scanned_at',
-      };
-      await db.execute('DROP INDEX idx_library_album_artist_norm');
-      await db.execute('DROP TABLE ${LibrarySchema.stateTable}');
+  test('v20 index migration preserves rows and can run again after a downgrade', () async {
+    await LibrarySchema.create(db, LibrarySchema.version);
+    const removed = {
+      'idx_library_track_artist': 'track_name, artist_name',
+      'idx_library_album': 'album_name, album_artist',
+      'idx_library_track_norm': 'track_name_norm',
+      'idx_library_artist_norm': 'artist_name_norm',
+      'idx_library_album_norm': 'album_name_norm',
+      'idx_library_scanned_at': 'scanned_at',
+    };
+    await db.execute('DROP INDEX idx_library_album_artist_norm');
+    await db.execute('DROP TABLE ${LibrarySchema.stateTable}');
+    for (final MapEntry(:key, :value) in removed.entries) {
+      await db.execute('CREATE INDEX $key ON library($value)');
+    }
+    await db.insert('library', LibraryRowMapper.encode(_track('persisted')));
+    final rows = await db.query('library');
+    final summary = await db.query(LibrarySchema.lookupSummaryTable);
+
+    for (var attempt = 0; attempt < 2; attempt++) {
+      await LibrarySchema.upgrade(db, 20, LibrarySchema.version);
+      expect(await db.query('library'), rows);
+      expect(await db.query(LibrarySchema.lookupSummaryTable), summary);
+      expect(
+        (await db.rawQuery(
+          "SELECT name FROM sqlite_master WHERE type = 'index' AND tbl_name = 'library'",
+        )).map((row) => row['name']),
+        isNot(anyElement(isIn(removed.keys))),
+      );
+      final plan = await db.rawQuery(
+        'EXPLAIN QUERY PLAN SELECT id FROM library WHERE album_artist_norm = ?',
+        ['artist'],
+      );
+      expect(plan.single['detail'], contains('idx_library_album_artist_norm'));
+      // Released network ingestion names this index explicitly.
+      expect(
+        await db.rawQuery(
+          'SELECT id FROM library INDEXED BY idx_library_file_path WHERE file_path = ?',
+          ['/music/persisted.flac'],
+        ),
+        [
+          {'id': 'persisted'},
+        ],
+      );
+      expect(await db.query(LibrarySchema.stateTable), isEmpty);
       for (final MapEntry(:key, :value) in removed.entries) {
         await db.execute('CREATE INDEX $key ON library($value)');
       }
-      await db.insert('library', LibraryRowMapper.encode(_track('persisted')));
-      final rows = await db.query('library');
-      final summary = await db.query(LibrarySchema.lookupSummaryTable);
-
-      for (var attempt = 0; attempt < 2; attempt++) {
-        await LibrarySchema.upgrade(db, 20, LibrarySchema.version);
-        expect(await db.query('library'), rows);
-        expect(await db.query(LibrarySchema.lookupSummaryTable), summary);
-        expect(
-          (await db.rawQuery(
-            "SELECT name FROM sqlite_master WHERE type = 'index' AND tbl_name = 'library'",
-          )).map((row) => row['name']),
-          isNot(anyElement(isIn(removed.keys))),
-        );
-        final plan = await db.rawQuery(
-          'EXPLAIN QUERY PLAN SELECT id FROM library WHERE album_artist_norm = ?',
-          ['artist'],
-        );
-        expect(
-          plan.single['detail'],
-          contains('idx_library_album_artist_norm'),
-        );
-        // Released network ingestion names this index explicitly.
-        expect(
-          await db.rawQuery(
-            'SELECT id FROM library INDEXED BY idx_library_file_path WHERE file_path = ?',
-            ['/music/persisted.flac'],
-          ),
-          [
-            {'id': 'persisted'},
-          ],
-        );
-        expect(await db.query(LibrarySchema.stateTable), isEmpty);
-        for (final MapEntry(:key, :value) in removed.entries) {
-          await db.execute('CREATE INDEX $key ON library($value)');
-        }
-      }
-    },
-  );
+    }
+  });
 
   test(
     'v19 upgrade rescans local Ogg gain tags while preserving indexed fields',
@@ -224,108 +218,99 @@ void main() {
         LibrarySchema.version,
       );
       expect(
-        (await db.query(
-          'library',
-        )).every((row) => row['audio_metadata_scan_version'] == 4),
+        (await db.query('library'))
+            .every((row) => row['audio_metadata_scan_version'] == 4),
         isTrue,
       );
     },
   );
 
-  test(
-    'fresh schema maintains lookup counts across replace, source move and deletion',
-    () async {
-      await LibrarySchema.create(db, LibrarySchema.version);
-      for (final id in ['a', 'b']) {
-        await db.insert(
-          'library',
-          LibraryRowMapper.encode(_track(id)),
-          conflictAlgorithm: ConflictAlgorithm.replace,
-        );
-      }
-      Future<List<Map<String, Object?>>> counts() => db.query(
-        LibrarySchema.lookupSummaryTable,
-        orderBy: 'source_id, kind, value',
-      );
-      expect((await counts()).map((row) => row['ref_count']), [2, 2]);
+  test('fresh schema maintains lookup counts across replace, source move and deletion', () async {
+    await LibrarySchema.create(db, LibrarySchema.version);
+    for (final id in ['a', 'b']) {
       await db.insert(
         'library',
-        LibraryRowMapper.encode(_track('a', isrc: 'new')),
+        LibraryRowMapper.encode(_track(id)),
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
-      expect((await counts()).map((row) => row['ref_count']), [1, 1, 2]);
-      await db.insert('library_sources', {
-        'id': 'nas',
-        'path': 'network://nas/music',
-        'display_name': 'NAS',
-      });
-      await db.update(
-        'library',
-        {'source_id': 'nas'},
-        where: 'id = ?',
-        whereArgs: ['a'],
-      );
-      expect((await db.query(LibrarySchema.visibleView)).length, 2);
-      await db.update(
-        'library_sources',
-        {'available': 0},
-        where: 'id = ?',
-        whereArgs: ['nas'],
-      );
-      expect((await db.query(LibrarySchema.visibleView)).single['id'], 'b');
-      await db.delete('library', where: 'id = ?', whereArgs: ['a']);
-      expect((await counts()).map((row) => row['ref_count']), [1, 1]);
-      await db.delete('library');
-      expect(await counts(), isEmpty);
-    },
-  );
+    }
+    Future<List<Map<String, Object?>>> counts() => db.query(
+      LibrarySchema.lookupSummaryTable,
+      orderBy: 'source_id, kind, value',
+    );
+    expect((await counts()).map((row) => row['ref_count']), [2, 2]);
+    await db.insert(
+      'library',
+      LibraryRowMapper.encode(_track('a', isrc: 'new')),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+    expect((await counts()).map((row) => row['ref_count']), [1, 1, 2]);
+    await db.insert('library_sources', {
+      'id': 'nas',
+      'path': 'network://nas/music',
+      'display_name': 'NAS',
+    });
+    await db.update(
+      'library',
+      {'source_id': 'nas'},
+      where: 'id = ?',
+      whereArgs: ['a'],
+    );
+    expect((await db.query(LibrarySchema.visibleView)).length, 2);
+    await db.update(
+      'library_sources',
+      {'available': 0},
+      where: 'id = ?',
+      whereArgs: ['nas'],
+    );
+    expect((await db.query(LibrarySchema.visibleView)).single['id'], 'b');
+    await db.delete('library', where: 'id = ?', whereArgs: ['a']);
+    expect((await counts()).map((row) => row['ref_count']), [1, 1]);
+    await db.delete('library');
+    expect(await counts(), isEmpty);
+  });
 
-  test(
-    'v1 upgrade preserves tracks and backfills current search and path identities',
-    () async {
-      await db.execute('''CREATE TABLE library (
+  test('v1 upgrade preserves tracks and backfills current search and path identities', () async {
+    await db.execute('''CREATE TABLE library (
       id TEXT PRIMARY KEY, track_name TEXT NOT NULL, artist_name TEXT NOT NULL,
       album_name TEXT NOT NULL, album_artist TEXT, file_path TEXT NOT NULL UNIQUE,
       scanned_at TEXT NOT NULL, isrc TEXT, track_number INTEGER, disc_number INTEGER,
       duration INTEGER, release_date TEXT, bit_depth INTEGER, sample_rate INTEGER,
       genre TEXT, format TEXT
     )''');
-      await db.insert('library', {
-        'id': 'old',
-        'track_name': ' Song ',
-        'artist_name': 'ARTIST',
-        'album_name': 'Album',
-        'file_path':
-            'content://example.documents/document/nas%3AMusic%2FSong.flac',
-        'scanned_at': '2026-01-01T00:00:00.000Z',
-        'isrc': 'legacy-isrc',
-        'genre': ' Pop ',
-      });
-      await LibrarySchema.upgrade(db, 1, LibrarySchema.version);
-      final row = (await db.query('library')).single;
-      expect(row['source_id'], LocalLibraryItem.legacySourceId);
-      expect(row['search_text'], 'song artist album artist');
-      expect(row['match_key'], 'song|artist');
-      expect(row['sort_genre'], 'pop');
-      expect(row['audio_metadata_scan_version'], 0);
-      expect(row['has_lyrics'], 0);
-      expect(row['has_replaygain'], 0);
-      expect(
-        (await db.query(
-          'library_path_keys',
-        )).every((key) => key['item_id'] == 'old'),
-        isTrue,
-      );
-      expect(await db.query('library_path_keys'), isNotEmpty);
-      expect((await db.query(LibrarySchema.visibleView)).single['id'], 'old');
-      expect(
-        (await db.query(
-          LibrarySchema.lookupSummaryTable,
-        )).map((row) => row['ref_count']),
-        [1, 1],
-      );
-    },
-  );
+    await db.insert('library', {
+      'id': 'old',
+      'track_name': ' Song ',
+      'artist_name': 'ARTIST',
+      'album_name': 'Album',
+      'file_path':
+          'content://example.documents/document/nas%3AMusic%2FSong.flac',
+      'scanned_at': '2026-01-01T00:00:00.000Z',
+      'isrc': 'legacy-isrc',
+      'genre': ' Pop ',
+    });
+    await LibrarySchema.upgrade(db, 1, LibrarySchema.version);
+    final row = (await db.query('library')).single;
+    expect(row['source_id'], LocalLibraryItem.legacySourceId);
+    expect(row['search_text'], 'song artist album artist');
+    expect(row['match_key'], 'song|artist');
+    expect(row['sort_genre'], 'pop');
+    expect(row['audio_metadata_scan_version'], 0);
+    expect(row['has_lyrics'], 0);
+    expect(row['has_replaygain'], 0);
+    expect(
+      (await db.query('library_path_keys'))
+          .every((key) => key['item_id'] == 'old'),
+      isTrue,
+    );
+    expect(await db.query('library_path_keys'), isNotEmpty);
+    expect((await db.query(LibrarySchema.visibleView)).single['id'], 'old');
+    expect(
+      (await db.query(LibrarySchema.lookupSummaryTable))
+          .map((row) => row['ref_count']),
+      [1, 1],
+    );
+  });
 
   test(
     'v16 upgrade repairs existing lookup counts and replacement triggers',

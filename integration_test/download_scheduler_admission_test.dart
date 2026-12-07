@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/services/download_scheduler.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/services/download_scheduler.dart';
 
 import '../test/support/download_scheduler_baseline.dart';
 import '../test/support/queue_removal_benchmark.dart';
@@ -72,8 +72,7 @@ void main() {
       'platform': Platform.operatingSystem,
       'paired_legacy_current': true,
       'completed_cases': cases.length,
-      'note':
-          'Original and current DownloadScheduler with a lazy status filter over immutable queue items. Five alternating pairs after warming both: 100 admissions including synchronous start callbacks; queue creation and asynchronous work/drain excluded. Item checks include predicate instrumentation. CPU only, not network speed, persistence or rendered frames. iOS debug correctness only.',
+      'note': 'Original and current DownloadScheduler with a lazy status filter over immutable queue items. Five alternating pairs after warming both: 100 admissions including synchronous start callbacks; queue creation and asynchronous work/drain excluded. Item checks include predicate instrumentation. CPU only, not network speed, persistence or rendered frames. iOS debug correctness only.',
       'cases': cases,
     };
   });

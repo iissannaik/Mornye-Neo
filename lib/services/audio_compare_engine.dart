@@ -7,16 +7,16 @@ import 'dart:ui' as ui;
 
 import 'package:ffmpeg_kit_flutter_new_audio/media_information.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/services/audio_analysis_ffmpeg.dart';
-import 'package:mornye/services/audio_analysis_jobs.dart';
-import 'package:mornye/services/audio_analysis_runner.dart';
-import 'package:mornye/services/audio_compare_dsp.dart';
-import 'package:mornye/services/audio_compare_ffmpeg.dart';
-import 'package:mornye/services/ffmpeg_models.dart';
-import 'package:mornye/services/ffmpeg_support.dart';
-import 'package:mornye/services/network_audio_analysis_input.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/audio_analysis_ffmpeg.dart';
+import 'package:mornye_neo/services/audio_analysis_jobs.dart';
+import 'package:mornye_neo/services/audio_analysis_runner.dart';
+import 'package:mornye_neo/services/audio_compare_dsp.dart';
+import 'package:mornye_neo/services/audio_compare_ffmpeg.dart';
+import 'package:mornye_neo/services/ffmpeg_models.dart';
+import 'package:mornye_neo/services/ffmpeg_support.dart';
+import 'package:mornye_neo/services/network_audio_analysis_input.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('AudioCompare');
 
@@ -183,8 +183,11 @@ typedef AudioCompareStart =
       List<String> arguments,
     );
 
-typedef AudioCompareImageDecoder =
-    Future<ui.Image> Function(Uint8List rgba, int width, int height);
+typedef AudioCompareImageDecoder = Future<ui.Image> Function(
+  Uint8List rgba,
+  int width,
+  int height,
+);
 
 Future<ui.Image> _decodeRgba(Uint8List rgba, int width, int height) {
   final completer = Completer<ui.Image>();

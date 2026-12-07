@@ -4,19 +4,18 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/hires_check_service.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/services/hires_check_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
   late Directory directory;
   late File original;
   setUp(() async {
     directory = await Directory.systemTemp.createTemp('hires-replacement-');
-    original = await File(
-      '${directory.path}/track.flac',
-    ).writeAsString('original audio');
+    original = await File('${directory.path}/track.flac')
+        .writeAsString('original audio');
   });
   tearDown(() async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -80,9 +79,8 @@ void main() {
   );
 
   test('existing backup is never overwritten', () async {
-    final oldBackup = await File(
-      '${original.path}.fake-hires.bak',
-    ).writeAsString('older original');
+    final oldBackup = await File('${original.path}.fake-hires.bak')
+        .writeAsString('older original');
     await HiResCheckService.withOriginalBackup(
       original.path,
       (_) async => false,

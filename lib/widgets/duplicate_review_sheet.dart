@@ -3,31 +3,31 @@ import 'dart:async';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoColors, CupertinoDynamicColor, CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart'
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_info_section.dart'
     show desktopInfoNoteStyle;
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart'
     show DesktopGlyphButton, DesktopHairline, DesktopTextAction;
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/song_leftovers_provider.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/utils/duplicate_cleanup_policy.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/song_leftovers_provider.dart';
+import 'package:mornye_neo/services/downloaded_embedded_cover_resolver.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/utils/duplicate_cleanup_policy.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/widgets/audio_quality_badges.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 final duplicateReviewGroupsLoaderProvider =
     Provider<Future<List<IsrcDuplicateGroup>> Function()>(
@@ -272,9 +272,8 @@ class _DuplicateReviewSheetState extends ConsumerState<DuplicateReviewSheet> {
               children: [
                 Text(
                   context.friendlyError(snapshot.error!),
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onSurface,
-                  ),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: colorScheme.onSurface),
                 ),
                 const SizedBox(height: 16),
                 ExpressiveButton(
@@ -296,9 +295,8 @@ class _DuplicateReviewSheetState extends ConsumerState<DuplicateReviewSheet> {
                 ?_buildNotice(context, colorScheme),
                 Text(
                   context.l10n.duplicatesEmpty,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                  ),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: colorScheme.onSurfaceVariant),
                 ),
               ],
             ),
@@ -593,18 +591,16 @@ class _DuplicateReviewSheetState extends ConsumerState<DuplicateReviewSheet> {
                       first.trackName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: Theme.of(context).textTheme.titleSmall
+                          ?.copyWith(fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       '${first.artistName} • ${group.isrc}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: colorScheme.onSurfaceVariant),
                     ),
                   ],
                 ),

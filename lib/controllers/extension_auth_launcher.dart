@@ -4,17 +4,17 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/extension_session_callback.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/services/app_navigation_service.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/extension_session_callback.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 final _log = AppLogger('ExtensionAuthLauncher');
@@ -402,9 +402,9 @@ Future<bool> showExtensionVerificationHelpDialog(
                           ?.copyWith(
                             color: noticeIsError
                                 ? Theme.of(dialogContext).colorScheme.error
-                                : Theme.of(
-                                    dialogContext,
-                                  ).colorScheme.onSurfaceVariant,
+                                : Theme.of(dialogContext)
+                                      .colorScheme
+                                      .onSurfaceVariant,
                           ),
                     ),
                     const SizedBox(height: 12),
@@ -418,9 +418,9 @@ Future<bool> showExtensionVerificationHelpDialog(
                   const SizedBox(height: 16),
                   DecoratedBox(
                     decoration: BoxDecoration(
-                      color: Theme.of(
-                        dialogContext,
-                      ).colorScheme.surfaceContainerHigh,
+                      color: Theme.of(dialogContext)
+                          .colorScheme
+                          .surfaceContainerHigh,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Padding(

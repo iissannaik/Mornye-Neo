@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 typedef SafSibling = ({String uri, int size, int modified});
 
@@ -9,12 +9,11 @@ typedef SafSiblingList = ({
   Map<String, SafSibling> files,
 });
 
-typedef SafSiblingFinder =
-    Future<SafSiblingList?> Function(
-      String song, {
-      required List<String> extensions,
-      required List<String> names,
-    });
+typedef SafSiblingFinder = Future<SafSiblingList?> Function(
+  String song, {
+  required List<String> extensions,
+  required List<String> names,
+});
 
 /// The files a song start looks for beside an Android document: its `.mlrc`
 /// and `.lrc` sidecars and its folder's `cover.mp4`. One listing of the

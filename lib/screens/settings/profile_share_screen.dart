@@ -8,9 +8,9 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart' show ShareParams, SharePlus, XFile;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/profile_overview_provider.dart';
-import 'package:mornye/screens/lyrics_share_screen.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/profile_overview_provider.dart';
+import 'package:mornye_neo/screens/lyrics_share_screen.dart'
     show
         LyricsCardBackground,
         LyricsCardSaver,
@@ -19,20 +19,20 @@ import 'package:mornye/screens/lyrics_share_screen.dart'
         ShareCardBackgroundPicker,
         ShareCardBrand,
         saveShareCardWithSystemDialog;
-import 'package:mornye/services/user_profile_store.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/widget_capture.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/hires_report_view.dart' show HiResSongColors;
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/profile_avatar.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/services/user_profile_store.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/cover_palette.dart';
+import 'package:mornye_neo/theme/page_transitions.dart';
+import 'package:mornye_neo/utils/widget_capture.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_shape.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/hires_report_view.dart' show HiResSongColors;
+import 'package:mornye_neo/widgets/player_artwork.dart';
+import 'package:mornye_neo/widgets/profile_avatar.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 /// Minutes under an hour, hours above: one decimal under ten hours.
 String profileDuration(BuildContext context, int milliseconds) {
@@ -48,9 +48,8 @@ String profileDuration(BuildContext context, int milliseconds) {
 }
 
 String _percent(BuildContext context, double share) =>
-    NumberFormat.percentPattern(
-      Localizations.localeOf(context).toLanguageTag(),
-    ).format(share);
+    NumberFormat.percentPattern(Localizations.localeOf(context).toLanguageTag())
+        .format(share);
 
 IconData profileTraitIcon(ProfileTrait trait) => switch (trait) {
   ProfileTrait.onAStreak => Icons.local_fire_department_outlined,
@@ -112,9 +111,8 @@ String? profileTraitLine(
   int count = 2,
 }) => traits.isEmpty
     ? null
-    : [
-        for (final fact in traits.take(count)) profileTraitName(context, fact),
-      ].join(' · ');
+    : [for (final fact in traits.take(count)) profileTraitName(context, fact)]
+          .join(' · ');
 
 /// What bears the trait out, in one line.
 String profileTraitBody(BuildContext context, ProfileTraitFact fact) {

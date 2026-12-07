@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/library_lyrics_search.dart';
+import 'package:mornye_neo/services/library_lyrics_search.dart';
 
 import 'support/library_native_fixture.dart';
 import 'support/sqlite_process_database.dart';
@@ -50,8 +50,7 @@ void main() {
           'enabled': 0,
         }, where: "id = 'other'");
         lyrics = {
-          '/music/download.flac':
-              '[ar:Secret header]\n[00:01.20]Dancing in the moonlight\n[00:04.00]With you',
+          '/music/download.flac': '[ar:Secret header]\n[00:01.20]Dancing in the moonlight\n[00:04.00]With you',
           '/music/local.flac':
               '[00:02.00]v1: 夜空の下\n[00:03.00]Dancing <00:03.20>in the rain',
         };
@@ -85,26 +84,23 @@ void main() {
           hit.id,
       ];
 
-      test(
-        'searches saved lyrics, strips LRC tags, hides disabled and duplicate files',
-        () async {
-          final progress = await index();
-          expect(progress.checked, 2);
-          expect(progress.failed, 0);
-          expect(progress.complete, isTrue);
-          expect(reads, ['/music/download.flac', '/music/local.flac']);
-          expect(await search('moonlight dancing'), ['download']);
-          expect(await search('夜空'), ['local']);
-          expect(await search('you'), ['download']);
-          expect(await search('secret header'), isEmpty);
-          expect(await search('00 01'), isEmpty);
-          expect(await search('Unrelated title'), isEmpty);
-          expect(await search('dancing', local: false), ['download']);
-          expect(await search('dancing', limit: 1), ['local']);
-          expect(await search('dancing', limit: 1, offset: 1), ['download']);
-          expect(await search('% OR "'), isEmpty);
-        },
-      );
+      test('searches saved lyrics, strips LRC tags, hides disabled and duplicate files', () async {
+        final progress = await index();
+        expect(progress.checked, 2);
+        expect(progress.failed, 0);
+        expect(progress.complete, isTrue);
+        expect(reads, ['/music/download.flac', '/music/local.flac']);
+        expect(await search('moonlight dancing'), ['download']);
+        expect(await search('夜空'), ['local']);
+        expect(await search('you'), ['download']);
+        expect(await search('secret header'), isEmpty);
+        expect(await search('00 01'), isEmpty);
+        expect(await search('Unrelated title'), isEmpty);
+        expect(await search('dancing', local: false), ['download']);
+        expect(await search('dancing', limit: 1), ['local']);
+        expect(await search('dancing', limit: 1, offset: 1), ['download']);
+        expect(await search('% OR "'), isEmpty);
+      });
 
       test(
         'reopening the cache and changing queries never rereads audio',
@@ -123,29 +119,26 @@ void main() {
         },
       );
 
-      test(
-        'changed files and explicit refresh replace old terms in FTS and fallback',
-        () async {
-          await index();
-          lyrics['/music/local.flac'] = 'Brand new words';
-          await db.update('library', {
-            'file_mod_time': 1770000000001,
-          }, where: "id = 'local'");
-          expect(await search('rain'), isEmpty);
-          reads.clear();
-          expect((await index()).checked, 1);
-          expect(reads, ['/music/local.flac']);
-          expect(await search('brand new'), ['local']);
-          expect(await search('rain'), isEmpty);
-          lyrics['/music/local.flac'] = '';
-          await store.invalidate('/music/local.flac');
-          await index();
-          expect(await search('brand'), isEmpty);
-          await store.clear();
-          expect(await search('moonlight'), isEmpty);
-          expect((await index()).checked, 2);
-        },
-      );
+      test('changed files and explicit refresh replace old terms in FTS and fallback', () async {
+        await index();
+        lyrics['/music/local.flac'] = 'Brand new words';
+        await db.update('library', {
+          'file_mod_time': 1770000000001,
+        }, where: "id = 'local'");
+        expect(await search('rain'), isEmpty);
+        reads.clear();
+        expect((await index()).checked, 1);
+        expect(reads, ['/music/local.flac']);
+        expect(await search('brand new'), ['local']);
+        expect(await search('rain'), isEmpty);
+        lyrics['/music/local.flac'] = '';
+        await store.invalidate('/music/local.flac');
+        await index();
+        expect(await search('brand'), isEmpty);
+        await store.clear();
+        expect(await search('moonlight'), isEmpty);
+        expect((await index()).checked, 2);
+      });
 
       test(
         'failed reads are retried and are not saved as empty lyrics',

@@ -3,13 +3,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/services/dolby_audio_file.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/services/switching_playback_deck.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/dolby_audio_file.dart';
+import 'package:mornye_neo/services/playback_deck.dart';
+import 'package:mornye_neo/services/playback_equalizer.dart';
+import 'package:mornye_neo/services/switching_playback_deck.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
-export 'package:mornye/services/dolby_audio_file.dart'
+export 'package:mornye_neo/services/dolby_audio_file.dart'
     show DolbyCodec, dolbyCodecOf, isDolbyAudioFile;
 
 final _log = AppLogger('WindowsMediaDeck');
@@ -126,7 +126,7 @@ void _followOutputVolume(Map<Object?, Object?> state) {
     final share = hardware ? 'half of the' : 'the';
     _log.i(
       'The output reports a $kind volume; exclusive mode applies $share '
-      'Windows volume in Mornye',
+      'Windows volume in Mornye Neo',
     );
   }
   final slider = state['volumeScalar'];
@@ -190,7 +190,7 @@ PlaybackDeckState? _eventState(Object? state) => switch (state) {
 
 /// Windows: one Media Foundation media engine in the runner
 /// (`windows/runner/dolby_media_player.cpp`, channel
-/// `com.zarz.mornye/windows_media_player`). Windows decodes the song with
+/// `com.mornye.neo/windows_media_player`). Windows decodes the song with
 /// its own Dolby decoders and renders Dolby Atmos through the spatial sound
 /// format chosen in the sound settings (Dolby Atmos for headphones, for
 /// speakers, or for home theater).
@@ -205,7 +205,7 @@ class WindowsMediaPlaybackDeck implements PlaybackDeck {
     _equalizerChanged();
   }
 
-  static const _channel = MethodChannel('com.zarz.mornye/windows_media_player');
+  static const _channel = MethodChannel('com.mornye.neo/windows_media_player');
 
   /// False once the native player turned out to be missing or unusable.
   static bool _missing = false;
@@ -284,12 +284,12 @@ class WindowsMediaPlaybackDeck implements PlaybackDeck {
     if (_disposed) return;
     // The native side registers this stream before create replies.
     _events =
-        EventChannel(
-          'com.zarz.mornye/windows_media_player/events/$playerId',
-        ).receiveBroadcastStream().listen(
-          _onEvent,
-          onError: (Object error) => _log.w('Player events: $error'),
-        );
+        EventChannel('com.mornye.neo/windows_media_player/events/$playerId')
+            .receiveBroadcastStream()
+            .listen(
+              _onEvent,
+              onError: (Object error) => _log.w('Player events: $error'),
+            );
   }
 
   Future<T?> _invoke<T>(

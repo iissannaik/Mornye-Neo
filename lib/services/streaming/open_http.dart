@@ -4,7 +4,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:mornye/constants/app_info.dart';
+import 'package:mornye_neo/constants/app_info.dart';
 
 /// Why an [OpenHttp] request failed.
 enum OpenHttpFailure {

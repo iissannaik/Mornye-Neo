@@ -5,43 +5,43 @@ import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/album_gap_fill_provider.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/home_top_picks_provider.dart';
-import 'package:mornye/providers/home_unfinished_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/music_recognition_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/screens/music_recognition_screen.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/services/album_completeness.dart';
-import 'package:mornye/services/album_gap_fill.dart';
-import 'package:mornye/services/music_recognition.dart';
-import 'package:mornye/services/music_recognition_library.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/desktop/desktop_album_grid.dart';
-import 'package:mornye/widgets/error_card.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/home_layout.dart';
+import 'package:mornye_neo/models/recognized_song.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/album_gap_fill_provider.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/explore_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/home_top_picks_provider.dart';
+import 'package:mornye_neo/providers/home_unfinished_provider.dart';
+import 'package:mornye_neo/providers/library_browse_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/library_mixes_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/music_recognition_provider.dart';
+import 'package:mornye_neo/providers/recent_access_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/weekly_releases_provider.dart';
+import 'package:mornye_neo/screens/home_tab.dart';
+import 'package:mornye_neo/screens/library_tracks_folder_screen.dart';
+import 'package:mornye_neo/screens/music_recognition_screen.dart';
+import 'package:mornye_neo/screens/queue_tab.dart';
+import 'package:mornye_neo/services/album_completeness.dart';
+import 'package:mornye_neo/services/album_gap_fill.dart';
+import 'package:mornye_neo/services/music_recognition.dart';
+import 'package:mornye_neo/services/music_recognition_library.dart';
+import 'package:mornye_neo/services/weekly_releases.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_album_grid.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -195,7 +195,7 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     testWidgets('the $style Home leaves the section out with nothing '
         'unfinished', (tester) async {
@@ -435,47 +435,48 @@ void main() {
     });
   }
 
-  testWidgets('a Mornye computer sets incomplete albums as the Library grid', (
-    tester,
-  ) async {
-    debugDesktopPlatformOverride = true;
-    addTearDown(() => debugDesktopPlatformOverride = null);
-    final harness = _Harness(
-      mornye: true,
-      incompleteAlbums: 1,
-      albums: [
-        const LibraryBrowseEntry(
-          source: 'downloaded',
-          key: 'album-key',
-          name: 'Gapped Album',
-          artist: 'Artist',
-          samplePath: '',
-          trackCount: 7,
-          completeness: AlbumCompleteness(
-            status: 'incomplete',
-            present: 7,
-            expected: 12,
+  testWidgets(
+    'a Mornye Neo computer sets incomplete albums as the Library grid',
+    (tester) async {
+      debugDesktopPlatformOverride = true;
+      addTearDown(() => debugDesktopPlatformOverride = null);
+      final harness = _Harness(
+        mornye: true,
+        incompleteAlbums: 1,
+        albums: [
+          const LibraryBrowseEntry(
+            source: 'downloaded',
+            key: 'album-key',
+            name: 'Gapped Album',
+            artist: 'Artist',
+            samplePath: '',
+            trackCount: 7,
+            completeness: AlbumCompleteness(
+              status: 'incomplete',
+              present: 7,
+              expected: 12,
+            ),
           ),
+        ],
+      );
+      await _open(tester, harness, size: const Size(1400, 1600));
+      await tester.tap(find.text('1 album is missing songs'));
+      await _settle(tester);
+      expect(find.byType(DesktopAlbumTile), findsOneWidget);
+      expect(find.byType(ListTile), findsNothing);
+      expect(find.text('Artist · 7 of 12 songs'), findsOneWidget);
+      final cover = tester.getSize(
+        find.ancestor(
+          of: find.text('Gapped Album'),
+          matching: find.byType(DesktopAlbumTile),
         ),
-      ],
-    );
-    await _open(tester, harness, size: const Size(1400, 1600));
-    await tester.tap(find.text('1 album is missing songs'));
-    await _settle(tester);
-    expect(find.byType(DesktopAlbumTile), findsOneWidget);
-    expect(find.byType(ListTile), findsNothing);
-    expect(find.text('Artist · 7 of 12 songs'), findsOneWidget);
-    final cover = tester.getSize(
-      find.ancestor(
-        of: find.text('Gapped Album'),
-        matching: find.byType(DesktopAlbumTile),
-      ),
-    );
-    expect(cover.width, inInclusiveRange(195, 215));
-    expect(tester.takeException(), isNull);
-  });
+      );
+      expect(cover.width, inInclusiveRange(195, 215));
+      expect(tester.takeException(), isNull);
+    },
+  );
 
-  testWidgets('a Mornye computer says a failed incomplete albums page in a '
+  testWidgets('a Mornye Neo computer says a failed incomplete albums page in a '
       'gray line with Retry', (tester) async {
     debugDesktopPlatformOverride = true;
     addTearDown(() => debugDesktopPlatformOverride = null);
@@ -609,7 +610,7 @@ class _Harness {
       playbackPlayingProvider.overrideWith((ref) => false),
     ],
     child: MaterialApp(
-      theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+      theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : AppTheme.dark(),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: const HomeTab(mode: HomeTabMode.browse),

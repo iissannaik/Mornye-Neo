@@ -11,27 +11,27 @@ import 'package:ffmpeg_kit_flutter_new_audio/return_code.dart';
 import 'package:ffi/ffi.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/app_state_database.dart';
-import 'package:mornye/services/autoplay_personalization.dart';
-import 'package:mornye/services/autoplay_ranker.dart';
-import 'package:mornye/services/autoplay_taste.dart';
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_collections_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_schema.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/network_metadata_service.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/services/app_state_database.dart';
+import 'package:mornye_neo/services/autoplay_personalization.dart';
+import 'package:mornye_neo/services/autoplay_ranker.dart';
+import 'package:mornye_neo/services/autoplay_taste.dart';
+import 'package:mornye_neo/services/cover_store.dart';
+import 'package:mornye_neo/services/downloaded_embedded_cover_resolver.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/library_collections_database.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/library_schema.dart';
+import 'package:mornye_neo/services/listening_statistics.dart';
+import 'package:mornye_neo/services/music_player_service.dart';
+import 'package:mornye_neo/services/network_metadata_service.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/playback_deck.dart';
+import 'package:mornye_neo/services/source_metadata_events.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -350,8 +350,7 @@ void main() {
           'status': 'skipped',
           'skip_reason': reason,
           'native_output_preflight': output,
-          'scope':
-              'Native playback was not started and no transport latency was measured.',
+          'scope': 'Native playback was not started and no transport latency was measured.',
         },
       );
       return;
@@ -382,9 +381,8 @@ void main() {
       final extensions = await Directory('${root.path}/extensions').create();
       final data = await Directory('${root.path}/data').create();
       final covers = await Directory('${root.path}/covers').create();
-      final networkCache = await Directory(
-        '${root.path}/network_metadata',
-      ).create();
+      final networkCache = await Directory('${root.path}/network_metadata')
+          .create();
       await PlatformBridge.initExtensionSystem(
         extensions.path,
         data.path,
@@ -884,8 +882,7 @@ void main() {
       await (await getTemporaryDirectory()).create(recursive: true);
       await probe.finish(
         metadata: {
-          'scope':
-              'Widget click through real MusicPlayerHandler, real default native deck, Rust metadata and lyric parsing, embedded artwork, private native SQLite and loopback range HTTP. AudioService system-session initialization and the full app shell are excluded. Playback volume is zero; exclusive output, AutoMix, gapless and online lyrics are disabled.',
+          'scope': 'Widget click through real MusicPlayerHandler, real default native deck, Rust metadata and lyric parsing, embedded artwork, private native SQLite and loopback range HTTP. AudioService system-session initialization and the full app shell are excluded. Playback volume is zero; exclusive output, AutoMix, gapless and online lyrics are disabled.',
           'audio_bytes': payload.length,
           'native_output_preflight': output,
           'fixture_cover_extraction_verified': true,
@@ -895,8 +892,7 @@ void main() {
           ),
           'http_requests': requests.length,
           'http_bytes': transferred,
-          'stage_timing_basis':
-              'Monotonic timestamps at production boundaries. Native playing is a deck event; positive position requires a native player position event, never optimistic handler state.',
+          'stage_timing_basis': 'Monotonic timestamps at production boundaries. Native playing is a deck event; positive position requires a native player position event, never optimistic handler state.',
         },
       );
     } finally {

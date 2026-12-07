@@ -2,40 +2,40 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/album_related_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/track_provider.dart' show ArtistAlbum;
-import 'package:mornye/routes/mornye_zoom_route.dart';
-import 'package:mornye/screens/downloaded_album_screen.dart';
-import 'package:mornye/screens/extension_collection_screens.dart'
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/album_related_provider.dart';
+import 'package:mornye_neo/providers/library_browse_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/track_provider.dart' show ArtistAlbum;
+import 'package:mornye_neo/routes/mornye_neo_zoom_route.dart';
+import 'package:mornye_neo/screens/downloaded_album_screen.dart';
+import 'package:mornye_neo/screens/extension_collection_screens.dart'
     show ExtensionAlbumScreen;
-import 'package:mornye/screens/library_artist_screen.dart';
-import 'package:mornye/screens/library_mix_screen.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/screens/mornye_library_screen.dart'
+import 'package:mornye_neo/screens/library_artist_screen.dart';
+import 'package:mornye_neo/screens/library_mix_screen.dart';
+import 'package:mornye_neo/screens/library_tracks_folder_screen.dart';
+import 'package:mornye_neo/screens/local_album_screen.dart';
+import 'package:mornye_neo/screens/mornye_neo_library_screen.dart'
     show LibraryBrowseArtwork;
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/artist_utils.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/provider_resource_ids.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/cover_caption.dart';
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
-import 'package:mornye/widgets/desktop/hover_play_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/track_card.dart' show connectedRunTitleInset;
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/artist_utils.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/provider_resource_ids.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/cover_caption.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:mornye_neo/widgets/desktop/hover_play_button.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/track_card.dart' show connectedRunTitleInset;
 
 /// "More by" shelf under a catalog album's songs: the artist's other albums
 /// from the album's metadata provider, read only once the shelf is built
@@ -378,7 +378,7 @@ class _ShelvesSliver extends StatelessWidget {
 }
 
 /// Cover geometry of the shelves: the artist page's album rows in Material,
-/// Home's shelf covers in Mornye.
+/// Home's shelf covers in Mornye Neo.
 ({double cover, double gap, double radius}) _geometry(BuildContext context) {
   if (!context.isMornye) {
     return (
@@ -397,7 +397,7 @@ double _lineHeight(BuildContext context, TextStyle? style) =>
     MediaQuery.textScalerOf(context).scale(style?.fontSize ?? 14) *
     (style?.height ?? 1.35);
 
-/// A Mornye computer sets the caption's lines on their own 15pt pitch.
+/// A Mornye Neo computer sets the caption's lines on their own 15pt pitch.
 double _subtitleGap(BuildContext context) =>
     context.isMornye && isDesktopPlatform ? 0 : 2;
 
@@ -421,7 +421,7 @@ class _AlbumShelf extends StatelessWidget {
   Widget build(BuildContext context) {
     final inset = wideListInset(context);
     final mornye = context.isMornye;
-    // Headings line up with the footer and the suggestions heading; Mornye
+    // Headings line up with the footer and the suggestions heading; Mornye Neo
     // covers with the heading, Material covers with the song cards' edge.
     final titleStart = inset + connectedRunTitleInset;
     final edge = mornye ? titleStart : inset + context.tokens.gapLg;
@@ -479,7 +479,7 @@ class _AlbumShelf extends StatelessWidget {
 class _CaptionStyles {
   const _CaptionStyles(this.title, this.subtitle);
 
-  /// The artist page's album captions in Material, Home's in Mornye.
+  /// The artist page's album captions in Material, Home's in Mornye Neo.
   factory _CaptionStyles.of(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -490,7 +490,7 @@ class _CaptionStyles {
         (mornye ? theme.textTheme.labelLarge : theme.textTheme.bodyMedium)
             ?.copyWith(
               color: colors.onSurface,
-              // Small regular type under a cover in Mornye, as on Home.
+              // Small regular type under a cover in Mornye Neo, as on Home.
               fontSize: mornye ? 13 : null,
               fontWeight: mornye ? FontWeight.w400 : FontWeight.w500,
             ),
@@ -508,7 +508,7 @@ class _CaptionStyles {
 
 /// The shelf's title in the page's section heading style. A link to the
 /// page it belongs to is the Show all button in Material and a chevron
-/// after the title in Mornye.
+/// after the title in Mornye Neo.
 class _ShelfHeading extends StatelessWidget {
   const _ShelfHeading({
     required this.title,
@@ -655,7 +655,7 @@ class _ShelfCard extends StatelessWidget {
         ],
       ),
     );
-    return MornyeZoomSource(
+    return MornyeNeoZoomSource(
       radius: radius.topLeft.x,
       child: Semantics(
         button: true,

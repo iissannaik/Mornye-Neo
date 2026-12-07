@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:mornye/services/dolby_audio_file.dart';
-import 'package:mornye/services/ffmpeg_models.dart';
-import 'package:mornye/services/ffmpeg_support.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/dolby_audio_file.dart';
+import 'package:mornye_neo/services/ffmpeg_models.dart';
+import 'package:mornye_neo/services/ffmpeg_support.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('FFmpeg');
 

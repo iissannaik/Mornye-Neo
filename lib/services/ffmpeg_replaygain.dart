@@ -2,9 +2,9 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/ffmpeg_models.dart';
-import 'package:mornye/services/ffmpeg_support.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/ffmpeg_models.dart';
+import 'package:mornye_neo/services/ffmpeg_support.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('FFmpeg');
 
@@ -72,9 +72,8 @@ abstract final class FFmpegReplayGain {
       return null;
     }
 
-    final integratedMatch = RegExp(
-      r'I:\s+(-?\d+\.?\d*)\s+LUFS',
-    ).allMatches(output);
+    final integratedMatch = RegExp(r'I:\s+(-?\d+\.?\d*)\s+LUFS')
+        .allMatches(output);
     if (integratedMatch.isEmpty) {
       _log.w('ReplayGain scan: could not parse integrated loudness');
       return null;

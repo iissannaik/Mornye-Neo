@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
 
 Map<String, dynamic> _word(LyricWord value) => {
   'timeMs': value.time.inMilliseconds,
@@ -65,15 +65,10 @@ String _ttml(int chars) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  final fixtures =
-      (jsonDecode(
-                File(
-                  'test/fixtures/native_lyrics_parsers.json',
-                ).readAsStringSync(),
-              )
-              as List)
-          .cast<Map<String, dynamic>>();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  final fixtures = (jsonDecode(
+    File('test/fixtures/native_lyrics_parsers.json').readAsStringSync(),
+  ) as List).cast<Map<String, dynamic>>();
+  const channel = MethodChannel('com.mornye.neo/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 

@@ -2,40 +2,40 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/media_progress.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/podcasts/podcast_database.dart';
-import 'package:mornye/services/podcasts/podcast_directory.dart';
-import 'package:mornye/services/podcasts/podcast_downloads.dart';
-import 'package:mornye/services/podcasts/podcast_feed_parser.dart';
-import 'package:mornye/services/podcasts/podcast_models.dart';
-import 'package:mornye/services/podcasts/podcast_opml.dart';
-import 'package:mornye/services/podcasts/podcast_refresher.dart';
-import 'package:mornye/services/podcasts/podcast_repository.dart';
-import 'package:mornye/services/spoken_playables.dart';
-import 'package:mornye/utils/file_access.dart' show fileExists;
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/media_kind.dart';
+import 'package:mornye_neo/services/media_progress.dart';
+import 'package:mornye_neo/services/notification_service.dart';
+import 'package:mornye_neo/services/playable_media.dart';
+import 'package:mornye_neo/services/podcasts/podcast_database.dart';
+import 'package:mornye_neo/services/podcasts/podcast_directory.dart';
+import 'package:mornye_neo/services/podcasts/podcast_downloads.dart';
+import 'package:mornye_neo/services/podcasts/podcast_feed_parser.dart';
+import 'package:mornye_neo/services/podcasts/podcast_models.dart';
+import 'package:mornye_neo/services/podcasts/podcast_opml.dart';
+import 'package:mornye_neo/services/podcasts/podcast_refresher.dart';
+import 'package:mornye_neo/services/podcasts/podcast_repository.dart';
+import 'package:mornye_neo/services/spoken_playables.dart';
+import 'package:mornye_neo/utils/file_access.dart' show fileExists;
+import 'package:mornye_neo/utils/logger.dart';
 
-export 'package:mornye/services/podcasts/podcast_database.dart'
+export 'package:mornye_neo/services/podcasts/podcast_database.dart'
     show PodcastEpisodeRecord;
-export 'package:mornye/services/podcasts/podcast_directory.dart'
+export 'package:mornye_neo/services/podcasts/podcast_directory.dart'
     show PodcastSearchResult, PodcastDirectoryException, PodcastDirectoryError;
-export 'package:mornye/services/podcasts/podcast_downloads.dart'
+export 'package:mornye_neo/services/podcasts/podcast_downloads.dart'
     show
         PodcastDownloadState,
         PodcastDownloadPhase,
         PodcastDownloadFailure,
         PodcastDownloadsSummary;
-export 'package:mornye/services/podcasts/podcast_feed_parser.dart'
+export 'package:mornye_neo/services/podcasts/podcast_feed_parser.dart'
     show PodcastFeedException, PodcastFeedError;
-export 'package:mornye/services/podcasts/podcast_models.dart';
-export 'package:mornye/services/podcasts/podcast_repository.dart'
+export 'package:mornye_neo/services/podcasts/podcast_models.dart';
+export 'package:mornye_neo/services/podcasts/podcast_repository.dart'
     show PodcastNewEpisode, PodcastRefreshResult;
-export 'package:mornye/services/spoken_playables.dart' show episodePlayable;
+export 'package:mornye_neo/services/spoken_playables.dart' show episodePlayable;
 
 final _log = AppLogger('Podcasts');
 

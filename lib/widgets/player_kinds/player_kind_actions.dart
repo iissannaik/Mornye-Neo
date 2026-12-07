@@ -1,17 +1,17 @@
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/screens/audiobooks/audiobook_screen.dart';
-import 'package:mornye/screens/podcasts/podcast_show_screen.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/audiobook_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/podcast_provider.dart';
+import 'package:mornye_neo/providers/radio_provider.dart';
+import 'package:mornye_neo/screens/audiobooks/audiobook_screen.dart';
+import 'package:mornye_neo/screens/podcasts/podcast_show_screen.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_kind_state.dart';
 
 final _log = AppLogger('PlayerKindActions');
 
@@ -135,8 +135,8 @@ Future<void> openPlayerShow(
     feedUrl = ref.read(podcastsProvider).byId(showId)?.show.feedUrl;
     if (feedUrl == null) {
       try {
-        feedUrl =
-            (await ref.read(podcastDatabaseProvider).show(showId))?.feedUrl;
+        feedUrl = (await ref.read(podcastDatabaseProvider).show(showId))
+            ?.feedUrl;
       } catch (error) {
         _log.w('Could not read the show: $error');
       }

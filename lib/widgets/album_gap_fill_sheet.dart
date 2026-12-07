@@ -2,17 +2,17 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/album_gap_fill_provider.dart';
-import 'package:mornye/services/album_gap_fill.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/track_detail_actions.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/album_gap_fill_provider.dart';
+import 'package:mornye_neo/services/album_gap_fill.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/track_detail_actions.dart';
 
 /// Looks up the songs every incomplete Library album misses, shows what it
 /// found and, on the listener's word, queues them as an album page would.
@@ -155,7 +155,7 @@ class _AlbumGapFillSheetState extends ConsumerState<_AlbumGapFillSheet> {
     );
   }
 
-  /// Mornye on a computer: 13 pt lines under the sheet's title and push
+  /// Mornye Neo on a computer: 13 pt lines under the sheet's title and push
   /// buttons at the bottom end, the download one in the accent.
   Widget _buildDesktop(
     BuildContext context,

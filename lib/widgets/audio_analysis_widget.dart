@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
+
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:file_picker/file_picker.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
@@ -10,44 +11,45 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/services/audio_analysis_jobs.dart';
-import 'package:mornye/services/audio_analysis_cache.dart';
-import 'package:mornye/services/audio_analysis_ffmpeg.dart';
-import 'package:mornye/services/audio_analysis_models.dart';
-import 'package:mornye/services/audio_analysis_runner.dart';
-import 'package:mornye/services/audio_compare_dsp.dart';
-import 'package:mornye/services/audio_compare_engine.dart';
-import 'package:mornye/services/audio_file_open_service.dart'
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/services/audio_analysis_jobs.dart';
+import 'package:mornye_neo/services/audio_analysis_cache.dart';
+import 'package:mornye_neo/services/audio_analysis_ffmpeg.dart';
+import 'package:mornye_neo/services/audio_analysis_models.dart';
+import 'package:mornye_neo/services/audio_analysis_runner.dart';
+import 'package:mornye_neo/services/audio_compare_dsp.dart';
+import 'package:mornye_neo/services/audio_compare_engine.dart';
+import 'package:mornye_neo/services/audio_file_open_service.dart'
     show openAudioExtensions;
-import 'package:mornye/services/network_audio_analysis_input.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/settings_form.dart' show SettingsFormPushButton;
-import 'package:mornye/widgets/settings_form_choice.dart'
+import 'package:mornye_neo/services/network_audio_analysis_input.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_info_section.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:mornye_neo/widgets/settings_form.dart'
+    show SettingsFormPushButton;
+import 'package:mornye_neo/widgets/settings_form_choice.dart'
     show SettingsFormPopUp;
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/app_choice_chip.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/utils/android_tv.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
 
-export 'package:mornye/services/audio_analysis_ffmpeg.dart';
-export 'package:mornye/services/audio_analysis_models.dart';
+export 'package:mornye_neo/services/audio_analysis_ffmpeg.dart';
+export 'package:mornye_neo/services/audio_analysis_models.dart';
 
 part 'audio_analysis_info_card.dart';
 part 'audio_compare_view.dart';

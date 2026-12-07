@@ -1,6 +1,6 @@
-import 'package:mornye/utils/cover_art_utils.dart';
+import 'package:mornye_neo/utils/cover_art_utils.dart';
 
-/// Mornye Link collections and history sync. Both directions use
+/// Mornye Neo Link collections and history sync. Both directions use
 /// the same JSON, so the desktop (server) and the phone (client) share one
 /// store implementation per database.
 ///

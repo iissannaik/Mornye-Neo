@@ -189,7 +189,7 @@ class _HomeIncompleteAlbumsPage extends ConsumerWidget {
       libraryBrowseProvider(_homeIncompleteAlbumsRequest),
     );
     final entries = albums.value?.entries ?? const <LibraryBrowseEntry>[];
-    // A Mornye computer lists them as the Library's album grid on the window
+    // A Mornye Neo computer lists them as the Library's album grid on the window
     // background, with short gray lines for the other states.
     final desktop = _homeMornyeDesktop(context);
     final desktopEdge = wideListInset(context) + DesktopAlbumGrid.edge;
@@ -281,9 +281,8 @@ class _HomeIncompleteAlbumsPage extends ConsumerWidget {
             unawaited(
               ref
                   .read(
-                    libraryBrowseProvider(
-                      _homeIncompleteAlbumsRequest,
-                    ).notifier,
+                    libraryBrowseProvider(_homeIncompleteAlbumsRequest)
+                        .notifier,
                   )
                   .loadMore(),
             );
@@ -314,11 +313,11 @@ class _HomeIncompleteAlbumsPage extends ConsumerWidget {
         ),
       ),
     );
-    return desktop ? page : MornyeSettingsTheme(child: page);
+    return desktop ? page : MornyeNeoSettingsTheme(child: page);
   }
 }
 
-/// An incomplete album on a Mornye computer: the Library's album tile with
+/// An incomplete album on a Mornye Neo computer: the Library's album tile with
 /// how many of its songs are kept after the artist.
 class _HomeIncompleteAlbumTile extends StatelessWidget {
   const _HomeIncompleteAlbumTile({required this.album});

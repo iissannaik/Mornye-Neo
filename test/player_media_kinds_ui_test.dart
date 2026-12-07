@@ -2,28 +2,28 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart'
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/playback_seek_preview.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart'
     show DesktopSheetChoiceRow;
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/mornye_player_actions_sheet.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
-import 'package:mornye/widgets/playback_tempo_sheet.dart';
-import 'package:mornye/widgets/player_kinds/player_chapters_sheet.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_widgets.dart';
-import 'package:mornye/widgets/player_kinds/player_sleep_timer.dart';
-import 'package:mornye/widgets/player_playback_controls.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/mini_player.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_actions_sheet.dart';
+import 'package:mornye_neo/widgets/playback_seek_slider.dart';
+import 'package:mornye_neo/widgets/playback_tempo_sheet.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_chapters_sheet.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_kind_state.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_kind_widgets.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_sleep_timer.dart';
+import 'package:mornye_neo/widgets/player_playback_controls.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/tooltip_finder.dart';
@@ -126,7 +126,7 @@ const _chapters = [
 ];
 
 ThemeData _theme(bool mornye) =>
-    mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light();
+    mornye ? MornyeNeoTheme.build(Brightness.dark) : AppTheme.light();
 
 const _settings = AppSettings(skipBackSeconds: 15, skipForwardSeconds: 45);
 
@@ -229,7 +229,7 @@ Widget _opener(Future<void> Function(BuildContext context) open) => Builder(
 
 void main() {
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     testWidgets('$style: a song keeps its timeline and track buttons', (
       tester,
@@ -388,7 +388,7 @@ void main() {
     });
 
     testWidgets('$style: a computer lists chapters as small rows only in '
-        'Mornye', (tester) async {
+        'Mornye Neo', (tester) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
       final player = _Player();
@@ -655,7 +655,7 @@ void main() {
     });
   }
 
-  testWidgets('the Mornye menu of a station has no song or speed entries', (
+  testWidgets('the Mornye Neo menu of a station has no song or speed entries', (
     tester,
   ) async {
     await _pump(
@@ -664,7 +664,7 @@ void main() {
       item: _station,
       player: _Player(itemEnd: false),
       child: const SingleChildScrollView(
-        child: MornyePlayerActionsSheet(mediaItem: _station),
+        child: MornyeNeoPlayerActionsSheet(mediaItem: _station),
       ),
     );
     final l10n = _l10n(tester);
@@ -676,7 +676,7 @@ void main() {
     expect(find.text(l10n.nowPlayingDetails), findsNothing);
   });
 
-  testWidgets('the Mornye menu of a book offers a bookmark and the book', (
+  testWidgets('the Mornye Neo menu of a book offers a bookmark and the book', (
     tester,
   ) async {
     await _pump(
@@ -685,7 +685,7 @@ void main() {
       item: _bookPart,
       player: _Player(),
       child: const SingleChildScrollView(
-        child: MornyePlayerActionsSheet(mediaItem: _bookPart),
+        child: MornyeNeoPlayerActionsSheet(mediaItem: _bookPart),
       ),
     );
     final l10n = _l10n(tester);

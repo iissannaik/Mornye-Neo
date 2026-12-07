@@ -1,6 +1,6 @@
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
 
 /// Field group keys understood by the native re-enrich backend.
 class ReEnrichFields {

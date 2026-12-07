@@ -6,13 +6,13 @@ import 'package:ffi/ffi.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:media_kit/media_kit.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/services/media_kit_audio_filters.dart';
-import 'package:mornye/services/music_playback_deck.dart'
+import 'package:mornye_neo/models/equalizer_settings.dart';
+import 'package:mornye_neo/services/media_kit_audio_filters.dart';
+import 'package:mornye_neo/services/music_playback_deck.dart'
     show UsbDsdUnavailable;
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/playback_deck.dart';
+import 'package:mornye_neo/services/playback_equalizer.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('MediaKitDeck');
 
@@ -66,7 +66,7 @@ class MediaKitEngine implements MpvEngine, MpvPlaylistEngine {
         // opened (see [outputNotes]); mpv writes little else at this level
         // while a song plays.
         configuration: const PlayerConfiguration(
-          title: 'Mornye',
+          title: 'Mornye Neo',
           logLevel: MPVLogLevel.v,
         ),
       ) {
@@ -74,11 +74,11 @@ class MediaKitEngine implements MpvEngine, MpvPlaylistEngine {
     _configured = Future.wait([
       // Names the PulseAudio and PipeWire stream. The app applies ReplayGain
       // itself, so mpv's stays at its default (off).
-      setProperty('audio-client-name', 'Mornye'),
+      setProperty('audio-client-name', 'Mornye Neo'),
       // media_kit caches streams on disk, which fails where the cache folder
       // is not writable and reports a load error. Memory is enough for audio.
       setProperty('cache-on-disk', 'no'),
-      // Mornye reads sidecar lyrics itself. A failed mpv subtitle autoload
+      // Mornye Neo reads sidecar lyrics itself. A failed mpv subtitle autoload
       // must not turn an otherwise playable song into a source error.
       setProperty('sub-auto', 'no'),
       // Music playback needs scheduling headroom rather than the shortest
@@ -716,9 +716,8 @@ class MediaKitPlaybackDeck implements PlaybackDeck, QueuedPlaybackDeck {
           PlaybackPitch(followsRate: playbackPitch.value.followsRate),
         );
         _equalizerWrite = _equalizerWrite.then(
-          (_) => _applyTempo(
-            unshifted,
-          ).catchError((Object error) => _log.w('Unshifted speed: $error')),
+          (_) => _applyTempo(unshifted)
+              .catchError((Object error) => _log.w('Unshifted speed: $error')),
         );
       }
       // mpv disabled the filter; the next change sets the chain again.
@@ -852,9 +851,8 @@ class MediaKitPlaybackDeck implements PlaybackDeck, QueuedPlaybackDeck {
     // device that refused exclusive access again.
     _refusedOutput = null;
     unawaited(
-      _applyExclusive(
-        reload: true,
-      ).catchError((Object error) => _log.w('Exclusive output: $error')),
+      _applyExclusive(reload: true)
+          .catchError((Object error) => _log.w('Exclusive output: $error')),
     );
   }
 

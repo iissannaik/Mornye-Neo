@@ -1,32 +1,34 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/lastfm/lastfm_service.dart';
-import 'package:mornye/services/listenbrainz/listenbrainz_api.dart';
-import 'package:mornye/services/listenbrainz/listenbrainz_service.dart';
-import 'package:mornye/services/scrobbling/scrobbler.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/lastfm_settings.dart';
-import 'package:mornye/widgets/scrobble_settings.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/services/lastfm/lastfm_service.dart';
+import 'package:mornye_neo/services/listenbrainz/listenbrainz_api.dart';
+import 'package:mornye_neo/services/listenbrainz/listenbrainz_service.dart';
+import 'package:mornye_neo/services/scrobbling/scrobbler.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/lastfm_settings.dart';
+import 'package:mornye_neo/widgets/scrobble_settings.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 import 'support/lastfm_fakes.dart';
 import 'support/scrobble_fakes.dart';
 
 Future<void> _pump(WidgetTester tester, Widget child, {required bool mornye}) =>
     tester.pumpWidget(
-      // Mornye sheets read the appearance settings.
+      // Mornye Neo sheets read the appearance settings.
       ProviderScope(
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+          theme: mornye
+              ? MornyeNeoTheme.build(Brightness.dark)
+              : AppTheme.dark(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SingleChildScrollView(
-              child: MornyeSettingsTheme(child: child),
+              child: MornyeNeoSettingsTheme(child: child),
             ),
           ),
         ),

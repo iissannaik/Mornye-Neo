@@ -3,24 +3,24 @@ import 'dart:async';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/desktop/desktop_volume_scroll.dart';
-import 'package:mornye/widgets/mornye_player_slider.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/loud_volume_guard.dart';
-import 'package:mornye/services/music_playback_deck.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/system_volume_provider.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_slider.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_volume_scroll.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_slider.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/loud_volume_guard.dart';
+import 'package:mornye_neo/services/music_playback_deck.dart';
 
-export 'package:mornye/providers/system_volume_provider.dart';
+export 'package:mornye_neo/providers/system_volume_provider.dart';
 
 /// System (or USB hardware) volume slider for the player and USB settings.
-/// Mornye draws its glass slider between speaker glyphs; Material draws the
+/// Mornye Neo draws its glass slider between speaker glyphs; Material draws the
 /// expressive slider between volume icons.
 class PlayerVolumeControl extends ConsumerStatefulWidget {
   const PlayerVolumeControl({
@@ -31,14 +31,14 @@ class PlayerVolumeControl extends ConsumerStatefulWidget {
     this.levelBelow = false,
   });
 
-  /// Mornye only: the tint of the slider and glyphs over the player artwork.
+  /// Mornye Neo only: the tint of the slider and glyphs over the player artwork.
   final Color foreground;
 
-  /// Mornye only: the desktop player's small capsule, with the slider and
+  /// Mornye Neo only: the desktop player's small capsule, with the slider and
   /// one loud speaker glyph after it.
   final bool compact;
 
-  /// Mornye only: the player bar's volume pill, a bare track; the pill's
+  /// Mornye Neo only: the player bar's volume pill, a bare track; the pill's
   /// speaker is a button of its own.
   final bool trackOnly;
 
@@ -212,7 +212,7 @@ class _PlayerVolumeControlState extends ConsumerState<PlayerVolumeControl> {
                 ignoring: volume == null,
                 // An 8 pt white track with no knob, as the reference app's
                 // player bar pill; muted, the whole track is dim.
-                child: MornyePlayerSlider(
+                child: MornyeNeoPlayerSlider(
                   value: value,
                   height: 24,
                   inset: 0,
@@ -242,12 +242,12 @@ class _PlayerVolumeControlState extends ConsumerState<PlayerVolumeControl> {
                           opacity: volume == null ? 0.4 : 1,
                           // Compact: the capsule's 35 pt, a 6 pt track and a
                           // 24 by 13 pt white knob, as the reference app's.
-                          child: MornyePlayerSlider(
+                          child: MornyeNeoPlayerSlider(
                             value: value,
                             height: widget.compact ? 35 : 44,
                             inset: widget.compact
                                 ? 0
-                                : MornyePlayerSlider.horizontalInset,
+                                : MornyeNeoPlayerSlider.horizontalInset,
                             knob: widget.compact ? const Size(24, 13) : null,
                             activeColor: widget.foreground.withValues(
                               alpha: widget.compact ? 0.85 : 0.70,

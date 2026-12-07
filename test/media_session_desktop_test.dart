@@ -5,12 +5,12 @@ import 'package:dbus/dbus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/media_session_desktop.dart';
-import 'package:mornye/services/media_session_mpris.dart';
-import 'package:mornye/services/media_session_smtc.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/windows_taskbar_controls.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/services/media_session_desktop.dart';
+import 'package:mornye_neo/services/media_session_mpris.dart';
+import 'package:mornye_neo/services/media_session_smtc.dart';
+import 'package:mornye_neo/services/playback_deck.dart';
+import 'package:mornye_neo/services/windows_taskbar_controls.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 import 'package:smtc_windows/smtc_windows.dart' as smtc;
 
 /// Records each handler callback by request type.

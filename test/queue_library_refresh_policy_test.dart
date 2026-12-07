@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/controllers/queue_library_refresh_policy.dart';
-import 'package:mornye/services/library_database.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/controllers/queue_library_refresh_policy.dart';
+import 'package:mornye_neo/services/library_database.dart';
 
 void main() {
   const empty = QueueLibraryCounts(
@@ -410,9 +410,8 @@ void main() {
   );
 
   test('completion bridge cards probe before showing Play or missing', () {
-    final source = File(
-      'lib/screens/queue_tab_collection_items.dart',
-    ).readAsStringSync();
+    final source = File('lib/screens/queue_tab_collection_items.dart')
+        .readAsStringSync();
     // One builder draws both the grid cell and the list row.
     final bridgeStart = source.indexOf('Widget _buildBridgeItem(');
     final badgeStart = source.indexOf('Widget _buildLibraryQualityBadge(');

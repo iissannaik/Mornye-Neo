@@ -6,12 +6,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/screens/playlist_screen.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/screens/playlist_screen.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 
-const _channel = MethodChannel('com.zarz.mornye/backend');
+const _channel = MethodChannel('com.mornye.neo/backend');
 
 Future<void> _pumpPlaylist(
   WidgetTester tester, {
@@ -37,7 +37,7 @@ Future<void> _pumpPlaylist(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : ThemeData(),
+        theme: mornye ? MornyeNeoTheme.build(Brightness.light) : ThemeData(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: PlaylistScreen(

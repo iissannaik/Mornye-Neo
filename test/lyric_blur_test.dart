@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/widgets/lyric_blur.dart';
+import 'package:mornye_neo/widgets/lyric_blur.dart';
 
 const _devicePixelRatio = 3.0;
 
@@ -65,9 +65,9 @@ class _Line {
                             .merge(
                               TextStyle(
                                 // Theme brightness reaches the painted text.
-                                backgroundColor: Theme.of(
-                                  context,
-                                ).colorScheme.surface,
+                                backgroundColor: Theme.of(context)
+                                    .colorScheme
+                                    .surface,
                               ),
                             ),
                       ),

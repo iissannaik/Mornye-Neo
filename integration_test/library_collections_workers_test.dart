@@ -6,10 +6,10 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/models/library_collections.dart';
-import 'package:mornye/services/library_collections_database.dart';
-import 'package:mornye/services/library_collections_hydration.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/models/library_collections.dart';
+import 'package:mornye_neo/services/library_collections_database.dart';
+import 'package:mornye_neo/services/library_collections_hydration.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 import '../test/support/library_collections_benchmark.dart';
 
@@ -243,8 +243,7 @@ void main() {
           'baseline': baseline,
           'native': native,
           'digest': expectedDigest,
-          'note':
-              'Full original sqflite queries+caller hydration versus same-engine private SQL projection+native file+worker, five alternating pairs; native never opens the live DB.',
+          'note': 'Full original sqflite queries+caller hydration versus same-engine private SQL projection+native file+worker, five alternating pairs; native never opens the live DB.',
         };
         publish();
       } finally {

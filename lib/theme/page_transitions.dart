@@ -2,9 +2,9 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart' show PredictiveBackEvent;
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/routes/mornye_zoom_route.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:mornye_neo/routes/mornye_neo_zoom_route.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 
 // Every map avoids Flutter's Android default,
 // PredictiveBackPageTransitionsBuilder: its gesture detector mis-routes the
@@ -70,7 +70,7 @@ const PageTransitionsTheme materialPageTransitionsTheme = PageTransitionsTheme(
   },
 );
 
-/// Mornye pushes the iOS way on phones and tablets, and changes pages the
+/// Mornye Neo pushes the iOS way on phones and tablets, and changes pages the
 /// way a native desktop app does on a computer.
 const PageTransitionsTheme mornyePageTransitionsTheme = PageTransitionsTheme(
   builders: <TargetPlatform, PageTransitionsBuilder>{
@@ -81,13 +81,13 @@ const PageTransitionsTheme mornyePageTransitionsTheme = PageTransitionsTheme(
       CupertinoPageTransitionsBuilder(),
     ),
     TargetPlatform.macOS: ReducedMotionPageTransitionsBuilder(
-      MornyeDesktopPageTransitionsBuilder(),
+      MornyeNeoDesktopPageTransitionsBuilder(),
     ),
     TargetPlatform.windows: ReducedMotionPageTransitionsBuilder(
-      MornyeDesktopPageTransitionsBuilder(),
+      MornyeNeoDesktopPageTransitionsBuilder(),
     ),
     TargetPlatform.linux: ReducedMotionPageTransitionsBuilder(
-      MornyeDesktopPageTransitionsBuilder(),
+      MornyeNeoDesktopPageTransitionsBuilder(),
     ),
   },
 );
@@ -158,12 +158,12 @@ class ReducedMotionPageTransitionsBuilder extends PageTransitionsBuilder {
   }
 }
 
-/// Mornye's desktop page change, as a native music library app makes it: a
+/// Mornye Neo's desktop page change, as a native music library app makes it: a
 /// pushed page shows on the next frame, and a popped one fades out over the
 /// page below in 250 ms. There is no edge back-drag, which a mouse press
 /// would start; desktops go back with the toolbar button, Esc and Back.
-class MornyeDesktopPageTransitionsBuilder extends PageTransitionsBuilder {
-  const MornyeDesktopPageTransitionsBuilder();
+class MornyeNeoDesktopPageTransitionsBuilder extends PageTransitionsBuilder {
+  const MornyeNeoDesktopPageTransitionsBuilder();
 
   @override
   Duration get transitionDuration => Duration.zero;
@@ -454,7 +454,7 @@ class PageBackSwipe with WidgetsBindingObserver {
       }
       return route is PageRoute &&
               (MaterialPhonePageTransitionsBuilder.moves(route) ||
-                  route is MornyeZoomPageRoute) &&
+                  route is MornyeNeoZoomPageRoute) &&
               route.popGestureEnabled
           ? route
           : null;
@@ -463,8 +463,8 @@ class PageBackSwipe with WidgetsBindingObserver {
   }
 
   double _value(PageRoute<dynamic> page, double progress) =>
-      page is MornyeZoomPageRoute
-      ? MornyeZoomPageRoute.backSwipeValue(progress)
+      page is MornyeNeoZoomPageRoute
+      ? MornyeNeoZoomPageRoute.backSwipeValue(progress)
       : MaterialPhonePageTransitionsBuilder.backSwipeValue(progress);
 
   @override
@@ -492,7 +492,7 @@ class PageBackSwipe with WidgetsBindingObserver {
       return;
     }
     // A zooming page closes itself onto its card.
-    if (page is MornyeZoomPageRoute) {
+    if (page is MornyeNeoZoomPageRoute) {
       page.handleCommitBackGesture();
       return;
     }

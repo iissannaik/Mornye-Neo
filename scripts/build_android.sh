@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the supported Android release APKs for Mornye.
+# Build the supported Android release APKs for Mornye Neo.
 
 set -euo pipefail
 
@@ -54,7 +54,7 @@ done
 TARGET_PLATFORM_LIST="$(IFS=','; echo "${TARGET_PLATFORMS[*]}")"
 
 if [[ "$PRODUCTION_BUILD" == "1" ]]; then
-  SDK_ROOT="$PROJECT_DIR/third_party/mornye_discord/sdk"
+  SDK_ROOT="$PROJECT_DIR/third_party/mornye_neo_discord/sdk"
   for sdk_file in discord_partner_sdk.aar notices/Discord-License-Notices.txt android/prefab/modules/discord_partner_sdk/include/discordpp.h; do
     if [[ ! -f "$SDK_ROOT/$sdk_file" ]]; then
       echo "Error: production requires the staged Discord SDK ($sdk_file). Run scripts/setup_discord_sdk.sh with the official SDK first." >&2
@@ -70,7 +70,7 @@ if [[ "$PRODUCTION_BUILD" == "1" ]]; then
 fi
 
 AUDIT_FLAGS=()
-if [[ "${MORNYE_DISCORD_SDK:-1}" != "0" && -f "$PROJECT_DIR/third_party/mornye_discord/sdk/discord_partner_sdk.aar" ]]; then
+if [[ "${MORNYE_DISCORD_SDK:-1}" != "0" && -f "$PROJECT_DIR/third_party/mornye_neo_discord/sdk/discord_partner_sdk.aar" ]]; then
   AUDIT_FLAGS+=(--discord-sdk)
 fi
 

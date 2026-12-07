@@ -1,25 +1,25 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/selection_action_button.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/desktop/track_table.dart';
+import 'package:mornye_neo/widgets/selection_action_button.dart';
+import 'package:mornye_neo/widgets/selection_bottom_bar.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 void main() {
   setUp(() => debugDesktopPlatformOverride = true);
   tearDown(() => debugDesktopPlatformOverride = null);
 
   Widget app({required bool mornye, required Widget child}) => MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+    theme: mornye ? MornyeNeoTheme.build(Brightness.light) : AppTheme.light(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(body: child),
@@ -72,9 +72,9 @@ void main() {
         mornye
             ? (1920 - desktopContentMaxWidth) / 2
             : (1920 - desktopMaterialContentMaxWidth) / 2,
-        reason: 'Mornye=$mornye',
+        reason: 'Mornye Neo=$mornye',
       );
-      expect(rowHeight, mornye ? 40 : 44, reason: 'Mornye=$mornye');
+      expect(rowHeight, mornye ? 40 : 44, reason: 'Mornye Neo=$mornye');
     }
   });
 
@@ -175,7 +175,7 @@ void main() {
     }
   });
 
-  testWidgets('a Mornye computer spaces a tab title as the reference app', (
+  testWidgets('a Mornye Neo computer spaces a tab title as the reference app', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -186,9 +186,8 @@ void main() {
         ),
       ),
     );
-    final style = DefaultTextStyle.of(
-      tester.element(find.text('Home')),
-    ).style.merge(tester.widget<Text>(find.text('Home')).style);
+    final style = DefaultTextStyle.of(tester.element(find.text('Home'))).style
+        .merge(tester.widget<Text>(find.text('Home')).style);
     expect(style.letterSpacing, 0.4);
   });
 

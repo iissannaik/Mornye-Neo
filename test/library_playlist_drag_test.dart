@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/ordered_range_selection.dart';
-import 'package:mornye/widgets/drag_select.dart';
-import 'package:mornye/widgets/library_playlist_drag_source.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/ordered_range_selection.dart';
+import 'package:mornye_neo/widgets/drag_select.dart';
+import 'package:mornye_neo/widgets/library_playlist_drag_source.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 
 void main() {
   for (final mornye in [false, true]) {
@@ -14,7 +14,9 @@ void main() {
         '(mornye=$mornye)', (tester) async {
       Future<void> pumpChip(int count) => tester.pumpWidget(
         MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: mornye
+              ? MornyeNeoTheme.build(Brightness.dark)
+              : AppTheme.light(),
           locale: const Locale('id'),
           localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,

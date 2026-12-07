@@ -1,86 +1,88 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui' show ImageFilter;
-import 'package:mornye/controllers/open_audio_controller.dart';
-import 'package:mornye/services/audio_file_open_service.dart';
+
+import 'package:mornye_neo/controllers/open_audio_controller.dart';
+import 'package:mornye_neo/services/audio_file_open_service.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/saf_migration_prompt_store.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_auto_update_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/network_upload_provider.dart';
-import 'package:mornye/providers/media_kinds_wiring.dart' show podcastFeedLink;
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/screens/podcasts/podcast_show_screen.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/playback_notification_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/providers/preview_player_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/library_directory_screen.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/screens/mornye_library_screen.dart';
-import 'package:mornye/screens/repo_tab.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/screens/settings/profile_settings_page.dart';
-import 'package:mornye/screens/settings/settings_tab.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/services/share_intent_service.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/discord_presence_service.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/services/update_checker.dart';
-import 'package:mornye/widgets/app_announcement_dialog.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/download_queue_feedback.dart';
-import 'package:mornye/widgets/open_audio_button.dart';
-import 'package:mornye/widgets/update_dialog.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/nav_destination_icons.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/player_underlay.dart';
-import 'package:mornye/widgets/tv_shell.dart';
-import 'package:mornye/widgets/lazy_tab_view.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/screens/radio_tab.dart';
-import 'package:mornye/widgets/link/link_actions.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
-import 'package:mornye/widgets/mornye_bottom_bar.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/search_moved_hint.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/desktop/desktop_link_transfer_actions.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/saf_download_tree.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/services/saf_migration_prompt_store.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/explore_provider.dart';
+import 'package:mornye_neo/providers/extension_auto_update_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/network_upload_provider.dart';
+import 'package:mornye_neo/providers/media_kinds_wiring.dart'
+    show podcastFeedLink;
+import 'package:mornye_neo/providers/podcast_provider.dart';
+import 'package:mornye_neo/screens/podcasts/podcast_show_screen.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/playback_notification_provider.dart';
+import 'package:mornye_neo/providers/repo_provider.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/providers/track_provider.dart';
+import 'package:mornye_neo/providers/user_profile_provider.dart';
+import 'package:mornye_neo/providers/preview_player_provider.dart';
+import 'package:mornye_neo/screens/home_tab.dart';
+import 'package:mornye_neo/screens/library_directory_screen.dart';
+import 'package:mornye_neo/screens/library_tracks_folder_screen.dart';
+import 'package:mornye_neo/screens/mornye_neo_library_screen.dart';
+import 'package:mornye_neo/screens/repo_tab.dart';
+import 'package:mornye_neo/screens/queue_tab.dart';
+import 'package:mornye_neo/screens/settings/profile_settings_page.dart';
+import 'package:mornye_neo/screens/settings/settings_tab.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/shell_navigation_service.dart';
+import 'package:mornye_neo/services/share_intent_service.dart';
+import 'package:mornye_neo/services/music_playback_deck.dart';
+import 'package:mornye_neo/services/listening_statistics.dart';
+import 'package:mornye_neo/services/discord_presence_service.dart';
+import 'package:mornye_neo/services/notification_service.dart';
+import 'package:mornye_neo/services/app_remote_config_service.dart';
+import 'package:mornye_neo/services/update_checker.dart';
+import 'package:mornye_neo/widgets/app_announcement_dialog.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/download_queue_feedback.dart';
+import 'package:mornye_neo/widgets/open_audio_button.dart';
+import 'package:mornye_neo/widgets/update_dialog.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/nav_destination_icons.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/mini_player.dart';
+import 'package:mornye_neo/widgets/player_underlay.dart';
+import 'package:mornye_neo/widgets/tv_shell.dart';
+import 'package:mornye_neo/widgets/lazy_tab_view.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/screens/radio_tab.dart';
+import 'package:mornye_neo/widgets/link/link_actions.dart';
+import 'package:mornye_neo/widgets/expressive_navigation_bar.dart';
+import 'package:mornye_neo/widgets/mornye_neo_bottom_bar.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/page_transitions.dart';
+import 'package:mornye_neo/theme/player_artwork_theme.dart';
+import 'package:mornye_neo/widgets/selection_bottom_bar.dart';
+import 'package:mornye_neo/widgets/search_moved_hint.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_inspector.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_link_transfer_actions.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_navigation.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/android_tv.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/saf_download_tree.dart';
 
 part 'main_shell_startup_prompts.dart';
 
@@ -106,7 +108,7 @@ class MainShell extends ConsumerStatefulWidget {
 class _MainShellState extends ConsumerState<MainShell>
     with TickerProviderStateMixin, WidgetsBindingObserver {
   late int _currentIndex;
-  final _mornyeChrome = MornyeChromeController();
+  final _mornyeChrome = MornyeNeoChromeController();
   // Preserves the tab view element (and its kept-alive tabs) when the body
   // structure swaps between rail and bottom-bar layouts on rotation.
   final GlobalKey _pageViewKey = GlobalKey();
@@ -162,7 +164,7 @@ class _MainShellState extends ConsumerState<MainShell>
   late final _PreviewStopNavigatorObserver _repoPreviewStopObserver;
   late final _PreviewStopNavigatorObserver _searchPreviewStopObserver;
 
-  /// Desktop: whether Library shows its root page, so the Mornye sidebar
+  /// Desktop: whether Library shows its root page, so the Mornye Neo sidebar
   /// returns to the Library root's link and the Material rail to Library.
   late final _libraryDepthObserver = _PageDepthObserver(
     onRoot: () => desktopSidebarLink.value = null,
@@ -586,7 +588,7 @@ class _MainShellState extends ConsumerState<MainShell>
     ref.read(trackProvider.notifier).clear();
   }
 
-  /// The Mornye bar's search button opens Search on its feed; pressed there,
+  /// The Mornye Neo bar's search button opens Search on its feed; pressed there,
   /// or with no feed to open on, it goes to the field.
   void _openSearchFromBar() {
     final index = _indexOf(ShellTab.search)!;
@@ -610,7 +612,7 @@ class _MainShellState extends ConsumerState<MainShell>
 
   bool _settingsPageOpen = false;
 
-  /// Settings on a phone or tablet: Mornye's page sheet, or a Material page.
+  /// Settings on a phone or tablet: Mornye Neo's page sheet, or a Material page.
   Future<void> _openProfileSettings() async {
     if (_settingsPageOpen) return;
     _settingsPageOpen = true;
@@ -765,7 +767,7 @@ class _MainShellState extends ConsumerState<MainShell>
     return media.data.viewInsets.bottom > 0;
   }
 
-  /// Whether scrolling may collapse the Mornye tab bar at [width].
+  /// Whether scrolling may collapse the Mornye Neo tab bar at [width].
   bool _canMinimizeChromeAt(double width, TextScaler textScaler) =>
       !isDesktopPlatform &&
       context.isMornye &&
@@ -941,7 +943,7 @@ class _MainShellState extends ConsumerState<MainShell>
     ];
   }
 
-  /// The pages under the Mornye desktop sidebar's Library heading.
+  /// The pages under the Mornye Neo desktop sidebar's Library heading.
   /// Recently Added is the Library root.
   List<DesktopSidebarLink> _desktopLibraryLinks({required int queueCount}) {
     final l10n = context.l10n;
@@ -998,21 +1000,21 @@ class _MainShellState extends ConsumerState<MainShell>
     // Only the Library root links to sections from its own page.
     return switch (id) {
       'artists' => Scaffold(
-        body: MornyeLibraryScreen(
-          page: MornyeLibraryPage.artists,
+        body: MornyeNeoLibraryScreen(
+          page: MornyeNeoLibraryPage.artists,
           onOpenSection: (_) {},
         ),
       ),
       'albums' => Scaffold(
-        body: MornyeLibraryScreen(
-          page: MornyeLibraryPage.albums,
+        body: MornyeNeoLibraryScreen(
+          page: MornyeNeoLibraryPage.albums,
           onOpenSection: (_) {},
         ),
       ),
       'songs' => const Scaffold(body: QueueTab(librarySection: 'all')),
       'genres' => Scaffold(
-        body: MornyeLibraryScreen(
-          page: MornyeLibraryPage.genres,
+        body: MornyeNeoLibraryScreen(
+          page: MornyeNeoLibraryPage.genres,
           onOpenSection: (_) {},
         ),
       ),
@@ -1027,14 +1029,14 @@ class _MainShellState extends ConsumerState<MainShell>
     };
   }
 
-  /// Shows a Library page or playlist picked in the Mornye desktop sidebar,
+  /// Shows a Library page or playlist picked in the Mornye Neo desktop sidebar,
   /// or a playlist picked in the Material rail, in the Library tab, in place
   /// of the page it showed.
   void _openDesktopLibraryLink(String id) {
     final page = _desktopLibraryPage(id);
     // A link replaces the Library page at once, as in a source list, so the
     // Library root never shows on the way from another tab. Material fades
-    // the new page in like a destination change; Mornye cuts.
+    // the new page in like a destination change; Mornye Neo cuts.
     void show(NavigatorState navigator) {
       navigator.popUntil((route) => route.isFirst);
       if (page != null) {
@@ -1064,7 +1066,7 @@ class _MainShellState extends ConsumerState<MainShell>
     WidgetsBinding.instance.ensureVisualUpdate();
   }
 
-  /// Only the Mornye desktop sidebar has Library links; Material keeps a
+  /// Only the Mornye Neo desktop sidebar has Library links; Material keeps a
   /// plain Library tab request.
   bool _requestDesktopLibraryLink(String id) {
     if (!mounted || !isDesktopPlatform || !context.isMornye) return false;
@@ -1072,7 +1074,7 @@ class _MainShellState extends ConsumerState<MainShell>
     return true;
   }
 
-  /// Opens the profile from the Mornye desktop sidebar's account row: in
+  /// Opens the profile from the Mornye Neo desktop sidebar's account row: in
   /// the Settings detail pane, or as a page when Settings shows only its
   /// list.
   void _openDesktopProfile() {
@@ -1087,7 +1089,7 @@ class _MainShellState extends ConsumerState<MainShell>
       unawaited(
         navigator.push(
           SteadyPageRoute<void>(
-            builder: (_) => MornyeSettingsTheme(
+            builder: (_) => MornyeNeoSettingsTheme(
               child: ProfileSettingsPage(profile: profile),
             ),
           ),
@@ -1254,7 +1256,7 @@ class _MainShellState extends ConsumerState<MainShell>
                   ? AppMotion.effectsFast(
                       context,
                       const AppMotionSpec(Duration.zero, Curves.linear),
-                      mornye: MornyeMotion.effectsFast,
+                      mornye: MornyeNeoMotion.effectsFast,
                     )
                   : null,
               children: [
@@ -1333,7 +1335,7 @@ class _MainShellState extends ConsumerState<MainShell>
     }
 
     if (isDesktopPlatform) {
-      // Desktop windows: a rail (Material) or source-list sidebar (Mornye)
+      // Desktop windows: a rail (Material) or source-list sidebar (Mornye Neo)
       // with a persistent player; no bottom tabs or touch gestures.
       final mornye = context.isMornye;
       final selectedTab = order[selectedDestination];
@@ -1348,7 +1350,7 @@ class _MainShellState extends ConsumerState<MainShell>
                 return DesktopShellLayout(
                   destinations: _desktopDestinations(
                     tabs: order,
-                    // Mornye shows the queue on its Downloads link instead.
+                    // Mornye Neo shows the queue on its Downloads link instead.
                     queueCount: mornye ? 0 : queuedCount,
                     repoUpdatesCount: _watchRepoUpdatesCount(ref),
                   ),
@@ -1394,7 +1396,7 @@ class _MainShellState extends ConsumerState<MainShell>
       ),
     );
     return DownloadQueueFeedback(
-      // Mornye's glass bar is the costly part of a page under a moving
+      // Mornye Neo's glass bar is the costly part of a page under a moving
       // player. Material flies its cover as a Hero out of the live page.
       child: PlayerUnderlay(enabled: context.isMornye, child: shell),
     );
@@ -1421,7 +1423,7 @@ class _MainShellState extends ConsumerState<MainShell>
           ),
           ShellTab.library => NavigationDestination(
             icon: mornye
-                ? MornyeNavigationIcon(
+                ? MornyeNeoNavigationIcon(
                     icon: CupertinoIcons.square_stack_fill,
                     badgeCount: queuedCount,
                   )
@@ -1456,7 +1458,7 @@ class _MainShellState extends ConsumerState<MainShell>
           ),
           ShellTab.repository => NavigationDestination(
             icon: mornye
-                ? MornyeNavigationIcon(
+                ? MornyeNeoNavigationIcon(
                     icon: CupertinoIcons.square_grid_2x2,
                     badgeCount: repoUpdatesCount,
                   )
@@ -1528,7 +1530,7 @@ class _MainShellState extends ConsumerState<MainShell>
     final screenSize = MediaQuery.sizeOf(context);
     final isTablet = screenSize.shortestSide >= 600;
     // Material follows its expanded window class: landscape tablets get the
-    // rail, portrait tablets keep the bottom bar. Mornye keeps a bottom tab
+    // rail, portrait tablets keep the bottom bar. Mornye Neo keeps a bottom tab
     // bar on tablets, compact and centered once the window is expanded, and
     // reserves the rail for desktop-width windows.
     final useNavigationRail = context.isMornye
@@ -1558,9 +1560,9 @@ class _MainShellState extends ConsumerState<MainShell>
                       child: ExpressiveNavigationRail(
                         selectedIndex: selectedDestination,
                         onDestinationSelected: _onNavTap,
-                        backgroundColor: Theme.of(
-                          context,
-                        ).colorScheme.surfaceContainer,
+                        backgroundColor: Theme.of(context)
+                            .colorScheme
+                            .surfaceContainer,
                         destinations: destinations,
                       ),
                     );
@@ -1602,7 +1604,7 @@ class _MainShellState extends ConsumerState<MainShell>
               builder: (context, child) => Theme(
                 data: ShellNavigationService.chromeBrightness.value == null
                     ? Theme.of(context)
-                    : MornyeTheme.fromContext(
+                    : MornyeNeoTheme.fromContext(
                         context,
                         brightness:
                             ShellNavigationService.chromeBrightness.value!,
@@ -1628,7 +1630,7 @@ class _MainShellState extends ConsumerState<MainShell>
                             child: ValueListenableBuilder<bool>(
                               valueListenable: _mornyeChrome,
                               builder: (context, collapsed, _) =>
-                                  MornyeBottomBar(
+                                  MornyeNeoBottomBar(
                                     collapsed:
                                         canMinimizeChrome &&
                                         collapsed &&
@@ -1722,7 +1724,7 @@ class _MainShellState extends ConsumerState<MainShell>
   }
 }
 
-/// Tells the Mornye bottom bar only whether the keyboard is open, so the
+/// Tells the Mornye Neo bottom bar only whether the keyboard is open, so the
 /// frames of the keyboard's own animation do not rebuild the bar.
 class _KeyboardOpenProvider extends StatelessWidget {
   const _KeyboardOpenProvider({required this.child});

@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/library_fast_scroller.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/library_fast_scroller.dart';
 
 void main() {
   Widget host({
@@ -11,7 +11,7 @@ void main() {
     int itemCount = 400,
     bool mornye = false,
   }) => MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+    theme: mornye ? MornyeNeoTheme.build(Brightness.light) : null,
     home: Scaffold(
       body: LibraryFastScroller(
         labelAt: (fraction) =>

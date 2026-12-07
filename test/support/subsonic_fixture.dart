@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:mornye/services/network_storage_service.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
 
 class SubsonicFixture {
   SubsonicFixture._(this.server, this.secure) {

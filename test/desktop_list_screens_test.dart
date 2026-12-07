@@ -8,23 +8,23 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/library_album_artwork_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/services/library_album_artwork.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/album_track_tile.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/library_album_artwork_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/playback_provider.dart';
+import 'package:mornye_neo/screens/local_album_screen.dart';
+import 'package:mornye_neo/services/library_album_artwork.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/album_track_tile.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_selection.dart';
+import 'package:mornye_neo/widgets/desktop/track_table.dart';
+import 'package:mornye_neo/widgets/mornye_neo_context_menu.dart';
+import 'package:mornye_neo/widgets/selection_bottom_bar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/tooltip_finder.dart';
@@ -103,7 +103,9 @@ Future<_Playback> _pumpAlbum(
         ],
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.light)
+            : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         navigatorKey: navigator,
@@ -172,7 +174,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Find Artwork'));
       await tester.pump();
-      // A Mornye menu row blinks before its action runs.
+      // A Mornye Neo menu row blinks before its action runs.
       await tester.pump(const Duration(milliseconds: 120));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
@@ -208,7 +210,9 @@ void main() {
       // a menu on the row, without the bar under it.
       await _click(tester, find.text('Charlie'), buttons: kSecondaryButton);
       await tester.pumpAndSettle();
-      final menu = find.byType(mornye ? MornyeContextMenu : M3EMenuPopup<int>);
+      final menu = find.byType(
+        mornye ? MornyeNeoContextMenu : M3EMenuPopup<int>,
+      );
       expect(menu, findsOneWidget);
       expect(
         find.descendant(of: menu, matching: find.text('Play next')),
@@ -227,7 +231,7 @@ void main() {
       expect(find.text('Play next'), findsNothing);
 
       // Material plays on a click, as a tap does on a phone, and the second
-      // click of a double click does not play it again. Mornye album rows
+      // click of a double click does not play it again. Mornye Neo album rows
       // mark on the first click and play on the second.
       await _click(tester, find.text('Alpha'));
       await tester.pump();

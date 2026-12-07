@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/services/folder_path_template.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/services/network_storage_service.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/services/folder_path_template.dart';
+import 'package:mornye_neo/services/link/features/link_save_offline.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
 
 String networkOfflineHistoryId(String origin) =>
     'offline_${sha256.convert(utf8.encode('network/$origin'))}';

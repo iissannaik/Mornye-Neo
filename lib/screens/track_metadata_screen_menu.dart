@@ -286,7 +286,7 @@ extension _TrackMetadataMenu on _TrackMetadataScreenState {
       final options = _menuOptions(screenContext, ref, colorScheme, l10n);
 
       if (sheetContext.isMornye) {
-        final groups = <List<MornyeMenuAction>>[];
+        final groups = <List<MornyeNeoMenuAction>>[];
         for (final option in options) {
           if (option.icon == Icons.share_outlined) {
             continue;
@@ -295,7 +295,7 @@ extension _TrackMetadataMenu on _TrackMetadataScreenState {
             groups.add([]);
           }
           groups.last.add(
-            MornyeMenuAction(
+            MornyeNeoMenuAction(
               icon: mornyeIconFor(option.icon),
               label: option.label,
               destructive: option.destructive,
@@ -304,10 +304,10 @@ extension _TrackMetadataMenu on _TrackMetadataScreenState {
             ),
           );
         }
-        return MornyeContextMenu(
+        return MornyeNeoContextMenu(
           quickActions: [
             if (_fileExists) ...[
-              MornyeMenuAction(
+              MornyeNeoMenuAction(
                 icon: CupertinoIcons.play_fill,
                 label: l10n.trackMetadataPlay,
                 onPressed: () => _closeOptionsMenuAndRun(
@@ -317,7 +317,7 @@ extension _TrackMetadataMenu on _TrackMetadataScreenState {
               ),
             ],
             if (!_isNetworkItem)
-              MornyeMenuAction(
+              MornyeNeoMenuAction(
                 icon: CupertinoIcons.share_solid,
                 label: l10n.trackMetadataShare,
                 onPressed: () => _closeOptionsMenuAndRun(

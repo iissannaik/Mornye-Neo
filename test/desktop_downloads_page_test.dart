@@ -1,18 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_download_row.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/queue_tab.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_download_row.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -73,7 +73,7 @@ Future<void> _pump(
         extensionProvider.overrideWith(_Extensions.new),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const Scaffold(body: QueueTab(librarySection: 'downloads')),
@@ -91,7 +91,7 @@ void main() {
     DownloadStatus.failed,
   ];
 
-  testWidgets('Mornye on a computer lists downloads as compact rows', (
+  testWidgets('Mornye Neo on a computer lists downloads as compact rows', (
     tester,
   ) async {
     await _pump(tester, busy, mornye: true, desktop: true);
@@ -129,7 +129,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a cancelled download says so on a Mornye computer', (
+  testWidgets('a cancelled download says so on a Mornye Neo computer', (
     tester,
   ) async {
     await _pump(
@@ -143,7 +143,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Mornye on a computer shows a gray line when nothing waits', (
+  testWidgets('Mornye Neo on a computer shows a gray line when nothing waits', (
     tester,
   ) async {
     await _pump(tester, const [], mornye: true, desktop: true);
@@ -154,7 +154,7 @@ void main() {
   });
 
   for (final (mornye, desktop) in [(false, true), (true, false)]) {
-    testWidgets('Mornye $mornye, desktop $desktop keeps the track cards', (
+    testWidgets('Mornye Neo $mornye, desktop $desktop keeps the track cards', (
       tester,
     ) async {
       await _pump(tester, busy, mornye: mornye, desktop: desktop);

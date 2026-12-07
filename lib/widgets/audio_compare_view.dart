@@ -303,9 +303,8 @@ class AudioCompareView extends StatelessWidget {
               padding: const EdgeInsets.only(top: 20, bottom: 6),
               child: Text(
                 title,
-                style: desktopInfoValueStyle(
-                  context,
-                ).copyWith(fontWeight: FontWeight.w700),
+                style: desktopInfoValueStyle(context)
+                    .copyWith(fontWeight: FontWeight.w700),
               ),
             ),
           )
@@ -604,12 +603,12 @@ class _CompareExplanationState extends State<_CompareExplanation> {
     final turn = AppMotion.spatialFast(
       context,
       still,
-      mornye: MornyeMotion.fast,
+      mornye: MornyeNeoMotion.fast,
     );
     final unfold = AppMotion.spatial(
       context,
       still,
-      mornye: MornyeMotion.standard,
+      mornye: MornyeNeoMotion.standard,
     );
     final body = _open
         ? Padding(
@@ -937,9 +936,8 @@ class _CompareNotice extends StatelessWidget {
           if (title != null) ...[
             Text(
               title!,
-              style: desktopInfoValueStyle(
-                context,
-              ).copyWith(fontWeight: FontWeight.w600),
+              style: desktopInfoValueStyle(context)
+                  .copyWith(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 4),
           ],
@@ -977,7 +975,7 @@ class _CompareGroup extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       child: Material(
-        color: MornyeTheme.controlFill(context),
+        color: MornyeNeoTheme.controlFill(context),
         borderRadius: BorderRadius.circular(28),
         clipBehavior: Clip.antiAlias,
         child: Column(mainAxisSize: MainAxisSize.min, children: children),
@@ -1070,7 +1068,7 @@ class _CompareRow extends StatelessWidget {
               indent: inset,
               endIndent: mornye ? 0 : inset,
               color: mornye
-                  ? MornyeTheme.metadataDividerColor(context)
+                  ? MornyeNeoTheme.metadataDividerColor(context)
                   : cs.outlineVariant.withValues(alpha: 0.3),
             ),
         ],
@@ -1224,7 +1222,7 @@ class _ResidualTimelineState extends State<_ResidualTimeline> {
               ),
             )
           else if (context.isMornye)
-            MornyeSegmentedControl(
+            MornyeNeoSegmentedControl(
               labels: labels,
               selectedIndex: _channel.index,
               samplesBackdrop: false,

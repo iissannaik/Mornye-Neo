@@ -3,19 +3,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/app.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_shortcuts.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
+import 'package:mornye_neo/app.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/system_volume_provider.dart';
+import 'package:mornye_neo/services/app_navigation_service.dart';
+import 'package:mornye_neo/services/shell_navigation_service.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_player_bar.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_shortcuts.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_window.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -33,7 +33,7 @@ class _PlayerUi extends Notifier<bool> {
 
 final _playerUi = NotifierProvider<_PlayerUi, bool>(_PlayerUi.new);
 
-const _window = MethodChannel('com.zarz.mornye/window');
+const _window = MethodChannel('com.mornye.neo/window');
 
 final _macOS = TargetPlatformVariant.only(TargetPlatform.macOS);
 
@@ -253,9 +253,9 @@ void main() {
       expect(_labels(sent.last), isNot(contains(id.desktopWindowBorderless)));
 
       before = sent.length;
-      ProviderScope.containerOf(
-        tester.element(find.byType(DesktopShortcuts)),
-      ).read(_playerUi.notifier).set(false);
+      ProviderScope.containerOf(tester.element(find.byType(DesktopShortcuts)))
+          .read(_playerUi.notifier)
+          .set(false);
       await tester.pump();
       expect(sent, hasLength(before + 1));
       expect(_labels(sent.last), isNot(contains(id.desktopMenuControls)));

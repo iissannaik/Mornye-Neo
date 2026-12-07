@@ -7,17 +7,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/lyrics_ai_client.dart';
-import 'package:mornye/services/lyrics_romanization.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/services/lyrics_translation_alignment.dart';
-import 'package:mornye/services/lyrics_translation_sharing.dart';
-import 'package:mornye/services/lyrics_translation_song_languages.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/lyrics_translation_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/lyrics_ai_client.dart';
+import 'package:mornye_neo/services/lyrics_romanization.dart';
+import 'package:mornye_neo/services/lyrics_translation.dart';
+import 'package:mornye_neo/services/lyrics_translation_alignment.dart';
+import 'package:mornye_neo/services/lyrics_translation_sharing.dart';
+import 'package:mornye_neo/services/lyrics_translation_song_languages.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class MemoryLyricsAiKeyStore implements LyricsAiKeyStore {
@@ -310,11 +310,9 @@ void main() {
       expect(outcome.error, isNull);
       expect(outcome.missing, 0);
       final body = jsonDecode(requests.single.body) as Map<String, dynamic>;
-      final items =
-          jsonDecode(
-                ((body['messages'] as List).last as Map)['content'] as String,
-              )
-              as List;
+      final items = jsonDecode(
+        ((body['messages'] as List).last as Map)['content'] as String,
+      ) as List;
       expect(items.map((item) => (item as Map)['id']), [1]);
       expect((await cache.read(key))!.translations, [
         'Already done',

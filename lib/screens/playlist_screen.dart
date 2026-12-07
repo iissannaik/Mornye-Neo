@@ -1,50 +1,50 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/catalog_track_selection.dart';
-import 'package:mornye/controllers/track_history_snapshot.dart';
-import 'package:mornye/providers/collection_track_files_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/song_share_sheet.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/collection_header_actions.dart';
-import 'package:mornye/controllers/selection_mode_mixin.dart';
-import 'package:mornye/widgets/collection_scaffold.dart';
-import 'package:mornye/widgets/selection_action_button.dart';
+import 'package:mornye_neo/controllers/catalog_track_selection.dart';
+import 'package:mornye_neo/controllers/track_history_snapshot.dart';
+import 'package:mornye_neo/providers/collection_track_files_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/playback_provider.dart';
+import 'package:mornye_neo/services/playable_media.dart';
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/song_share_sheet.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/header_toolbar_actions.dart';
+import 'package:mornye_neo/widgets/collection_header_actions.dart';
+import 'package:mornye_neo/controllers/selection_mode_mixin.dart';
+import 'package:mornye_neo/widgets/collection_scaffold.dart';
+import 'package:mornye_neo/widgets/selection_action_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
-import 'package:mornye/utils/cover_art_utils.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/provider_resource_ids.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/link/link_actions.dart';
-import 'package:mornye/widgets/motion_header_banner.dart';
-import 'package:mornye/widgets/track_card.dart';
-import 'package:mornye/widgets/track_list_tile.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/track_list_table.dart';
-import 'package:mornye/widgets/track_detail_actions.dart';
-import 'package:mornye/controllers/collapsing_header_scroll_mixin.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/collection_suggestions_section.dart';
-import 'package:mornye/widgets/downloadable_cover.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_artist_header.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/utils/image_cache_utils.dart';
+import 'package:mornye_neo/utils/cover_art_utils.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/provider_resource_ids.dart';
+import 'package:mornye_neo/widgets/playlist_picker_sheet.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/loaded_sliver_fade_in.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/link/link_actions.dart';
+import 'package:mornye_neo/widgets/motion_header_banner.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
+import 'package:mornye_neo/widgets/track_list_tile.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_selection.dart';
+import 'package:mornye_neo/widgets/desktop/track_list_table.dart';
+import 'package:mornye_neo/widgets/track_detail_actions.dart';
+import 'package:mornye_neo/controllers/collapsing_header_scroll_mixin.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/collection_suggestions_section.dart';
+import 'package:mornye_neo/widgets/downloadable_cover.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/mornye_neo_artist_header.dart';
 
 class PlaylistScreen extends ConsumerStatefulWidget {
   final String playlistName;
@@ -117,7 +117,7 @@ class _PlaylistScreenState extends ConsumerState<PlaylistScreen>
     return buildSelectionBar(
       ids: ids,
       bottomPadding: bottomPadding,
-      // A Mornye computer keeps the capsule at its own width.
+      // A Mornye Neo computer keeps the capsule at its own width.
       children: [
         if (context.isMornye && isDesktopPlatform)
           SelectionActionGrid(children: [download])
@@ -267,7 +267,7 @@ class _PlaylistScreenState extends ConsumerState<PlaylistScreen>
   @override
   Widget build(BuildContext context) {
     if (context.isMornye) {
-      return MornyeArtistSurface(
+      return MornyeNeoArtistSurface(
         imageSource: _coverUrl,
         neutralActions: true,
         child: Builder(builder: _buildPage),
@@ -340,7 +340,7 @@ class _PlaylistScreenState extends ConsumerState<PlaylistScreen>
     final bgCacheWidth = !context.isMornye && !hasMotion
         ? metadataBackdropCacheExtent(context)
         : cacheWidth;
-    // A Mornye computer sets this header as the album pages': the style's
+    // A Mornye Neo computer sets this header as the album pages': the style's
     // own glyph on an empty cover, a plain song count, and Download as the
     // one bright capsule.
     final plain = isDesktopPlatform && context.isMornye;
@@ -625,9 +625,8 @@ class _PlaylistScreenState extends ConsumerState<PlaylistScreen>
       );
     }
     return SliverPadding(
-      padding: EdgeInsets.symmetric(
-        horizontal: wideListInset(context),
-      ).copyWith(top: collectionRunTopGap(context)),
+      padding: EdgeInsets.symmetric(horizontal: wideListInset(context))
+          .copyWith(top: collectionRunTopGap(context)),
       sliver: SliverList(
         delegate: SliverChildBuilderDelegate((context, index) {
           final track = _tracks[index];
@@ -675,16 +674,16 @@ class _PlaylistScreenState extends ConsumerState<PlaylistScreen>
                           width: 48,
                           height: 48,
                           decoration: BoxDecoration(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.surfaceContainerHighest,
+                            color: Theme.of(context)
+                                .colorScheme
+                                .surfaceContainerHighest,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Icon(
                             Icons.music_note,
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurfaceVariant,
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurfaceVariant,
                           ),
                         ),
                 ),

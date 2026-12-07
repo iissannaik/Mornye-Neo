@@ -3,7 +3,7 @@ part of 'equalizer_screen.dart';
 /// The equalizer's column on a computer, about a utility window's width.
 const double _desktopEqualizerWidth = 760;
 
-/// Mornye on a computer, where the page is a compact utility layout.
+/// Mornye Neo on a computer, where the page is a compact utility layout.
 bool _desktopEqualizer(BuildContext context) =>
     context.isMornye && isDesktopPlatform;
 
@@ -92,27 +92,27 @@ class _DesktopPresetPullDown extends ConsumerWidget {
       final chosen = await showMornyeContextMenu<VoidCallback>(
         context: button,
         builder: (menuContext) {
-          MornyeMenuAction row(String label, VoidCallback? run) =>
-              MornyeMenuAction(
+          MornyeNeoMenuAction row(String label, VoidCallback? run) =>
+              MornyeNeoMenuAction(
                 icon: null,
                 label: label,
                 onPressed: run == null
                     ? null
                     : () => Navigator.pop(menuContext, run),
               );
-          return MornyeContextMenu(
+          return MornyeNeoContextMenu(
             dense: true,
             groups: [
               [
                 if (selected == null)
-                  MornyeMenuAction(
+                  MornyeNeoMenuAction(
                     icon: null,
                     label: l10n.equalizerCustom,
                     selected: true,
                     onPressed: null,
                   ),
                 for (final preset in presets)
-                  MornyeMenuAction(
+                  MornyeNeoMenuAction(
                     icon: null,
                     label: preset.name,
                     selected: preset == selected,
@@ -274,7 +274,7 @@ class _DesktopBandCount extends ConsumerWidget {
       label: context.l10n.equalizerBands,
       child: SizedBox(
         width: 184,
-        child: MornyeSegmentedControl(
+        child: MornyeNeoSegmentedControl(
           compact: true,
           labels: [for (final value in counts) '$value'],
           selectedIndex: counts.indexOf(count),

@@ -2,40 +2,40 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_album_artwork_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/audio_analysis_cache.dart';
-import 'package:mornye/services/cache_maintenance_service.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/services/motion_artwork_store.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/explore_cache_store.dart';
-import 'package:mornye/services/library_cleanup.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/error_card.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/library_album_artwork_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/audio_analysis_cache.dart';
+import 'package:mornye_neo/services/cache_maintenance_service.dart';
+import 'package:mornye_neo/services/cover_cache_manager.dart';
+import 'package:mornye_neo/providers/player_motion_artwork_provider.dart';
+import 'package:mornye_neo/services/motion_artwork_store.dart';
+import 'package:mornye_neo/services/downloaded_embedded_cover_resolver.dart';
+import 'package:mornye_neo/services/explore_cache_store.dart';
+import 'package:mornye_neo/services/library_cleanup.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
 
 class CacheManagementPage extends ConsumerStatefulWidget {
   const CacheManagementPage({super.key});
@@ -338,7 +338,7 @@ class _CacheManagementPageState extends ConsumerState<CacheManagementPage> {
   );
 
   Widget _buildClearTrailing(String actionKey, VoidCallback onPressed) {
-    final form = MornyeSettingsForm.of(context);
+    final form = MornyeNeoSettingsForm.of(context);
     if (_busyAction == actionKey) {
       return AppLoadingIndicator(size: form ? 14 : 18, strokeWidth: 2);
     }
@@ -407,10 +407,10 @@ class _CacheManagementPageState extends ConsumerState<CacheManagementPage> {
   Widget _overviewSurface({required Widget child}) {
     final scheme = Theme.of(context).colorScheme;
     final mornye = context.isMornye;
-    if (MornyeSettingsTheme.desktopList(context)) {
+    if (MornyeNeoSettingsTheme.desktopList(context)) {
       // A computer states the estimate as text at the top of the column.
       final edge =
-          MornyeSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH;
+          MornyeNeoSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH;
       return Padding(
         padding: EdgeInsets.fromLTRB(edge, 14, edge, 4),
         child: child,
@@ -435,10 +435,10 @@ class _CacheManagementPageState extends ConsumerState<CacheManagementPage> {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final mornye = context.isMornye;
-    final form = MornyeSettingsForm.of(context);
+    final form = MornyeNeoSettingsForm.of(context);
     final overview = _overview;
 
-    return MornyeSettingsTheme(
+    return MornyeNeoSettingsTheme(
       child: Scaffold(
         body: CustomScrollView(
           slivers: [

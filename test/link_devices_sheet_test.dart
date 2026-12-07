@@ -3,27 +3,27 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/link/features/link_connect_devices.dart';
-import 'package:mornye/services/link/features/link_handoff.dart';
-import 'package:mornye/services/link/features/link_phone_features.dart';
-import 'package:mornye/services/link/features/link_phone_player.dart';
-import 'package:mornye/services/link/features/link_remote_playback.dart';
-import 'package:mornye/services/link/features/link_track_resolver.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/link/together/link_together_controller.dart';
-import 'package:mornye/services/remote_playback.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/beta_badge.dart';
-import 'package:mornye/widgets/link/link_devices_sheet.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/services/link/features/link_connect_devices.dart';
+import 'package:mornye_neo/services/link/features/link_handoff.dart';
+import 'package:mornye_neo/services/link/features/link_phone_features.dart';
+import 'package:mornye_neo/services/link/features/link_phone_player.dart';
+import 'package:mornye_neo/services/link/features/link_remote_playback.dart';
+import 'package:mornye_neo/services/link/features/link_track_resolver.dart';
+import 'package:mornye_neo/services/link/link_client_api.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/link/together/link_together_controller.dart';
+import 'package:mornye_neo/services/remote_playback.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/app_slider.dart';
+import 'package:mornye_neo/widgets/beta_badge.dart';
+import 'package:mornye_neo/widgets/link/link_devices_sheet.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 import 'support/link_fakes.dart';
 import 'support/tooltip_finder.dart';
@@ -186,9 +186,8 @@ Map<String, dynamic> _downloads() => {
 
 void main() {
   // Device controls use a SAF source, avoiding filesystem I/O in widget tests.
-  final phoneItem = linkMediaItem(
-    linkLocalMedia('a', title: 'Phone Song'),
-  ).copyWith(extras: const {'source': 'content://audio/document/a.flac'});
+  final phoneItem = linkMediaItem(linkLocalMedia('a', title: 'Phone Song'))
+      .copyWith(extras: const {'source': 'content://audio/document/a.flac'});
 
   Widget host({
     required ThemeData theme,
@@ -269,13 +268,13 @@ void main() {
   SettingsItem row(WidgetTester tester, String key) =>
       tester.widget<SettingsItem>(find.byKey(ValueKey(key)));
 
-  bool playsOnDesktop(WidgetTester tester) => ProviderScope.containerOf(
-    tester.element(find.byType(Scaffold).first),
-  ).read(linkPlaysOnDesktopProvider);
+  bool playsOnDesktop(WidgetTester tester) =>
+      ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
+          .read(linkPlaysOnDesktopProvider);
 
   for (final style in ['material', 'mornye']) {
     final theme = style == 'mornye'
-        ? MornyeTheme.build(Brightness.light)
+        ? MornyeNeoTheme.build(Brightness.light)
         : AppTheme.light();
 
     group('$style Devices sheet', () {
@@ -1169,12 +1168,15 @@ void main() {
 
         expect(find.byType(LinkDevicesSheet), findsNothing);
         final message = find.text(
-          'Update Mornye on Studio PC to play together',
+          'Update Mornye Neo on Studio PC to play together',
         );
         expect(message, findsOneWidget);
         // The message wears the style's own chrome.
         expect(
-          find.ancestor(of: message, matching: find.byType(MornyeGlassPanel)),
+          find.ancestor(
+            of: message,
+            matching: find.byType(MornyeNeoGlassPanel),
+          ),
           style == 'mornye' ? findsOneWidget : findsNothing,
         );
       });
@@ -1221,7 +1223,7 @@ void main() {
           ),
         );
         expect(find.text('Playing on Studio PC'), findsOneWidget);
-        // Mornye names the device in Music's small footnote type.
+        // Mornye Neo names the device in Music's small footnote type.
         expect(
           tester
               .widget<Text>(find.text('Playing on Studio PC'))

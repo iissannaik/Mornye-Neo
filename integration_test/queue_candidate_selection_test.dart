@@ -3,10 +3,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/providers/download_queue_state.dart';
-import 'package:mornye/services/download_scheduler.dart';
-import 'package:mornye/utils/chunked_list.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/providers/download_queue_state.dart';
+import 'package:mornye_neo/services/download_scheduler.dart';
+import 'package:mornye_neo/utils/chunked_list.dart';
 
 import '../test/support/queue_removal_benchmark.dart';
 
@@ -93,9 +93,8 @@ Map<String, int> _indexCosts(DownloadQueueState initial) {
   final progress = Stopwatch()..start();
   for (var tick = 0; tick < 5000; tick++) {
     final index = activeIndices[tick % activeIndices.length];
-    final next = ChunkedList<DownloadItem>.from(
-      state.items,
-    ).updated({index: state.items[index].copyWith(progress: tick / 5000)});
+    final next = ChunkedList<DownloadItem>.from(state.items)
+        .updated({index: state.items[index].copyWith(progress: tick / 5000)});
     state = state.copyWith(
       items: next,
       lookup: state.lookup.updatedForIndices(
@@ -122,8 +121,7 @@ void main() {
     binding.reportData!['queue_candidate_selection'] = {
       'platform': Platform.operatingSystem,
       'completed_cases': cases.length,
-      'note':
-          'Five alternating scan/indexed pairs after warmup: 100 actual scheduler admissions of three items including immutable status/index updates. Both variants maintain current indexes. Setup, async work/drain and rendering excluded. Separate full-index-build and progress-only costs compared to retained pre-index baseline. iOS debug correctness only.',
+      'note': 'Five alternating scan/indexed pairs after warmup: 100 actual scheduler admissions of three items including immutable status/index updates. Both variants maintain current indexes. Setup, async work/drain and rendering excluded. Separate full-index-build and progress-only costs compared to retained pre-index baseline. iOS debug correctness only.',
       'cases': cases,
     };
   });

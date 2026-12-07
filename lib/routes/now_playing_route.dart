@@ -6,9 +6,9 @@ import 'package:flutter/physics.dart'
 import 'package:flutter/services.dart' show PredictiveBackEvent;
 import 'package:material_3_expressive/material_3_expressive.dart'
     show M3EMotion;
-import 'package:mornye/services/app_orientation.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:mornye_neo/services/app_orientation.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 
 /// Hero tag shared by the mini player artwork and the full player artwork so
 /// the cover visually expands when the player opens.
@@ -68,7 +68,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   final ({Rect surface, Rect artwork})? Function()? miniPlayerGeometry;
 
   /// The Material opening motion. A zero duration (reduced motion) opens
-  /// and closes at once. Null keeps the slide up and, for Mornye, the
+  /// and closes at once. Null keeps the slide up and, for Mornye Neo, the
   /// shrink on close.
   final AppMotionSpec? morph;
 
@@ -85,14 +85,14 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// top edge while fading out during the first frames (and back in on close).
   final WidgetBuilder? miniPlayerHeader;
 
-  /// The Mornye cover that rises out of the mini player's onto the page's
+  /// The Mornye Neo cover that rises out of the mini player's onto the page's
   /// own as the player grows, once the page's resting cover is known.
   final WidgetBuilder? openingCover;
 
   /// Where [openingCover] lands, while it rises.
   Rect? _openCoverTo;
 
-  /// The shadow under the Mornye player's square cover, which the rising
+  /// The shadow under the Mornye Neo player's square cover, which the rising
   /// cover takes on as it goes.
   static const coverShadow = BoxShadow(
     color: Color(0x40000000),
@@ -124,7 +124,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   static double handoverBarOpacity(double open) =>
       (1 - open / _contentFrom).clamp(0.0, 1.0);
 
-  /// Where the Mornye player last drew its square cover at rest, and on what
+  /// Where the Mornye Neo player last drew its square cover at rest, and on what
   /// size of page: a drag up the mini player carries its cover there.
   static ({Size size, Rect bounds})? _restingCover;
 
@@ -466,8 +466,8 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   static const _landingTolerance = Tolerance(distance: 0.0005, velocity: 0.005);
 
   /// Full-screen slides run directly on a spring simulation in both styles
-  /// (Mornye's slow spring or Material's critically damped full-screen spring),
-  /// so the controller's value is the page's position. A Mornye player that
+  /// (Mornye Neo's slow spring or Material's critically damped full-screen spring),
+  /// so the controller's value is the page's position. A Mornye Neo player that
   /// is not growing out of the bar slides that way too.
   bool get _usesSpringSlide =>
       morph == null ||
@@ -475,7 +475,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
 
   SpringDescription _slideSpring(BuildContext? context) =>
       context != null && context.isMornye
-      ? MornyeMotion.slowSpring
+      ? MornyeNeoMotion.slowSpring
       : MotionPace.spring(_exitSpring);
 
   /// Where the page sits for a controller [value].
@@ -498,7 +498,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     snapToEnd: true,
   );
 
-  /// Full-screen slides (Mornye, or Material opened without a mini player)
+  /// Full-screen slides (Mornye Neo, or Material opened without a mini player)
   /// open and close on the style's critically damped full-screen spring, and
   /// the Material shrink on [_shrinkSpring]. Each starts from wherever the
   /// page is and from the finger's velocity, so a released drag or back
@@ -513,7 +513,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       if (_openLinear && morph != null) {
         return _spring(
           context != null && context.isMornye
-              ? MornyeMotion.standardSpring
+              ? MornyeNeoMotion.standardSpring
               : MotionPace.spring(
                   M3EMotion.expressiveSpatialDefault.toDescription(),
                 ),
@@ -528,7 +528,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       if (_draggedShut && _dismissTarget != null) {
         return _landing = _LandingSimulation(
           SpringSimulation(
-            MornyeMotion.landingSpring,
+            MornyeNeoMotion.landingSpring,
             controller!.value,
             0,
             velocity,
@@ -615,7 +615,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
 
   /// Returns the page to open on the style's page spring, from the finger's
   /// velocity: Material's standard spatial spring, which stops at the top,
-  /// or Mornye's standard spring. Reduced motion puts it back at once.
+  /// or Mornye Neo's standard spring. Reduced motion puts it back at once.
   void _settleOpen() {
     final generation = _dragGeneration;
     final velocity = _takeReleaseVelocity();
@@ -635,7 +635,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     // Keep the same linear position mapping until settling finishes. Switching
     // to the entrance curve on release jumps away from the finger's position.
     final spring = (navigator?.context.isMornye ?? false)
-        ? MornyeMotion.standardSpring
+        ? MornyeNeoMotion.standardSpring
         : MotionPace.spring(M3EMotion.spatialDefault.toDescription());
     controller
         .animateWith(_spring(spring, 1, velocity))
@@ -689,7 +689,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     morph == null ? _HeldAfterPop(this, fade) : _SurfaceContent(this),
   );
 
-  /// The Mornye player's content, which shows throughout except after a
+  /// The Mornye Neo player's content, which shows throughout except after a
   /// drag up: its preview carried only the cover, and the rest fades in.
   late final Animation<double> handoffContentOpacity = animation!.drive(
     _HandoffContent(this),
@@ -930,7 +930,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
               .clamp(0.0, 1.0);
       if (scrim > 0) scrimOpacity = scrim * open;
       bounds = _openRect(size, animation.value);
-      // Mornye's capsule rounds off into the full page.
+      // Mornye Neo's capsule rounds off into the full page.
       if (context.isMornye) radius = _capsuleRadius * (1 - open);
       // The mini player hands over in the surface's first frames. After a
       // drag the surface is already solid, as the preview drew it, and only
@@ -967,7 +967,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       }
     } else {
       final reversing = animation.status == AnimationStatus.reverse;
-      // Mornye's full-bleed artwork travels with its panel. Material keeps
+      // Mornye Neo's full-bleed artwork travels with its panel. Material keeps
       // the independent cover flight back to the mini-player on button/back
       // pop.
       final inPlacePop =
@@ -1084,14 +1084,14 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     ),
   );
 
-  /// How far a closing Mornye page has faded out by a given progress.
+  /// How far a closing Mornye Neo page has faded out by a given progress.
   static const _pageFade = Interval(0.3, 1);
 
   /// Where a full bleed cover gives way to the copy that lands: as the page
   /// starts to fade, and quickly, so the two are not read as two covers.
   static const _coverSwap = Interval(0.3, 0.5);
 
-  /// The Mornye mini player's corner, which the page keeps while it moves.
+  /// The Mornye Neo mini player's corner, which the page keeps while it moves.
   static const _capsuleRadius = 32.0;
 
   /// A full-size page drawn [width] wide, scaled as a picture from its top

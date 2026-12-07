@@ -1,5 +1,5 @@
 name: Prepare Discord Social SDK
-description: Decrypt, verify and stage the pinned Android and iOS SDK.
+description: Decrypt, verify and stage the pinned Android SDK.
 inputs:
   passphrase:
     description: Decryption key supplied from an Actions repository secret.
@@ -11,12 +11,8 @@ runs:
       shell: bash
       run: |
         if ! command -v gpg >/dev/null 2>&1; then
-          if [[ "$RUNNER_OS" == "macOS" ]]; then
-            brew install gnupg
-          else
-            echo "GnuPG is required to prepare the Discord SDK." >&2
-            exit 1
-          fi
+          echo "GnuPG is required to prepare the Discord SDK." >&2
+          exit 1
         fi
 
     - name: Decrypt, verify and stage SDK

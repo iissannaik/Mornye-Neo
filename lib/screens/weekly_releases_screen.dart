@@ -3,31 +3,32 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/animation_utils.dart'
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/weekly_releases_provider.dart';
+import 'package:mornye_neo/services/weekly_releases.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart'
     show ShimmerLoading, SkeletonBox;
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/desktop_album_grid.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_refresh_indicator.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_album_grid.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart'
     show DesktopTextAction;
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/mornye_chrome.dart' show MornyeSegmentedControl;
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/radio/radio_common.dart'
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart'
+    show MornyeNeoSegmentedControl;
+import 'package:mornye_neo/widgets/player_artwork.dart';
+import 'package:mornye_neo/widgets/radio/radio_common.dart'
     show RadioSectionHeading;
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 class WeeklyReleasesScreen extends ConsumerStatefulWidget {
   const WeeklyReleasesScreen({super.key, this.days = 7});
@@ -225,7 +226,7 @@ class _WeeklyReleasesScreenState extends ConsumerState<WeeklyReleasesScreen> {
     );
   }
 
-  /// Mornye on a computer: the releases as the Library's album grid, a
+  /// Mornye Neo on a computer: the releases as the Library's album grid, a
   /// 15 pt heading over each week, on the window background.
   Widget _buildDesktop(
     BuildContext context,
@@ -327,9 +328,8 @@ class _WeeklyReleasesScreenState extends ConsumerState<WeeklyReleasesScreen> {
     final labels = [
       for (final days in _periods) context.l10n.listeningStatsDays(days),
     ];
-    final style = Theme.of(
-      context,
-    ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600);
+    final style = Theme.of(context).textTheme.bodyMedium
+        ?.copyWith(fontWeight: FontWeight.w600);
     var widest = 0.0;
     for (final label in labels) {
       final painter = TextPainter(
@@ -346,7 +346,7 @@ class _WeeklyReleasesScreenState extends ConsumerState<WeeklyReleasesScreen> {
         width: (labels.length * (widest + 32) + 6).clamp(240.0, 480.0),
         child: Semantics(
           label: context.l10n.weeklyReleases,
-          child: MornyeSegmentedControl(
+          child: MornyeNeoSegmentedControl(
             compact: true,
             labels: labels,
             selectedIndex: math.max(0, _periods.indexOf(_days)),

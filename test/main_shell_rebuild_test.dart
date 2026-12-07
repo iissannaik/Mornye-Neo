@@ -7,44 +7,44 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/main_shell.dart';
-import 'package:mornye/widgets/profile_avatar.dart';
-import 'package:mornye/screens/podcasts/podcast_show_screen.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/screens/settings/settings_tab.dart';
-import 'package:mornye/services/share_intent_service.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/mornye_bottom_bar.dart';
-import 'package:mornye/widgets/mornye_page_sheet.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/explore_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/recent_access_provider.dart';
+import 'package:mornye_neo/providers/repo_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/system_volume_provider.dart';
+import 'package:mornye_neo/screens/home_tab.dart';
+import 'package:mornye_neo/screens/main_shell.dart';
+import 'package:mornye_neo/widgets/profile_avatar.dart';
+import 'package:mornye_neo/screens/podcasts/podcast_show_screen.dart';
+import 'package:mornye_neo/screens/queue_tab.dart';
+import 'package:mornye_neo/screens/settings/settings_tab.dart';
+import 'package:mornye_neo/services/share_intent_service.dart';
+import 'package:mornye_neo/services/shell_navigation_service.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/player_artwork_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_commands.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_navigation.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_window.dart';
+import 'package:mornye_neo/widgets/expressive_navigation_bar.dart';
+import 'package:mornye_neo/widgets/mini_player.dart';
+import 'package:mornye_neo/widgets/mornye_neo_bottom_bar.dart';
+import 'package:mornye_neo/widgets/mornye_neo_page_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.mornye.neo/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   late SchedulingStrategy schedulingStrategy;
@@ -52,8 +52,10 @@ void main() {
   setUp(() {
     schedulingStrategy = SchedulerBinding.instance.schedulingStrategy;
     // Idle tab preloads otherwise poll between frames under fake time.
-    SchedulerBinding.instance.schedulingStrategy =
-        ({required priority, required scheduler}) => true;
+    SchedulerBinding.instance.schedulingStrategy = ({
+      required priority,
+      required scheduler,
+    }) => true;
     SharedPreferences.setMockInitialValues({});
     messenger.setMockMethodCallHandler(backend, (_) async => null);
     desktopSidebarCollapsed.value = false;
@@ -88,7 +90,7 @@ void main() {
       hasSearchedBefore: true,
     ),
   }) async {
-    // Whether the Mornye style is on; a test may change it while it runs.
+    // Whether the Mornye Neo style is on; a test may change it while it runs.
     final mornyeStyle = style ?? ValueNotifier(mornye);
     if (style == null) addTearDown(mornyeStyle.dispose);
     debugDesktopPlatformOverride = desktop;
@@ -131,7 +133,7 @@ void main() {
           valueListenable: mornyeStyle,
           builder: (context, mornye, _) => MaterialApp.router(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : AppTheme.dark(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -151,7 +153,7 @@ void main() {
       (StartupTab.radio, ShellNavigationService.radioTabNavigatorKey),
     ]) {
       testWidgets(
-        'starts on ${tab.name} and stays there when the preference changes (Mornye: $mornye)',
+        'starts on ${tab.name} and stays there when the preference changes (Mornye Neo: $mornye)',
         (tester) async {
           await pumpShell(
             tester,
@@ -175,7 +177,7 @@ void main() {
             findsOneWidget,
           );
           expect(ShellNavigationService.canNavigateBack, isFalse);
-          // Mornye ends Search's title line with the profile too.
+          // Mornye Neo ends Search's title line with the profile too.
           if (tab == StartupTab.search) {
             expect(
               find.byType(HomeProfileButton).hitTestable(),
@@ -270,7 +272,7 @@ void main() {
   for (final desktop in [true, false]) {
     for (final mornye in [false, true]) {
       final platform = desktop ? 'desktop' : 'phone';
-      final style = mornye ? 'Mornye' : 'Material';
+      final style = mornye ? 'Mornye Neo' : 'Material';
 
       testWidgets('resizing rebuilds no shell, route or page ($platform, '
           '$style)', (tester) async {
@@ -349,7 +351,7 @@ void main() {
     for (final mornye in [false, true]) {
       testWidgets('Library learns each switch to and from its tab '
           '(${desktop ? 'desktop' : 'phone'}, '
-          '${mornye ? 'Mornye' : 'Material'})', (tester) async {
+          '${mornye ? 'Mornye Neo' : 'Material'})', (tester) async {
         await pumpShell(tester, desktop: desktop, mornye: mornye);
         bool libraryActive() => tester
             .widget<QueueTab>(find.byType(QueueTab, skipOffstage: false))
@@ -385,7 +387,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('a shared podcast feed opens its show on the open tab '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
+        '(${mornye ? 'Mornye Neo' : 'Material'})', (tester) async {
       await pumpShell(tester, desktop: false, mornye: mornye);
       // The service keeps the link for a shell that starts later.
       addTearDown(ShareIntentService().consumePendingUrl);
@@ -423,7 +425,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('trying the Mornye style on a phone and coming back returns to '
+  testWidgets('trying the Mornye Neo style on a phone and coming back returns to '
       'Settings', (tester) async {
     final style = ValueNotifier(false);
     addTearDown(style.dispose);
@@ -432,7 +434,7 @@ void main() {
     await settle(tester);
     expect(find.byType(SettingsTab).hitTestable(), findsOneWidget);
 
-    // Mornye phones have no Settings destination, so Home shows meanwhile.
+    // Mornye Neo phones have no Settings destination, so Home shows meanwhile.
     style.value = true;
     await settle(tester);
     style.value = false;
@@ -561,7 +563,7 @@ void main() {
 
   for (final mornye in [true, false]) {
     final opens = mornye
-        ? 'Mornye opens a page sheet once'
+        ? 'Mornye Neo opens a page sheet once'
         : 'Material switches to the tab';
     testWidgets('Settings on a phone: $opens', (tester) async {
       await pumpShell(tester, desktop: false, mornye: mornye);
@@ -569,14 +571,14 @@ void main() {
       await settle(tester);
       await settle(tester);
       if (mornye) {
-        expect(find.byType(MornyePageSheetHeader), findsOneWidget);
+        expect(find.byType(MornyeNeoPageSheetHeader), findsOneWidget);
         // A second request while the sheet is open does nothing.
         ShellNavigationService.requestTab(ShellTab.settings);
         await settle(tester);
-        expect(find.byType(MornyePageSheetHeader), findsOneWidget);
+        expect(find.byType(MornyeNeoPageSheetHeader), findsOneWidget);
         expect(find.byType(SettingsTab), findsOneWidget);
       } else {
-        expect(find.byType(MornyePageSheetHeader), findsNothing);
+        expect(find.byType(MornyeNeoPageSheetHeader), findsNothing);
         expect(find.byType(SettingsTab), findsOneWidget);
         expect(find.byType(HomeTab), findsNothing);
       }
@@ -665,7 +667,7 @@ void main() {
     for (final mornye in [false, true]) {
       testWidgets('a switch of tab builds neither Home nor Library again '
           '(${desktop ? 'desktop' : 'phone'}, '
-          '${mornye ? 'Mornye' : 'Material'})', (tester) async {
+          '${mornye ? 'Mornye Neo' : 'Material'})', (tester) async {
         await pumpShell(tester, desktop: desktop, mornye: mornye);
         ShellNavigationService.requestTab(ShellTab.library);
         await settle(tester);
@@ -755,7 +757,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('a phone turned into a tablet still swaps the bar for the '
-        'rail (${mornye ? 'Mornye' : 'Material'})', (tester) async {
+        'rail (${mornye ? 'Mornye Neo' : 'Material'})', (tester) async {
       await pumpShell(tester, desktop: false, mornye: mornye);
       unawaited(
         ShellNavigationService.homeTabNavigatorKey.currentState!.push(
@@ -765,7 +767,7 @@ void main() {
       await settle(tester);
       final probe = tester.element(find.byType(_ProbePage));
       final bar = find.byType(
-        mornye ? MornyeBottomBar : ExpressiveNavigationBar,
+        mornye ? MornyeNeoBottomBar : ExpressiveNavigationBar,
       );
       expect(bar, findsOneWidget);
       expect(find.byType(ExpressiveNavigationRail), findsNothing);

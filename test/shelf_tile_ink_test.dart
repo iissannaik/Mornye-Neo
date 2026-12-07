@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/shelf_tile_ink.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/shelf_tile_ink.dart';
 
 Future<InkWell> _ink(WidgetTester tester, {required bool desktop}) async {
   debugDesktopPlatformOverride = desktop;
   addTearDown(() => debugDesktopPlatformOverride = null);
   await tester.pumpWidget(
     MaterialApp(
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: MornyeNeoTheme.build(Brightness.dark),
       home: Scaffold(
         body: Center(
           child: ShelfTileInk(
@@ -26,7 +26,7 @@ Future<InkWell> _ink(WidgetTester tester, {required bool desktop}) async {
 }
 
 void main() {
-  testWidgets('a Mornye computer shows nothing under a hover or a hold', (
+  testWidgets('a Mornye Neo computer shows nothing under a hover or a hold', (
     tester,
   ) async {
     final ink = await _ink(tester, desktop: true);

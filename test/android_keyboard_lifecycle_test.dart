@@ -2,10 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/widgets/android_keyboard_lifecycle.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/android_tv.dart';
+import 'package:mornye_neo/widgets/android_keyboard_lifecycle.dart';
 
 void _setLifecycle(AppLifecycleState state) {
   final binding = TestWidgetsFlutterBinding.instance;
@@ -35,7 +35,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets(
-      'background ends editing without losing text, Mornye: $mornye',
+      'background ends editing without losing text, Mornye Neo: $mornye',
       (tester) async {
         debugDefaultTargetPlatformOverride = TargetPlatform.android;
         final focus = FocusNode();
@@ -46,7 +46,7 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+                ? MornyeNeoTheme.build(Brightness.light)
                 : AppTheme.light(),
             builder: (_, child) => AndroidKeyboardLifecycle(child: child!),
             home: Scaffold(

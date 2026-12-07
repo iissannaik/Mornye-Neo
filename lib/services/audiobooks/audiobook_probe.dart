@@ -3,14 +3,14 @@ import 'dart:io';
 
 import 'package:ffmpeg_kit_flutter_new_audio/ffmpeg_kit_config.dart';
 import 'package:flutter/foundation.dart';
-import 'package:mornye/models/ffmpeg_models.dart';
-import 'package:mornye/services/audiobooks/audiobook_names.dart';
-import 'package:mornye/services/ffmpeg_support.dart';
-import 'package:mornye/services/media_chapters.dart';
-import 'package:mornye/services/network_metadata_service.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/models/ffmpeg_models.dart';
+import 'package:mornye_neo/services/audiobooks/audiobook_names.dart';
+import 'package:mornye_neo/services/ffmpeg_support.dart';
+import 'package:mornye_neo/services/media_chapters.dart';
+import 'package:mornye_neo/services/network_metadata_service.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('AudiobookProbe');
 
@@ -117,8 +117,10 @@ typedef AudiobookProbe = Future<AudiobookFileInfo?> Function(String source);
 
 /// Writes the art embedded in [source] to [output]; false when there is
 /// none or it cannot be read.
-typedef AudiobookCoverExtractor =
-    Future<bool> Function(String source, File output);
+typedef AudiobookCoverExtractor = Future<bool> Function(
+  String source,
+  File output,
+);
 
 /// What FFmpeg opens for [source]: a SAF read parameter for a `content://`
 /// uri, the loopback proxy URL for a `network://` source, else the path.
@@ -140,9 +142,8 @@ Future<AudiobookFileInfo?> probeAudiobookFile(String source) async {
   try {
     final input = await audiobookProbeInput(source);
     if (input == null || input.isEmpty) return null;
-    final info = await FFmpegExecution.mediaInformation(
-      input,
-    ).timeout(const Duration(seconds: 90));
+    final info = await FFmpegExecution.mediaInformation(input)
+        .timeout(const Duration(seconds: 90));
     final properties = info?.getAllProperties();
     if (properties == null) return null;
     return AudiobookFileInfo.fromProbeJson(properties);

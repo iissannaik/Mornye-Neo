@@ -3,7 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/utils/lyrics_metadata_helper.dart';
+import 'package:mornye_neo/utils/lyrics_metadata_helper.dart';
 
 import 'support/lyrics_usability_benchmark.dart';
 
@@ -19,9 +19,8 @@ void main() {
       () async {
         final dir = await Directory.systemTemp.createTemp('reenrich-lyrics-');
         addTearDown(() => dir.delete(recursive: true));
-        final audio = await File(
-          '${dir.path}/Song.flac',
-        ).writeAsBytes([1, 2, 3]);
+        final audio = await File('${dir.path}/Song.flac')
+            .writeAsBytes([1, 2, 3]);
         final sidecar = await File('${dir.path}/Song.lrc').writeAsString(
           '[00:01.00]Old lyrics that are deliberately longer than the replacement lyric line',
         );
@@ -63,7 +62,7 @@ void main() {
     test(
       'failed requested SAF write propagates and is not silently ignored',
       () async {
-        const channel = MethodChannel('com.zarz.mornye/backend');
+        const channel = MethodChannel('com.mornye.neo/backend');
         final messenger =
             TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
         var succeeds = false;

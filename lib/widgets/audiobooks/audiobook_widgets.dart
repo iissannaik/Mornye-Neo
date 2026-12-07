@@ -2,15 +2,15 @@ import 'dart:math' as math;
 
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/audiobook_provider.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
 
 /// A listening length in words: "3 h 12 min", or "42 min" under an hour.
 String audiobookLength(BuildContext context, Duration length) {
@@ -145,7 +145,7 @@ class AudiobookSectionTitle extends StatelessWidget {
   final double inset;
   final Widget? trailing;
 
-  /// The title's start edge on a Mornye computer, when not set by [inset].
+  /// The title's start edge on a Mornye Neo computer, when not set by [inset].
   final double? start;
 
   @override
@@ -167,9 +167,8 @@ class AudiobookSectionTitle extends StatelessWidget {
               header: true,
               child: Text(
                 title,
-                style: Theme.of(
-                  context,
-                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                style: Theme.of(context).textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.bold),
               ),
             ),
           ),

@@ -7,22 +7,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_button_group.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
-import 'package:mornye/widgets/selection_action_button.dart';
-import 'package:mornye/widgets/reorderable_priority_item.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/app_choice_chip.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
+import 'package:mornye_neo/widgets/app_switch.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/expressive_button_group.dart';
+import 'package:mornye_neo/widgets/expressive_icon_button.dart';
+import 'package:mornye_neo/widgets/expressive_navigation_bar.dart';
+import 'package:mornye_neo/widgets/selection_action_button.dart';
+import 'package:mornye_neo/widgets/reorderable_priority_item.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 
 import 'support/app_icon_finder.dart';
 import 'support/tooltip_finder.dart';
@@ -77,12 +77,10 @@ void main() {
                 adapted = Theme.of(context);
                 expressive = M3ETheme.of(context);
                 host = Theme.of(context);
-                adaptedCancel = MaterialLocalizations.of(
-                  context,
-                ).cancelButtonLabel;
-                hostCancel = MaterialLocalizations.of(
-                  context,
-                ).cancelButtonLabel;
+                adaptedCancel = MaterialLocalizations.of(context)
+                    .cancelButtonLabel;
+                hostCancel = MaterialLocalizations.of(context)
+                    .cancelButtonLabel;
                 return const SizedBox();
               },
             ),
@@ -267,9 +265,8 @@ void main() {
           builder: (context, setState) => Directionality(
             textDirection: TextDirection.rtl,
             child: MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(padding: const EdgeInsets.only(bottom: 24)),
+              data: MediaQuery.of(context)
+                  .copyWith(padding: const EdgeInsets.only(bottom: 24)),
               child: ExpressiveNavigationBar(
                 selectedIndex: selected,
                 onDestinationSelected: (index) =>
@@ -321,9 +318,8 @@ void main() {
             _host(
               Builder(
                 builder: (context) => MediaQuery(
-                  data: MediaQuery.of(
-                    context,
-                  ).copyWith(padding: EdgeInsets.only(bottom: bottomInset)),
+                  data: MediaQuery.of(context)
+                      .copyWith(padding: EdgeInsets.only(bottom: bottomInset)),
                   child: RepaintBoundary(
                     key: capture,
                     child: SizedBox(
@@ -426,7 +422,7 @@ void main() {
     expect(calls, 3);
   });
 
-  testWidgets('Mornye keeps Cupertino actions and its own surfaces', (
+  testWidgets('Mornye Neo keeps Cupertino actions and its own surfaces', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -448,7 +444,7 @@ void main() {
             AppSwitch(value: true, onChanged: (_) {}),
           ],
         ),
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         reduceMotion: true,
       ),
     );
@@ -627,7 +623,7 @@ void main() {
     await tester.pumpWidget(
       _host(
         segment(first: true, last: true),
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
       ),
     );
     await tester.pumpAndSettle();
@@ -657,7 +653,7 @@ void main() {
     await tester.pumpWidget(
       _host(
         row(first: true, last: false),
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
       ),
     );
     await tester.pumpAndSettle();

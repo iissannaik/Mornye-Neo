@@ -2,18 +2,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/lyric_blur.dart';
-import 'package:mornye/widgets/lyrics_size_setting.dart';
-import 'package:mornye/widgets/lyrics_text_scale.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/theme_settings.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/providers/song_lyrics_offset_provider.dart';
+import 'package:mornye_neo/providers/theme_provider.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
+import 'package:mornye_neo/widgets/app_slider.dart';
+import 'package:mornye_neo/widgets/lyric_blur.dart';
+import 'package:mornye_neo/widgets/lyrics_size_setting.dart';
+import 'package:mornye_neo/widgets/lyrics_text_scale.dart';
+import 'package:mornye_neo/widgets/player_lyrics.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -78,7 +78,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(body: LyricsBlurSetting()),
@@ -144,48 +144,52 @@ void main() {
   });
 
   for (final brightness in Brightness.values) {
-    testWidgets('Mornye lyrics take the ink of a ${brightness.name} surface', (
-      tester,
-    ) async {
-      final preview = ValueNotifier<Duration?>(const Duration(seconds: 3));
-      addTearDown(preview.dispose);
-      final theme = MornyeTheme.build(brightness);
-      await tester.pumpWidget(
-        ProviderScope(
-          child: MaterialApp(
-            theme: theme,
-            home: Scaffold(
-              body: SyncedLyricsView(
-                lyrics: const ParsedLyrics(
-                  synced: true,
-                  wordSynced: false,
-                  plainText: '',
-                  lines: [
-                    LyricLine(time: Duration.zero, text: 'First line'),
-                    LyricLine(time: Duration(seconds: 2), text: 'Second line'),
-                  ],
+    testWidgets(
+      'Mornye Neo lyrics take the ink of a ${brightness.name} surface',
+      (tester) async {
+        final preview = ValueNotifier<Duration?>(const Duration(seconds: 3));
+        addTearDown(preview.dispose);
+        final theme = MornyeNeoTheme.build(brightness);
+        await tester.pumpWidget(
+          ProviderScope(
+            child: MaterialApp(
+              theme: theme,
+              home: Scaffold(
+                body: SyncedLyricsView(
+                  lyrics: const ParsedLyrics(
+                    synced: true,
+                    wordSynced: false,
+                    plainText: '',
+                    lines: [
+                      LyricLine(time: Duration.zero, text: 'First line'),
+                      LyricLine(
+                        time: Duration(seconds: 2),
+                        text: 'Second line',
+                      ),
+                    ],
+                  ),
+                  seekPreview: preview,
+                  colorScheme: theme.colorScheme,
+                  isActive: true,
+                  showPronunciation: false,
+                  showTranslation: false,
                 ),
-                seekPreview: preview,
-                colorScheme: theme.colorScheme,
-                isActive: true,
-                showPronunciation: false,
-                showTranslation: false,
               ),
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      // A line that is not being sung must still show on a light panel.
-      expect(
-        tester.widget<Text>(find.text('First line')).style?.color,
-        brightness == Brightness.light
-            ? theme.colorScheme.onSurface
-            : Colors.white,
-      );
-      expect(tester.takeException(), isNull);
-      await tester.pumpWidget(const SizedBox());
-    });
+        );
+        await tester.pumpAndSettle();
+        // A line that is not being sung must still show on a light panel.
+        expect(
+          tester.widget<Text>(find.text('First line')).style?.color,
+          brightness == Brightness.light
+              ? theme.colorScheme.onSurface
+              : Colors.white,
+        );
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
   }
 
   testWidgets('lyrics timing decides which line is current', (tester) async {
@@ -193,7 +197,7 @@ void main() {
     addTearDown(preview.dispose);
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    final theme = MornyeTheme.build(Brightness.dark);
+    final theme = MornyeNeoTheme.build(Brightness.dark);
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
@@ -249,7 +253,7 @@ void main() {
     addTearDown(preview.dispose);
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    final theme = MornyeTheme.build(Brightness.dark);
+    final theme = MornyeNeoTheme.build(Brightness.dark);
     final song = songLyricsOffsetKey('Example Song', 'Example Artist');
     final other = songLyricsOffsetKey('Other Song', 'Example Artist');
     Widget view(String songKey) => UncontrolledProviderScope(
@@ -310,13 +314,13 @@ void main() {
   });
 
   for (final strength in [0.0, 0.5, 1.5]) {
-    testWidgets('Mornye lyrics blur nearby lines at strength $strength', (
+    testWidgets('Mornye Neo lyrics blur nearby lines at strength $strength', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({kLyricsBlurKey: strength});
       final preview = ValueNotifier<Duration?>(const Duration(seconds: 1));
       addTearDown(preview.dispose);
-      final theme = MornyeTheme.build(Brightness.dark);
+      final theme = MornyeNeoTheme.build(Brightness.dark);
       await tester.pumpWidget(
         ProviderScope(
           overrides: [mornyeLiquidGlassProvider.overrideWithValue(true)],
@@ -357,19 +361,18 @@ void main() {
 
   for (final reduced in [false, true]) {
     testWidgets(
-      'Mornye subtly scales active lyrics without changing layout (reduced=$reduced)',
+      'Mornye Neo subtly scales active lyrics without changing layout (reduced=$reduced)',
       (tester) async {
         final preview = ValueNotifier<Duration?>(const Duration(seconds: 1));
         addTearDown(preview.dispose);
-        final theme = MornyeTheme.build(Brightness.dark);
+        final theme = MornyeNeoTheme.build(Brightness.dark);
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
               theme: theme,
               builder: (context, child) => MediaQuery(
-                data: MediaQuery.of(
-                  context,
-                ).copyWith(disableAnimations: reduced),
+                data: MediaQuery.of(context)
+                    .copyWith(disableAnimations: reduced),
                 child: child!,
               ),
               home: Scaffold(

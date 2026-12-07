@@ -5,20 +5,20 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/cache_management_page.dart';
-import 'package:mornye/services/explore_cache_store.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/settings/cache_management_page.dart';
+import 'package:mornye_neo/services/explore_cache_store.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 import 'support/fixed_settings.dart';
 import 'support/tooltip_finder.dart';
@@ -82,7 +82,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('cache rows show sizes and confirm before clearing '
-        '(Mornye: $mornye)', (tester) async {
+        '(Mornye Neo: $mornye)', (tester) async {
       tester.view.physicalSize = const Size(430, 2400);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -91,7 +91,7 @@ void main() {
           ProviderScope(
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -276,57 +276,58 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('a failed first read says so and retries (Mornye: $mornye)', (
-      tester,
-    ) async {
-      var available = false;
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(_pathProvider, (call) async {
-            // Only the first directory the page awaits fails.
-            if (!available && call.method == 'getApplicationCacheDirectory') {
-              return null;
-            }
-            return {
-              'getApplicationCacheDirectory': '${root.path}/cache',
-              'getTemporaryDirectory': '${root.path}/tmp',
-              'getApplicationSupportDirectory': '${root.path}/support',
-            }[call.method];
-          });
-      Future<void> settle(bool Function() done) => tester.runAsync(() async {
-        for (var i = 0; i < 50 && !done(); i++) {
-          await Future<void>.delayed(const Duration(milliseconds: 20));
-          await tester.pump();
-        }
-      });
-      await tester.pumpWidget(
-        ProviderScope(
-          child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
-                : AppTheme.light(),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: const CacheManagementPage(),
+    testWidgets(
+      'a failed first read says so and retries (Mornye Neo: $mornye)',
+      (tester) async {
+        var available = false;
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(_pathProvider, (call) async {
+              // Only the first directory the page awaits fails.
+              if (!available && call.method == 'getApplicationCacheDirectory') {
+                return null;
+              }
+              return {
+                'getApplicationCacheDirectory': '${root.path}/cache',
+                'getTemporaryDirectory': '${root.path}/tmp',
+                'getApplicationSupportDirectory': '${root.path}/support',
+              }[call.method];
+            });
+        Future<void> settle(bool Function() done) => tester.runAsync(() async {
+          for (var i = 0; i < 50 && !done(); i++) {
+            await Future<void>.delayed(const Duration(milliseconds: 20));
+            await tester.pump();
+          }
+        });
+        await tester.pumpWidget(
+          ProviderScope(
+            child: MaterialApp(
+              theme: mornye
+                  ? MornyeNeoTheme.build(Brightness.dark)
+                  : AppTheme.light(),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const CacheManagementPage(),
+            ),
           ),
-        ),
-      );
-      final l10n = tester.element(find.byType(CacheManagementPage)).l10n;
-      final retry = find.text(l10n.dialogRetry);
-      await settle(() => retry.evaluate().isNotEmpty);
-      expect(retry, findsOneWidget);
-      expect(find.textContaining("Couldn't read the cache sizes"), findsOne);
-      expect(find.byType(SnackBar), findsNothing);
+        );
+        final l10n = tester.element(find.byType(CacheManagementPage)).l10n;
+        final retry = find.text(l10n.dialogRetry);
+        await settle(() => retry.evaluate().isNotEmpty);
+        expect(retry, findsOneWidget);
+        expect(find.textContaining("Couldn't read the cache sizes"), findsOne);
+        expect(find.byType(SnackBar), findsNothing);
 
-      available = true;
-      await tester.tap(retry);
-      await settle(() => find.byType(SettingsItem).evaluate().isNotEmpty);
-      expect(find.byType(SettingsItem), findsWidgets);
-      expect(retry, findsNothing);
-      await tester.pumpWidget(const SizedBox.shrink());
-    });
+        available = true;
+        await tester.tap(retry);
+        await settle(() => find.byType(SettingsItem).evaluate().isNotEmpty);
+        expect(find.byType(SettingsItem), findsWidgets);
+        expect(retry, findsNothing);
+        await tester.pumpWidget(const SizedBox.shrink());
+      },
+    );
 
     testWidgets('clean up says when there was nothing to clean '
-        '(Mornye: $mornye)', (tester) async {
+        '(Mornye Neo: $mornye)', (tester) async {
       tester.view.physicalSize = const Size(430, 2400);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -340,7 +341,7 @@ void main() {
             ],
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -380,13 +381,13 @@ void main() {
     });
 
     testWidgets('a Clear all search result highlights the Clear all button '
-        '(Mornye: $mornye)', (tester) async {
+        '(Mornye Neo: $mornye)', (tester) async {
       await tester.runAsync(() async {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -430,10 +431,10 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: MornyeNeoTheme.build(Brightness.dark),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: const MornyeSettingsForm(child: CacheManagementPage()),
+            home: const MornyeNeoSettingsForm(child: CacheManagementPage()),
           ),
         ),
       );

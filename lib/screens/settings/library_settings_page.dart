@@ -1,46 +1,47 @@
 import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_switch.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_switch.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:mornye/controllers/library_re_enrich_all.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/library_scan_failure.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/album_track_time.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_album_artwork_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/link/link_source_names.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/duplicate_review_sheet.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_choice_item.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/utils/reveal_in_file_manager.dart';
-import 'package:mornye/widgets/desktop/reveal_action.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/ios_library_folder_sheet.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
+import 'package:mornye_neo/controllers/library_re_enrich_all.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/library_scan_failure.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/album_track_time.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/library_album_artwork_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/link/link_source_names.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_folders.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/duplicate_review_sheet.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_form_choice.dart';
+import 'package:mornye_neo/widgets/settings_choice_item.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/utils/reveal_in_file_manager.dart';
+import 'package:mornye_neo/widgets/desktop/reveal_action.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/ios_library_folder_sheet.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/queue_swipe.dart';
 
 part 'library_settings_page_widgets.dart';
 
@@ -650,7 +651,7 @@ class _LibrarySettingsPageState extends ConsumerState<LibrarySettingsPage> {
                 if (!status.loading && !status.failed) {
                   return const SizedBox.shrink();
                 }
-                if (MornyeSettingsForm.of(context)) {
+                if (MornyeNeoSettingsForm.of(context)) {
                   return SettingsFormGroup(
                     closed: false,
                     children: [
@@ -1124,7 +1125,7 @@ class _LibrarySongTapChoice extends StatelessWidget {
     final description = details
         ? l10n.librarySongTapDetailsDescription
         : l10n.librarySongTapPlayDescription;
-    if (MornyeSettingsForm.of(context)) {
+    if (MornyeNeoSettingsForm.of(context)) {
       return SettingsSearchTarget(
         label: title,
         child: SettingsFormChoiceRow(
@@ -1137,7 +1138,7 @@ class _LibrarySongTapChoice extends StatelessWidget {
       );
     }
     final choice = context.isMornye
-        ? MornyeSegmentedControl(
+        ? MornyeNeoSegmentedControl(
             labels: labels.values.toList(),
             selectedIndex: labels.keys.toList().indexOf(selected),
             onChanged: (index) => onChanged(labels.keys.elementAt(index)),

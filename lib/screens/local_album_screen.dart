@@ -1,76 +1,77 @@
 import 'dart:io';
 import 'dart:math';
+
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/cover_palette.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/cover_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/album_track_sort_provider.dart';
-import 'package:mornye/models/album_track_time.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/widgets/album_track_sort_button.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/audio_quality_badge_policy.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
-import 'package:mornye/services/library_album_artwork.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/batch_track_actions.dart';
-import 'package:mornye/models/album_track_order.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/services/local_track_redownload_service.dart';
-import 'package:mornye/providers/deleted_library_files.dart';
-import 'package:mornye/providers/library_album_artwork_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/providers/song_leftovers_provider.dart';
-import 'package:mornye/controllers/collapsing_header_scroll_mixin.dart';
-import 'package:mornye/controllers/confirm_and_delete_tracks.dart';
-import 'package:mornye/controllers/local_track_batch_actions.dart';
-import 'package:mornye/controllers/selection_mode_mixin.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/collection_scaffold.dart';
-import 'package:mornye/widgets/collection_suggestions_section.dart';
-import 'package:mornye/widgets/album_related_shelves.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/desktop/detail_header.dart';
-import 'package:mornye/widgets/desktop/library_track_menu.dart';
-import 'package:mornye/widgets/link/link_library_actions.dart';
-import 'package:mornye/services/link/link_library_jobs.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/album_track_tile.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/library_track_selection_bar.dart';
-import 'package:mornye/widgets/link/link_actions.dart';
-import 'package:mornye/widgets/network_offline_actions.dart';
-import 'package:mornye/widgets/network_upload_actions.dart';
-import 'package:mornye/widgets/library_selection_playback_actions.dart';
-import 'package:mornye/widgets/local_library_artwork_builder.dart';
-import 'package:mornye/widgets/disc_separator_chip.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/song_share_sheet.dart';
-import 'package:mornye/widgets/mornye_artist_header.dart';
-import 'package:mornye/widgets/motion_header_banner.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
-import 'package:mornye/widgets/track_card.dart';
-import 'package:mornye/widgets/track_detail_actions.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/album_track_sort_provider.dart';
+import 'package:mornye_neo/models/album_track_time.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/widgets/album_track_sort_button.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/audio_quality_badge_policy.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/image_cache_utils.dart';
+import 'package:mornye_neo/services/library_album_artwork.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/batch_track_actions.dart';
+import 'package:mornye_neo/models/album_track_order.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/services/local_track_redownload_service.dart';
+import 'package:mornye_neo/providers/deleted_library_files.dart';
+import 'package:mornye_neo/providers/library_album_artwork_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/playback_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/player_motion_artwork_provider.dart';
+import 'package:mornye_neo/providers/song_leftovers_provider.dart';
+import 'package:mornye_neo/controllers/collapsing_header_scroll_mixin.dart';
+import 'package:mornye_neo/controllers/confirm_and_delete_tracks.dart';
+import 'package:mornye_neo/controllers/local_track_batch_actions.dart';
+import 'package:mornye_neo/controllers/selection_mode_mixin.dart';
+import 'package:mornye_neo/screens/track_metadata_screen.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/collection_scaffold.dart';
+import 'package:mornye_neo/widgets/collection_suggestions_section.dart';
+import 'package:mornye_neo/widgets/album_related_shelves.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_selection.dart';
+import 'package:mornye_neo/widgets/desktop/detail_header.dart';
+import 'package:mornye_neo/widgets/desktop/library_track_menu.dart';
+import 'package:mornye_neo/widgets/link/link_library_actions.dart';
+import 'package:mornye_neo/services/link/link_library_jobs.dart';
+import 'package:mornye_neo/widgets/playlist_picker_sheet.dart';
+import 'package:mornye_neo/widgets/desktop/track_table.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/album_track_tile.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/loaded_sliver_fade_in.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/library_track_selection_bar.dart';
+import 'package:mornye_neo/widgets/link/link_actions.dart';
+import 'package:mornye_neo/widgets/network_offline_actions.dart';
+import 'package:mornye_neo/widgets/network_upload_actions.dart';
+import 'package:mornye_neo/widgets/library_selection_playback_actions.dart';
+import 'package:mornye_neo/widgets/local_library_artwork_builder.dart';
+import 'package:mornye_neo/widgets/disc_separator_chip.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/header_toolbar_actions.dart';
+import 'package:mornye_neo/widgets/song_share_sheet.dart';
+import 'package:mornye_neo/widgets/mornye_neo_artist_header.dart';
+import 'package:mornye_neo/widgets/motion_header_banner.dart';
+import 'package:mornye_neo/widgets/queue_swipe.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
+import 'package:mornye_neo/widgets/track_detail_actions.dart';
 
 class LocalAlbumScreen extends ConsumerStatefulWidget {
   final String albumName;
@@ -109,7 +110,7 @@ class _LocalAlbumScreenState extends ConsumerState<LocalAlbumScreen>
   /// Songs deleted from this page; the songs it was given still hold them.
   final Set<String> _deletedIds = {};
 
-  /// Whether the header shows the centered cover of a Mornye phone.
+  /// Whether the header shows the centered cover of a Mornye Neo phone.
   bool _centeredCover = false;
 
   @override
@@ -313,7 +314,7 @@ class _LocalAlbumScreenState extends ConsumerState<LocalAlbumScreen>
           : artworkTrack?.coverPath ?? foundCover,
       filePath: artworkTrack?.filePath,
       builder: (context, coverPath) => context.isMornye
-          ? MornyeArtistSurface(
+          ? MornyeNeoArtistSurface(
               imageSource: coverPath,
               neutralActions: true,
               child: Builder(
@@ -502,7 +503,7 @@ class _LocalAlbumScreenState extends ConsumerState<LocalAlbumScreen>
             ),
           );
 
-    // A Mornye album centers its cover; only an animated cover fills the top.
+    // A Mornye Neo album centers its cover; only an animated cover fills the top.
     final immersive = context.isMornye && motion != null;
     _centeredCover = context.isMornye && !immersive && !isDesktopPlatform;
     return AlbumDetailHeader(
@@ -677,9 +678,8 @@ class _LocalAlbumScreenState extends ConsumerState<LocalAlbumScreen>
     final path = _artworkLookupPath;
     if (path == null) return null;
     return ref.watch(
-      libraryAlbumArtworkForSongProvider(
-        path,
-      ).select((artwork) => artwork.value?.record?.coverFile),
+      libraryAlbumArtworkForSongProvider(path)
+          .select((artwork) => artwork.value?.record?.coverFile),
     );
   }
 
@@ -797,7 +797,7 @@ class _LocalAlbumScreenState extends ConsumerState<LocalAlbumScreen>
 
   Widget _buildLocalHeaderMeta(BuildContext context, String qualityLabelMode) {
     final tracks = _sortedTracksCache;
-    // Mornye desktop lists the counts under the songs instead.
+    // Mornye Neo desktop lists the counts under the songs instead.
     if (isDesktopPlatform && context.isMornye) {
       return libraryAlbumDetailsMeta(
         genre: tracks.map((t) => t.genre).nonNulls.firstOrNull,
@@ -907,14 +907,13 @@ class _LocalAlbumScreenState extends ConsumerState<LocalAlbumScreen>
 
     return SliverPadding(
       // A disc label brings its own space above the first run.
-      padding: EdgeInsets.symmetric(
-        horizontal: wideListInset(context),
-      ).copyWith(top: hasMultipleDiscs ? 0 : collectionRunTopGap(context)),
+      padding: EdgeInsets.symmetric(horizontal: wideListInset(context))
+          .copyWith(top: hasMultipleDiscs ? 0 : collectionRunTopGap(context)),
       sliver: SliverMainAxisGroup(slivers: slivers),
     );
   }
 
-  /// The desktop song table: a click plays (in Mornye a click marks the row
+  /// The desktop song table: a click plays (in Mornye Neo a click marks the row
   /// and a double click plays it), right-click opens the selection's
   /// actions.
   Widget _buildDesktopTable(
@@ -1053,7 +1052,7 @@ class _LocalAlbumScreenState extends ConsumerState<LocalAlbumScreen>
     );
   }
 
-  /// A Mornye phone row's More menu: that song's actions, without selecting.
+  /// A Mornye Neo phone row's More menu: that song's actions, without selecting.
   void _showRowMenu(
     BuildContext button,
     LocalLibraryItem track, {

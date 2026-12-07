@@ -3,15 +3,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/playlist_reorder_page.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/create_playlist_sheet.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/playlist_reorder_page.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/create_playlist_sheet.dart';
 
 class _Settings extends SettingsNotifier {
   @override
@@ -79,7 +79,7 @@ Widget _app(Widget home, _Collections collections, {required bool mornye}) =>
         libraryCollectionsProvider.overrideWith(() => collections),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : ThemeData(),
+        theme: mornye ? MornyeNeoTheme.build(Brightness.light) : ThemeData(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: home,
@@ -96,7 +96,7 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    testWidgets('dragging a handle reorders and saves (Mornye: $mornye)', (
+    testWidgets('dragging a handle reorders and saves (Mornye Neo: $mornye)', (
       tester,
     ) async {
       final collections = _Collections();
@@ -150,7 +150,7 @@ void main() {
       expect(find.byType(PlaylistReorderPage), findsNothing);
     });
 
-    testWidgets('create playlist offers three sources (Mornye: $mornye)', (
+    testWidgets('create playlist offers three sources (Mornye Neo: $mornye)', (
       tester,
     ) async {
       final collections = _Collections();
@@ -186,36 +186,37 @@ void main() {
       expect(collections.createdNames, ['Evening']);
     });
 
-    testWidgets('a playlist that cannot be saved says so (Mornye: $mornye)', (
-      tester,
-    ) async {
-      final collections = _Collections(failCreate: true);
-      await tester.pumpWidget(
-        _app(
-          Consumer(
-            builder: (context, ref, _) => Scaffold(
-              body: TextButton(
-                onPressed: () => showCreatePlaylistSheet(context, ref),
-                child: const Text('create'),
+    testWidgets(
+      'a playlist that cannot be saved says so (Mornye Neo: $mornye)',
+      (tester) async {
+        final collections = _Collections(failCreate: true);
+        await tester.pumpWidget(
+          _app(
+            Consumer(
+              builder: (context, ref, _) => Scaffold(
+                body: TextButton(
+                  onPressed: () => showCreatePlaylistSheet(context, ref),
+                  child: const Text('create'),
+                ),
               ),
             ),
+            collections,
+            mornye: mornye,
           ),
-          collections,
-          mornye: mornye,
-        ),
-      );
-      await tester.tap(find.text('create'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Empty playlist'));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(EditableText), 'Evening');
-      await tester.tap(find.text('Create'));
-      await tester.pumpAndSettle();
-      expect(
-        find.text("Couldn't create the playlist. Try again."),
-        findsOneWidget,
-      );
-      expect(tester.takeException(), isNull);
-    });
+        );
+        await tester.tap(find.text('create'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Empty playlist'));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(EditableText), 'Evening');
+        await tester.tap(find.text('Create'));
+        await tester.pumpAndSettle();
+        expect(
+          find.text("Couldn't create the playlist. Try again."),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
   }
 }

@@ -5,12 +5,12 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/screens/now_playing_screen.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/screens/now_playing_screen.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 
 const _sheet = Key('player-sheet');
 const _surface = ValueKey('player-surface');
@@ -136,7 +136,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         navigatorKey: navigator,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         home: const SizedBox(),
       ),
     );
@@ -208,7 +208,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         navigatorKey: navigator,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         home: const SizedBox(),
       ),
     );
@@ -246,7 +246,7 @@ void main() {
         final navigator = GlobalKey<NavigatorState>();
         final capture = GlobalKey();
         const background = Color(0xffff00ff);
-        final theme = MornyeTheme.build(brightness);
+        final theme = MornyeNeoTheme.build(brightness);
         final playerBackground = theme.colorScheme.surface;
         await tester.pumpWidget(
           RepaintBoundary(
@@ -325,7 +325,7 @@ void main() {
   }
 
   for (final reducedMotion in [false, true]) {
-    testWidgets('Mornye player opens and closes at once only under reduced '
+    testWidgets('Mornye Neo player opens and closes at once only under reduced '
         'motion ($reducedMotion)', (tester) async {
       tester.view.physicalSize = const Size(400, 800);
       tester.view.devicePixelRatio = 1;
@@ -341,7 +341,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           navigatorKey: navigator,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           home: const SizedBox(),
         ),
       );
@@ -366,7 +366,7 @@ void main() {
     });
   }
 
-  testWidgets('the Mornye page moves with round corners and rests square', (
+  testWidgets('the Mornye Neo page moves with round corners and rests square', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(400, 800);
@@ -376,7 +376,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         navigatorKey: navigator,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         home: const SizedBox(),
       ),
     );
@@ -1129,7 +1129,7 @@ void main() {
     ) async {
       for (final theme in [
         AppTheme.light(),
-        MornyeTheme.build(Brightness.dark),
+        MornyeNeoTheme.build(Brightness.dark),
       ]) {
         final still = await firstFrameTravel(
           tester,
@@ -1150,13 +1150,13 @@ void main() {
       }
     });
 
-    testWidgets('the Mornye shrink starts from the finger\'s velocity', (
+    testWidgets('the Mornye Neo shrink starts from the finger\'s velocity', (
       tester,
     ) async {
       const minimize = _surface;
       final still = await firstFrameTravel(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         drag: 0.4,
         velocity: 0,
         surface: minimize,
@@ -1164,7 +1164,7 @@ void main() {
       );
       final flung = await firstFrameTravel(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         drag: 0.4,
         velocity: 1500,
         surface: minimize,
@@ -1290,7 +1290,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         navigatorKey: navigator,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         home: const Text('Home'),
       ),
     );
@@ -1347,7 +1347,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a Mornye cover rises out of the mini player onto where the '
+  testWidgets('a Mornye Neo cover rises out of the mini player onto where the '
       'player last drew its own', (tester) async {
     tester.view.physicalSize = const Size(400, 800);
     tester.view.devicePixelRatio = 1;
@@ -1357,7 +1357,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         navigatorKey: navigator,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         home: const Text('Home'),
       ),
     );
@@ -1407,7 +1407,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a Mornye player dragged shut lands past the mini player and '
+  testWidgets('a Mornye Neo player dragged shut lands past the mini player and '
       'returns; one closed without a drag stops on it', (tester) async {
     tester.view.physicalSize = const Size(400, 800);
     tester.view.devicePixelRatio = 1;
@@ -1417,7 +1417,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         navigatorKey: navigator,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         home: const SizedBox(),
       ),
     );
@@ -1502,7 +1502,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         navigatorKey: navigator,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         home: const Text('Home'),
       ),
     );
@@ -1552,7 +1552,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         navigatorKey: navigator,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         home: const Text('Home'),
       ),
     );
@@ -1579,7 +1579,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         navigatorKey: navigator,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         home: const Text('Home'),
       ),
     );
@@ -1712,7 +1712,7 @@ void main() {
 
     for (final mornye in [false, true]) {
       for (final close in ['button', 'drag', if (!mornye) 'back']) {
-        testWidgets('opened and closed by $close (Mornye: $mornye)', (
+        testWidgets('opened and closed by $close (Mornye Neo: $mornye)', (
           tester,
         ) async {
           tester.view.physicalSize = const Size(400, 800);
@@ -1725,7 +1725,7 @@ void main() {
             MaterialApp(
               navigatorKey: navigator,
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : AppTheme.light(),
               home: const SizedBox(),
             ),

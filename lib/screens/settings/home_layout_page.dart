@@ -1,22 +1,22 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/home_sections.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/reorderable_priority_item.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/home_layout.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/home_sections.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/app_switch.dart';
+import 'package:mornye_neo/widgets/reorderable_priority_item.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 /// Where the person arranges Home: which sections show and in what order.
 /// Every change applies at once.
@@ -52,7 +52,7 @@ class HomeLayoutPage extends ConsumerWidget {
       context: context,
       builder: (context) => AppAlertDialog(
         title: Text(l10n.homeReset),
-        // Mornye's Home has no Shortcuts to bring back.
+        // Mornye Neo's Home has no Shortcuts to bring back.
         content: Text(
           context.isMornye
               ? l10n.homeResetMessageNoShortcuts
@@ -92,7 +92,7 @@ class HomeLayoutPage extends ConsumerWidget {
     );
     final sections = settings.homeLayout.sections.where(available).toList();
     final side = wideListInset(context);
-    final form = MornyeSettingsForm.of(context);
+    final form = MornyeNeoSettingsForm.of(context);
     final list = SliverReorderableList(
       proxyDecorator: priorityDragProxy(context),
       itemCount: sections.length,

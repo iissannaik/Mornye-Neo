@@ -58,7 +58,7 @@ Uri _subsonicTarget(
   path.add('$method.view');
   final parameters = <String, String>{
     'v': '1.16.1',
-    'c': 'Mornye',
+    'c': 'Mornye Neo',
     'f': 'json',
     ...arguments,
   };
@@ -418,7 +418,7 @@ class SubsonicClient {
   }
 
   /// The lyrics of [song] from the OpenSubsonic songLyrics extension, as
-  /// LRC or plain text; empty when the server has none. A Mornye desktop
+  /// LRC or plain text; empty when the server has none. A Mornye Neo desktop
   /// also sends the stored text (`mornyeRaw`), which keeps word timing.
   /// Throws when the server lacks the extension.
   Future<String> lyrics(SubsonicSong song) async {
@@ -516,9 +516,9 @@ class SubsonicClient {
     } on HttpException catch (error) {
       // A 4xx other than a timeout or rate limit is the server's answer too;
       // asking again before every lyrics request would only slow them down.
-      final status = RegExp(
-        r'^Server returned (\d{3})$',
-      ).firstMatch(error.message)?.group(1);
+      final status = RegExp(r'^Server returned (\d{3})$')
+          .firstMatch(error.message)
+          ?.group(1);
       final code = status == null ? null : int.parse(status);
       if (code != null &&
           code >= 400 &&
@@ -649,7 +649,7 @@ class SubsonicClient {
     return '${two(time ~/ 60000)}:${two(time ~/ 1000 % 60)}.${three(time % 1000)}';
   }
 
-  /// Every song of the server once. A Mornye desktop (`type: "mornye"`)
+  /// Every song of the server once. A Mornye Neo desktop (`type: "mornye"`)
   /// pages them through an empty `search3` query, which answers the same
   /// song objects as `getAlbum`; other servers are walked album by album.
   Stream<SubsonicSong> catalog({
@@ -663,7 +663,7 @@ class SubsonicClient {
         : _albumCatalog(first, checkpoint);
   }
 
-  /// Whether [catalog] lists songs newest first: a Mornye desktop pages them
+  /// Whether [catalog] lists songs newest first: a Mornye Neo desktop pages them
   /// in its export order, its Library's latest sort. Known by the first song.
   bool get catalogNewestFirst => _catalogNewestFirst;
   bool _catalogNewestFirst = false;
@@ -794,9 +794,8 @@ class SubsonicClient {
       final prefix = 'subsonic_${hash}_';
       if (name.startsWith(prefix) &&
           name.endsWith('.image') &&
-          RegExp(
-            r'^[a-f0-9]{48}$',
-          ).hasMatch(name.substring(prefix.length, name.length - 6))) {
+          RegExp(r'^[a-f0-9]{48}$')
+              .hasMatch(name.substring(prefix.length, name.length - 6))) {
         target = File('${directory.path}/$name');
       }
     } on FileSystemException {
@@ -865,10 +864,9 @@ class SubsonicClient {
   /// image length; null when unknown or when the image changed since.
   static Future<String?> _storedEtag(File image, int size) async {
     try {
-      if ((await File('${image.path}.etag').readAsString()).split('\n') case [
-        final etag,
-        final length,
-      ] when length == '$size' && _etag.hasMatch(etag)) {
+      if ((await File('${image.path}.etag').readAsString()).split('\n')
+          case [final etag, final length]
+          when length == '$size' && _etag.hasMatch(etag)) {
         return etag;
       }
     } on FileSystemException {

@@ -4,15 +4,15 @@ import 'dart:io';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/services/library_shadow_sql.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/library_artist_name.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/path_match_keys.dart';
+import 'package:mornye_neo/services/library_shadow_sql.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/library_artist_name.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/path_match_keys.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart' show databaseFactoryFfi;
 
-export 'package:mornye/services/library_shadow_sql.dart';
+export 'package:mornye_neo/services/library_shadow_sql.dart';
 
 final _log = AppLogger('AppSqlite');
 
@@ -655,9 +655,8 @@ Future<List<String>> findPhysicalFileRowIds(
       WHERE keys.path_key IN ($placeholders)
     ''', chunk);
     for (final row in rows) {
-      if (buildPhysicalPathMatchKeys(
-        row['file_path'] as String?,
-      ).any(keys.contains)) {
+      if (buildPhysicalPathMatchKeys(row['file_path'] as String?)
+          .any(keys.contains)) {
         ids.add(row['id'] as String);
       }
     }
@@ -740,9 +739,8 @@ Future<void> backfillPathKeys(
     if (rows.isEmpty) break;
     final missingKeys = {
       for (final row in rows)
-        row['id'] as String: buildPathMatchKeys(
-          row['file_path'] as String?,
-        ).toSet(),
+        row['id'] as String: buildPathMatchKeys(row['file_path'] as String?)
+            .toSet(),
     };
     final ids = missingKeys.keys.toList(growable: false);
     final existingKeys = await db.query(

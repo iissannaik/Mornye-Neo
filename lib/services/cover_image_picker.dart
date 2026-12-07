@@ -2,14 +2,15 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/services/metadata_cover_resources.dart';
+import 'package:mornye_neo/services/metadata_cover_resources.dart';
 
 /// An image picked on the device, copied into [MetadataCoverResources], with
 /// the picked file's name.
 typedef PickedCoverImage = ({MetadataCoverPreview preview, String name});
 
-typedef CoverImagePicker =
-    Future<PickedCoverImage?> Function(MetadataCoverResources covers);
+typedef CoverImagePicker = Future<PickedCoverImage?> Function(
+  MetadataCoverResources covers,
+);
 
 /// Lets the person pick an image and copies it into [covers]; null when
 /// nothing was picked.

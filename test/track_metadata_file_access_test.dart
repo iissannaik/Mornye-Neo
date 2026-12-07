@@ -5,15 +5,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/source_deletion_events.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/screens/track_metadata_screen.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/source_deletion_events.dart';
+import 'package:mornye_neo/services/source_metadata_events.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> _settleFileIo(WidgetTester tester) async {
@@ -30,7 +30,7 @@ Future<void> _settleFileIo(WidgetTester tester) async {
 }
 
 void main() {
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
   const paths = MethodChannel('plugins.flutter.io/path_provider');
   late Directory cache;
   setUpAll(() async {
@@ -40,7 +40,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets(
-      'open details refresh after an edit and deletion (Mornye=$mornye)',
+      'open details refresh after an edit and deletion (Mornye Neo=$mornye)',
       (tester) async {
         SharedPreferences.setMockInitialValues({});
         final messenger = tester.binding.defaultBinaryMessenger;
@@ -73,7 +73,7 @@ void main() {
           ProviderScope(
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : ThemeData.dark(useMaterial3: true),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -99,7 +99,7 @@ void main() {
 
     for (final unavailable in [false, true]) {
       testWidgets('file status distinguishes provider errors from absence '
-          '(Mornye=$mornye, unavailable=$unavailable)', (tester) async {
+          '(Mornye Neo=$mornye, unavailable=$unavailable)', (tester) async {
         await tester.binding.setSurfaceSize(const Size(320, 780));
         addTearDown(() => tester.binding.setSurfaceSize(null));
         final messenger = tester.binding.defaultBinaryMessenger;
@@ -126,7 +126,7 @@ void main() {
           ProviderScope(
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : ThemeData.dark(useMaterial3: true),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -150,7 +150,7 @@ void main() {
     }
 
     testWidgets('the header has its buttons before the file check answers, '
-        'and drops the round ones for a missing file (Mornye=$mornye)', (
+        'and drops the round ones for a missing file (Mornye Neo=$mornye)', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({});
@@ -174,7 +174,7 @@ void main() {
           overrides: [playerUiEnabledProvider.overrideWithValue(true)],
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : ThemeData.dark(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -202,7 +202,7 @@ void main() {
     });
 
     testWidgets('the row picture flies under the cover while the page opens '
-        '(Mornye=$mornye)', (tester) async {
+        '(Mornye Neo=$mornye)', (tester) async {
       SharedPreferences.setMockInitialValues({});
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(
@@ -225,7 +225,7 @@ void main() {
         ProviderScope(
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : ThemeData.dark(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -279,7 +279,7 @@ void main() {
     });
 
     testWidgets('the row picture stays on a cover that is not decoded when '
-        'the flight lands (Mornye=$mornye)', (tester) async {
+        'the flight lands (Mornye Neo=$mornye)', (tester) async {
       SharedPreferences.setMockInitialValues({});
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(
@@ -303,7 +303,7 @@ void main() {
         ProviderScope(
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : ThemeData.dark(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,

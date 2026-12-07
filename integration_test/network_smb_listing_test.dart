@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mornye/services/network_storage_service.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
 
 import '../test/support/library_collections_benchmark.dart';
 import '../test/support/smb_listing_benchmark.dart';
@@ -12,8 +12,7 @@ void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   final report = <String, dynamic>{
     'platform': Platform.operatingSystem,
-    'note':
-        'SMB result adapter/sort only, no live server or network throughput/FPS claim.',
+    'note': 'SMB result adapter/sort only, no live server or network throughput/FPS claim.',
   };
   var completed = 0;
   tearDownAll(() {

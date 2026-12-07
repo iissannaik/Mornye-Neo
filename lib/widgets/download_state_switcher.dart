@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_expressive.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
 
 /// Switches a download row's trailing control when its state changes.
 ///
 /// Material fades on the fast effects spring with a small scale on the fast
-/// spatial spring; Mornye plainly fades. The row's width follows the new
+/// spatial spring; Mornye Neo plainly fades. The row's width follows the new
 /// control instead of jumping. Reduced motion switches in place.
 class DownloadStateSwitcher extends StatelessWidget {
   const DownloadStateSwitcher({

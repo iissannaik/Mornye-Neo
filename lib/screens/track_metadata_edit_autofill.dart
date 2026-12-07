@@ -601,9 +601,8 @@ extension _EditMetadataSheetAutoFill on _EditMetadataSheetState {
         if (_showAutoFill) ...[
           Text(
             context.l10n.editMetadataAutoFillDesc,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: cs.onSurfaceVariant),
           ),
           const SizedBox(height: 12),
           Consumer(
@@ -659,7 +658,7 @@ extension _EditMetadataSheetAutoFill on _EditMetadataSheetState {
             children: MetadataEditorController.fieldKeys.map((key) {
               final selected = _form.autoFillFields.contains(key);
               if (context.isMornye) {
-                return MornyeFilterChip(
+                return MornyeNeoFilterChip(
                   label: _fieldLabel(key),
                   selected: selected,
                   icon: selected
@@ -942,9 +941,8 @@ extension _EditMetadataSheetAutoFill on _EditMetadataSheetState {
                     width: 104,
                     child: Text(
                       _fieldLabel(key),
-                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        color: cs.onSurfaceVariant,
-                      ),
+                      style: Theme.of(context).textTheme.labelMedium
+                          ?.copyWith(color: cs.onSurfaceVariant),
                     ),
                   ),
                   Expanded(

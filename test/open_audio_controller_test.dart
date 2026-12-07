@@ -3,12 +3,12 @@ import 'dart:io';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/open_audio_controller.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/audio_file_open_service.dart';
-import 'package:mornye/services/playable_media.dart';
+import 'package:mornye_neo/controllers/open_audio_controller.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/audio_file_open_service.dart';
+import 'package:mornye_neo/services/playable_media.dart';
 
 class _Player extends MusicPlayerController {
   final queues = <List<PlayableMedia>>[];
@@ -59,9 +59,8 @@ void main() {
   test(
     'opens standalone files without a Library record or external-player loop',
     () async {
-      final file = await File(
-        '${folder.path}/01. Song.flac',
-      ).writeAsString('audio');
+      final file = await File('${folder.path}/01. Song.flac')
+          .writeAsString('audio');
       await container.read(openAudioControllerProvider.notifier).open([
         OpenAudioFile(file.path),
       ]);

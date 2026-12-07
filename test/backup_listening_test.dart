@@ -4,11 +4,11 @@ import 'dart:io';
 import 'package:archive/archive_io.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/screens/settings/backup_restore_page.dart';
-import 'package:mornye/services/backup_service.dart';
+import 'package:mornye_neo/providers/audiobook_provider.dart';
+import 'package:mornye_neo/providers/podcast_provider.dart';
+import 'package:mornye_neo/providers/radio_provider.dart';
+import 'package:mornye_neo/screens/settings/backup_restore_page.dart';
+import 'package:mornye_neo/services/backup_service.dart';
 
 const _radio = {
   'version': 1,
@@ -112,9 +112,9 @@ Future<File> _write(
 
 Map<String, dynamic> _dataOf(File file) {
   final archive = ZipDecoder().decodeBytes(file.readAsBytesSync());
-  final metadata =
-      jsonDecode(utf8.decode(archive.find('metadata.json')!.content))
-          as Map<String, dynamic>;
+  final metadata = jsonDecode(
+    utf8.decode(archive.find('metadata.json')!.content),
+  ) as Map<String, dynamic>;
   return metadata['data'] as Map<String, dynamic>;
 }
 

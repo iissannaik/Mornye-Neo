@@ -6,23 +6,23 @@ import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_counts_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_mixes.dart';
-import 'package:mornye/services/library_row_mapper.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/music_player_runtime.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
-import 'package:mornye/utils/file_access.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/library_counts_provider.dart';
+import 'package:mornye_neo/providers/library_mixes_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/home_tab.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/library_mixes.dart';
+import 'package:mornye_neo/services/library_row_mapper.dart';
+import 'package:mornye_neo/services/listening_statistics.dart';
+import 'package:mornye_neo/services/music_player_runtime.dart';
+import 'package:mornye_neo/services/sqlite_helpers.dart' as sqlite;
+import 'package:mornye_neo/utils/file_access.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/misc.dart' show Override, ProviderListenable;
 import 'package:sqflite/sqflite.dart';
@@ -324,9 +324,9 @@ void main() {
         expect(same, first);
         expect(identical(same.items, first.items), isTrue);
 
-        (container.read(localLibraryIndexRevisionProvider.notifier)
-                as _Revision)
-            .bumpForTest();
+        (container.read(
+          localLibraryIndexRevisionProvider.notifier,
+        ) as _Revision).bumpForTest();
         await _settle();
         expect(reloads, includeLocal ? 2 : 1);
 

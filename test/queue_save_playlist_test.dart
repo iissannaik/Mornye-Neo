@@ -3,18 +3,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/mornye_player_queue.dart';
-import 'package:mornye/widgets/player_queue_sheet.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_queue.dart';
+import 'package:mornye_neo/widgets/player_queue_sheet.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -56,7 +56,9 @@ Future<_Collections> _pump(
   required List<MediaItem> queue,
 }) async {
   final collections = _Collections();
-  final theme = mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light();
+  final theme = mornye
+      ? MornyeNeoTheme.build(Brightness.dark)
+      : AppTheme.light();
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -89,7 +91,7 @@ Future<_Collections> _pump(
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: mornye
-              ? MornyePlayerQueue(colorScheme: theme.colorScheme)
+              ? MornyeNeoPlayerQueue(colorScheme: theme.colorScheme)
               : PlayerQueueSheet(
                   colorScheme: theme.colorScheme,
                   scrollController: ScrollController(),

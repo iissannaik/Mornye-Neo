@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/network_offline_actions.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/network_offline_actions.dart';
 
 UnifiedLibraryItem _item(String path) => UnifiedLibraryItem(
   id: path,
@@ -85,31 +85,32 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    testWidgets('the badge uses the tonal icon container (Mornye: $mornye)', (
-      tester,
-    ) async {
-      final theme = mornye
-          ? MornyeTheme.build(Brightness.dark)
-          : ThemeData(colorSchemeSeed: Colors.teal);
-      await _pump(tester, _item(server), theme: theme);
-      // The nearest box is the badge; Mornye's page transition adds its own.
-      final decoration =
-          tester
-                  .widget<DecoratedBox>(
-                    find
-                        .ancestor(
-                          of: find.byType(AppIcon),
-                          matching: find.byType(DecoratedBox),
-                        )
-                        .first,
-                  )
-                  .decoration
-              as BoxDecoration;
-      final icon = tester.widget<AppIcon>(find.byType(AppIcon));
-      expect(decoration.color, theme.colorScheme.secondaryContainer);
-      expect(icon.color, theme.colorScheme.onSecondaryContainer);
-      expect(icon.fill, 1);
-    });
+    testWidgets(
+      'the badge uses the tonal icon container (Mornye Neo: $mornye)',
+      (tester) async {
+        final theme = mornye
+            ? MornyeNeoTheme.build(Brightness.dark)
+            : ThemeData(colorSchemeSeed: Colors.teal);
+        await _pump(tester, _item(server), theme: theme);
+        // The nearest box is the badge; Mornye Neo's page transition adds its own.
+        final decoration =
+            tester
+                    .widget<DecoratedBox>(
+                      find
+                          .ancestor(
+                            of: find.byType(AppIcon),
+                            matching: find.byType(DecoratedBox),
+                          )
+                          .first,
+                    )
+                    .decoration
+                as BoxDecoration;
+        final icon = tester.widget<AppIcon>(find.byType(AppIcon));
+        expect(decoration.color, theme.colorScheme.secondaryContainer);
+        expect(icon.color, theme.colorScheme.onSecondaryContainer);
+        expect(icon.fill, 1);
+      },
+    );
   }
 
   testWidgets('a song only on this device shows no badge', (tester) async {

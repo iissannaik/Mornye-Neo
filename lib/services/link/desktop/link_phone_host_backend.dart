@@ -3,13 +3,13 @@ import 'dart:convert';
 
 import 'package:bonsoir/bonsoir.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/constants/app_info.dart';
+import 'package:mornye_neo/services/link/desktop/link_desktop_backend.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/utils/logger.dart';
 import 'package:path_provider/path_provider.dart';
 
-final _log = AppLogger('MornyeLink');
+final _log = AppLogger('MornyeNeoLink');
 
 /// Announces a phone host on the local network as the desktop's server does
 /// itself (contract section 2: `_mornye._tcp`, TXT `v`, `id`, `fp`, and
@@ -66,12 +66,12 @@ Future<Map<String, String>> _devicePaths() async => {
 };
 
 /// [LinkDesktopBackend] on a phone ("Share with other phones"): the desktop's
-/// Rust server through `LinkHostPlugin` (`com.zarz.mornye/link`), announced
+/// Rust server through `LinkHostPlugin` (`com.mornye.neo/link`), announced
 /// by a [LinkHostAdvertiser] instead of the server's own mDNS.
 class ChannelLinkHostBackend implements LinkDesktopBackend {
   ChannelLinkHostBackend({
-    MethodChannel channel = const MethodChannel('com.zarz.mornye/link'),
-    EventChannel events = const EventChannel('com.zarz.mornye/link/events'),
+    MethodChannel channel = const MethodChannel('com.mornye.neo/link'),
+    EventChannel events = const EventChannel('com.mornye.neo/link/events'),
     Future<Map<String, String>> Function()? paths,
     LinkHostAdvertiser? advertiser,
   }) : _channel = channel,

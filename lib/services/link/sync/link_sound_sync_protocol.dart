@@ -1,11 +1,11 @@
 import 'dart:convert';
 
-import 'package:mornye/models/automix_options.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
+import 'package:mornye_neo/models/automix_options.dart';
+import 'package:mornye_neo/models/equalizer_settings.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/theme_settings.dart';
 
-/// Mornye Link sound settings sync: the sound a user saved travels between
+/// Mornye Neo Link sound settings sync: the sound a user saved travels between
 /// the phone and the paired computer when the phone's "Sync sound settings"
 /// switch is on. The desktop answers any phone that asks.
 ///

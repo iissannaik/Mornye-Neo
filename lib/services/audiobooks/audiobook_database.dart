@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/audiobooks/audiobook_models.dart';
-import 'package:mornye/services/media_chapters.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
+import 'package:mornye_neo/services/audiobooks/audiobook_models.dart';
+import 'package:mornye_neo/services/media_chapters.dart';
+import 'package:mornye_neo/services/sqlite_helpers.dart' as sqlite;
 import 'package:sqflite/sqflite.dart';
 
 /// Audiobook folders, the books found in them, the chapters read from

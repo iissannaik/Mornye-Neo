@@ -3,12 +3,12 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.mornye.neo/backend');
   const paths = MethodChannel('plugins.flutter.io/path_provider');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -80,12 +80,10 @@ void main() {
     test(
       'forced scan resets checkpoints and keeps cover paths (SAF=$saf)',
       () async {
-        final oldCovers = await Directory(
-          '${root.path}/library_covers',
-        ).create();
-        final oldCover = await File(
-          '${oldCovers.path}/cover_same-key.jpg',
-        ).writeAsBytes([1]);
+        final oldCovers = await Directory('${root.path}/library_covers')
+            .create();
+        final oldCover = await File('${oldCovers.path}/cover_same-key.jpg')
+            .writeAsBytes([1]);
         final unrelated = await File(
           '${root.path}/library_scan_other.ndjson.state',
         ).writeAsString('other source');

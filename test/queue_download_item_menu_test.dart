@@ -3,21 +3,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/network_upload_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/library_track_menu.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/network_upload_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/queue_tab.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/desktop/library_track_menu.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -77,7 +77,7 @@ Future<AppLocalizations> _pumpQueue(
         downloadQueueProvider.overrideWith(() => _Queue([item, ...others])),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const Scaffold(body: QueueTab(librarySection: 'downloads')),
@@ -118,7 +118,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('a queued row adds album and copy to its menu '
-        '(Mornye: $mornye)', (tester) async {
+        '(Mornye Neo: $mornye)', (tester) async {
       debugDesktopPlatformOverride = false;
       final copied = _mockClipboard(tester);
       final l10n = await _pumpQueue(
@@ -154,7 +154,7 @@ void main() {
     });
 
     testWidgets('only the download next in line drops Download next '
-        '(Mornye: $mornye)', (tester) async {
+        '(Mornye Neo: $mornye)', (tester) async {
       debugDesktopPlatformOverride = false;
       final l10n = await _pumpQueue(
         tester,
@@ -182,7 +182,7 @@ void main() {
     });
 
     testWidgets('a failed row gets album and copy and keeps its dialog '
-        '(Mornye: $mornye)', (tester) async {
+        '(Mornye Neo: $mornye)', (tester) async {
       debugDesktopPlatformOverride = false;
       final copied = _mockClipboard(tester);
       final l10n = await _pumpQueue(
@@ -219,7 +219,7 @@ void main() {
     });
 
     testWidgets('a downloading row opens album and copy on right-click '
-        '(Mornye: $mornye)', (tester) async {
+        '(Mornye Neo: $mornye)', (tester) async {
       debugDesktopPlatformOverride = true;
       final l10n = await _pumpQueue(
         tester,

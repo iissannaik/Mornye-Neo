@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/widgets/audio_analysis_widget.dart';
+import 'package:mornye_neo/widgets/audio_analysis_widget.dart';
 
 void main() {
   group('bitrate display', () {

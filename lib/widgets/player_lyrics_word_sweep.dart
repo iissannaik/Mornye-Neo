@@ -433,7 +433,7 @@ class _WordHighlightedLyricLineState
       highlightedColor: highlightedColor,
       semanticsLabel: text,
       // Sung words rise in both styles; the glow behind held words belongs
-      // to Mornye's look. Each risen word paints the line again on every
+      // to Mornye Neo's look. Each risen word paints the line again on every
       // frame and the glow filters it, so a low-end device skips the rise,
       // and the glow needs a device that draws filtered lyrics (like the
       // blur of the lines around the current one).

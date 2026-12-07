@@ -3,7 +3,7 @@ part of 'library_settings_page.dart';
 class _LibrarySourceSettingsItem extends StatelessWidget {
   final LocalLibrarySource source;
 
-  /// Whether [source] is a paired computer or phone over Mornye Link.
+  /// Whether [source] is a paired computer or phone over Mornye Neo Link.
   final bool link;
 
   /// Files the last finished scan of [source] could not read.
@@ -459,20 +459,20 @@ class _LibraryHeroCard extends StatelessWidget {
         ? scannedFiles
         : itemCount + excludedDownloadedCount;
 
-    if (MornyeSettingsForm.of(context)) {
+    if (MornyeNeoSettingsForm.of(context)) {
       return _buildForm(
         context,
         displayCount: displayCount,
         indeterminate: showIndeterminateProgress,
       );
     }
-    if (MornyeSettingsTheme.desktopList(context)) {
+    if (MornyeNeoSettingsTheme.desktopList(context)) {
       // A computer states the count as text at the top of the column.
       return Padding(
         padding: EdgeInsets.fromLTRB(
-          MornyeSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH,
+          MornyeNeoSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH,
           14,
-          MornyeSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH,
+          MornyeNeoSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH,
           6,
         ),
         child: _summary(
@@ -764,9 +764,8 @@ class _ScanProgressTile extends StatelessWidget {
                       isPaused
                           ? context.l10n.libraryScanPaused
                           : context.l10n.libraryScanning,
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.w500,
-                      ),
+                      style: Theme.of(context).textTheme.bodyLarge
+                          ?.copyWith(fontWeight: FontWeight.w500),
                     ),
                     Text(
                       isFinalizing
@@ -777,9 +776,8 @@ class _ScanProgressTile extends StatelessWidget {
                               totalFiles,
                             )
                           : context.l10n.libraryScanning,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: colorScheme.onSurfaceVariant),
                     ),
                   ],
                 ),
@@ -814,9 +812,8 @@ class _ScanProgressTile extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               currentFile!,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: colorScheme.onSurfaceVariant),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -859,9 +856,8 @@ class _ArtworkProgressTile extends StatelessWidget {
                   children: [
                     Text(
                       context.l10n.libraryFindArtworkRunning,
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.w500,
-                      ),
+                      style: Theme.of(context).textTheme.bodyLarge
+                          ?.copyWith(fontWeight: FontWeight.w500),
                     ),
                     if (stopping || total > 0)
                       Text(
@@ -871,9 +867,8 @@ class _ArtworkProgressTile extends StatelessWidget {
                                 done,
                                 total,
                               ),
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: colorScheme.onSurfaceVariant),
                       ),
                   ],
                 ),

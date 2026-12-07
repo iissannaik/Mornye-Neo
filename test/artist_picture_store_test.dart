@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/artist_picture_finder.dart';
-import 'package:mornye/services/artist_picture_store.dart';
+import 'package:mornye_neo/services/artist_picture_finder.dart';
+import 'package:mornye_neo/services/artist_picture_store.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
@@ -51,9 +51,8 @@ void main() {
   });
 
   test('an unreadable index can be replaced by the next update', () async {
-    final folder = await Directory(
-      p.join(root.path, 'artist_pictures'),
-    ).create();
+    final folder = await Directory(p.join(root.path, 'artist_pictures'))
+        .create();
     await File(p.join(folder.path, 'index.json')).writeAsString('{');
     final pictures = store();
     expect(await pictures.read('Artist'), isNull);

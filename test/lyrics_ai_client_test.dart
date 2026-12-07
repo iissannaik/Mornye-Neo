@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:mornye/services/lyrics_ai_client.dart';
-import 'package:mornye/services/lyrics_translation_alignment.dart';
+import 'package:mornye_neo/services/lyrics_ai_client.dart';
+import 'package:mornye_neo/services/lyrics_translation_alignment.dart';
 
 const _items = [LyricsAiItem(0, 'First line'), LyricsAiItem(1, 'Second line')];
 
@@ -126,7 +126,7 @@ void main() {
         request.uri.toString(),
         'https://openrouter.ai/api/v1/chat/completions',
       );
-      expect(request.headers['X-Title'], 'Mornye');
+      expect(request.headers['X-Title'], 'Mornye Neo');
       expect(request.body['temperature'], 0.2);
       expect(request.body.containsKey('response_format'), isFalse);
     });
@@ -293,9 +293,8 @@ void main() {
       expect(gemini.uri.query, isNot(contains('key=')));
       expect(gemini.headers['x-goog-api-key'], 'secret-key');
       expect(
-        buildLyricsModelListRequest(
-          _config(LyricsAiProvider.anthropic),
-        ).headers['anthropic-version'],
+        buildLyricsModelListRequest(_config(LyricsAiProvider.anthropic))
+            .headers['anthropic-version'],
         isNotEmpty,
       );
     });

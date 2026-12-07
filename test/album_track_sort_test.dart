@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/album_track_order.dart';
-import 'package:mornye/providers/album_track_sort_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_track_sort_button.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/album_track_order.dart';
+import 'package:mornye_neo/providers/album_track_sort_provider.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/album_track_sort_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _album = (album: 'Example Album', artist: 'Example Artist');
@@ -62,7 +62,7 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    testWidgets('the button offers the sorts (Mornye: $mornye)', (
+    testWidgets('the button offers the sorts (Mornye Neo: $mornye)', (
       tester,
     ) async {
       final container = ProviderContainer();
@@ -71,7 +71,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+            theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: const Scaffold(
@@ -121,14 +121,14 @@ void main() {
   }
 
   for (final desktop in [false, true]) {
-    testWidgets('Mornye custom order rows are 30 pt panel rows only on a '
+    testWidgets('Mornye Neo custom order rows are 30 pt panel rows only on a '
         'computer (desktop=$desktop)', (tester) async {
       debugDesktopPlatformOverride = desktop;
       addTearDown(() => debugDesktopPlatformOverride = null);
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: MornyeNeoTheme.build(Brightness.dark),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: const Scaffold(

@@ -65,18 +65,6 @@ AGENTS.md
 /third_party/discord/*
 !/third_party/discord/discord-mobile-1.10.19337.zip.gpg
 
-# iOS generated state
-/ios/build/
-/ios/Frameworks/
-/ios/Pods/
-/ios/.symlinks/
-/ios/Flutter/ephemeral/
-/ios/Flutter/Flutter.framework/
-/ios/Flutter/Flutter.podspec
-*.xcarchive
-DerivedData/
-.build/
-
 # Credentials and machine-local configuration
 .env
 .env.*

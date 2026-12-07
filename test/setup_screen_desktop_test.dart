@@ -5,13 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart'
     show M3EExtendedFab;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/setup_screen.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/setup_screen.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_folders.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -42,7 +42,7 @@ void main() {
       ProviderScope(
         overrides: [settingsProvider.overrideWith(_Settings.new)],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+          theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
           locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -58,7 +58,7 @@ void main() {
     matching: find.byType(CupertinoButton),
   );
 
-  testWidgets('a Mornye computer shows setup as a small centered panel', (
+  testWidgets('a Mornye Neo computer shows setup as a small centered panel', (
     tester,
   ) async {
     await pumpSetup(tester, mornye: true);
@@ -72,10 +72,10 @@ void main() {
     expect(tester.getSize(next).height, 28);
     expect(
       tester.widget<CupertinoButton>(next).color,
-      MornyeTheme.build(Brightness.dark).colorScheme.primary,
+      MornyeNeoTheme.build(Brightness.dark).colorScheme.primary,
     );
     expect(tester.getTopRight(next).dx, lessThanOrEqualTo(700 + 220));
-    final title = tester.widget<Text>(find.text('Mornye'));
+    final title = tester.widget<Text>(find.text('Mornye Neo'));
     expect(title.style?.fontSize, 26);
 
     await tester.tap(next);
@@ -96,7 +96,7 @@ void main() {
 
     await tester.tap(pushButton('Next'));
     await tester.pumpAndSettle();
-    expect(find.text('/Users/listener/Music/Mornye'), findsOneWidget);
+    expect(find.text('/Users/listener/Music/Mornye Neo'), findsOneWidget);
     expect(pushButton('Change folder'), findsOneWidget);
     expect(pushButton('Get Started'), findsOneWidget);
     expect(
@@ -123,7 +123,7 @@ void main() {
     expect(find.byType(CupertinoButton), findsNothing);
   }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
 
-  testWidgets('phone setup keeps its wizard in the Mornye style', (
+  testWidgets('phone setup keeps its wizard in the Mornye Neo style', (
     tester,
   ) async {
     debugDesktopPlatformOverride = false;

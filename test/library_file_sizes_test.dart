@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/library_file_sizes.dart';
-import 'package:mornye/services/library_queue_store.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/services/library_file_sizes.dart';
+import 'package:mornye_neo/services/library_queue_store.dart';
 
 import 'support/library_paging_fixture.dart';
 import 'support/sqlite_process_database.dart';
@@ -298,7 +298,7 @@ void main() {
   });
 
   test('SAF sizes come from document metadata without copying audio', () async {
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.mornye.neo/backend');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(channel, (call) async {
@@ -312,9 +312,8 @@ void main() {
       where: 'id = ?',
       whereArgs: ['download-0-1'],
     );
-    await LibraryFileSizes(
-      db,
-    ).refresh(includeLocal: false, includeHistory: true);
+    await LibraryFileSizes(db)
+        .refresh(includeLocal: false, includeHistory: true);
     expect(
       (await db.query(
         'history_db.track_file_sizes',
@@ -330,18 +329,16 @@ void main() {
     () async {
       final root = await Directory.systemTemp.createTemp('library-size-');
       addTearDown(() => root.delete(recursive: true));
-      final file = await File(
-        '${root.path}/example.flac',
-      ).writeAsBytes(List.filled(37, 0));
+      final file = await File('${root.path}/example.flac')
+          .writeAsBytes(List.filled(37, 0));
       await db.update(
         'history_db.history',
         {'file_path': file.path},
         where: 'id = ?',
         whereArgs: ['download-0-1'],
       );
-      await LibraryFileSizes(
-        db,
-      ).refresh(includeLocal: false, includeHistory: true);
+      await LibraryFileSizes(db)
+          .refresh(includeLocal: false, includeHistory: true);
       final row = (await db.query(
         'history_db.track_file_sizes',
         where: 'item_id = ?',

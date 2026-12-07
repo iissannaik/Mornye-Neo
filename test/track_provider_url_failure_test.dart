@@ -1,14 +1,14 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/providers/track_provider.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   final messenger =
       TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
   const url = 'https://example.invalid/playlist/large';
 
   setUp(() async {

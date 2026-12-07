@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 /// Square extension icon with a tinted fallback.
 class ExtensionAvatar extends StatelessWidget {
@@ -120,16 +120,15 @@ class ExtensionRow extends StatelessWidget {
     final trailing = this.trailing;
     final trailingWidth = this.trailingWidth;
     // A computer's Settings starts the row where its plain rows start.
-    final desktop = MornyeSettingsTheme.desktopList(context);
+    final desktop = MornyeNeoSettingsTheme.desktopList(context);
 
     Widget text({Widget? below}) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         DefaultTextStyle.merge(
-          style: Theme.of(
-            context,
-          ).textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.w500),
+          style: Theme.of(context).textTheme.bodyLarge!
+              .copyWith(fontWeight: FontWeight.w500),
           child: title,
         ),
         SizedBox(height: tokens.gapXs / 2),
@@ -174,9 +173,8 @@ class ExtensionRow extends StatelessWidget {
                               : ExtensionAvatar.size + tokens.gapLg) -
                           trailingWidth -
                           tokens.gapMd;
-                      final minWidth = MediaQuery.textScalerOf(
-                        context,
-                      ).scale(minTitleWidth);
+                      final minWidth = MediaQuery.textScalerOf(context)
+                          .scale(minTitleWidth);
                       return content(titleWidth < minWidth);
                     },
                   ),

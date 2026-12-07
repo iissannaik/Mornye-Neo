@@ -7,18 +7,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/repo/extension_details_screen.dart';
-import 'package:mornye/screens/settings/extension_detail_page.dart';
-import 'package:mornye/widgets/app_menu_button.dart';
-import 'package:mornye/widgets/extension_icon_image.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/providers/repo_provider.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/explore_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/recent_access_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/home_tab.dart';
+import 'package:mornye_neo/screens/repo/extension_details_screen.dart';
+import 'package:mornye_neo/screens/settings/extension_detail_page.dart';
+import 'package:mornye_neo/widgets/app_menu_button.dart';
+import 'package:mornye_neo/widgets/extension_icon_image.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -248,9 +248,8 @@ void main() {
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 builder: (context, child) => MediaQuery(
-                  data: MediaQuery.of(
-                    context,
-                  ).copyWith(devicePixelRatio: density),
+                  data: MediaQuery.of(context)
+                      .copyWith(devicePixelRatio: density),
                   child: child!,
                 ),
                 home: ExtensionDetailsScreen(
@@ -299,7 +298,7 @@ void main() {
       final fixture = await tester.runAsync(
         () => _IconFixture.create(const Size(1024, 256), network: false),
       );
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.mornye.neo/backend');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(
@@ -332,9 +331,8 @@ void main() {
                       AppLocalizations.localizationsDelegates,
                   supportedLocales: AppLocalizations.supportedLocales,
                   builder: (context, child) => MediaQuery(
-                    data: MediaQuery.of(
-                      context,
-                    ).copyWith(devicePixelRatio: density),
+                    data: MediaQuery.of(context)
+                        .copyWith(devicePixelRatio: density),
                     child: child!,
                   ),
                   home: home

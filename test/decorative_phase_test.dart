@@ -3,9 +3,9 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/expressive_seek_track.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
+import 'package:mornye_neo/widgets/decorative_phase.dart';
+import 'package:mornye_neo/widgets/expressive_seek_track.dart';
+import 'package:mornye_neo/widgets/now_playing_indicator.dart';
 
 const _vsync = Duration(microseconds: 8333);
 
@@ -28,9 +28,10 @@ Future<List<int>> _pixels(WidgetTester tester, Finder finder) async {
   return (await tester.runAsync(() async {
     final image = await boundary.toImage();
     try {
-      return (await image.toByteData(
-        format: ui.ImageByteFormat.rawRgba,
-      ))!.buffer.asUint8List().toList(growable: false);
+      return (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!
+          .buffer
+          .asUint8List()
+          .toList(growable: false);
     } finally {
       image.dispose();
     }

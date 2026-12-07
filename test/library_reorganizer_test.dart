@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/services/library_reorganizer.dart';
+import 'package:mornye_neo/services/library_reorganizer.dart';
 
 LibraryReorganizationMove _move(
   String root, {
@@ -90,9 +90,8 @@ void main() {
     expect(result.failed, 0);
     expect(await File(target).readAsString(), 'audio');
     expect(
-      await File(
-        p.join(root.path, 'Artist', 'Album', 'Artist - Song.lrc'),
-      ).readAsString(),
+      await File(p.join(root.path, 'Artist', 'Album', 'Artist - Song.lrc'))
+          .readAsString(),
       '[00:01.00]hi',
     );
     expect(recorded, {'h1': target, 'h2': target});

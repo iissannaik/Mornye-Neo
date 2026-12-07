@@ -4,21 +4,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/screens/artist_screen.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/track_provider.dart';
+import 'package:mornye_neo/screens/artist_screen.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -57,7 +57,7 @@ Future<void> _pumpArtist(
   SharedPreferences.setMockInitialValues({});
   await tester.binding.setSurfaceSize(const Size(430, 932));
   addTearDown(() => tester.binding.setSurfaceSize(null));
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(channel, backend ?? (_) async => null);
@@ -70,7 +70,9 @@ Future<void> _pumpArtist(
         ...overrides,
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.light)
+            : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: ArtistScreen(
@@ -224,7 +226,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('an artist with nothing to list says so '
-        '(Mornye=$mornye)', (tester) async {
+        '(Mornye Neo=$mornye)', (tester) async {
       await _pumpArtist(
         tester,
         mornye: mornye,
@@ -243,7 +245,7 @@ void main() {
     });
 
     testWidgets('an artist with only popular songs has no empty note '
-        '(Mornye=$mornye)', (tester) async {
+        '(Mornye Neo=$mornye)', (tester) async {
       await _pumpArtist(
         tester,
         mornye: mornye,
@@ -292,7 +294,7 @@ void main() {
     await _disposeArtist(tester);
   });
 
-  testWidgets('the Mornye popular pager keeps its page when album '
+  testWidgets('the Mornye Neo popular pager keeps its page when album '
       'selection starts', (tester) async {
     await _pumpArtist(
       tester,
@@ -333,31 +335,34 @@ void main() {
     await _disposeArtist(tester);
   });
 
-  testWidgets('Mornye artist Shuffle with no Library songs says so on glass', (
-    tester,
-  ) async {
-    await _pumpArtist(
-      tester,
-      mornye: true,
-      artistId: 'shuffle-empty',
-      albums: const [_album],
-      topTracks: _topTracks,
-      overrides: [musicPlayerControllerProvider.overrideWithValue(_NoSongs())],
-    );
-    await tester.tap(findByTooltip('Shuffle'));
-    await tester.pumpAndSettle();
-    expect(
-      find.ancestor(
-        of: find.text('No songs by this artist in your Library yet'),
-        matching: find.byType(MornyeGlassPanel),
-      ),
-      findsOneWidget,
-    );
-    await _disposeArtist(tester);
-  });
+  testWidgets(
+    'Mornye Neo artist Shuffle with no Library songs says so on glass',
+    (tester) async {
+      await _pumpArtist(
+        tester,
+        mornye: true,
+        artistId: 'shuffle-empty',
+        albums: const [_album],
+        topTracks: _topTracks,
+        overrides: [
+          musicPlayerControllerProvider.overrideWithValue(_NoSongs()),
+        ],
+      );
+      await tester.tap(findByTooltip('Shuffle'));
+      await tester.pumpAndSettle();
+      expect(
+        find.ancestor(
+          of: find.text('No songs by this artist in your Library yet'),
+          matching: find.byType(MornyeNeoGlassPanel),
+        ),
+        findsOneWidget,
+      );
+      await _disposeArtist(tester);
+    },
+  );
 
   for (final player in ['internal', 'external']) {
-    testWidgets('Mornye artist Shuffle follows the built-in player '
+    testWidgets('Mornye Neo artist Shuffle follows the built-in player '
         '(player=$player)', (tester) async {
       await _pumpArtist(
         tester,
@@ -376,7 +381,7 @@ void main() {
   }
 
   for (final desktop in [false, true]) {
-    testWidgets('Mornye discography options are panel rows only on a '
+    testWidgets('Mornye Neo discography options are panel rows only on a '
         'computer (desktop=$desktop)', (tester) async {
       await _pumpArtist(
         tester,

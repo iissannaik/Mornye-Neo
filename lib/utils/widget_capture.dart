@@ -5,7 +5,7 @@ import 'dart:ui' show ImageByteFormat;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/widgets.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/utils/logger.dart';
 import 'package:path_provider/path_provider.dart';
 
 final _log = AppLogger('WidgetCapture');
@@ -145,9 +145,8 @@ Uint8List encodeRgbaPng(Uint8List pixels, int width, int height) {
 
 final _crcTable = Uint32List.fromList([
   for (var n = 0; n < 256; n++)
-    Iterable<int>.generate(
-      8,
-    ).fold(n, (c, _) => c.isOdd ? 0xedb88320 ^ (c >> 1) : c >> 1),
+    Iterable<int>.generate(8)
+        .fold(n, (c, _) => c.isOdd ? 0xedb88320 ^ (c >> 1) : c >> 1),
 ]);
 
 void _addPngChunk(BytesBuilder png, String type, List<int> data) {

@@ -1,40 +1,40 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoButton, CupertinoIcons;
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/screens/repo/repo_desktop_catalog.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/extension_row.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/album_detail_header.dart'
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/screens/repo/repo_desktop_catalog.dart';
+import 'package:mornye_neo/widgets/app_text_field.dart';
+import 'package:mornye_neo/widgets/app_refresh_indicator.dart';
+import 'package:mornye_neo/widgets/extension_row.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/widgets/app_search_field.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart'
     show HeaderCircleButton;
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/profile_avatar.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/profile_avatar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/screens/repo/extension_details_screen.dart';
-import 'package:mornye/screens/repo/repositories_screen.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/repo_provider.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/screens/repo/extension_details_screen.dart';
+import 'package:mornye_neo/screens/repo/repositories_screen.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/app_choice_chip.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
 
 class RepoTab extends ConsumerStatefulWidget {
   const RepoTab({super.key});
@@ -147,7 +147,7 @@ class _RepoTabState extends ConsumerState<RepoTab> {
     }
     final colorScheme = Theme.of(context).colorScheme;
     final l10n = context.l10n;
-    // A Mornye computer lists the store under category headings, with Home's
+    // A Mornye Neo computer lists the store under category headings, with Home's
     // edges and the search field in the toolbar.
     final mornyeDesktop = context.isMornye && isDesktopPlatform;
     // Controls share the centered column of the extension list on tablets.
@@ -179,7 +179,7 @@ class _RepoTabState extends ConsumerState<RepoTab> {
           )
         : null;
     final onTitleLine = context.isMornye && !isDesktopPlatform;
-    // The profile ends the title's line on every Mornye tab, so it is found
+    // The profile ends the title's line on every Mornye Neo tab, so it is found
     // in the same place whichever tab is open.
     final titleTrailing = !onTitleLine
         ? null
@@ -210,7 +210,7 @@ class _RepoTabState extends ConsumerState<RepoTab> {
               alignToContent: true,
               contentInset: mornyeDesktop ? homeContentInset(context) : null,
               title: context.l10n.storeTitle,
-              // On a Mornye phone the buttons end the title's line, so the
+              // On a Mornye Neo phone the buttons end the title's line, so the
               // title needs no toolbar row above it.
               titleTrailing: titleTrailing,
               // A 48 pt button, a 6 pt gap and the 56 pt avatar.
@@ -331,9 +331,8 @@ class _RepoTabState extends ConsumerState<RepoTab> {
                       context.l10n.storeExtensionsCount(
                         filteredExtensions.length,
                       ),
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(color: colorScheme.onSurfaceVariant),
                     ),
                   ),
                 ),
@@ -435,7 +434,7 @@ class _RepoTabState extends ConsumerState<RepoTab> {
         onUpdate: () => _updateExtension(ext),
         onTap: () => _showExtensionDetails(ext),
       );
-      // Mornye computers list the store with headings instead.
+      // Mornye Neo computers list the store with headings instead.
       return SettingsGroup(
         connected: true,
         margin: EdgeInsets.zero,
@@ -495,9 +494,8 @@ class _RepoTabState extends ConsumerState<RepoTab> {
               const SizedBox(height: 24),
               Text(
                 context.l10n.storeAddRepoTitle,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(context).textTheme.headlineSmall
+                    ?.copyWith(fontWeight: FontWeight.bold),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 32),
@@ -514,7 +512,7 @@ class _RepoTabState extends ConsumerState<RepoTab> {
                 decoration: InputDecoration(
                   hintText: context.l10n.storeRepoUrlHint,
                   labelText: context.l10n.storeRepoUrlLabel,
-                  // Mornye draws no outline for a raised label to sit on.
+                  // Mornye Neo draws no outline for a raised label to sit on.
                   floatingLabelBehavior: context.isMornye
                       ? FloatingLabelBehavior.never
                       : null,
@@ -600,7 +598,7 @@ class _RepoTabState extends ConsumerState<RepoTab> {
     );
   }
 
-  /// The first repository form on a Mornye computer: a small gray glyph, a
+  /// The first repository form on a Mornye Neo computer: a small gray glyph, a
   /// 17 pt title, a compact field, the reason in red and one accent capsule.
   Widget _buildDesktopSetupRepoState(
     BuildContext context,
@@ -758,7 +756,7 @@ class _RepoTabState extends ConsumerState<RepoTab> {
     });
   }
 
-  /// A Mornye computer's quiet state: a short centered gray [message], a
+  /// A Mornye Neo computer's quiet state: a short centered gray [message], a
   /// smaller [detail] and one small capsule for [action].
   Widget _buildDesktopQuietState({
     required String message,
@@ -831,9 +829,8 @@ class _RepoTabState extends ConsumerState<RepoTab> {
             const SizedBox(height: 8),
             Text(
               context.friendlyError(error),
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: colorScheme.onSurfaceVariant),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
@@ -881,9 +878,8 @@ class _RepoTabState extends ConsumerState<RepoTab> {
             hasFilters
                 ? context.l10n.storeEmptyNoResults
                 : context.l10n.storeEmptyNoExtensions,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(color: colorScheme.onSurfaceVariant),
           ),
           if (hasFilters) ...[
             const SizedBox(height: 8),
@@ -1004,7 +1000,7 @@ class _CategoryChipRow extends StatelessWidget {
   }
 }
 
-/// The categories of a Mornye computer: a pointer-sized segmented control as
+/// The categories of a Mornye Neo computer: a pointer-sized segmented control as
 /// wide as its labels, centered as Radio's page switcher.
 class _DesktopCategoryControl extends StatelessWidget {
   const _DesktopCategoryControl({
@@ -1021,9 +1017,8 @@ class _DesktopCategoryControl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = Theme.of(
-      context,
-    ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600);
+    final style = Theme.of(context).textTheme.bodyMedium
+        ?.copyWith(fontWeight: FontWeight.w600);
     var widest = 0.0;
     for (final label in labels) {
       final painter = TextPainter(
@@ -1044,7 +1039,7 @@ class _DesktopCategoryControl extends StatelessWidget {
             width: wanted < constraints.maxWidth
                 ? wanted
                 : constraints.maxWidth,
-            child: MornyeSegmentedControl(
+            child: MornyeNeoSegmentedControl(
               labels: labels,
               selectedIndex: selectedIndex,
               compact: true,
@@ -1073,8 +1068,12 @@ class _CategoryChip extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (context.isMornye) {
-      // Label only, as the filter rows of the other Mornye pages.
-      return MornyeFilterChip(label: label, selected: isSelected, onTap: onTap);
+      // Label only, as the filter rows of the other Mornye Neo pages.
+      return MornyeNeoFilterChip(
+        label: label,
+        selected: isSelected,
+        onTap: onTap,
+      );
     }
     return AppChoiceChip(
       label: Text(label),
@@ -1354,7 +1353,7 @@ class _ExtensionItem extends StatelessWidget {
       title: Row(
         children: [
           Expanded(child: Text(extension.displayName)),
-          // Mornye sets the version under the row's button.
+          // Mornye Neo sets the version under the row's button.
           if (!context.isMornye)
             Container(
               padding: tokens.badgePadding,
@@ -1364,9 +1363,8 @@ class _ExtensionItem extends StatelessWidget {
               ),
               child: Text(
                 'v${extension.version}',
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
+                style: Theme.of(context).textTheme.labelSmall
+                    ?.copyWith(color: colorScheme.onSurfaceVariant),
               ),
             ),
         ],
@@ -1403,9 +1401,8 @@ class _ExtensionItem extends StatelessWidget {
               )
             : Text(
                 extension.description,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: colorScheme.onSurfaceVariant),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -1440,7 +1437,7 @@ class _ExtensionItem extends StatelessWidget {
     );
   }
 
-  /// Mornye's end of a row: a small capsule that installs or updates, or a
+  /// Mornye Neo's end of a row: a small capsule that installs or updates, or a
   /// quiet Installed, and the version as a caption under it.
   Widget _mornyeAction(BuildContext context) {
     final theme = Theme.of(context);
@@ -1473,7 +1470,7 @@ class _ExtensionItem extends StatelessWidget {
             onPressed: extension.hasUpdate ? onUpdate : onInstall,
             style: FilledButton.styleFrom(
               shape: const StadiumBorder(),
-              backgroundColor: MornyeTheme.controlFill(context),
+              backgroundColor: MornyeNeoTheme.controlFill(context),
               foregroundColor: colorScheme.primary,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               minimumSize: const Size(72, 30),

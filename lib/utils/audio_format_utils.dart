@@ -1,6 +1,6 @@
-import 'package:mornye/utils/hash_utils.dart';
-import 'package:mornye/utils/int_utils.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:mornye_neo/utils/hash_utils.dart';
+import 'package:mornye_neo/utils/int_utils.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
 
 const mp4AudioContainerExtensions = {'m4a', 'mp4', 'm4b', 'mov'};
 
@@ -157,9 +157,9 @@ String? nonPlaceholderQuality(String? quality) {
 }
 
 String? normalizeAudioFormatValue(String? value) {
-  final normalized = normalizeOptionalString(
-    value,
-  )?.toLowerCase().replaceAll('-', '_');
+  final normalized = normalizeOptionalString(value)
+      ?.toLowerCase()
+      .replaceAll('-', '_');
   return switch (normalized) {
     'flac' => 'flac',
     'alac' => 'alac',
@@ -501,9 +501,9 @@ String? resolveDisplayQuality({
 }
 
 String? displayFormatForCodec(String? value) {
-  final normalized = normalizeOptionalString(
-    value,
-  )?.toLowerCase().replaceAll('-', '_');
+  final normalized = normalizeOptionalString(value)
+      ?.toLowerCase()
+      .replaceAll('-', '_');
   return switch (normalized) {
     'flac' => 'FLAC',
     'alac' => 'ALAC',

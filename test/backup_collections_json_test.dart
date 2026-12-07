@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:archive/archive_io.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/backup_service.dart';
+import 'package:mornye_neo/services/backup_service.dart';
 
 void main() {
   late Directory directory;
@@ -46,7 +46,7 @@ void main() {
         final metadata = <String, dynamic>{
           'magic': BackupService.magic,
           'format_version': version,
-          'app': 'Mornye',
+          'app': 'Mornye Neo',
           'app_version': '5.1.0',
           'created_at': '2026-10-07T00:00:00.000Z',
           'history_count': 0,
@@ -118,9 +118,9 @@ void main() {
         final archive = ZipDecoder().decodeBytes(
           await archiveFile.readAsBytes(),
         );
-        final metadata =
-            jsonDecode(utf8.decode(archive.find('metadata.json')!.content))
-                as Map<String, dynamic>;
+        final metadata = jsonDecode(
+          utf8.decode(archive.find('metadata.json')!.content),
+        ) as Map<String, dynamic>;
         final data = metadata['data'] as Map<String, dynamic>;
         expect(data.keys, ['settings', 'collections']);
         expect(data['collections'], collections);

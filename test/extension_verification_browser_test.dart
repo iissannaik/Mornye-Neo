@@ -4,18 +4,18 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/extension_auth_launcher.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/controllers/extension_auth_launcher.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/track_provider.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 import 'support/fixed_settings.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel('plugins.flutter.io/url_launcher');
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.mornye.neo/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   final uri = Uri.parse('https://example.invalid/verify?state=sample');
@@ -250,8 +250,7 @@ void main() {
             if (searches == 1) {
               throw PlatformException(
                 code: 'ERROR',
-                message:
-                    "verification_required: extension 'sample-provider' needs signed-session verification: Error: VERIFY_REQUIRED",
+                message: "verification_required: extension 'sample-provider' needs signed-session verification: Error: VERIFY_REQUIRED",
               );
             }
             return [

@@ -5,8 +5,8 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/extension_storage_service.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/services/extension_storage_service.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -284,9 +284,8 @@ void main() {
     expect((await ExtensionStorageService.prepare()).masterKey, recovered);
     expect(secureCalls, isEmpty);
     expect(
-      await File(
-        '${root.path}/support/extension_data/example/settings.enc',
-      ).readAsBytes(),
+      await File('${root.path}/support/extension_data/example/settings.enc')
+          .readAsBytes(),
       [5],
     );
 
@@ -417,9 +416,10 @@ void main() {
     expect(await userData.readAsBytes(), [3]);
     expect(await Directory(storage.extensionsDir).list().toList(), isEmpty);
     expect(
-      await Directory(
-        storage.dataDir,
-      ).list().map((entry) => entry.uri.pathSegments.last).toList(),
+      await Directory(storage.dataDir)
+          .list()
+          .map((entry) => entry.uri.pathSegments.last)
+          .toList(),
       ['.key_record'],
     );
   });
@@ -526,9 +526,8 @@ void main() {
         expect(mutations.map((call) => call.method), ['write']);
         if (legacy) {
           expect(
-            await File(
-              '${storage.dataDir}/example.provider/settings.json',
-            ).readAsString(),
+            await File('${storage.dataDir}/example.provider/settings.json')
+                .readAsString(),
             '{"region":"example"}',
           );
         }

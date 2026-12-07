@@ -3,29 +3,29 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/conversion_library_service.dart';
-import 'package:mornye/services/ffmpeg_conversion.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/replaygain_service.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/int_utils.dart';
-import 'package:mornye/utils/lyrics_metadata_helper.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/batch_convert_sheet.dart';
-import 'package:mornye/widgets/link/link_library_actions.dart';
-import 'package:mornye/services/link/link_library_jobs.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/batch_progress_dialog.dart';
-import 'package:mornye/utils/saf_display_path.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/conversion_library_service.dart';
+import 'package:mornye_neo/services/ffmpeg_conversion.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/replaygain_service.dart';
+import 'package:mornye_neo/utils/audio_conversion_utils.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/int_utils.dart';
+import 'package:mornye_neo/utils/lyrics_metadata_helper.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/widgets/batch_convert_sheet.dart';
+import 'package:mornye_neo/widgets/link/link_library_actions.dart';
+import 'package:mornye_neo/services/link/link_library_jobs.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/batch_progress_dialog.dart';
+import 'package:mornye_neo/utils/saf_display_path.dart';
 
 final _batchActionsLog = AppLogger('BatchActions');
 
@@ -570,9 +570,8 @@ Future<LibraryTrackConversionResult> convertLibraryTrack({
       }
 
       if (!keepOriginal && !isSameContentUri(filePath, safUri)) {
-        final deletedOriginal = await PlatformBridge.safDelete(
-          filePath,
-        ).catchError((_) => false);
+        final deletedOriginal = await PlatformBridge.safDelete(filePath)
+            .catchError((_) => false);
         if (deletedOriginal != true) {
           diagnosticsLog?.w(
             'Converted SAF file created but failed deleting original URI',

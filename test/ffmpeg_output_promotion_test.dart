@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/ffmpeg_support.dart';
+import 'package:mornye_neo/services/ffmpeg_support.dart';
 
 void main() {
   late Directory directory;
@@ -114,9 +114,8 @@ void main() {
 
   test('promotion reports publication errors after staging cleanup', () async {
     final target = await Directory('${directory.path}/blocked.opus').create();
-    final original = await File(
-      '${target.path}/keep',
-    ).writeAsString('original');
+    final original = await File('${target.path}/keep')
+        .writeAsString('original');
     final temp = await write('temp.opus', 'tagged');
     Object? error;
     var stagingRemained = true;

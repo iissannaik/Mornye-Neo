@@ -4,8 +4,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/network_storage_error.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/services/network_storage_error.dart';
 
 NetworkConnection connection(
   String url, {
@@ -180,57 +180,54 @@ void main() {
     }
   });
 
-  test(
-    'concurrent saves persist both connections and retain credentials privately',
-    () async {
-      String? stored;
-      final service = NetworkStorageService(
-        read: () async => stored,
-        write: (s) async {
-          stored = s;
-        },
-      );
-      final empty = await service.connections();
-      await Future.wait([
-        service.save(
-          connection(
-            'https://example.test/',
-            id: 'one',
-            user: 'user',
-            password: 'secret',
-          ),
+  test('concurrent saves persist both connections and retain credentials privately', () async {
+    String? stored;
+    final service = NetworkStorageService(
+      read: () async => stored,
+      write: (s) async {
+        stored = s;
+      },
+    );
+    final empty = await service.connections();
+    await Future.wait([
+      service.save(
+        connection(
+          'https://example.test/',
+          id: 'one',
+          user: 'user',
+          password: 'secret',
         ),
-        service.save(
-          connection(
-            'smb://server/music/',
-            id: 'two',
-            protocol: NetworkProtocol.smb,
-          ),
+      ),
+      service.save(
+        connection(
+          'smb://server/music/',
+          id: 'two',
+          protocol: NetworkProtocol.smb,
         ),
-      ]);
-      final saved = await service.connections();
-      expect(empty, isEmpty);
-      expect(saved.length, 2);
-      expect(await service.connections(), same(saved));
-      expect(() => saved.clear(), throwsUnsupportedError);
-      final restored = NetworkStorageService(
-        read: () async => stored,
-        write: (_) async {},
-      );
-      final loaded = await restored.connections();
-      expect(await restored.connections(), same(loaded));
-      expect(() => loaded.clear(), throwsUnsupportedError);
-      expect((await restored.connection('one')).password, 'secret');
-      final source = NetworkStorageService.source('one', 'test.flac');
-      expect(source, 'network://one/test.flac');
-      await service.remove('one');
-      final removed = await service.connections();
-      expect(removed.single.id, 'two');
-      expect(await service.connections(), same(removed));
-      expect(saved.length, 2);
-      expect(() => removed.clear(), throwsUnsupportedError);
-    },
-  );
+      ),
+    ]);
+    final saved = await service.connections();
+    expect(empty, isEmpty);
+    expect(saved.length, 2);
+    expect(await service.connections(), same(saved));
+    expect(() => saved.clear(), throwsUnsupportedError);
+    final restored = NetworkStorageService(
+      read: () async => stored,
+      write: (_) async {},
+    );
+    final loaded = await restored.connections();
+    expect(await restored.connections(), same(loaded));
+    expect(() => loaded.clear(), throwsUnsupportedError);
+    expect((await restored.connection('one')).password, 'secret');
+    final source = NetworkStorageService.source('one', 'test.flac');
+    expect(source, 'network://one/test.flac');
+    await service.remove('one');
+    final removed = await service.connections();
+    expect(removed.single.id, 'two');
+    expect(await service.connections(), same(removed));
+    expect(saved.length, 2);
+    expect(() => removed.clear(), throwsUnsupportedError);
+  });
 
   test('virtual hosts resolve through their owner, not a connection', () async {
     String? stored;
@@ -956,23 +953,20 @@ void main() {
       );
     });
 
-    test(
-      'same origin redirects work; cross origin redirects cannot leak credentials',
-      () async {
-        expect(
-          (await service.list(
-            connection('$origin/music', user: 'test', password: 'secret'),
-          )).single.audio,
-          true,
-        );
-        await expectLater(
-          service.list(
-            connection('$origin/external', user: 'test', password: 'secret'),
-          ),
-          throwsA(isA<HttpException>()),
-        );
-      },
-    );
+    test('same origin redirects work; cross origin redirects cannot leak credentials', () async {
+      expect(
+        (await service.list(
+          connection('$origin/music', user: 'test', password: 'secret'),
+        )).single.audio,
+        true,
+      );
+      await expectLater(
+        service.list(
+          connection('$origin/external', user: 'test', password: 'secret'),
+        ),
+        throwsA(isA<HttpException>()),
+      );
+    });
 
     test('timeout configuration decouples chunk and response timeouts', () {
       expect(NetworkStorageService.timeout, const Duration(seconds: 20));
@@ -986,82 +980,78 @@ void main() {
       );
     });
 
-    test(
-      'upload requests use uploadResponseTimeout while non-upload requests use normal timeout',
-      () async {
-        final c = connection(origin, user: 'test', password: 'secret');
-        final client = HttpClient();
-        addTearDown(() {
-          client.close(force: true);
-          NetworkStorageService.debugTimeoutOverride = null;
-          NetworkStorageService.debugUploadChunkTimeoutOverride = null;
-          NetworkStorageService.debugUploadResponseTimeoutOverride = null;
-        });
+    test('upload requests use uploadResponseTimeout while non-upload requests use normal timeout', () async {
+      final c = connection(origin, user: 'test', password: 'secret');
+      final client = HttpClient();
+      addTearDown(() {
+        client.close(force: true);
+        NetworkStorageService.debugTimeoutOverride = null;
+        NetworkStorageService.debugUploadChunkTimeoutOverride = null;
+        NetworkStorageService.debugUploadResponseTimeoutOverride = null;
+      });
 
-        // Test seam: normal timeout = 100ms, upload response timeout = 500ms
-        NetworkStorageService.debugTimeoutOverride = const Duration(
-          milliseconds: 100,
-        );
-        NetworkStorageService.debugUploadResponseTimeoutOverride =
-            const Duration(milliseconds: 500);
+      // Test seam: normal timeout = 100ms, upload response timeout = 500ms
+      NetworkStorageService.debugTimeoutOverride = const Duration(
+        milliseconds: 100,
+      );
+      NetworkStorageService.debugUploadResponseTimeoutOverride = const Duration(
+        milliseconds: 500,
+      );
 
-        final tempDir = await Directory.systemTemp.createTemp(
-          'upload-timeout-',
-        );
-        addTearDown(() => tempDir.delete(recursive: true));
-        final uploadFile = File('${tempDir.path}/test.bin');
-        await uploadFile.writeAsBytes(List.generate(1024, (i) => i % 256));
+      final tempDir = await Directory.systemTemp.createTemp('upload-timeout-');
+      addTearDown(() => tempDir.delete(recursive: true));
+      final uploadFile = File('${tempDir.path}/test.bin');
+      await uploadFile.writeAsBytes(List.generate(1024, (i) => i % 256));
 
-        // 1. Non-upload request with 250ms server delay:
-        // Must fail with TimeoutException because 250ms > normal timeout (100ms).
-        await expectLater(
-          service.debugRequest(
-            client: client,
-            connection: c,
-            method: 'GET',
-            uri: Uri.parse('$origin/slow-response?delay=250'),
+      // 1. Non-upload request with 250ms server delay:
+      // Must fail with TimeoutException because 250ms > normal timeout (100ms).
+      await expectLater(
+        service.debugRequest(
+          client: client,
+          connection: c,
+          method: 'GET',
+          uri: Uri.parse('$origin/slow-response?delay=250'),
+        ),
+        throwsA(
+          isA<TimeoutException>().having(
+            (e) => e.message,
+            'message',
+            'Network response timed out',
           ),
-          throwsA(
-            isA<TimeoutException>().having(
-              (e) => e.message,
-              'message',
-              'Network response timed out',
-            ),
-          ),
-        );
+        ),
+      );
 
-        // 2. Upload request with the same 250ms server delay:
-        // Must succeed because 250ms < uploadResponseTimeout (500ms).
-        final uploadResponse = await service.debugRequest(
+      // 2. Upload request with the same 250ms server delay:
+      // Must succeed because 250ms < uploadResponseTimeout (500ms).
+      final uploadResponse = await service.debugRequest(
+        client: client,
+        connection: c,
+        method: 'PUT',
+        uri: Uri.parse('$origin/slow-response?delay=250'),
+        upload: uploadFile,
+      );
+      expect(uploadResponse.statusCode, 200);
+      await uploadResponse.drain<void>();
+
+      // 3. Upload request exceeding uploadResponseTimeout (650ms delay > 500ms timeout):
+      // Must fail with TimeoutException and abort the request.
+      await expectLater(
+        service.debugRequest(
           client: client,
           connection: c,
           method: 'PUT',
-          uri: Uri.parse('$origin/slow-response?delay=250'),
+          uri: Uri.parse('$origin/slow-response?delay=650'),
           upload: uploadFile,
-        );
-        expect(uploadResponse.statusCode, 200);
-        await uploadResponse.drain<void>();
-
-        // 3. Upload request exceeding uploadResponseTimeout (650ms delay > 500ms timeout):
-        // Must fail with TimeoutException and abort the request.
-        await expectLater(
-          service.debugRequest(
-            client: client,
-            connection: c,
-            method: 'PUT',
-            uri: Uri.parse('$origin/slow-response?delay=650'),
-            upload: uploadFile,
+        ),
+        throwsA(
+          isA<TimeoutException>().having(
+            (e) => e.message,
+            'message',
+            'Network response timed out',
           ),
-          throwsA(
-            isA<TimeoutException>().having(
-              (e) => e.message,
-              'message',
-              'Network response timed out',
-            ),
-          ),
-        );
-      },
-    );
+        ),
+      );
+    });
 
     test(
       'upload chunk flushing uses uploadChunkTimeout and stalled flush aborts',

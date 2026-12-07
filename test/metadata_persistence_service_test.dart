@@ -3,9 +3,9 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/metadata_cover_resources.dart';
-import 'package:mornye/services/metadata_persistence_service.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:mornye_neo/services/metadata_cover_resources.dart';
+import 'package:mornye_neo/services/metadata_persistence_service.dart';
+import 'package:mornye_neo/utils/artist_utils.dart';
 
 class _Covers extends MetadataCoverResources {
   bool failResize = false;
@@ -287,9 +287,8 @@ void main() {
           'metadata-save-',
         );
         addTearDown(() => directory.delete(recursive: true));
-        final staged = await File(
-          '${directory.path}/staged.mp3',
-        ).writeAsBytes([1, 2, 3]);
+        final staged = await File('${directory.path}/staged.mp3')
+            .writeAsBytes([1, 2, 3]);
         var writes = 0;
         covers.extractCover = true;
         final service = MetadataPersistenceService(

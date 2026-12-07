@@ -1,28 +1,29 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/album_track_time.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/models/library_layout.dart';
-import 'package:mornye/models/home_shortcut.dart';
-import 'package:mornye/models/metadata_separators.dart';
-import 'package:mornye/models/automix_options.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/folder_path_template.dart';
-import 'package:mornye/services/download_file_recovery.dart';
-import 'package:mornye/services/secure_storage_options.dart';
-import 'package:mornye/utils/artist_utils.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
-import 'package:mornye/utils/audio_quality_badge_policy.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/album_track_time.dart';
+import 'package:mornye_neo/models/home_layout.dart';
+import 'package:mornye_neo/models/library_layout.dart';
+import 'package:mornye_neo/models/home_shortcut.dart';
+import 'package:mornye_neo/models/metadata_separators.dart';
+import 'package:mornye_neo/models/automix_options.dart';
+import 'package:mornye_neo/constants/app_info.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/folder_path_template.dart';
+import 'package:mornye_neo/services/download_file_recovery.dart';
+import 'package:mornye_neo/services/secure_storage_options.dart';
+import 'package:mornye_neo/utils/artist_utils.dart';
+import 'package:mornye_neo/utils/audio_format_utils.dart';
+import 'package:mornye_neo/utils/audio_conversion_utils.dart';
+import 'package:mornye_neo/utils/audio_quality_badge_policy.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 const _settingsKey = 'app_settings';
 const _settingsCorruptBackupKey = 'app_settings_corrupt_backup';
@@ -294,16 +295,14 @@ class SettingsNotifier extends Notifier<AppSettings> {
     if (!PlatformBridge.supportsCoreBackend) return;
 
     await Future.wait([
-      PlatformBridge.setLyricsProviders(snapshot.lyricsProviders).catchError((
-        Object e,
-      ) {
-        _log.w('Failed to sync lyrics providers to backend: $e');
-      }),
-      PlatformBridge.setLyricsFetchOptions(
-        snapshot.lyricsFetchOptions,
-      ).catchError((Object e) {
-        _log.w('Failed to sync lyrics fetch options to backend: $e');
-      }),
+      PlatformBridge.setLyricsProviders(snapshot.lyricsProviders)
+          .catchError((Object e) {
+            _log.w('Failed to sync lyrics providers to backend: $e');
+          }),
+      PlatformBridge.setLyricsFetchOptions(snapshot.lyricsFetchOptions)
+          .catchError((Object e) {
+            _log.w('Failed to sync lyrics fetch options to backend: $e');
+          }),
     ]);
   }
 
@@ -318,11 +317,10 @@ class SettingsNotifier extends Notifier<AppSettings> {
       ).catchError((Object e) {
         _log.w('Failed to sync network compatibility options to backend: $e');
       }),
-      PlatformBridge.setAllowPrivateNetwork(state.allowLocalNetwork).catchError(
-        (Object e) {
-          _log.w('Failed to sync allow local network option to backend: $e');
-        },
-      ),
+      PlatformBridge.setAllowPrivateNetwork(state.allowLocalNetwork)
+          .catchError((Object e) {
+            _log.w('Failed to sync allow local network option to backend: $e');
+          }),
     ]);
   }
 
@@ -1215,7 +1213,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
     ),
   );
 
-  /// The Mornye Library overview's row order and the rows unchecked.
+  /// The Mornye Neo Library overview's row order and the rows unchecked.
   void setLibraryLayout(LibraryLayout layout) =>
       _commit(state.copyWith(libraryLayout: layout));
 

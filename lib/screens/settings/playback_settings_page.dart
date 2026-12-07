@@ -4,62 +4,62 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart'
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart'
     show
         headphoneResumeModes,
         loudVolumeLevels,
         maxPlayerCoverSize,
         minPlayerCoverSize,
         skipIntervalChoices;
-import 'package:mornye/providers/home_recommendations_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/alsa_output_devices.dart';
-import 'package:mornye/services/autoplay_ranker.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/music_player_service.dart'
+import 'package:mornye_neo/providers/home_recommendations_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/alsa_output_devices.dart';
+import 'package:mornye_neo/services/autoplay_ranker.dart';
+import 'package:mornye_neo/services/music_playback_deck.dart';
+import 'package:mornye_neo/services/playback_deck.dart';
+import 'package:mornye_neo/services/music_player_service.dart'
     show resetAutoplayLearning;
-import 'package:mornye/services/song_analysis.dart';
-import 'package:mornye/services/spatial_audio.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/track_artwork_folder.dart';
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/services/suggestion_outcomes.dart';
-import 'package:mornye/screens/listening_statistics_screen.dart';
-import 'package:mornye/screens/equalizer_screen.dart';
-import 'package:mornye/screens/settings/windows_dolby_setting_item.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/exclusive_output_labels.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/utils/usb_output_status_label.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/beta_badge.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/player_volume_control.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_percent_slider.dart';
-import 'package:mornye/widgets/discord_presence_settings.dart';
-import 'package:mornye/widgets/dither_type_choice.dart';
-import 'package:mornye/widgets/lastfm_settings.dart';
-import 'package:mornye/widgets/scrobble_settings.dart';
-import 'package:mornye/widgets/automix_settings.dart';
-import 'package:mornye/widgets/autoplay_randomness_slider.dart';
-import 'package:mornye/widgets/music_haptics_settings.dart';
-import 'package:mornye/widgets/playback_normalization_settings.dart';
-import 'package:mornye/widgets/playback_tempo_sheet.dart';
+import 'package:mornye_neo/services/song_analysis.dart';
+import 'package:mornye_neo/services/spatial_audio.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/track_artwork_folder.dart';
+import 'package:mornye_neo/utils/desktop_folders.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/services/suggestion_outcomes.dart';
+import 'package:mornye_neo/screens/listening_statistics_screen.dart';
+import 'package:mornye_neo/screens/equalizer_screen.dart';
+import 'package:mornye_neo/screens/settings/windows_dolby_setting_item.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/android_tv.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/exclusive_output_labels.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/utils/usb_output_status_label.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/beta_badge.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/player_volume_control.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_form_choice.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/settings_percent_slider.dart';
+import 'package:mornye_neo/widgets/discord_presence_settings.dart';
+import 'package:mornye_neo/widgets/dither_type_choice.dart';
+import 'package:mornye_neo/widgets/lastfm_settings.dart';
+import 'package:mornye_neo/widgets/scrobble_settings.dart';
+import 'package:mornye_neo/widgets/automix_settings.dart';
+import 'package:mornye_neo/widgets/autoplay_randomness_slider.dart';
+import 'package:mornye_neo/widgets/music_haptics_settings.dart';
+import 'package:mornye_neo/widgets/playback_normalization_settings.dart';
+import 'package:mornye_neo/widgets/playback_tempo_sheet.dart';
 
 /// Shows the Android audio output section on any host, for tests.
 @visibleForTesting
@@ -775,7 +775,7 @@ class _PlaybackSettingsPageState extends ConsumerState<PlaybackSettingsPage>
                 ),
                 _CoverFadeChoice(
                   fade: settings.playerCoverFade,
-                  // Motion artwork is full screen in Mornye with either style.
+                  // Motion artwork is full screen in Mornye Neo with either style.
                   enabled:
                       coverStyle == 'fullscreen' ||
                       (context.isMornye && settings.motionArtworkEnabled),
@@ -1223,7 +1223,7 @@ class _LoudVolumeLevelChoice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final title = context.l10n.confirmLoudVolumeLevel;
-    if (MornyeSettingsForm.of(context)) {
+    if (MornyeNeoSettingsForm.of(context)) {
       return SettingsFormChoiceRow(
         title: title,
         labels: [for (final level in loudVolumeLevels) '$level%'],
@@ -1242,7 +1242,7 @@ class _LoudVolumeLevelChoice extends StatelessWidget {
           Text(title, style: Theme.of(context).textTheme.bodyLarge),
           const SizedBox(height: 12),
           if (context.isMornye)
-            MornyeSegmentedControl(
+            MornyeNeoSegmentedControl(
               labels: [for (final level in loudVolumeLevels) '$level%'],
               selectedIndex: loudVolumeLevels.indexOf(level),
               onChanged: (index) => onChanged(loudVolumeLevels[index]),

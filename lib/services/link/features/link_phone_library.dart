@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/link/features/link_phone_files.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/isrc_utils.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/link/features/link_phone_files.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/isrc_utils.dart';
 
 /// The largest cover file sent as it is with `phone/covers`; a larger one
 /// is sent shrunk.
@@ -30,12 +30,14 @@ typedef LinkPhoneLibraryRevision = ({
 });
 
 /// One page of Library Songs rows, as `LibraryDatabase` pages them.
-typedef LinkPhoneRowLoader =
-    Future<QueueLibraryDbPage> Function(QueueLibraryDbQuery query);
+typedef LinkPhoneRowLoader = Future<QueueLibraryDbPage> Function(
+  QueueLibraryDbQuery query,
+);
 
 /// Maps one page of rows to songs; the default runs in an isolate.
-typedef LinkPhoneRowMapper =
-    Future<LinkPhoneSongPage> Function(List<Map<String, dynamic>> rows);
+typedef LinkPhoneRowMapper = Future<LinkPhoneSongPage> Function(
+  List<Map<String, dynamic>> rows,
+);
 
 /// A cover of the phone's songs, sent once with `phone/covers`.
 class LinkPhoneCover {

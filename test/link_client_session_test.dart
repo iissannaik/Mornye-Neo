@@ -3,10 +3,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/link/client/link_client_pairing.dart';
-import 'package:mornye/services/link/client/link_client_session.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/link/client/link_client_pairing.dart';
+import 'package:mornye_neo/services/link/client/link_client_session.dart';
+import 'package:mornye_neo/services/link/link_client_api.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
 
 const _device = LinkDeviceIdentity(
   deviceId: 'phone-1',
@@ -206,9 +206,8 @@ void main() {
             'link-close-',
           );
           addTearDown(() => directory.delete(recursive: true));
-          final file = await File(
-            '${directory.path}/song.flac',
-          ).writeAsString('fLaC data');
+          final file = await File('${directory.path}/song.flac')
+              .writeAsString('fLaC data');
           final pending = upload
               ? delayed.upload('${linkFileIdFor(file.path, 9)}.flac', file)
               : delayed.get(LinkOps.state);

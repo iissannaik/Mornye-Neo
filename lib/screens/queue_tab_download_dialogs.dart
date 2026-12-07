@@ -57,7 +57,7 @@ extension _QueueTabDownloadDialogs on _QueueTabState {
         title: Text(title),
         content: SingleChildScrollView(
           // Reads the theme under the dialog, whose text is smaller on a
-          // Mornye computer.
+          // Mornye Neo computer.
           child: Builder(
             builder: (inner) => Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,9 +65,8 @@ extension _QueueTabDownloadDialogs on _QueueTabState {
               children: [
                 Text(
                   item.track.name,
-                  style: Theme.of(
-                    inner,
-                  ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                  style: Theme.of(inner).textTheme.titleSmall
+                      ?.copyWith(fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 10),
                 SelectableText(

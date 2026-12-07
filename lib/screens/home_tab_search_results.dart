@@ -118,9 +118,8 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
                     const SizedBox(height: 4),
                     Text(
                       l10n.errorUrlNotRecognizedMessage,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onErrorContainer,
-                      ),
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: colorScheme.onErrorContainer),
                     ),
                   ],
                 ),
@@ -616,7 +615,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
   }
 
   /// Sort, then the [viewToggle] when given. Material groups them as Library
-  /// pages do; Mornye keeps a text Sort and an icon button.
+  /// pages do; Mornye Neo keeps a text Sort and an icon button.
   List<Widget> _buildSearchResultTools(
     ColorScheme colorScheme, {
     required bool showSortButton,
@@ -796,9 +795,8 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
                         fontWeight: FontWeight.w700,
                         color: colorScheme.onSurface,
                       )
-                    : Theme.of(context).textTheme.titleSmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
+                    : Theme.of(context).textTheme.titleSmall
+                          ?.copyWith(color: colorScheme.onSurfaceVariant),
               ),
             ),
             if (onShowAll != null) _buildShowAllButton(title, onShowAll),
@@ -968,7 +966,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
       void select() => _selectSearchFilter(id);
 
       return context.isMornye
-          ? MornyeFilterChip(
+          ? MornyeNeoFilterChip(
               label: label,
               selected: selectedFilter == id,
               icon: icon == null ? null : mornyeIconFor(icon),
@@ -1050,9 +1048,8 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
                   ),
                   Text(
                     context.l10n.historyFilterAll,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.primary,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: colorScheme.primary),
                   ),
                 ],
               ),
@@ -1067,11 +1064,11 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
                 onPressed: () async {
                   final selected = await showMornyeContextMenu<String>(
                     context: buttonContext,
-                    builder: (menuContext) => MornyeContextMenu(
+                    builder: (menuContext) => MornyeNeoContextMenu(
                       dense: true,
                       groups: [
                         [
-                          MornyeMenuAction(
+                          MornyeNeoMenuAction(
                             icon: null,
                             label: context.l10n.historyFilterAll,
                             selected: selectedFilter == 'all',
@@ -1082,7 +1079,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
                                 canonicalExtensionSearchFilterId(filter.id) !=
                                 'all',
                           ))
-                            MornyeMenuAction(
+                            MornyeNeoMenuAction(
                               icon: filter.icon == null
                                   ? null
                                   : mornyeIconFor(_getFilterIcon(filter.icon!)),
@@ -1224,7 +1221,7 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
     );
   }
 
-  /// Identifies a song nearby; searches for it when it is not in Mornye.
+  /// Identifies a song nearby; searches for it when it is not in Mornye Neo.
   Future<void> _openMusicRecognition() async {
     _searchFocusNode.unfocus();
     final query = await pushPage<String>(

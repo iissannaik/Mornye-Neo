@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/header_toolbar_actions.dart';
+import 'package:mornye_neo/widgets/mornye_neo_context_menu.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -25,7 +25,9 @@ Future<List<String>> _pump(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.light)
+            : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -69,7 +71,7 @@ Future<List<String>> _pump(
 
 void main() {
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     testWidgets('Share sits before More and both work ($style)', (
       tester,
@@ -78,9 +80,9 @@ void main() {
       final share = tester.getRect(findByTooltip('Share').first);
       final more = tester.getRect(findByTooltip('Show menu').first);
       expect(share.right, lessThanOrEqualTo(more.left));
-      // One glass capsule in Mornye, two buttons apart in Material.
+      // One glass capsule in Mornye Neo, two buttons apart in Material.
       expect(
-        find.byType(MornyeActionCapsule),
+        find.byType(MornyeNeoActionCapsule),
         mornye ? findsOneWidget : findsNothing,
       );
       if (!mornye) expect(more.left - share.right, 8);
@@ -100,16 +102,16 @@ void main() {
       await _pump(tester, mornye: mornye, share: false);
       expect(findByTooltip('Share'), findsNothing);
       expect(findByTooltip('Show menu'), findsWidgets);
-      expect(find.byType(MornyeActionCapsule), findsNothing);
+      expect(find.byType(MornyeNeoActionCapsule), findsNothing);
     });
   }
 
-  group('a closing More menu in Mornye', () {
+  group('a closing More menu in Mornye Neo', () {
     bool glassHidden(WidgetTester tester) => !tester
         .widget<Visibility>(
           find
               .descendant(
-                of: find.byType(MornyeContextMenu),
+                of: find.byType(MornyeNeoContextMenu),
                 matching: find.byType(Visibility),
               )
               .first,
@@ -119,7 +121,7 @@ void main() {
     Future<void> startClosing(WidgetTester tester) async {
       await tester.tap(findByTooltip('Show menu').first);
       await tester.pumpAndSettle();
-      expect(find.byType(MornyeContextMenu), findsOneWidget);
+      expect(find.byType(MornyeNeoContextMenu), findsOneWidget);
       await tester.tapAt(const Offset(8, 800));
       await tester.pump();
     }
@@ -130,7 +132,7 @@ void main() {
           .widget<ScaleTransition>(
             find
                 .descendant(
-                  of: find.byType(MornyeMenuReturn),
+                  of: find.byType(MornyeNeoMenuReturn),
                   matching: find.byType(ScaleTransition),
                 )
                 .last,
@@ -152,7 +154,7 @@ void main() {
 
     testWidgets('returns as a drop to a round button', (tester) async {
       await _pump(tester, mornye: true, share: false);
-      expect(find.byType(MornyeMenuReturn), findsNothing);
+      expect(find.byType(MornyeNeoMenuReturn), findsNothing);
       await startClosing(tester);
       await tester.pump(const Duration(milliseconds: 235));
       expect(glassHidden(tester), isFalse);

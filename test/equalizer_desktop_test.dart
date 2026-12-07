@@ -2,20 +2,20 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/providers/equalizer_provider.dart';
-import 'package:mornye/screens/equalizer_screen.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/equalizer_settings.dart';
+import 'package:mornye_neo/providers/equalizer_provider.dart';
+import 'package:mornye_neo/screens/equalizer_screen.dart';
+import 'package:mornye_neo/services/playback_equalizer.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_switch.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart'
     show DesktopSlider, DesktopValueLabel;
-import 'package:mornye/widgets/mornye_level_slider.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/mornye_neo_level_slider.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<ProviderContainer> _pump(
@@ -34,7 +34,7 @@ Future<ProviderContainer> _pump(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+        theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const EqualizerScreen(),
@@ -52,7 +52,7 @@ void main() {
     playbackEqualizerError.value = null;
   });
 
-  testWidgets('Mornye on a computer uses checkboxes and no grouped cards', (
+  testWidgets('Mornye Neo on a computer uses checkboxes and no grouped cards', (
     tester,
   ) async {
     final container = await _pump(tester, mornye: true, desktop: true);
@@ -63,7 +63,7 @@ void main() {
     final heading = tester.widget<Text>(find.text('Bands'));
     expect(heading.style?.fontSize, 15);
     final faders = tester
-        .widgetList<MornyeLevelSlider>(find.byType(MornyeLevelSlider))
+        .widgetList<MornyeNeoLevelSlider>(find.byType(MornyeNeoLevelSlider))
         .where((slider) => slider.vertical);
     expect(faders, hasLength(10));
     expect(faders.every((slider) => slider.knobRadius == 7.25), isTrue);
@@ -76,7 +76,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Mornye on a computer picks a preset from the pop-up', (
+  testWidgets('Mornye Neo on a computer picks a preset from the pop-up', (
     tester,
   ) async {
     final container = await _pump(tester, mornye: true, desktop: true);
@@ -95,7 +95,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Mornye on a computer lists filters with checkboxes', (
+  testWidgets('Mornye Neo on a computer lists filters with checkboxes', (
     tester,
   ) async {
     final container = await _pump(tester, mornye: true, desktop: true);
@@ -120,7 +120,7 @@ void main() {
     );
   });
 
-  testWidgets('Mornye on a computer edits a filter in a compact panel', (
+  testWidgets('Mornye Neo on a computer edits a filter in a compact panel', (
     tester,
   ) async {
     final container = await _pump(tester, mornye: true, desktop: true);

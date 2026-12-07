@@ -5,9 +5,9 @@ import 'dart:io';
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/link/features/link_phone_files.dart';
-import 'package:mornye/services/link/features/link_phone_library.dart';
-import 'package:mornye/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/link/features/link_phone_files.dart';
+import 'package:mornye_neo/services/link/features/link_phone_library.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
 
 import 'support/link_fakes.dart';
 
@@ -28,9 +28,8 @@ void main() {
 
   String image(String name, List<int> head, {int size = 16}) {
     final path = '${dir.path}/$name';
-    File(
-      path,
-    ).writeAsBytesSync([...head, ...List.filled(size - head.length, 0)]);
+    File(path)
+        .writeAsBytesSync([...head, ...List.filled(size - head.length, 0)]);
     return path;
   }
 

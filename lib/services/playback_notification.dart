@@ -1,5 +1,5 @@
 import 'package:audio_service/audio_service.dart';
-import 'package:mornye/services/media_kind.dart';
+import 'package:mornye_neo/services/media_kind.dart';
 
 /// Presentation only; every transport action still uses the audio handler.
 class PlaybackNotification {

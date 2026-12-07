@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_shape.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart'
     show DesktopTextAction;
-import 'package:mornye/widgets/desktop/desktop_push_button.dart'
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart'
     show DesktopPushButtonScope;
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
 
 /// Error card shown by detail screens: a dedicated rate-limit presentation
 /// when the message looks like an HTTP 429, otherwise a generic error row.
@@ -92,9 +92,8 @@ class ErrorCard extends StatelessWidget {
                   ],
                   Text(
                     message,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodyMedium?.copyWith(color: foreground),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: foreground),
                   ),
                   if (onRetry != null) ...[
                     SizedBox(height: tokens.gapMd),
@@ -166,7 +165,7 @@ class EmptyState extends StatelessWidget {
                 ),
               ),
             SizedBox(height: tokens.gapLg),
-            // Mornye takes the reference app's larger type and a text action.
+            // Mornye Neo takes the reference app's larger type and a text action.
             Text(
               title,
               textAlign: TextAlign.center,
@@ -194,7 +193,7 @@ class EmptyState extends StatelessWidget {
             if (action != null)
               if (context.isMornye) ...[
                 SizedBox(height: tokens.gapMd),
-                MornyePlainActionScope(child: action!),
+                MornyeNeoPlainActionScope(child: action!),
               ] else ...[
                 SizedBox(height: tokens.gapXl),
                 action!,
@@ -206,7 +205,7 @@ class EmptyState extends StatelessWidget {
   }
 }
 
-/// A Mornye computer's failure or empty line: centered gray text of at most
+/// A Mornye Neo computer's failure or empty line: centered gray text of at most
 /// 420 pt, a 13 pt title over a 12 pt note, with [action] under it.
 class _DesktopNotice extends StatelessWidget {
   const _DesktopNotice({this.title, this.message, this.action});

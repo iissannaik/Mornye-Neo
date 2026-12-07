@@ -1,20 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_artist_songs_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_artist_screen.dart';
-import 'package:mornye/services/playable_media.dart' show PlayableMedia;
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/library_artist_songs_provider.dart';
+import 'package:mornye_neo/providers/library_browse_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/library_artist_screen.dart';
+import 'package:mornye_neo/services/playable_media.dart' show PlayableMedia;
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -104,7 +104,7 @@ Future<(_Player, ProviderContainer)> _pump(
         musicPlayerControllerProvider.overrideWithValue(player),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const LibraryArtistScreen(artist: 'Ana'),
@@ -128,7 +128,7 @@ Future<void> _settle(WidgetTester tester) async {
 void main() {
   for (final mornye in [false, true]) {
     testWidgets('an artist opens on their albums and switches to all their '
-        'songs (Mornye: $mornye)', (tester) async {
+        'songs (Mornye Neo: $mornye)', (tester) async {
       final (player, container) = await _pump(tester, mornye: mornye);
 
       expect(find.text('Ana'), findsWidgets);
@@ -164,7 +164,7 @@ void main() {
     });
 
     testWidgets('an artist opens on their songs when that view was chosen '
-        'last (Mornye: $mornye)', (tester) async {
+        'last (Mornye Neo: $mornye)', (tester) async {
       await _pump(tester, mornye: mornye, songs: true);
 
       expect(find.byType(TrackCard), findsNWidgets(2));

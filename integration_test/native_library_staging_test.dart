@@ -6,9 +6,9 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/services/library_native_adapter.dart';
-import 'package:mornye/services/library_row_mapper.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/services/library_native_adapter.dart';
+import 'package:mornye_neo/services/library_row_mapper.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 import '../test/support/library_native_fixture.dart';
 
@@ -205,9 +205,8 @@ void main() {
 
         final music = await Directory('${root.path}/music').create();
         if (!initialized) {
-          final extensions = await Directory(
-            '${root.path}/extensions',
-          ).create();
+          final extensions = await Directory('${root.path}/extensions')
+              .create();
           final data = await Directory('${root.path}/extension-data').create();
           await PlatformBridge.initExtensionSystem(
             extensions.path,

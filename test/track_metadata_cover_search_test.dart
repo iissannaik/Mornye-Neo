@@ -7,12 +7,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/screens/track_metadata_screen.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/widgets/app_choice_chip.dart';
 
 import 'support/app_icon_finder.dart';
 
@@ -52,7 +52,7 @@ Future<void> _settleFileIo(WidgetTester tester) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   const ffmpegEvents = MethodChannel('flutter.arthenica.com/ffmpeg_kit_event');
@@ -101,9 +101,9 @@ void main() {
         switch (call.method) {
           case 'reEnrichFile':
             // Auto-fill searches the way a re-enrich preview does.
-            final request =
-                jsonDecode((call.arguments as Map)['request_json'] as String)
-                    as Map;
+            final request = jsonDecode(
+              (call.arguments as Map)['request_json'] as String,
+            ) as Map;
             expect(request['preview_only'], isTrue);
             expect(request['track_name'], title);
             expect(request['artist_name'], artist);

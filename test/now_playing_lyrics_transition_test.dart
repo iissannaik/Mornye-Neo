@@ -21,71 +21,71 @@ import 'package:material_3_expressive/components/progress_indicators/components/
 import 'package:material_3_expressive/material_3_expressive.dart'
     show M3EIconButton;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/providers/player_artwork_video_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/services/motion_artwork_store.dart';
-import 'package:mornye/services/network_metadata_service.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/remote_playback.dart';
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/player_motion_artwork_provider.dart';
+import 'package:mornye_neo/providers/player_artwork_video_provider.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/services/motion_artwork_store.dart';
+import 'package:mornye_neo/services/network_metadata_service.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/services/remote_playback.dart';
 import 'package:video_player/video_player.dart';
-import 'package:mornye/screens/now_playing_screen.dart';
-import 'package:mornye/screens/lyrics_share_screen.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/audio_output_button.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/expressive_playback_transport.dart';
-import 'package:mornye/widgets/expressive_seek_track.dart';
-import 'package:mornye/widgets/player_volume_control.dart';
-import 'package:mornye/widgets/lyric_blur.dart';
-import 'package:mornye/widgets/lyric_gap_indicator.dart';
-import 'package:mornye/widgets/mornye_player_queue.dart';
-import 'package:mornye/widgets/mornye_playback_button.dart';
-import 'package:mornye/widgets/mornye_playback_time.dart';
-import 'package:mornye/widgets/mornye_player_actions_sheet.dart';
-import 'package:mornye/widgets/mornye_player_favorite_button.dart';
-import 'package:mornye/widgets/mornye_player_details_sheet.dart';
-import 'package:mornye/widgets/mornye_metadata_row.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_cover_glow.dart';
-import 'package:mornye/widgets/mornye_motion_glow.dart';
-import 'package:mornye/widgets/mornye_player_background.dart';
-import 'package:mornye/widgets/mornye_player_artwork.dart';
-import 'package:mornye/widgets/mornye_artwork_contrast.dart';
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/mornye_landscape_player.dart';
-import 'package:mornye/widgets/material_player_layout.dart';
-import 'package:mornye/widgets/material_player_backdrop.dart';
-import 'package:mornye/widgets/mornye_player_layout.dart';
-import 'package:mornye/widgets/overflow_marquee.dart';
-import 'package:mornye/widgets/player_gesture_regions.dart';
-import 'package:mornye/widgets/player_lyric_preview.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
-import 'package:mornye/widgets/player_lyrics_controls.dart';
-import 'package:mornye/widgets/player_next_artwork_prewarmer.dart';
-import 'package:mornye/widgets/player_lyrics_section.dart';
-import 'package:mornye/widgets/player_metadata_title.dart';
-import 'package:mornye/widgets/player_playback_controls.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
-import 'package:mornye/widgets/playback_tempo_sheet.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/screens/now_playing_screen.dart';
+import 'package:mornye_neo/screens/lyrics_share_screen.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/player_artwork_theme.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
+import 'package:mornye_neo/widgets/audio_output_button.dart';
+import 'package:mornye_neo/widgets/expressive_icon_button.dart';
+import 'package:mornye_neo/widgets/expressive_playback_transport.dart';
+import 'package:mornye_neo/widgets/expressive_seek_track.dart';
+import 'package:mornye_neo/widgets/player_volume_control.dart';
+import 'package:mornye_neo/widgets/lyric_blur.dart';
+import 'package:mornye_neo/widgets/lyric_gap_indicator.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_queue.dart';
+import 'package:mornye_neo/widgets/mornye_neo_playback_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_playback_time.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_actions_sheet.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_favorite_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_details_sheet.dart';
+import 'package:mornye_neo/widgets/mornye_neo_metadata_row.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/mornye_neo_cover_glow.dart';
+import 'package:mornye_neo/widgets/mornye_neo_motion_glow.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_background.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_artwork.dart';
+import 'package:mornye_neo/widgets/mornye_neo_artwork_contrast.dart';
+import 'package:mornye_neo/widgets/mini_player.dart';
+import 'package:mornye_neo/widgets/mornye_neo_landscape_player.dart';
+import 'package:mornye_neo/widgets/material_player_layout.dart';
+import 'package:mornye_neo/widgets/material_player_backdrop.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_layout.dart';
+import 'package:mornye_neo/widgets/overflow_marquee.dart';
+import 'package:mornye_neo/widgets/player_gesture_regions.dart';
+import 'package:mornye_neo/widgets/player_lyric_preview.dart';
+import 'package:mornye_neo/widgets/player_lyrics.dart';
+import 'package:mornye_neo/widgets/player_lyrics_controls.dart';
+import 'package:mornye_neo/widgets/player_next_artwork_prewarmer.dart';
+import 'package:mornye_neo/widgets/player_lyrics_section.dart';
+import 'package:mornye_neo/widgets/player_metadata_title.dart';
+import 'package:mornye_neo/widgets/player_playback_controls.dart';
+import 'package:mornye_neo/widgets/playback_seek_slider.dart';
+import 'package:mornye_neo/widgets/playback_tempo_sheet.dart';
+import 'package:mornye_neo/widgets/player_artwork.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 import 'support/app_icon_finder.dart';
 import 'support/tooltip_finder.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const backendChannel = MethodChannel('com.zarz.mornye/backend');
+  const backendChannel = MethodChannel('com.mornye.neo/backend');
   const secureStorageChannel = MethodChannel(
     'plugins.it_nomads.com/flutter_secure_storage',
   );
@@ -303,7 +303,7 @@ void main() {
     return frames;
   }
 
-  testWidgets('Mornye timestamps advance between native position reports', (
+  testWidgets('Mornye Neo timestamps advance between native position reports', (
     tester,
   ) async {
     final states = StreamController<PlaybackState>();
@@ -311,7 +311,7 @@ void main() {
     await withClock(Clock(tester.binding.clock.now), () async {
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         playbackEvents: states.stream,
       );
       mediaItems.add(item('first'));
@@ -332,9 +332,9 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 900));
       final elapsed = find.byKey(const ValueKey('elapsed:first'));
-      expect(tester.widget<MornyePlaybackTime>(elapsed).seconds, 11);
+      expect(tester.widget<MornyeNeoPlaybackTime>(elapsed).seconds, 11);
       await tester.pump(const Duration(seconds: 1));
-      expect(tester.widget<MornyePlaybackTime>(elapsed).seconds, 12);
+      expect(tester.widget<MornyeNeoPlaybackTime>(elapsed).seconds, 12);
       await tester.pumpWidget(const SizedBox.shrink());
     });
   });
@@ -345,7 +345,7 @@ void main() {
       (tester) async {
         await pumpNowPlaying(
           tester,
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+          theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
           playback: PlaybackState(
             processingState: AudioProcessingState.ready,
             updatePosition: const Duration(seconds: 30),
@@ -459,9 +459,8 @@ void main() {
         size: size,
         wrapPlayer: (player) => Builder(
           builder: (context) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(textScale)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
             child: player,
           ),
         ),
@@ -556,12 +555,12 @@ void main() {
     (const Size(430, 932), true),
     (const Size(360, 700), false),
   ]) {
-    testWidgets('Mornye portrait keeps an empty Playing on row ($size)', (
+    testWidgets('Mornye Neo portrait keeps an empty Playing on row ($size)', (
       tester,
     ) async {
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: size,
       );
       mediaItems.add(item('first'));
@@ -577,9 +576,9 @@ void main() {
   }
 
   for (final mornye in [true, false]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
     final theme = mornye
-        ? MornyeTheme.build(Brightness.dark)
+        ? MornyeNeoTheme.build(Brightness.dark)
         : AppTheme.light();
     // An offline copy names its source without loading the network storage
     // singleton, which would stay tied to this test's fake clock.
@@ -642,7 +641,7 @@ void main() {
           find.ancestor(of: controls, matching: find.byType(Scrollable)),
           findsNothing,
         );
-        // Material leaves the volume to the hardware buttons here; Mornye
+        // Material leaves the volume to the hardware buttons here; Mornye Neo
         // keeps its row only where the transport stays near full size.
         final volume = find.byType(PlayerVolumeControl);
         expect(
@@ -663,13 +662,15 @@ void main() {
     }
 
     testWidgets('portrait stays put while a computer takes over '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
+        '(${mornye ? 'Mornye Neo' : 'Material'})', (tester) async {
       Future<({Rect title, Rect toolbar})> measure(
         RemotePlayback? remote,
       ) async {
         await pumpNowPlaying(
           tester,
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: mornye
+              ? MornyeNeoTheme.build(Brightness.dark)
+              : AppTheme.light(),
           size: const Size(412, 915),
           remote: remote,
         );
@@ -689,7 +690,7 @@ void main() {
       expect(find.text('Playing on Studio PC'), findsOneWidget);
       expect(playing.title, idle.title);
       expect(playing.toolbar, idle.toolbar);
-      // The toolbar sits on the row in both styles. Mornye sets its title and
+      // The toolbar sits on the row in both styles. Mornye Neo sets its title and
       // timeline lower, where the reference phone has them.
       expect(915 - idle.toolbar.bottom, 36);
       expect(idle.title.top, closeTo(mornye ? 568 : 509, 0.5));
@@ -763,10 +764,12 @@ void main() {
   ]) {
     for (final mornye in [false, true]) {
       testWidgets('the player at $size puts the cover beside the controls: '
-          '$twoPane (Mornye: $mornye)', (tester) async {
+          '$twoPane (Mornye Neo: $mornye)', (tester) async {
         await pumpNowPlaying(
           tester,
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: mornye
+              ? MornyeNeoTheme.build(Brightness.dark)
+              : AppTheme.light(),
           size: size,
         );
         mediaItems.add(item('first'));
@@ -779,7 +782,7 @@ void main() {
         }
         expect(
           mornye
-              ? find.byType(MornyeLandscapePlayer)
+              ? find.byType(MornyeNeoLandscapePlayer)
               : find.byKey(const ValueKey('material-landscape-artwork-lyrics')),
           twoPane ? findsOneWidget : findsNothing,
         );
@@ -802,12 +805,12 @@ void main() {
 
     final backdropArtwork = find.descendant(
       of: find.byType(MaterialPlayerBackdrop),
-      matching: find.byType(MornyePlayerArtwork),
+      matching: find.byType(MornyeNeoPlayerArtwork),
     );
     expect(backdropArtwork, findsWidgets);
     expect(
       {
-        for (final artwork in tester.widgetList<MornyePlayerArtwork>(
+        for (final artwork in tester.widgetList<MornyeNeoPlayerArtwork>(
           backdropArtwork,
         ))
           artwork.videoUrl,
@@ -840,7 +843,7 @@ void main() {
     container.read(settingsProvider.notifier).setPlayerCoverStyle('default');
     await settlePlayer(tester);
     expect(find.byType(MaterialPlayerBackdrop), findsNothing);
-    expect(find.byType(MornyePlayerArtwork), findsNothing);
+    expect(find.byType(MornyeNeoPlayerArtwork), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -874,14 +877,16 @@ void main() {
 
   for (final mornye in [true, false]) {
     testWidgets('the open player prepares the next song\'s animated cover '
-        'only where it shows one (${mornye ? 'Mornye' : 'Material'})', (
+        'only where it shows one (${mornye ? 'Mornye Neo' : 'Material'})', (
       tester,
     ) async {
       MediaItem album(String id) => item(id).copyWith(album: id);
       final queue = [album('first'), album('second'), album('third')];
       await pumpNowPlaying(
         tester,
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.dark)
+            : AppTheme.light(),
         size: const Size(390, 844),
         queue: queue,
         motionArtworkOf: (album) => MotionArtwork('file:///${album.album}.mp4'),
@@ -925,21 +930,20 @@ void main() {
 
     // A new answer, as when a song changes or the player opens again.
     video = 'file:///two.mp4';
-    ProviderScope.containerOf(
-      tester.element(find.byType(NowPlayingScreen)),
-    ).invalidate(playerMotionArtworkProvider);
+    ProviderScope.containerOf(tester.element(find.byType(NowPlayingScreen)))
+        .invalidate(playerMotionArtworkProvider);
     await settlePlayer(tester);
     expect(backdropVideo(), 'file:///two.mp4');
     expect(player(), same(before));
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a motion cover answer that changes nothing keeps the Mornye '
+  testWidgets('a motion cover answer that changes nothing keeps the Mornye Neo '
       'player', (tester) async {
     String? video;
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: MornyeNeoTheme.build(Brightness.dark),
       size: const Size(390, 844),
       motionArtworkOf: (_) => switch (video) {
         final source? => MotionArtwork(source),
@@ -957,7 +961,9 @@ void main() {
           .first,
     );
     String? artworkVideo() => tester
-        .widget<MornyePlayerArtwork>(find.byType(MornyePlayerArtwork).first)
+        .widget<MornyeNeoPlayerArtwork>(
+          find.byType(MornyeNeoPlayerArtwork).first,
+        )
         .videoUrl;
     final container = ProviderScope.containerOf(
       tester.element(find.byType(NowPlayingScreen)),
@@ -992,10 +998,10 @@ void main() {
   });
 
   testWidgets('a saved motion cover ratio or a repeated failure keeps the '
-      'Mornye player', (tester) async {
+      'Mornye Neo player', (tester) async {
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: MornyeNeoTheme.build(Brightness.dark),
       size: const Size(390, 844),
       motionArtworkOf: (_) =>
           const MotionArtwork('file:///one.mp4', aspectRatio: 1),
@@ -1010,8 +1016,8 @@ void main() {
           )
           .first,
     );
-    final artwork = tester.widget<MornyePlayerArtwork>(
-      find.byType(MornyePlayerArtwork).first,
+    final artwork = tester.widget<MornyeNeoPlayerArtwork>(
+      find.byType(MornyeNeoPlayerArtwork).first,
     );
     expect(artwork.videoUrl, 'file:///one.mp4');
     final before = player();
@@ -1028,7 +1034,9 @@ void main() {
     expect(failed, isNot(same(before)));
     expect(
       tester
-          .widget<MornyePlayerArtwork>(find.byType(MornyePlayerArtwork).first)
+          .widget<MornyeNeoPlayerArtwork>(
+            find.byType(MornyeNeoPlayerArtwork).first,
+          )
           .videoUrl,
       isNull,
     );
@@ -1038,11 +1046,11 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Mornye starts the background tint under the opaque blur '
+  testWidgets('Mornye Neo starts the background tint under the opaque blur '
       'at each cover fade length', (tester) async {
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: MornyeNeoTheme.build(Brightness.dark),
       size: const Size(390, 844),
     );
     final settings = ProviderScope.containerOf(
@@ -1053,14 +1061,16 @@ void main() {
     for (final length in ['short', 'medium', 'long']) {
       settings.setPlayerCoverFade(length);
       await settlePlayer(tester);
-      final glow = tester.widget<MornyeCoverGlow>(find.byType(MornyeCoverGlow));
-      final background = tester.widget<MornyePlayerBackground>(
-        find.byType(MornyePlayerBackground),
+      final glow = tester.widget<MornyeNeoCoverGlow>(
+        find.byType(MornyeNeoCoverGlow),
+      );
+      final background = tester.widget<MornyeNeoPlayerBackground>(
+        find.byType(MornyeNeoPlayerBackground),
       );
       expect(glow.visible, isTrue);
       expect(
         (background.fadeStart - glow.fadeStart) / (1 - glow.fadeStart),
-        closeTo(MornyeMotionGlow.colourStart, 0.001),
+        closeTo(MornyeNeoMotionGlow.colourStart, 0.001),
       );
     }
   });
@@ -1070,7 +1080,9 @@ void main() {
         '($mornye)', (tester) async {
       await pumpNowPlaying(
         tester,
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.dark)
+            : AppTheme.light(),
         size: const Size(390, 844),
       );
       mediaItems.add(item('first'));
@@ -1086,8 +1098,8 @@ void main() {
               390,
               390 /
                   tester
-                      .widget<MornyePlayerBackground>(
-                        find.byType(MornyePlayerBackground),
+                      .widget<MornyeNeoPlayerBackground>(
+                        find.byType(MornyeNeoPlayerBackground),
                       )
                       .artworkAspectRatio!,
             )
@@ -1111,7 +1123,9 @@ void main() {
     ) async {
       await pumpNowPlaying(
         tester,
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.dark)
+            : AppTheme.light(),
         size: const Size(390, 844),
       );
       mediaItems.add(item('first'));
@@ -1126,14 +1140,14 @@ void main() {
       if (mornye) {
         expect(
           tester
-              .widget<MornyePlayerLayout>(find.byType(MornyePlayerLayout))
+              .widget<MornyeNeoPlayerLayout>(find.byType(MornyeNeoPlayerLayout))
               .insetArtwork,
           isFalse,
         );
         expect(
           tester
-              .widget<MornyePlayerBackground>(
-                find.byType(MornyePlayerBackground),
+              .widget<MornyeNeoPlayerBackground>(
+                find.byType(MornyeNeoPlayerBackground),
               )
               .artwork,
           isNotNull,
@@ -1198,7 +1212,7 @@ void main() {
       if (mornye) {
         expect(
           tester
-              .widget<MornyePlayerLayout>(find.byType(MornyePlayerLayout))
+              .widget<MornyeNeoPlayerLayout>(find.byType(MornyeNeoPlayerLayout))
               .insetArtwork,
           isTrue,
         );
@@ -1244,7 +1258,7 @@ void main() {
   });
 
   for (final page in ['player', 'lyrics', 'queue']) {
-    testWidgets('cover swipe changes the track in the Mornye $page', (
+    testWidgets('cover swipe changes the track in the Mornye Neo $page', (
       tester,
     ) async {
       final queue = [item('first'), item('second')];
@@ -1253,7 +1267,7 @@ void main() {
       );
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: const Size(393, 852),
         queue: queue,
         controller: controller,
@@ -1298,12 +1312,12 @@ void main() {
   }
 
   for (final page in ['lyrics', 'queue']) {
-    testWidgets('the Mornye $page header is centred on its cover', (
+    testWidgets('the Mornye Neo $page header is centred on its cover', (
       tester,
     ) async {
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: const Size(393, 852),
       );
       mediaItems.add(item('first'));
@@ -1330,10 +1344,12 @@ void main() {
     });
   }
 
-  testWidgets('the Mornye artist sits close under the title', (tester) async {
+  testWidgets('the Mornye Neo artist sits close under the title', (
+    tester,
+  ) async {
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: MornyeNeoTheme.build(Brightness.dark),
       size: const Size(393, 852),
     );
     mediaItems.add(item('first'));
@@ -1352,7 +1368,7 @@ void main() {
       Future<(double, double)> positions(MotionArtwork? artwork) async {
         await pumpNowPlaying(
           tester,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           size: const Size(393, 852),
           motionArtwork: artwork,
         );
@@ -1363,7 +1379,7 @@ void main() {
             .getCenter(
               find.byWidgetPredicate(
                 (widget) =>
-                    widget is MornyePlaybackButton &&
+                    widget is MornyeNeoPlaybackButton &&
                     widget.icon == CupertinoIcons.play_fill,
               ),
             )
@@ -1392,7 +1408,7 @@ void main() {
       );
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: const Size(852, 393),
         motionArtwork: MotionArtwork('file:///cover.mp4', aspectRatio: ratio),
         queue: queue,
@@ -1461,7 +1477,7 @@ void main() {
     addTearDown(playback.close);
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(Brightness.dark, glassClarity: 0.5),
+      theme: MornyeNeoTheme.build(Brightness.dark, glassClarity: 0.5),
       size: const Size(393, 852),
       playbackEvents: playback.stream,
     );
@@ -1481,7 +1497,7 @@ void main() {
     final scroll = tester.widget<ListView>(list).controller!;
     final initial = scroll.offset;
     final pause = find.widgetWithIcon(
-      MornyePlaybackButton,
+      MornyeNeoPlaybackButton,
       CupertinoIcons.pause_fill,
     );
     final touch = await tester.startGesture(
@@ -1520,11 +1536,11 @@ void main() {
   });
 
   for (final landscape in [false, true]) {
-    testWidgets('Mornye lyric masks keep lyrics off their last row '
+    testWidgets('Mornye Neo lyric masks keep lyrics off their last row '
         '(landscape: $landscape)', (tester) async {
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: landscape ? const Size(852, 393) : const Size(393, 852),
         playback: PlaybackState(playing: true),
       );
@@ -1535,18 +1551,18 @@ void main() {
 
       expect(
         find.descendant(
-          of: find.byType(MornyeLyricsFadeMask),
+          of: find.byType(MornyeNeoLyricsFadeMask),
           matching: find.byType(LyricsMaskEdgeClip),
         ),
         findsOneWidget,
       );
     });
 
-    testWidgets('Mornye lyric fade drops its layer while controls hide '
+    testWidgets('Mornye Neo lyric fade drops its layer while controls hide '
         '(landscape: $landscape)', (tester) async {
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: landscape ? const Size(852, 393) : const Size(393, 852),
         playback: PlaybackState(playing: true),
       );
@@ -1594,14 +1610,13 @@ void main() {
         addTearDown(playbackEvents.close);
         await pumpNowPlaying(
           tester,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           size: const Size(393, 852),
           playbackEvents: playbackEvents.stream,
           wrapPlayer: (player) => Builder(
             builder: (context) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(disableAnimations: reducedMotion),
+              data: MediaQuery.of(context)
+                  .copyWith(disableAnimations: reducedMotion),
               child: player,
             ),
           ),
@@ -1611,7 +1626,7 @@ void main() {
         playbackEvents.add(PlaybackState(playing: true));
         await settlePlayer(tester);
 
-        final cover = find.byType(MornyePlayerArtwork);
+        final cover = find.byType(MornyeNeoPlayerArtwork);
         final playingCover = tester.getRect(cover);
         final titleFinder = find
             .text(longTitle)
@@ -1626,7 +1641,7 @@ void main() {
         expect(playingCover.bottom, lessThan(title.top));
         expect(
           find.descendant(
-            of: find.byType(MornyePlayerBackground),
+            of: find.byType(MornyeNeoPlayerBackground),
             matching: cover,
           ),
           findsNothing,
@@ -1664,29 +1679,30 @@ void main() {
     tester,
   ) async {
     // The sample's own result is driven below instead.
-    MornyeArtworkContrast.debugReadback = (_, _) =>
+    MornyeNeoArtworkContrast.debugReadback = (_, _) =>
         Completer<ui.Image>().future;
-    addTearDown(() => MornyeArtworkContrast.debugReadback = null);
+    addTearDown(() => MornyeNeoArtworkContrast.debugReadback = null);
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: MornyeNeoTheme.build(Brightness.dark),
       size: const Size(393, 852),
     );
     mediaItems.add(item('first'));
     await settlePlayer(tester);
-    ProviderScope.containerOf(
-      tester.element(find.byType(NowPlayingScreen)),
-    ).read(settingsProvider.notifier).setPlayerCoverStyle('fullscreen');
+    ProviderScope.containerOf(tester.element(find.byType(NowPlayingScreen)))
+        .read(settingsProvider.notifier)
+        .setPlayerCoverStyle('fullscreen');
     await settlePlayer(tester);
-    final background = tester.widget<MornyePlayerBackground>(
-      find.byType(MornyePlayerBackground),
+    final background = tester.widget<MornyeNeoPlayerBackground>(
+      find.byType(MornyeNeoPlayerBackground),
     );
     final title = find.text('First').hitTestable();
     final bounds = tester.getRect(title);
-    final contrast = tester.widget<MornyeArtworkContrast>(
-      find.byType(MornyeArtworkContrast),
+    final contrast = tester.widget<MornyeNeoArtworkContrast>(
+      find.byType(MornyeNeoArtworkContrast),
     );
-    MornyeControlsDim dim() => tester.widget(find.byType(MornyeControlsDim));
+    MornyeNeoControlsDim dim() =>
+        tester.widget(find.byType(MornyeNeoControlsDim));
     expect(contrast.enabled, isTrue);
     expect(dim().strength, 0);
     const color = Colors.white;
@@ -1695,15 +1711,17 @@ void main() {
       await tester.pump();
       expect(dim().strength, strength);
       expect(
-        tester.widget<MornyePlayerBackground>(
-          find.byType(MornyePlayerBackground),
+        tester.widget<MornyeNeoPlayerBackground>(
+          find.byType(MornyeNeoPlayerBackground),
         ),
         same(background),
       );
       expect(tester.getRect(title), bounds);
       expect(
         tester
-            .widgetList<MornyePlaybackButton>(find.byType(MornyePlaybackButton))
+            .widgetList<MornyeNeoPlaybackButton>(
+              find.byType(MornyeNeoPlaybackButton),
+            )
             .where(
               (button) => [
                 CupertinoIcons.backward_fill,
@@ -1726,29 +1744,29 @@ void main() {
 
   testWidgets('a cover read before opens with its layer', (tester) async {
     // The sample's own result is driven below instead.
-    MornyeArtworkContrast.debugReadback = (_, _) =>
+    MornyeNeoArtworkContrast.debugReadback = (_, _) =>
         Completer<ui.Image>().future;
-    addTearDown(() => MornyeArtworkContrast.debugReadback = null);
-    final song = item(
-      'first',
-    ).copyWith(artUri: Uri.parse('file:///covers/remembered-dim.jpg'));
+    addTearDown(() => MornyeNeoArtworkContrast.debugReadback = null);
+    final song = item('first')
+        .copyWith(artUri: Uri.parse('file:///covers/remembered-dim.jpg'));
     Future<void> open() async {
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: const Size(393, 852),
       );
       mediaItems.add(song);
       await settlePlayer(tester);
-      ProviderScope.containerOf(
-        tester.element(find.byType(NowPlayingScreen)),
-      ).read(settingsProvider.notifier).setPlayerCoverStyle('fullscreen');
+      ProviderScope.containerOf(tester.element(find.byType(NowPlayingScreen)))
+          .read(settingsProvider.notifier)
+          .setPlayerCoverStyle('fullscreen');
       await settlePlayer(tester);
     }
 
-    MornyeControlsDim dim() => tester.widget(find.byType(MornyeControlsDim));
+    MornyeNeoControlsDim dim() =>
+        tester.widget(find.byType(MornyeNeoControlsDim));
     void read(double strength) => tester
-        .widget<MornyeArtworkContrast>(find.byType(MornyeArtworkContrast))
+        .widget<MornyeNeoArtworkContrast>(find.byType(MornyeNeoArtworkContrast))
         .onDim(strength);
 
     await open();
@@ -1771,23 +1789,23 @@ void main() {
         '(full screen: $fullScreen)', (tester) async {
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: const Size(393, 852),
       );
       mediaItems.add(item('first'));
       await settlePlayer(tester);
       if (fullScreen) {
-        ProviderScope.containerOf(
-          tester.element(find.byType(NowPlayingScreen)),
-        ).read(settingsProvider.notifier).setPlayerCoverStyle('fullscreen');
+        ProviderScope.containerOf(tester.element(find.byType(NowPlayingScreen)))
+            .read(settingsProvider.notifier)
+            .setPlayerCoverStyle('fullscreen');
         await settlePlayer(tester);
       }
-      final covers = find.byType(MornyePlayerArtwork);
+      final covers = find.byType(MornyeNeoPlayerArtwork);
       expect(covers, findsWidgets);
       final motion = mornyePlayerPanelMotion(tester.element(covers.first));
       expect(motion.duration, greaterThan(Duration.zero));
       // Cut in, the cover would sit on the previous one's glow.
-      for (final cover in tester.widgetList<MornyePlayerArtwork>(covers)) {
+      for (final cover in tester.widgetList<MornyeNeoPlayerArtwork>(covers)) {
         expect(cover.crossfade?.duration, motion.duration);
         expect(cover.crossfade?.curve, motion.curve);
       }
@@ -1795,112 +1813,120 @@ void main() {
     });
   }
 
-  testWidgets('Mornye lyrics keep wrapped, first and last lines at upper focus', (
-    tester,
-  ) async {
-    final lyrics = List.generate(100, (index) {
-      final seconds = index * 2;
-      final time =
-          '${(seconds ~/ 60).toString().padLeft(2, '0')}:'
-          '${(seconds % 60).toString().padLeft(2, '0')}.00';
-      return '[$time]Line $index with enough words to wrap across several rows';
-    }).join('\n');
-    metadataOverrides = {'lyrics': lyrics};
-    final playback = StreamController<PlaybackState>();
-    addTearDown(playback.close);
-    await pumpNowPlaying(
-      tester,
-      theme: MornyeTheme.build(Brightness.dark),
-      size: const Size(393, 780),
-      playbackEvents: playback.stream,
-    );
-    mediaItems.add(item('many'));
-    playback.add(PlaybackState(updatePosition: const Duration(seconds: 140)));
-    await settlePlayer(tester);
-    await tester.tap(findAppIcon(CupertinoIcons.quote_bubble));
-    await settlePlayer(tester);
-    final current = find.text(
-      'Line 70 with enough words to wrap across several rows',
-    );
-    expect(current, findsOneWidget);
-    final list = find.byType(ListView);
-    void expectUpperFocus(Finder line) {
-      final bounds = tester.getRect(line);
-      final viewport = tester.getRect(list);
-      expect(bounds.top, closeTo(viewport.top + 16 + 780 * 0.06, 2));
-    }
-
-    expectUpperFocus(current);
-    await tester.drag(list, const Offset(0, 200));
-    await settlePlayer(tester);
-    await tester.tap(findAppIcon(CupertinoIcons.quote_bubble));
-    await settlePlayer(tester);
-    await tester.tap(findAppIcon(CupertinoIcons.quote_bubble));
-    await settlePlayer(tester);
-    expectUpperFocus(current);
-    for (final index in [99, 0]) {
-      playback.add(PlaybackState(updatePosition: Duration(seconds: index * 2)));
-      await settlePlayer(tester);
-      expectUpperFocus(
-        find.text('Line $index with enough words to wrap across several rows'),
-      );
-    }
-    expect(tester.takeException(), isNull);
-  });
-
-  for (final width in [393.0, 768.0]) {
-    testWidgets('Mornye lyrics fit the timeline without rewrapping ($width)', (
-      tester,
-    ) async {
-      const original =
-          'A longer lyric with words that already wrap onto another row';
-      const pronunciation = 'Pronunciation follows the same layout as before';
-      const translation =
-          'The translated words also keep their existing line breaks';
-      metadataOverrides['lyrics'] =
-          '[x-romaji:1000:${base64.encode(utf8.encode(pronunciation))}]\n'
-          '[x-translation:1000:${base64.encode(utf8.encode(translation))}]\n'
-          '[00:01.000]$original\n[00:15.000]Next line';
+  testWidgets(
+    'Mornye Neo lyrics keep wrapped, first and last lines at upper focus',
+    (tester) async {
+      final lyrics = List.generate(100, (index) {
+        final seconds = index * 2;
+        final time =
+            '${(seconds ~/ 60).toString().padLeft(2, '0')}:'
+            '${(seconds % 60).toString().padLeft(2, '0')}.00';
+        return '[$time]Line $index with enough words to wrap across several rows';
+      }).join('\n');
+      metadataOverrides = {'lyrics': lyrics};
+      final playback = StreamController<PlaybackState>();
+      addTearDown(playback.close);
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
-        size: Size(width, 1024),
-        playback: PlaybackState(updatePosition: const Duration(seconds: 2)),
+        theme: MornyeNeoTheme.build(Brightness.dark),
+        size: const Size(393, 780),
+        playbackEvents: playback.stream,
       );
-      mediaItems.add(item('first'));
+      mediaItems.add(item('many'));
+      playback.add(PlaybackState(updatePosition: const Duration(seconds: 140)));
       await settlePlayer(tester);
       await tester.tap(findAppIcon(CupertinoIcons.quote_bubble));
       await settlePlayer(tester);
+      final current = find.text(
+        'Line 70 with enough words to wrap across several rows',
+      );
+      expect(current, findsOneWidget);
+      final list = find.byType(ListView);
+      void expectUpperFocus(Finder line) {
+        final bounds = tester.getRect(line);
+        final viewport = tester.getRect(list);
+        expect(bounds.top, closeTo(viewport.top + 16 + 780 * 0.06, 2));
+      }
 
-      final track = seekTrackBounds(tester);
-      for (final text in [original, pronunciation, translation]) {
-        final finder = find.text(text);
-        final paragraph = tester.renderObject<RenderParagraph>(finder);
-        final previousLayout = TextPainter(
-          text: paragraph.text,
-          textDirection: paragraph.textDirection,
-          textAlign: paragraph.textAlign,
-          textScaler: paragraph.textScaler,
-          locale: paragraph.locale,
-        )..layout(maxWidth: width - 48);
-        final selection = TextSelection(
-          baseOffset: 0,
-          extentOffset: text.length,
+      expectUpperFocus(current);
+      await tester.drag(list, const Offset(0, 200));
+      await settlePlayer(tester);
+      await tester.tap(findAppIcon(CupertinoIcons.quote_bubble));
+      await settlePlayer(tester);
+      await tester.tap(findAppIcon(CupertinoIcons.quote_bubble));
+      await settlePlayer(tester);
+      expectUpperFocus(current);
+      for (final index in [99, 0]) {
+        playback.add(
+          PlaybackState(updatePosition: Duration(seconds: index * 2)),
         );
-        expect(
-          paragraph.getBoxesForSelection(selection).map((box) => box.toRect()),
-          previousLayout
-              .getBoxesForSelection(selection)
-              .map((box) => box.toRect()),
+        await settlePlayer(tester);
+        expectUpperFocus(
+          find.text(
+            'Line $index with enough words to wrap across several rows',
+          ),
         );
-        final bounds = tester.getRect(finder);
-        expect(bounds.left, closeTo(track.left, 0.01));
-        expect(bounds.right, closeTo(track.right, 0.01));
-        expect(bounds.height, lessThan(previousLayout.height));
-        previousLayout.dispose();
       }
       expect(tester.takeException(), isNull);
-    });
+    },
+  );
+
+  for (final width in [393.0, 768.0]) {
+    testWidgets(
+      'Mornye Neo lyrics fit the timeline without rewrapping ($width)',
+      (tester) async {
+        const original =
+            'A longer lyric with words that already wrap onto another row';
+        const pronunciation = 'Pronunciation follows the same layout as before';
+        const translation =
+            'The translated words also keep their existing line breaks';
+        metadataOverrides['lyrics'] =
+            '[x-romaji:1000:${base64.encode(utf8.encode(pronunciation))}]\n'
+            '[x-translation:1000:${base64.encode(utf8.encode(translation))}]\n'
+            '[00:01.000]$original\n[00:15.000]Next line';
+        await pumpNowPlaying(
+          tester,
+          theme: MornyeNeoTheme.build(Brightness.dark),
+          size: Size(width, 1024),
+          playback: PlaybackState(updatePosition: const Duration(seconds: 2)),
+        );
+        mediaItems.add(item('first'));
+        await settlePlayer(tester);
+        await tester.tap(findAppIcon(CupertinoIcons.quote_bubble));
+        await settlePlayer(tester);
+
+        final track = seekTrackBounds(tester);
+        for (final text in [original, pronunciation, translation]) {
+          final finder = find.text(text);
+          final paragraph = tester.renderObject<RenderParagraph>(finder);
+          final previousLayout = TextPainter(
+            text: paragraph.text,
+            textDirection: paragraph.textDirection,
+            textAlign: paragraph.textAlign,
+            textScaler: paragraph.textScaler,
+            locale: paragraph.locale,
+          )..layout(maxWidth: width - 48);
+          final selection = TextSelection(
+            baseOffset: 0,
+            extentOffset: text.length,
+          );
+          expect(
+            paragraph
+                .getBoxesForSelection(selection)
+                .map((box) => box.toRect()),
+            previousLayout
+                .getBoxesForSelection(selection)
+                .map((box) => box.toRect()),
+          );
+          final bounds = tester.getRect(finder);
+          expect(bounds.left, closeTo(track.left, 0.01));
+          expect(bounds.right, closeTo(track.right, 0.01));
+          expect(bounds.height, lessThan(previousLayout.height));
+          previousLayout.dispose();
+        }
+        expect(tester.takeException(), isNull);
+      },
+    );
   }
 
   for (final size in [const Size(393, 852), const Size(768, 1024)]) {
@@ -1920,15 +1946,14 @@ void main() {
           final controller = _SeekController();
           await pumpNowPlaying(
             tester,
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: MornyeNeoTheme.build(Brightness.dark),
             size: size,
             playbackEvents: playback.stream,
             controller: controller,
             wrapPlayer: (player) => Builder(
               builder: (context) => MediaQuery(
-                data: MediaQuery.of(
-                  context,
-                ).copyWith(disableAnimations: reducedMotion),
+                data: MediaQuery.of(context)
+                    .copyWith(disableAnimations: reducedMotion),
                 child: player,
               ),
             ),
@@ -1962,7 +1987,7 @@ void main() {
               tester.getTopLeft(line).dy,
               closeTo(tester.getTopLeft(list).dy + focus + 16, 2),
             );
-            final label = tester.widget<MornyePlaybackTime>(
+            final label = tester.widget<MornyeNeoPlaybackTime>(
               find.byKey(const ValueKey('elapsed:first')),
             );
             expect(label.seconds, seconds.floor());
@@ -2035,7 +2060,7 @@ void main() {
     final controller = _SeekController();
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: MornyeNeoTheme.build(Brightness.dark),
       size: const Size(393, 852),
       playbackEvents: playback.stream,
       controller: controller,
@@ -2144,22 +2169,22 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Mornye landscape has no top handle or reserved toolbar height', (
-    tester,
-  ) async {
-    await pumpNowPlaying(
-      tester,
-      theme: MornyeTheme.build(
-        Brightness.dark,
-      ).copyWith(platform: TargetPlatform.android),
-      size: const Size(900, 420),
-    );
-    mediaItems.add(item('first'));
-    await settlePlayer(tester);
-    final bar = tester.widget<AppBar>(find.byType(AppBar));
-    expect(bar.toolbarHeight, 0);
-    expect(bar.title, isNull);
-  });
+  testWidgets(
+    'Mornye Neo landscape has no top handle or reserved toolbar height',
+    (tester) async {
+      await pumpNowPlaying(
+        tester,
+        theme: MornyeNeoTheme.build(Brightness.dark)
+            .copyWith(platform: TargetPlatform.android),
+        size: const Size(900, 420),
+      );
+      mediaItems.add(item('first'));
+      await settlePlayer(tester);
+      final bar = tester.widget<AppBar>(find.byType(AppBar));
+      expect(bar.toolbarHeight, 0);
+      expect(bar.title, isNull);
+    },
+  );
 
   for (final mornye in [false, true]) {
     testWidgets('the lyric line reads a directly played SAF song and opens '
@@ -2168,7 +2193,7 @@ void main() {
       addTearDown(playback.close);
       await pumpNowPlaying(
         tester,
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+        theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
         size: mornye ? const Size(393, 852) : const Size(1080, 1920),
         playbackEvents: playback.stream,
       );
@@ -2221,13 +2246,13 @@ void main() {
         ).join('\n');
         await pumpNowPlaying(
           tester,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           size: Size(393, height),
           playback: PlaybackState(updatePosition: const Duration(seconds: 30)),
           wrapPlayer: (player) => ValueListenableBuilder<double>(
             valueListenable: clarity,
             builder: (context, value, child) => Theme(
-              data: MornyeTheme.build(Brightness.dark, glassClarity: value),
+              data: MornyeNeoTheme.build(Brightness.dark, glassClarity: value),
               child: child!,
             ),
             child: player,
@@ -2248,7 +2273,7 @@ void main() {
         final headerTop = tester.getTopLeft(find.text('Second')).dy;
         final transport = find.byWidgetPredicate(
           (widget) =>
-              widget is MornyePlaybackButton &&
+              widget is MornyeNeoPlaybackButton &&
               const [
                 CupertinoIcons.play_fill,
                 CupertinoIcons.backward_fill,
@@ -2342,14 +2367,13 @@ void main() {
         metadataOverrides['lyrics'] = '[00:00.00]$lyric\n[01:00.00]Second line';
         await pumpNowPlaying(
           tester,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           size: const Size(393, 852),
           playback: PlaybackState(playing: true),
           wrapPlayer: (player) => Builder(
             builder: (context) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(disableAnimations: reducedMotion),
+              data: MediaQuery.of(context)
+                  .copyWith(disableAnimations: reducedMotion),
               child: player,
             ),
           ),
@@ -2359,7 +2383,7 @@ void main() {
         final lyricsButton = findAppIcon(CupertinoIcons.quote_bubble);
         final queueButton = findAppIcon(CupertinoIcons.list_bullet);
         final play = find.widgetWithIcon(
-          MornyePlaybackButton,
+          MornyeNeoPlaybackButton,
           CupertinoIcons.pause_fill,
         );
         final volume = find.byType(PlayerVolumeControl);
@@ -2443,7 +2467,7 @@ void main() {
         addTearDown(playback.close);
         await pumpNowPlaying(
           tester,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           size: landscape ? const Size(852, 393) : const Size(393, 852),
           playbackEvents: playback.stream,
         );
@@ -2497,14 +2521,16 @@ void main() {
   for (final mornye in [false, true]) {
     for (final landscape in [false, true]) {
       testWidgets('automatic fullscreen lyrics follows the saved option '
-          '(Mornye: $mornye, landscape: $landscape)', (tester) async {
+          '(Mornye Neo: $mornye, landscape: $landscape)', (tester) async {
         metadataOverrides['lyrics'] = List.generate(
           20,
           (index) => '[00:${index.toString().padLeft(2, '0')}.00]Line $index',
         ).join('\n');
         await pumpNowPlaying(
           tester,
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: mornye
+              ? MornyeNeoTheme.build(Brightness.dark)
+              : AppTheme.light(),
           size: landscape ? const Size(852, 393) : const Size(393, 852),
           playback: PlaybackState(playing: true),
         );
@@ -2524,7 +2550,7 @@ void main() {
         await tester.pump(const Duration(seconds: 6));
         expect(toggle.hitTestable(), findsOneWidget);
 
-        // The setting controls the timer. Mornye's portrait gesture remains
+        // The setting controls the timer. Mornye Neo's portrait gesture remains
         // available when automatic hiding is disabled.
         await tester.drag(find.byType(ListView), const Offset(0, -100));
         await settlePlayer(tester);
@@ -2566,14 +2592,13 @@ void main() {
         ).join('\n');
         await pumpNowPlaying(
           tester,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           size: const Size(393, 852),
           playback: PlaybackState(playing: playing),
           wrapPlayer: (player) => Builder(
             builder: (context) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(accessibleNavigation: accessible),
+              data: MediaQuery.of(context)
+                  .copyWith(accessibleNavigation: accessible),
               child: player,
             ),
           ),
@@ -2623,11 +2648,13 @@ void main() {
   for (final mornye in [false, true]) {
     for (final landscape in [false, true]) {
       testWidgets('fullscreen lyrics countdown survives viewport updates '
-          '(Mornye: $mornye, landscape: $landscape)', (tester) async {
+          '(Mornye Neo: $mornye, landscape: $landscape)', (tester) async {
         final size = landscape ? const Size(852, 393) : const Size(393, 852);
         await pumpNowPlaying(
           tester,
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: mornye
+              ? MornyeNeoTheme.build(Brightness.dark)
+              : AppTheme.light(),
           size: size,
           playback: PlaybackState(playing: true),
         );
@@ -2661,62 +2688,63 @@ void main() {
     }
   }
 
-  testWidgets('Mornye fullscreen lyrics survives playback ticks on its route', (
-    tester,
-  ) async {
-    final playback = StreamController<PlaybackState>.broadcast();
-    addTearDown(playback.close);
-    metadataOverrides['lyrics'] = List.generate(
-      20,
-      (index) => '[00:${index.toString().padLeft(2, '0')}.00]Line $index',
-    ).join('\n');
-    await pumpNowPlaying(
-      tester,
-      theme: MornyeTheme.build(Brightness.dark),
-      size: const Size(393, 852),
-      playbackEvents: playback.stream,
-      wrapPlayer: (player) => Builder(
-        builder: (context) => Scaffold(
-          body: TextButton(
-            onPressed: () =>
-                Navigator.of(context).push(NowPlayingRoute(child: player)),
-            child: const Text('Open player'),
+  testWidgets(
+    'Mornye Neo fullscreen lyrics survives playback ticks on its route',
+    (tester) async {
+      final playback = StreamController<PlaybackState>.broadcast();
+      addTearDown(playback.close);
+      metadataOverrides['lyrics'] = List.generate(
+        20,
+        (index) => '[00:${index.toString().padLeft(2, '0')}.00]Line $index',
+      ).join('\n');
+      await pumpNowPlaying(
+        tester,
+        theme: MornyeNeoTheme.build(Brightness.dark),
+        size: const Size(393, 852),
+        playbackEvents: playback.stream,
+        wrapPlayer: (player) => Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () =>
+                  Navigator.of(context).push(NowPlayingRoute(child: player)),
+              child: const Text('Open player'),
+            ),
           ),
         ),
-      ),
-    );
-    await tester.tap(find.text('Open player'));
-    await settlePlayer(tester);
-    mediaItems.add(item('many'));
-    playback.add(PlaybackState(playing: true));
-    await settlePlayer(tester);
-    final toggle = findAppIcon(CupertinoIcons.quote_bubble);
-    await tester.tap(toggle);
-    await settlePlayer(tester);
-    for (var tick = 1; tick <= 12; tick++) {
-      await tester.pump(const Duration(milliseconds: 500));
-      playback.add(
-        PlaybackState(
-          playing: true,
-          updatePosition: Duration(milliseconds: tick * 500),
-        ),
       );
-      await tester.pump();
-    }
-    await settlePlayer(tester);
-    expect(toggle.hitTestable(), findsNothing);
-    expect(find.byType(PlayerVolumeControl).hitTestable(), findsNothing);
-    expect(find.byType(PlayerPlaybackControls).hitTestable(), findsNothing);
+      await tester.tap(find.text('Open player'));
+      await settlePlayer(tester);
+      mediaItems.add(item('many'));
+      playback.add(PlaybackState(playing: true));
+      await settlePlayer(tester);
+      final toggle = findAppIcon(CupertinoIcons.quote_bubble);
+      await tester.tap(toggle);
+      await settlePlayer(tester);
+      for (var tick = 1; tick <= 12; tick++) {
+        await tester.pump(const Duration(milliseconds: 500));
+        playback.add(
+          PlaybackState(
+            playing: true,
+            updatePosition: Duration(milliseconds: tick * 500),
+          ),
+        );
+        await tester.pump();
+      }
+      await settlePlayer(tester);
+      expect(toggle.hitTestable(), findsNothing);
+      expect(find.byType(PlayerVolumeControl).hitTestable(), findsNothing);
+      expect(find.byType(PlayerPlaybackControls).hitTestable(), findsNothing);
 
-    final bounds = tester.getRect(find.byType(ListView));
-    await tester.tapAt(Offset(bounds.right - 6, bounds.top + 10));
-    await settlePlayer(tester);
-    expect(toggle.hitTestable(), findsOneWidget);
-    await tester.pump(const Duration(seconds: 5));
-    await settlePlayer(tester);
-    expect(toggle.hitTestable(), findsNothing);
-    expect(tester.takeException(), isNull);
-  });
+      final bounds = tester.getRect(find.byType(ListView));
+      await tester.tapAt(Offset(bounds.right - 6, bounds.top + 10));
+      await settlePlayer(tester);
+      expect(toggle.hitTestable(), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+      await settlePlayer(tester);
+      expect(toggle.hitTestable(), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('fullscreen lyrics starts when landscape artwork is enabled', (
     tester,
@@ -2735,9 +2763,9 @@ void main() {
     await tester.pump(const Duration(seconds: 6));
     expect(toggle.hitTestable(), findsOneWidget);
 
-    ProviderScope.containerOf(
-      tester.element(find.byType(NowPlayingScreen)),
-    ).read(settingsProvider.notifier).setLandscapeLyricsArtwork(true);
+    ProviderScope.containerOf(tester.element(find.byType(NowPlayingScreen)))
+        .read(settingsProvider.notifier)
+        .setLandscapeLyricsArtwork(true);
     await tester.pump();
     await tester.pump(const Duration(seconds: 5));
     await settlePlayer(tester);
@@ -2847,9 +2875,9 @@ void main() {
         );
         mediaItems.add(item('many'));
         await settlePlayer(tester);
-        ProviderScope.containerOf(
-          tester.element(find.byType(NowPlayingScreen)),
-        ).read(settingsProvider.notifier).setLandscapeLyricsArtwork(true);
+        ProviderScope.containerOf(tester.element(find.byType(NowPlayingScreen)))
+            .read(settingsProvider.notifier)
+            .setLandscapeLyricsArtwork(true);
         await settlePlayer(tester);
         final toggle = find.byKey(const ValueKey('material-lyrics-toggle'));
         await tester.tap(toggle);
@@ -2906,9 +2934,9 @@ void main() {
     );
     mediaItems.add(item('many'));
     await settlePlayer(tester);
-    ProviderScope.containerOf(
-      tester.element(find.byType(NowPlayingScreen)),
-    ).read(settingsProvider.notifier).setLandscapeLyricsArtwork(true);
+    ProviderScope.containerOf(tester.element(find.byType(NowPlayingScreen)))
+        .read(settingsProvider.notifier)
+        .setLandscapeLyricsArtwork(true);
     await settlePlayer(tester);
     final lyricsToggle = find.byKey(const ValueKey('material-lyrics-toggle'));
     final minimize = find.byKey(const ValueKey('now-playing-minimize'));
@@ -2937,7 +2965,7 @@ void main() {
     (tester) async {
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: const Size(393, 852),
         playback: PlaybackState(playing: true),
         wrapPlayer: (player) => Builder(
@@ -2964,21 +2992,22 @@ void main() {
   for (final mornye in [false, true]) {
     for (final landscape in [false, true]) {
       testWidgets('fullscreen lyrics honors an accessible navigation opt-in '
-          '(Mornye: $mornye, landscape: $landscape)', (tester) async {
+          '(Mornye Neo: $mornye, landscape: $landscape)', (tester) async {
         final accessibility = ValueNotifier(true);
         addTearDown(accessibility.dispose);
         await pumpNowPlaying(
           tester,
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: mornye
+              ? MornyeNeoTheme.build(Brightness.dark)
+              : AppTheme.light(),
           size: landscape ? const Size(852, 393) : const Size(393, 852),
           playback: PlaybackState(playing: true),
           wrapPlayer: (player) => ValueListenableBuilder<bool>(
             valueListenable: accessibility,
             child: player,
             builder: (context, accessible, child) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(accessibleNavigation: accessible),
+              data: MediaQuery.of(context)
+                  .copyWith(accessibleNavigation: accessible),
               child: child!,
             ),
           ),
@@ -3040,7 +3069,7 @@ void main() {
     }
   }
 
-  testWidgets('Mornye player background does not reveal the page below', (
+  testWidgets('Mornye Neo player background does not reveal the page below', (
     tester,
   ) async {
     final background = ValueNotifier<Color>(Colors.white);
@@ -3048,7 +3077,7 @@ void main() {
     final capture = GlobalKey();
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(Brightness.light),
+      theme: MornyeNeoTheme.build(Brightness.light),
       size: const Size(393, 780),
       wrapPlayer: (player) => RepaintBoundary(
         key: capture,
@@ -3090,11 +3119,11 @@ void main() {
   });
 
   testWidgets(
-    'Mornye player menu floats above its button and retains dark colors',
+    'Mornye Neo player menu floats above its button and retains dark colors',
     (tester) async {
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.light),
+        theme: MornyeNeoTheme.build(Brightness.light),
         size: const Size(393, 780),
       );
       mediaItems.add(item('first'));
@@ -3104,7 +3133,7 @@ void main() {
       await tester.tap(moreButton);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 40));
-      final panel = find.byType(MornyePlayerActionsSheet);
+      final panel = find.byType(MornyeNeoPlayerActionsSheet);
       final enteringWidth = tester.getSize(panel).width;
       await settlePlayer(tester);
       expect(tester.getSize(panel).width, enteringWidth);
@@ -3115,13 +3144,16 @@ void main() {
       // Clear glass: the page behind colours it, not the cover's average.
       final glass = find.descendant(
         of: panel,
-        matching: find.byType(MornyeGlassPanel),
+        matching: find.byType(MornyeNeoGlassPanel),
       );
-      expect(tester.widget<MornyeGlassPanel>(glass.first).strongTint, isFalse);
       expect(
-        Theme.of(
-          tester.element(glass.first),
-        ).extension<MornyeTheme>()?.chromeSurface,
+        tester.widget<MornyeNeoGlassPanel>(glass.first).strongTint,
+        isFalse,
+      );
+      expect(
+        Theme.of(tester.element(glass.first))
+            .extension<MornyeNeoTheme>()
+            ?.chromeSurface,
         isNull,
       );
       expect(
@@ -3153,11 +3185,11 @@ void main() {
   );
 
   testWidgets(
-    'Mornye title opens artist and album destinations with subtitles',
+    'Mornye Neo title opens artist and album destinations with subtitles',
     (tester) async {
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: const Size(393, 780),
       );
       mediaItems.add(item('first'));
@@ -3168,21 +3200,21 @@ void main() {
       expect(find.text('Go to Album'), findsOneWidget);
       expect(
         find.descendant(
-          of: find.byType(MornyePlayerNavigationMenu),
+          of: find.byType(MornyeNeoPlayerNavigationMenu),
           matching: find.text('Artist'),
         ),
         findsOneWidget,
       );
       expect(
         find.descendant(
-          of: find.byType(MornyePlayerNavigationMenu),
+          of: find.byType(MornyeNeoPlayerNavigationMenu),
           matching: find.text('Album'),
         ),
         findsOneWidget,
       );
       await tester.tapAt(const Offset(5, 770));
       await settlePlayer(tester);
-      expect(find.byType(MornyePlayerNavigationMenu), findsNothing);
+      expect(find.byType(MornyeNeoPlayerNavigationMenu), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );
@@ -3199,9 +3231,8 @@ void main() {
     };
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(
-        Brightness.dark,
-      ).copyWith(platform: TargetPlatform.android),
+      theme: MornyeNeoTheme.build(Brightness.dark)
+          .copyWith(platform: TargetPlatform.android),
       size: const Size(393, 852),
     );
     mediaItems.add(item('first'));
@@ -3214,8 +3245,8 @@ void main() {
     await settlePlayer(tester);
 
     expect(metadataReads, ['content://library/first.flac']);
-    final details = tester.widget<MornyePlayerDetailsSheet>(
-      find.byType(MornyePlayerDetailsSheet),
+    final details = tester.widget<MornyeNeoPlayerDetailsSheet>(
+      find.byType(MornyeNeoPlayerDetailsSheet),
     );
     expect(
       details.rows,
@@ -3233,7 +3264,7 @@ void main() {
   });
 
   testWidgets(
-    'Mornye Details keeps long values readable and Done visible while scrolling',
+    'Mornye Neo Details keeps long values readable and Done visible while scrolling',
     (tester) async {
       final rights = List.filled(10, 'A long copyright value').join(' ');
       metadataOverrides = {
@@ -3250,7 +3281,7 @@ void main() {
       };
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.light),
+        theme: MornyeNeoTheme.build(Brightness.light),
         size: const Size(393, 780),
       );
       mediaItems.add(
@@ -3261,7 +3292,7 @@ void main() {
       await settlePlayer(tester);
       await tester.tap(find.text('Details'));
       await settlePlayer(tester);
-      final sheet = find.byType(MornyePlayerDetailsSheet);
+      final sheet = find.byType(MornyeNeoPlayerDetailsSheet);
       expect(sheet, findsOneWidget);
       expect(Theme.of(tester.element(sheet)).brightness, Brightness.dark);
       expect(
@@ -3269,10 +3300,10 @@ void main() {
         findsNothing,
       );
       expect(
-        find.descendant(of: sheet, matching: find.byType(MornyeGlass)),
+        find.descendant(of: sheet, matching: find.byType(MornyeNeoGlass)),
         findsOneWidget,
       );
-      final titleRow = find.widgetWithText(MornyeMetadataRow, 'Title');
+      final titleRow = find.widgetWithText(MornyeNeoMetadataRow, 'Title');
       expect(
         tester
             .getTopLeft(
@@ -3299,11 +3330,11 @@ void main() {
   );
 
   testWidgets(
-    'Mornye star shares Library favorites across tracks and compact headers',
+    'Mornye Neo star shares Library favorites across tracks and compact headers',
     (tester) async {
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.light),
+        theme: MornyeNeoTheme.build(Brightness.light),
         size: const Size(393, 780),
       );
       mediaItems.add(item('first'));
@@ -3365,7 +3396,7 @@ void main() {
       await settlePlayer(tester);
       expect(findAppIcon(CupertinoIcons.star).hitTestable(), findsOneWidget);
       expect(
-        find.byType(MornyePlayerFavoriteButton).hitTestable(),
+        find.byType(MornyeNeoPlayerFavoriteButton).hitTestable(),
         findsOneWidget,
       );
       expect(tester.takeException(), isNull);
@@ -3386,7 +3417,9 @@ void main() {
       addTearDown(playback.close);
       await pumpNowPlaying(
         tester,
-        theme: layout == 'material' ? null : MornyeTheme.build(Brightness.dark),
+        theme: layout == 'material'
+            ? null
+            : MornyeNeoTheme.build(Brightness.dark),
         size: layout == 'landscape'
             ? const Size(852, 393)
             : const Size(393, 852),
@@ -3539,14 +3572,14 @@ void main() {
     });
   }
 
-  testWidgets('Mornye lyrics stay blurred until playback starts', (
+  testWidgets('Mornye Neo lyrics stay blurred until playback starts', (
     tester,
   ) async {
     final playback = StreamController<PlaybackState>();
     addTearDown(playback.close);
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: MornyeNeoTheme.build(Brightness.dark),
       size: const Size(393, 780),
       playbackEvents: playback.stream,
     );
@@ -3627,12 +3660,12 @@ void main() {
   });
 
   testWidgets(
-    'Mornye lyrics keep the active line sharp with bold leading-aligned text',
+    'Mornye Neo lyrics keep the active line sharp with bold leading-aligned text',
     (tester) async {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.light),
+        theme: MornyeNeoTheme.build(Brightness.light),
         size: const Size(393, 780),
         playback: PlaybackState(updatePosition: const Duration(seconds: 2)),
       );
@@ -3673,11 +3706,11 @@ void main() {
   );
 
   testWidgets(
-    'Mornye queue replaces artwork while volume and playback stay in place',
+    'Mornye Neo queue replaces artwork while volume and playback stay in place',
     (tester) async {
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.light),
+        theme: MornyeNeoTheme.build(Brightness.light),
         size: const Size(393, 780),
       );
       mediaItems.add(item('first'));
@@ -3688,7 +3721,7 @@ void main() {
       final volume = tester.getRect(find.byType(PlayerVolumeControl));
       await tester.tap(findAppIcon(CupertinoIcons.list_bullet));
       await settlePlayer(tester, const Duration(milliseconds: 16));
-      expect(find.byType(MornyePlayerQueue), findsOneWidget);
+      expect(find.byType(MornyeNeoPlayerQueue), findsOneWidget);
       expect(find.byType(BottomSheet), findsNothing);
       expect(tester.getRect(find.byType(PlayerVolumeControl)), volume);
       expect(tester.takeException(), isNull);
@@ -3697,17 +3730,17 @@ void main() {
       expect(find.text('First lyric'), findsNothing);
       await tester.pump(const Duration(milliseconds: 120));
       expect(find.text('First lyric'), findsNothing);
-      expect(find.byType(MornyePlayerQueue), findsOneWidget);
-      expect(find.byType(MornyePlayerQueue).hitTestable(), findsNothing);
+      expect(find.byType(MornyeNeoPlayerQueue), findsOneWidget);
+      expect(find.byType(MornyeNeoPlayerQueue).hitTestable(), findsNothing);
       await settlePlayer(tester, const Duration(milliseconds: 16));
-      expect(find.byType(MornyePlayerQueue), findsNothing);
+      expect(find.byType(MornyeNeoPlayerQueue), findsNothing);
       expect(tester.getRect(find.byType(PlayerVolumeControl)), volume);
     },
   );
 
   for (final landscape in [false, true]) {
     testWidgets(
-      'Mornye title marquee rests while paused (landscape: $landscape)',
+      'Mornye Neo title marquee rests while paused (landscape: $landscape)',
       (tester) async {
         const longTitle =
             'I Do Not Want to Talk About It (A Long Album Version)';
@@ -3715,7 +3748,7 @@ void main() {
         addTearDown(playbackEvents.close);
         await pumpNowPlaying(
           tester,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           size: landscape ? const Size(852, 393) : const Size(393, 852),
           playbackEvents: playbackEvents.stream,
         );
@@ -3753,11 +3786,11 @@ void main() {
   }
 
   testWidgets(
-    'Mornye panel switch moves built panels without rebuilding them',
+    'Mornye Neo panel switch moves built panels without rebuilding them',
     (tester) async {
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: const Size(393, 852),
       );
       mediaItems.add(item('many'));
@@ -3781,7 +3814,7 @@ void main() {
         hasLength(1),
       );
       expect(
-        await switchFrames(CupertinoIcons.list_bullet, MornyePlayerQueue),
+        await switchFrames(CupertinoIcons.list_bullet, MornyeNeoPlayerQueue),
         hasLength(1),
       );
       await tester.pumpWidget(const SizedBox());
@@ -3797,7 +3830,7 @@ void main() {
         addTearDown(playback.close);
         await pumpNowPlaying(
           tester,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           size: landscape ? const Size(852, 393) : const Size(393, 852),
           playbackEvents: playback.stream,
         );
@@ -3805,7 +3838,7 @@ void main() {
         mediaItems.add(item('first'));
         await settlePlayer(tester);
         final pause = find.widgetWithIcon(
-          MornyePlaybackButton,
+          MornyeNeoPlaybackButton,
           CupertinoIcons.pause_fill,
         );
         final pauseBounds = tester.getRect(pause);
@@ -3821,7 +3854,7 @@ void main() {
         playback.add(PlaybackState(playing: false));
         await settlePlayer(tester);
         final play = find.widgetWithIcon(
-          MornyePlaybackButton,
+          MornyeNeoPlaybackButton,
           CupertinoIcons.play_fill,
         );
         final playSize = tester.getSize(findAppIcon(CupertinoIcons.play_fill));
@@ -3941,9 +3974,9 @@ void main() {
     mediaItems.add(item('first'));
     await settlePlayer(tester);
     // The card; full screen also draws the cover behind the player.
-    ProviderScope.containerOf(
-      tester.element(find.byType(NowPlayingScreen)),
-    ).read(settingsProvider.notifier).setPlayerCoverStyle('default');
+    ProviderScope.containerOf(tester.element(find.byType(NowPlayingScreen)))
+        .read(settingsProvider.notifier)
+        .setPlayerCoverStyle('default');
     await settlePlayer(tester);
     mediaItems.add(item('second'));
     await completeLyrics(tester);
@@ -3967,9 +4000,9 @@ void main() {
     await pumpNowPlaying(tester, theme: AppTheme.dark());
     mediaItems.add(item('first'));
     await settlePlayer(tester);
-    ProviderScope.containerOf(
-      tester.element(find.byType(NowPlayingScreen)),
-    ).read(settingsProvider.notifier).setPlayerShowLyricSnippet(true);
+    ProviderScope.containerOf(tester.element(find.byType(NowPlayingScreen)))
+        .read(settingsProvider.notifier)
+        .setPlayerShowLyricSnippet(true);
     await settlePlayer(tester);
     final line = find.descendant(
       of: find.byType(MaterialPlayerLayout),
@@ -4160,10 +4193,10 @@ void main() {
     });
   }
 
-  testWidgets('Mornye player renders Apple-style transport controls', (
+  testWidgets('Mornye Neo player renders Apple-style transport controls', (
     tester,
   ) async {
-    await pumpNowPlaying(tester, theme: MornyeTheme.build(Brightness.light));
+    await pumpNowPlaying(tester, theme: MornyeNeoTheme.build(Brightness.light));
     mediaItems.add(item('first'));
     await settlePlayer(tester);
 
@@ -4174,7 +4207,7 @@ void main() {
     expect(tester.takeException(), isNull);
 
     final nextButton = find.widgetWithIcon(
-      MornyePlaybackButton,
+      MornyeNeoPlaybackButton,
       CupertinoIcons.forward_fill,
     );
     final nextState = tester.state(nextButton);
@@ -4183,95 +4216,100 @@ void main() {
     expect(tester.state(nextButton), same(nextState));
   });
 
-  testWidgets('Mornye elapsed and remaining times roll on the same second', (
-    tester,
-  ) async {
-    final playbackEvents = StreamController<PlaybackState>();
-    addTearDown(playbackEvents.close);
-    await pumpNowPlaying(
-      tester,
-      theme: MornyeTheme.build(Brightness.dark),
-      size: const Size(393, 780),
-      playbackEvents: playbackEvents.stream,
-    );
-    mediaItems.add(
-      item(
-        'first',
-      ).copyWith(duration: const Duration(seconds: 180, milliseconds: 600)),
-    );
-
-    Future<void> positionAt(int milliseconds) async {
-      playbackEvents.add(
-        PlaybackState(
-          processingState: AudioProcessingState.ready,
-          playing: false,
-          updatePosition: Duration(milliseconds: milliseconds),
-        ),
+  testWidgets(
+    'Mornye Neo elapsed and remaining times roll on the same second',
+    (tester) async {
+      final playbackEvents = StreamController<PlaybackState>();
+      addTearDown(playbackEvents.close);
+      await pumpNowPlaying(
+        tester,
+        theme: MornyeNeoTheme.build(Brightness.dark),
+        size: const Size(393, 780),
+        playbackEvents: playbackEvents.stream,
       );
-      await tester.pump();
-      await tester.pump();
-    }
-
-    final elapsed = find.byKey(const ValueKey('elapsed:first'));
-    final remaining = find.byKey(const ValueKey('remaining:first'));
-    void expectTimes(int elapsedSeconds, int remainingSeconds) {
-      expect(
-        tester.widget<MornyePlaybackTime>(elapsed).seconds,
-        elapsedSeconds,
+      mediaItems.add(
+        item(
+          'first',
+        ).copyWith(duration: const Duration(seconds: 180, milliseconds: 600)),
       );
-      expect(
-        tester.widget<MornyePlaybackTime>(remaining).seconds,
-        remainingSeconds,
-      );
-    }
 
-    await positionAt(34200);
-    await settlePlayer(tester);
-    expectTimes(34, 146);
-    final transport = tester
-        .widgetList<MornyePlaybackButton>(find.byType(MornyePlaybackButton))
-        .toList();
-    await positionAt(34800);
-    expectTimes(34, 146);
-    final updatedTransport = tester
-        .widgetList<MornyePlaybackButton>(find.byType(MornyePlaybackButton))
-        .toList();
-    for (var i = 0; i < transport.length; i++) {
-      expect(updatedTransport[i], same(transport[i]));
-    }
+      Future<void> positionAt(int milliseconds) async {
+        playbackEvents.add(
+          PlaybackState(
+            processingState: AudioProcessingState.ready,
+            playing: false,
+            updatePosition: Duration(milliseconds: milliseconds),
+          ),
+        );
+        await tester.pump();
+        await tester.pump();
+      }
 
-    await positionAt(35000);
-    await tester.pump(const Duration(milliseconds: 80));
-    expectTimes(35, 145);
-    double incomingOffset(Finder label) => tester
-        .widget<FractionalTranslation>(
-          find
-              .ancestor(
-                of: find.descendant(of: label, matching: find.text('5')),
-                matching: find.byType(FractionalTranslation),
-              )
-              .first,
-        )
-        .translation
-        .dy;
-    expect(incomingOffset(elapsed), greaterThan(0));
-    expect(incomingOffset(remaining), -incomingOffset(elapsed));
+      final elapsed = find.byKey(const ValueKey('elapsed:first'));
+      final remaining = find.byKey(const ValueKey('remaining:first'));
+      void expectTimes(int elapsedSeconds, int remainingSeconds) {
+        expect(
+          tester.widget<MornyeNeoPlaybackTime>(elapsed).seconds,
+          elapsedSeconds,
+        );
+        expect(
+          tester.widget<MornyeNeoPlaybackTime>(remaining).seconds,
+          remainingSeconds,
+        );
+      }
 
-    // Another position report within this second must not restart either
-    // roll, which ends on the first 30 Hz clock tick past its 280 ms.
-    await positionAt(35200);
-    await tester.pump(const Duration(milliseconds: 240));
-    expect(incomingOffset(elapsed), 0);
-    expect(incomingOffset(remaining), 0);
-    await positionAt(35900);
-    expectTimes(35, 145);
-    await positionAt(36000);
-    expectTimes(36, 144);
-    await settlePlayer(tester);
-    expect(tester.takeException(), isNull);
-  });
+      await positionAt(34200);
+      await settlePlayer(tester);
+      expectTimes(34, 146);
+      final transport = tester
+          .widgetList<MornyeNeoPlaybackButton>(
+            find.byType(MornyeNeoPlaybackButton),
+          )
+          .toList();
+      await positionAt(34800);
+      expectTimes(34, 146);
+      final updatedTransport = tester
+          .widgetList<MornyeNeoPlaybackButton>(
+            find.byType(MornyeNeoPlaybackButton),
+          )
+          .toList();
+      for (var i = 0; i < transport.length; i++) {
+        expect(updatedTransport[i], same(transport[i]));
+      }
 
-  testWidgets('Mornye position ticks and lyric control fades stay local', (
+      await positionAt(35000);
+      await tester.pump(const Duration(milliseconds: 80));
+      expectTimes(35, 145);
+      double incomingOffset(Finder label) => tester
+          .widget<FractionalTranslation>(
+            find
+                .ancestor(
+                  of: find.descendant(of: label, matching: find.text('5')),
+                  matching: find.byType(FractionalTranslation),
+                )
+                .first,
+          )
+          .translation
+          .dy;
+      expect(incomingOffset(elapsed), greaterThan(0));
+      expect(incomingOffset(remaining), -incomingOffset(elapsed));
+
+      // Another position report within this second must not restart either
+      // roll, which ends on the first 30 Hz clock tick past its 280 ms.
+      await positionAt(35200);
+      await tester.pump(const Duration(milliseconds: 240));
+      expect(incomingOffset(elapsed), 0);
+      expect(incomingOffset(remaining), 0);
+      await positionAt(35900);
+      expectTimes(35, 145);
+      await positionAt(36000);
+      expectTimes(36, 144);
+      await settlePlayer(tester);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('Mornye Neo position ticks and lyric control fades stay local', (
     tester,
   ) async {
     metadataOverrides['lyrics'] = List.generate(
@@ -4282,7 +4320,7 @@ void main() {
     addTearDown(playbackEvents.close);
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: MornyeNeoTheme.build(Brightness.dark),
       size: const Size(393, 780),
       playbackEvents: playbackEvents.stream,
     );
@@ -4304,7 +4342,7 @@ void main() {
     // The header and transport do not change with the position.
     final unchanged = {
       ...tester.renderObjectList(find.text('Second')),
-      ...tester.renderObjectList(find.byType(MornyePlaybackButton)),
+      ...tester.renderObjectList(find.byType(MornyeNeoPlaybackButton)),
     };
     var unchangedPaints = 0;
     var lyricBuilds = 0;
@@ -4359,81 +4397,83 @@ void main() {
 
   // A flip phone's cover screen, upright and sideways, and a larger one.
   for (final size in const [Size(360, 374), Size(374, 360), Size(406, 410)]) {
-    testWidgets('Mornye shows the song and its transport on a small squarish '
-        'window without scrolling ($size)', (tester) async {
-      coverScreenBars(tester);
-      await pumpNowPlaying(
-        tester,
-        theme: MornyeTheme.build(
-          Brightness.dark,
-        ).copyWith(platform: TargetPlatform.android),
-        size: size,
-      );
-      mediaItems.add(item('first'));
-      await settlePlayer(tester);
-      // The full screen cover style has no room here either.
-      ProviderScope.containerOf(
-        tester.element(find.byType(NowPlayingScreen)),
-      ).read(settingsProvider.notifier).setPlayerCoverStyle('fullscreen');
-      await settlePlayer(tester);
-      expect(tester.takeException(), isNull);
+    testWidgets(
+      'Mornye Neo shows the song and its transport on a small squarish '
+      'window without scrolling ($size)',
+      (tester) async {
+        coverScreenBars(tester);
+        await pumpNowPlaying(
+          tester,
+          theme: MornyeNeoTheme.build(Brightness.dark)
+              .copyWith(platform: TargetPlatform.android),
+          size: size,
+        );
+        mediaItems.add(item('first'));
+        await settlePlayer(tester);
+        // The full screen cover style has no room here either.
+        ProviderScope.containerOf(tester.element(find.byType(NowPlayingScreen)))
+            .read(settingsProvider.notifier)
+            .setPlayerCoverStyle('fullscreen');
+        await settlePlayer(tester);
+        expect(tester.takeException(), isNull);
 
-      final screen = Offset.zero & size;
-      final lyricsButton = tester.getRect(
-        findAppIcon(CupertinoIcons.quote_bubble),
-      );
-      final transport = [
-        for (final icon in [
-          CupertinoIcons.backward_fill,
-          CupertinoIcons.play_fill,
-          CupertinoIcons.forward_fill,
-        ])
-          tester.getRect(find.widgetWithIcon(MornyePlaybackButton, icon)),
-      ];
-      for (final button in transport) {
-        expect(screen.contains(button.topLeft), isTrue, reason: '$button');
-        expect(button.right, lessThanOrEqualTo(size.width));
-        // Above the bottom actions, never under them.
-        expect(button.bottom, lessThanOrEqualTo(lyricsButton.top));
-      }
-      expect(transport[0].right, lessThanOrEqualTo(transport[1].left));
-      expect(transport[1].right, lessThanOrEqualTo(transport[2].left));
-      final seek = tester.getRect(find.byType(PlaybackSeekSlider));
-      expect(seek.top, greaterThanOrEqualTo(0));
-      expect(seek.bottom, lessThanOrEqualTo(transport[1].top));
-      // The title is whole, beside the small cover and above the timeline.
-      final title = tester.getRect(find.text('First').hitTestable().first);
-      expect(title.top, greaterThanOrEqualTo(0));
-      expect(title.bottom, lessThanOrEqualTo(seek.top));
-      expect(title.width, greaterThan(80));
-      expect(lyricsButton.bottom, lessThanOrEqualTo(size.height));
+        final screen = Offset.zero & size;
+        final lyricsButton = tester.getRect(
+          findAppIcon(CupertinoIcons.quote_bubble),
+        );
+        final transport = [
+          for (final icon in [
+            CupertinoIcons.backward_fill,
+            CupertinoIcons.play_fill,
+            CupertinoIcons.forward_fill,
+          ])
+            tester.getRect(find.widgetWithIcon(MornyeNeoPlaybackButton, icon)),
+        ];
+        for (final button in transport) {
+          expect(screen.contains(button.topLeft), isTrue, reason: '$button');
+          expect(button.right, lessThanOrEqualTo(size.width));
+          // Above the bottom actions, never under them.
+          expect(button.bottom, lessThanOrEqualTo(lyricsButton.top));
+        }
+        expect(transport[0].right, lessThanOrEqualTo(transport[1].left));
+        expect(transport[1].right, lessThanOrEqualTo(transport[2].left));
+        final seek = tester.getRect(find.byType(PlaybackSeekSlider));
+        expect(seek.top, greaterThanOrEqualTo(0));
+        expect(seek.bottom, lessThanOrEqualTo(transport[1].top));
+        // The title is whole, beside the small cover and above the timeline.
+        final title = tester.getRect(find.text('First').hitTestable().first);
+        expect(title.top, greaterThanOrEqualTo(0));
+        expect(title.bottom, lessThanOrEqualTo(seek.top));
+        expect(title.width, greaterThan(80));
+        expect(lyricsButton.bottom, lessThanOrEqualTo(size.height));
 
-      // The queue takes the transport's room instead of hiding behind it.
-      await tester.tap(findAppIcon(CupertinoIcons.list_bullet));
-      await settlePlayer(tester);
-      expect(tester.takeException(), isNull);
-      expect(
-        find
-            .widgetWithIcon(MornyePlaybackButton, CupertinoIcons.play_fill)
-            .hitTestable(),
-        findsNothing,
-      );
-      final queue = tester.getRect(find.byType(MornyePlayerQueue));
-      final queueButton = tester.getRect(
-        findAppIcon(CupertinoIcons.list_bullet),
-      );
-      expect(queueButton.top - queue.top, greaterThan(100));
+        // The queue takes the transport's room instead of hiding behind it.
+        await tester.tap(findAppIcon(CupertinoIcons.list_bullet));
+        await settlePlayer(tester);
+        expect(tester.takeException(), isNull);
+        expect(
+          find
+              .widgetWithIcon(MornyeNeoPlaybackButton, CupertinoIcons.play_fill)
+              .hitTestable(),
+          findsNothing,
+        );
+        final queue = tester.getRect(find.byType(MornyeNeoPlayerQueue));
+        final queueButton = tester.getRect(
+          findAppIcon(CupertinoIcons.list_bullet),
+        );
+        expect(queueButton.top - queue.top, greaterThan(100));
 
-      // Back on the player page the transport returns.
-      await tester.tap(findAppIcon(CupertinoIcons.list_bullet));
-      await settlePlayer(tester);
-      expect(
-        find
-            .widgetWithIcon(MornyePlaybackButton, CupertinoIcons.play_fill)
-            .hitTestable(),
-        findsOneWidget,
-      );
-    });
+        // Back on the player page the transport returns.
+        await tester.tap(findAppIcon(CupertinoIcons.list_bullet));
+        await settlePlayer(tester);
+        expect(
+          find
+              .widgetWithIcon(MornyeNeoPlaybackButton, CupertinoIcons.play_fill)
+              .hitTestable(),
+          findsOneWidget,
+        );
+      },
+    );
   }
 
   for (final size in const [Size(360, 374), Size(374, 360), Size(406, 410)]) {
@@ -4444,9 +4484,9 @@ void main() {
       mediaItems.add(item('first'));
       await settlePlayer(tester);
       // The full screen cover style has no room here either.
-      ProviderScope.containerOf(
-        tester.element(find.byType(NowPlayingScreen)),
-      ).read(settingsProvider.notifier).setPlayerCoverStyle('fullscreen');
+      ProviderScope.containerOf(tester.element(find.byType(NowPlayingScreen)))
+          .read(settingsProvider.notifier)
+          .setPlayerCoverStyle('fullscreen');
       await settlePlayer(tester);
       expect(tester.takeException(), isNull);
       expect(find.byType(Hero), findsOneWidget);
@@ -4487,12 +4527,12 @@ void main() {
     });
   }
 
-  testWidgets('Mornye volume stays above the bottom actions on a phone', (
+  testWidgets('Mornye Neo volume stays above the bottom actions on a phone', (
     tester,
   ) async {
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: MornyeNeoTheme.build(Brightness.dark),
       size: const Size(393, 700),
     );
     mediaItems.add(item('first'));
@@ -4519,11 +4559,11 @@ void main() {
   });
 
   testWidgets(
-    'Mornye landscape opens the player and reveals hidden lyric actions on a bottom tap',
+    'Mornye Neo landscape opens the player and reveals hidden lyric actions on a bottom tap',
     (tester) async {
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: const Size(393, 852),
         playback: PlaybackState(playing: true),
       );
@@ -4631,7 +4671,7 @@ void main() {
   );
 
   testWidgets(
-    'Mornye motion cover stays attached throughout opening and closing',
+    'Mornye Neo motion cover stays attached throughout opening and closing',
     (tester) async {
       tester.view.padding = FakeViewPadding(top: 59, bottom: 34);
       tester.view.viewPadding = FakeViewPadding(top: 59, bottom: 34);
@@ -4639,7 +4679,7 @@ void main() {
       addTearDown(tester.view.resetViewPadding);
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: const Size(393, 852),
         motionArtwork: const MotionArtwork('file:///cover.mp4', aspectRatio: 1),
         wrapPlayer: (_) => Consumer(
@@ -4649,9 +4689,9 @@ void main() {
               body: Align(
                 alignment: Alignment.bottomLeft,
                 child: TextButton(
-                  onPressed: () => Navigator.of(
-                    context,
-                  ).push(NowPlayingRoute(child: playerScreen())),
+                  onPressed: () =>
+                      Navigator.of(context)
+                          .push(NowPlayingRoute(child: playerScreen())),
                   child: const Hero(
                     tag: kNowPlayingArtworkHeroTag,
                     child: SizedBox.square(dimension: 38, child: Text('Open')),
@@ -4668,11 +4708,11 @@ void main() {
       await tester.pump();
 
       void expectAttached() {
-        final panel = tester.getRect(find.byType(MornyePlayerBackground));
+        final panel = tester.getRect(find.byType(MornyeNeoPlayerBackground));
         final artwork = tester.getRect(
           find.descendant(
-            of: find.byType(MornyePlayerBackground),
-            matching: find.byType(MornyePlayerArtwork),
+            of: find.byType(MornyeNeoPlayerBackground),
+            matching: find.byType(MornyeNeoPlayerArtwork),
           ),
         );
         expect(artwork.left, closeTo(panel.left, 0.01));
@@ -4693,7 +4733,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 40));
         expectAttached();
         expect(
-          tester.getTopLeft(find.byType(MornyePlayerBackground)).dy,
+          tester.getTopLeft(find.byType(MornyeNeoPlayerBackground)).dy,
           greaterThan(0),
         );
       }
@@ -4704,20 +4744,21 @@ void main() {
   );
 
   testWidgets(
-    'Mornye keeps the motion cover layout while the next song looks up its '
+    'Mornye Neo keeps the motion cover layout while the next song looks up its '
     'artwork',
     (tester) async {
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: const Size(393, 852),
         motionArtwork: const MotionArtwork('file:///cover.mp4', aspectRatio: 1),
       );
       mediaItems.add(item('first'));
       await settlePlayer(tester);
-      MornyePlayerBackground background() =>
-          tester.widget(find.byType(MornyePlayerBackground));
-      MornyeControlsDim dim() => tester.widget(find.byType(MornyeControlsDim));
+      MornyeNeoPlayerBackground background() =>
+          tester.widget(find.byType(MornyeNeoPlayerBackground));
+      MornyeNeoControlsDim dim() =>
+          tester.widget(find.byType(MornyeNeoControlsDim));
       expect(background().artwork, isNotNull);
       expect(dim().strength, 1);
 
@@ -4736,12 +4777,12 @@ void main() {
   );
 
   testWidgets(
-    'Mornye keeps the outgoing motion cover shape until the next video '
+    'Mornye Neo keeps the outgoing motion cover shape until the next video '
     'measures itself',
     (tester) async {
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: const Size(393, 852),
         // A cover.mp4 in a song's folder has no stored shape.
         motionArtworkOf: (album) => album.album == 'Album'
@@ -4753,8 +4794,8 @@ void main() {
       double artworkHeight() => tester
           .getSize(
             find.descendant(
-              of: find.byType(MornyePlayerBackground),
-              matching: find.byType(MornyePlayerArtwork),
+              of: find.byType(MornyeNeoPlayerBackground),
+              matching: find.byType(MornyeNeoPlayerArtwork),
             ),
           )
           .height;
@@ -4783,11 +4824,11 @@ void main() {
   for (final motion in [false, true]) {
     for (final drag in [false, true]) {
       testWidgets(
-        'Mornye minimizes into the current mini player (motion: $motion, drag: $drag)',
+        'Mornye Neo minimizes into the current mini player (motion: $motion, drag: $drag)',
         (tester) async {
           await pumpNowPlaying(
             tester,
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: MornyeNeoTheme.build(Brightness.dark),
             size: const Size(393, 852),
             playback: PlaybackState(playing: true),
             motionArtwork: motion
@@ -4820,7 +4861,7 @@ void main() {
               ModalRoute.of(tester.element(player))! as NowPlayingRoute;
           final fullCover = find.descendant(
             of: player,
-            matching: find.byType(MornyePlayerArtwork),
+            matching: find.byType(MornyeNeoPlayerArtwork),
           );
           if (drag) {
             route.startDrag();
@@ -4836,7 +4877,7 @@ void main() {
           }
           final releasedCover = tester.getRect(fullCover);
           final releasedPanel = tester.getRect(
-            find.byType(MornyePlayerBackground),
+            find.byType(MornyeNeoPlayerBackground),
           );
           if (drag) {
             route.endDrag(DragEndDetails(primaryVelocity: 0), 852);
@@ -4873,11 +4914,11 @@ void main() {
   }
 
   for (final liquid in [false, true]) {
-    testWidgets('a Mornye animated cover lands as the mini player shows it '
+    testWidgets('a Mornye Neo animated cover lands as the mini player shows it '
         '(liquid glass: $liquid)', (tester) async {
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: const Size(393, 852),
         playback: PlaybackState(playing: true),
         liquidGlass: liquid,
@@ -4930,10 +4971,10 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('a sheet over the player leaves the player unbuilt '
-        '(Mornye: $mornye)', (tester) async {
+        '(Mornye Neo: $mornye)', (tester) async {
       await pumpNowPlaying(
         tester,
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+        theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
         size: const Size(393, 852),
         wrapPlayer: (_) => const Scaffold(
           body: Align(alignment: Alignment.bottomCenter, child: MiniPlayer()),
@@ -4974,7 +5015,7 @@ void main() {
         Scaffold,
         MaterialPlayerLayout,
         MaterialPlayerBackdrop,
-        MornyePlayerLayout,
+        MornyeNeoPlayerLayout,
         PlayerArtworkDragRegion,
         PlayerTransitionArtwork,
       ]) {
@@ -4985,49 +5026,54 @@ void main() {
   }
 
   for (final mornye in [false, true]) {
-    testWidgets('Cover size makes the card cover smaller (Mornye: $mornye)', (
-      tester,
-    ) async {
-      await pumpNowPlaying(
-        tester,
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
-        size: const Size(393, 852),
-      );
-      mediaItems.add(item('first'));
-      await settlePlayer(tester);
-      final settings = ProviderScope.containerOf(
-        tester.element(find.byType(NowPlayingScreen)),
-      ).read(settingsProvider.notifier);
-      settings.setPlayerCoverStyle('default');
-      await settlePlayer(tester);
-      // The card is the widest cover the layout draws.
-      double coverWidth() => find
-          .descendant(
-            of: find.byType(mornye ? MornyePlayerLayout : MaterialPlayerLayout),
-            matching: find.byType(
-              mornye ? PlayerTransitionArtwork : PlayerArtwork,
-            ),
-          )
-          .evaluate()
-          .map((element) => element.size!.width)
-          .reduce(math.max);
-      // Mornye rests the cover of a paused song at a smaller size.
-      final full = coverWidth();
-      expect(full, greaterThan(240));
+    testWidgets(
+      'Cover size makes the card cover smaller (Mornye Neo: $mornye)',
+      (tester) async {
+        await pumpNowPlaying(
+          tester,
+          theme: mornye
+              ? MornyeNeoTheme.build(Brightness.dark)
+              : AppTheme.light(),
+          size: const Size(393, 852),
+        );
+        mediaItems.add(item('first'));
+        await settlePlayer(tester);
+        final settings = ProviderScope.containerOf(
+          tester.element(find.byType(NowPlayingScreen)),
+        ).read(settingsProvider.notifier);
+        settings.setPlayerCoverStyle('default');
+        await settlePlayer(tester);
+        // The card is the widest cover the layout draws.
+        double coverWidth() => find
+            .descendant(
+              of: find.byType(
+                mornye ? MornyeNeoPlayerLayout : MaterialPlayerLayout,
+              ),
+              matching: find.byType(
+                mornye ? PlayerTransitionArtwork : PlayerArtwork,
+              ),
+            )
+            .evaluate()
+            .map((element) => element.size!.width)
+            .reduce(math.max);
+        // Mornye Neo rests the cover of a paused song at a smaller size.
+        final full = coverWidth();
+        expect(full, greaterThan(240));
 
-      settings.setPlayerCoverSize(0.5);
-      await settlePlayer(tester);
-      expect(coverWidth(), closeTo(full / 2, 1));
-      expect(tester.takeException(), isNull);
-    });
+        settings.setPlayerCoverSize(0.5);
+        await settlePlayer(tester);
+        expect(coverWidth(), closeTo(full / 2, 1));
+        expect(tester.takeException(), isNull);
+      },
+    );
   }
 
   for (final mornye in [false, true]) {
     testWidgets('swiping up the mini player opens the player '
-        '(Mornye: $mornye)', (tester) async {
+        '(Mornye Neo: $mornye)', (tester) async {
       await pumpNowPlaying(
         tester,
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+        theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
         size: const Size(393, 852),
         // Paused, so the Material progress bar lets the frames settle.
         wrapPlayer: (_) => const Scaffold(
@@ -5097,7 +5143,7 @@ void main() {
         addTearDown(tester.view.resetViewPadding);
         await pumpNowPlaying(
           tester,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           size: const Size(393, 852),
           motionArtwork: const MotionArtwork(
             'file:///cover.mp4',
@@ -5107,8 +5153,8 @@ void main() {
         mediaItems.add(item('first'));
         await settlePlayer(tester);
         final fullCover = find.descendant(
-          of: find.byType(MornyePlayerBackground),
-          matching: find.byType(MornyePlayerArtwork),
+          of: find.byType(MornyeNeoPlayerBackground),
+          matching: find.byType(MornyeNeoPlayerArtwork),
         );
         final fullBounds = tester.getRect(fullCover);
         final toggle = findAppIcon(
@@ -5116,7 +5162,7 @@ void main() {
         );
         final compact = find.byKey(const ValueKey('compact-player-artwork'));
         final playback = find.widgetWithIcon(
-          MornyePlaybackButton,
+          MornyeNeoPlaybackButton,
           CupertinoIcons.play_fill,
         );
         await tester.tap(toggle);
@@ -5161,7 +5207,7 @@ void main() {
       (tester) async {
         await pumpNowPlaying(
           tester,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           size: const Size(393, 852),
         );
         mediaItems.add(item('first'));
@@ -5173,11 +5219,11 @@ void main() {
         final element = tester.element(header);
         final expandedBounds = tester.getRect(header);
         final play = find.widgetWithIcon(
-          MornyePlaybackButton,
+          MornyeNeoPlaybackButton,
           CupertinoIcons.play_fill,
         );
         final controlsBounds = tester.getRect(play);
-        final favorite = find.byType(MornyePlayerFavoriteButton);
+        final favorite = find.byType(MornyeNeoPlayerFavoriteButton);
         final favoriteState = tester.state(favorite);
         for (var visit = 0; visit < 2; visit++) {
           await tester.tap(toggle);
@@ -5261,7 +5307,7 @@ void main() {
       (tester) async {
         await pumpNowPlaying(
           tester,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           size: const Size(393, 852),
           playback: PlaybackState(
             playing: playing,
@@ -5271,7 +5317,7 @@ void main() {
         );
         mediaItems.add(item('first'));
         await settlePlayer(tester);
-        final artwork = find.byType(MornyePlayerArtwork);
+        final artwork = find.byType(MornyeNeoPlayerArtwork);
         final restingBounds = tester.getRect(artwork);
         final lyrics = findAppIcon(CupertinoIcons.quote_bubble);
         final compact = find.byKey(const ValueKey('compact-player-artwork'));
@@ -5309,7 +5355,7 @@ void main() {
         ).join('\n');
         await pumpNowPlaying(
           tester,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           size: landscape ? const Size(852, 393) : const Size(393, 852),
           playback: PlaybackState(
             processingState: AudioProcessingState.ready,
@@ -5349,7 +5395,7 @@ void main() {
   ) async {
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: MornyeNeoTheme.build(Brightness.dark),
       size: const Size(393, 852),
     );
     mediaItems.add(item('first'));
@@ -5390,7 +5436,7 @@ void main() {
   ) async {
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: MornyeNeoTheme.build(Brightness.dark),
       size: const Size(393, 852),
       wrapPlayer: (player) => Builder(
         builder: (context) => MediaQuery(
@@ -5422,67 +5468,68 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Mornye lyrics replace artwork while controls stay in place', (
-    tester,
-  ) async {
-    await pumpNowPlaying(
-      tester,
-      theme: MornyeTheme.build(Brightness.dark),
-      size: const Size(393, 700),
-    );
-    mediaItems.add(item('first'));
-    await settlePlayer(tester);
+  testWidgets(
+    'Mornye Neo lyrics replace artwork while controls stay in place',
+    (tester) async {
+      await pumpNowPlaying(
+        tester,
+        theme: MornyeNeoTheme.build(Brightness.dark),
+        size: const Size(393, 700),
+      );
+      mediaItems.add(item('first'));
+      await settlePlayer(tester);
 
-    final artwork = find.byType(Hero);
-    final fullArtwork = tester.getRect(artwork);
-    expect(fullArtwork.height, fullArtwork.width);
-    final volume = find.byType(PlayerVolumeControl);
-    final volumeRect = tester.getRect(volume);
-    final play = findAppIcon(CupertinoIcons.play_fill);
-    final playRect = tester.getRect(play);
-    final lyricsButton = findAppIcon(CupertinoIcons.quote_bubble);
-    await tester.tap(lyricsButton);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 150));
-    final fullCover = find.byKey(const ValueKey('full-player-artwork'));
-    double fullCoverOpacity() => tester
-        .widget<FadeTransition>(
-          find
-              .ancestor(of: fullCover, matching: find.byType(FadeTransition))
-              .first,
-        )
-        .opacity
-        .value;
-    expect(fullCover, findsOneWidget);
-    expect(fullCoverOpacity(), inExclusiveRange(0.0, 1.0));
-    await settlePlayer(tester);
+      final artwork = find.byType(Hero);
+      final fullArtwork = tester.getRect(artwork);
+      expect(fullArtwork.height, fullArtwork.width);
+      final volume = find.byType(PlayerVolumeControl);
+      final volumeRect = tester.getRect(volume);
+      final play = findAppIcon(CupertinoIcons.play_fill);
+      final playRect = tester.getRect(play);
+      final lyricsButton = findAppIcon(CupertinoIcons.quote_bubble);
+      await tester.tap(lyricsButton);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 150));
+      final fullCover = find.byKey(const ValueKey('full-player-artwork'));
+      double fullCoverOpacity() => tester
+          .widget<FadeTransition>(
+            find
+                .ancestor(of: fullCover, matching: find.byType(FadeTransition))
+                .first,
+          )
+          .opacity
+          .value;
+      expect(fullCover, findsOneWidget);
+      expect(fullCoverOpacity(), inExclusiveRange(0.0, 1.0));
+      await settlePlayer(tester);
 
-    expect(find.byType(PageView), findsNothing);
-    expect(find.text('First lyric').hitTestable(), findsOneWidget);
-    expect(tester.getSize(artwork).width, lessThan(fullArtwork.width));
-    expect(fullArtwork.top, greaterThan(0));
-    expect(fullArtwork.width, lessThan(393));
-    expect(tester.getRect(volume), volumeRect);
-    expect(tester.getRect(play), playRect);
+      expect(find.byType(PageView), findsNothing);
+      expect(find.text('First lyric').hitTestable(), findsOneWidget);
+      expect(tester.getSize(artwork).width, lessThan(fullArtwork.width));
+      expect(fullArtwork.top, greaterThan(0));
+      expect(fullArtwork.width, lessThan(393));
+      expect(tester.getRect(volume), volumeRect);
+      expect(tester.getRect(play), playRect);
 
-    mediaItems.add(item('second'));
-    await settlePlayer(tester);
-    expect(find.text('Second lyric').hitTestable(), findsOneWidget);
-    expect(find.text('First lyric'), findsNothing);
+      mediaItems.add(item('second'));
+      await settlePlayer(tester);
+      expect(find.text('Second lyric').hitTestable(), findsOneWidget);
+      expect(find.text('First lyric'), findsNothing);
 
-    await tester.tap(lyricsButton);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 150));
-    expect(fullCoverOpacity(), inExclusiveRange(0.0, 1.0));
-    expect(
-      find.descendant(of: fullCover, matching: find.byType(Hero)),
-      findsOneWidget,
-    );
-    await settlePlayer(tester);
-    expect(tester.getRect(artwork), fullArtwork);
-    expect(find.text('Second lyric').hitTestable(), findsNothing);
-    expect(tester.takeException(), isNull);
-  });
+      await tester.tap(lyricsButton);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(fullCoverOpacity(), inExclusiveRange(0.0, 1.0));
+      expect(
+        find.descendant(of: fullCover, matching: find.byType(Hero)),
+        findsOneWidget,
+      );
+      await settlePlayer(tester);
+      expect(tester.getRect(artwork), fullArtwork);
+      expect(find.text('Second lyric').hitTestable(), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('sharing reads document lyrics before opening the lyrics page', (
     tester,
@@ -5504,13 +5551,13 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
     testWidgets('$style Share lyrics selects the line being sung', (
       tester,
     ) async {
       await pumpNowPlaying(
         tester,
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+        theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
         size: const Size(393, 852),
         playback: PlaybackState(
           processingState: AudioProcessingState.ready,
@@ -5521,9 +5568,8 @@ void main() {
       await settlePlayer(tester);
 
       await tester.tap(
-        findAppIcon(
-          mornye ? CupertinoIcons.ellipsis : Icons.more_vert,
-        ).hitTestable(),
+        findAppIcon(mornye ? CupertinoIcons.ellipsis : Icons.more_vert)
+            .hitTestable(),
       );
       await settlePlayer(tester);
       await tester.tap(find.text('Share lyrics'));
@@ -5657,11 +5703,10 @@ void main() {
     'lyrics end with writer and provider credits and clear them on track change',
     (tester) async {
       metadataOverrides['composer'] = 'Example Composer';
-      metadataOverrides['lyrics'] =
-          '[by:SpotiFLAC-Mobile via Example Lyrics API (source: upstream)]\n[00:01]Last lyric';
+      metadataOverrides['lyrics'] = '[by:SpotiFLAC-Mobile via Example Lyrics API (source: upstream)]\n[00:01]Last lyric';
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: const Size(390, 844),
       );
       mediaItems.add(item('first'));
@@ -5697,7 +5742,7 @@ void main() {
     ].join('\n');
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: MornyeNeoTheme.build(Brightness.dark),
       size: const Size(390, 844),
       playback: PlaybackState(
         processingState: AudioProcessingState.ready,
@@ -5742,7 +5787,7 @@ void main() {
           '[00:01.009]Original';
       await pumpNowPlaying(
         tester,
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         size: const Size(390, 844),
       );
       mediaItems.add(item('first'));
@@ -5753,12 +5798,12 @@ void main() {
       // neither supplement too; it then offers nothing to show or hide.
       await tester.tap(find.byKey(const ValueKey('lyrics-language-options')));
       await settlePlayer(tester);
-      final glass = tester.widget<MornyeGlassPanel>(
-        find.byType(MornyeGlassPanel).last,
+      final glass = tester.widget<MornyeNeoGlassPanel>(
+        find.byType(MornyeNeoGlassPanel).last,
       );
       expect(
         find.descendant(
-          of: find.byType(MornyeGlassPanel).last,
+          of: find.byType(MornyeNeoGlassPanel).last,
           matching: find.byType(BackdropFilter),
         ),
         findsOneWidget,
@@ -5791,7 +5836,7 @@ void main() {
             '[00:01.009]Original';
         await pumpNowPlaying(
           tester,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           size: landscape ? const Size(844, 390) : const Size(390, 844),
           playback: PlaybackState(playing: true),
           wrapPlayer: (player) => Builder(
@@ -5852,7 +5897,7 @@ void main() {
         addTearDown(playback.close);
         await pumpNowPlaying(
           tester,
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+          theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
           size: const Size(390, 1100),
           playbackEvents: playback.stream,
         );
@@ -5890,7 +5935,7 @@ void main() {
 
     for (final ttml in [false, true]) {
       testWidgets(
-        'backing vocals stay smaller under the lead with independent timing (Mornye: $mornye, TTML: $ttml)',
+        'backing vocals stay smaller under the lead with independent timing (Mornye Neo: $mornye, TTML: $ttml)',
         (tester) async {
           metadataOverrides['lyrics'] = ttml
               ? '''
@@ -5907,7 +5952,7 @@ void main() {
           addTearDown(playback.close);
           await pumpNowPlaying(
             tester,
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+            theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
             size: const Size(390, 1100),
             playbackEvents: playback.stream,
           );
@@ -6021,7 +6066,7 @@ void main() {
         addTearDown(playback.close);
         await pumpNowPlaying(
           tester,
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+          theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
           size: const Size(390, 1100),
           playbackEvents: playback.stream,
         );
@@ -6075,7 +6120,7 @@ void main() {
         addTearDown(playback.close);
         await pumpNowPlaying(
           tester,
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+          theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
           size: const Size(390, 1100),
           playbackEvents: playback.stream,
         );
@@ -6190,7 +6235,7 @@ void main() {
           '[00:01.01]Original text';
       await pumpNowPlaying(
         tester,
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+        theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
         size: const Size(390, 844),
       );
       mediaItems.add(item('first'));
@@ -6232,7 +6277,7 @@ void main() {
         Future<void> openPlayer(String id) async {
           await pumpNowPlaying(
             tester,
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+            theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
             size: const Size(390, 844),
             playback: PlaybackState(
               processingState: AudioProcessingState.ready,
@@ -6322,7 +6367,7 @@ void main() {
       addTearDown(playback.close);
       await pumpNowPlaying(
         tester,
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+        theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
         size: const Size(390, 844),
         playbackEvents: playback.stream,
       );
@@ -6373,7 +6418,7 @@ void main() {
       addTearDown(playback.close);
       await pumpNowPlaying(
         tester,
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+        theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
         size: const Size(390, 844),
         playbackEvents: playback.stream,
       );
@@ -6437,7 +6482,7 @@ void main() {
         addTearDown(playback.close);
         await pumpNowPlaying(
           tester,
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+          theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
           size: const Size(390, 844),
           playbackEvents: playback.stream,
         );
@@ -6556,14 +6601,13 @@ void main() {
         addTearDown(playback.close);
         await pumpNowPlaying(
           tester,
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           size: const Size(390, 844),
           playbackEvents: playback.stream,
           wrapPlayer: (player) => Builder(
             builder: (context) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(disableAnimations: reducedMotion),
+              data: MediaQuery.of(context)
+                  .copyWith(disableAnimations: reducedMotion),
               child: player,
             ),
           ),
@@ -6690,7 +6734,7 @@ void main() {
         '</p></div></body></tt>';
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: MornyeNeoTheme.build(Brightness.dark),
       size: const Size(320, 844),
       playback: PlaybackState(
         processingState: AudioProcessingState.ready,
@@ -6749,7 +6793,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('material-lyrics-toggle')));
     await settlePlayer(tester);
 
-    // Material lines start-align as Mornye's do, at Material's own inset.
+    // Material lines start-align as Mornye Neo's do, at Material's own inset.
     final lyric = find.bySemanticsLabel('Short');
     expect(lyric, findsOneWidget);
     expect(tester.getRect(lyric).left, closeTo(24, 1));
@@ -6828,9 +6872,8 @@ void main() {
     await pumpNowPlaying(tester);
     mediaItems.add(item('first'));
     await settlePlayer(tester);
-    ProviderScope.containerOf(
-        tester.element(find.byType(NowPlayingScreen)),
-      ).read(settingsProvider.notifier)
+    ProviderScope.containerOf(tester.element(find.byType(NowPlayingScreen)))
+        .read(settingsProvider.notifier)
       ..setPlaybackSpeed(1.25)
       ..setPlaybackPitch(2);
     await settlePlayer(tester);
@@ -6860,12 +6903,12 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets(
-      '${mornye ? 'Mornye' : 'Material'} shows a changed speed and pitch '
+      '${mornye ? 'Mornye Neo' : 'Material'} shows a changed speed and pitch '
       'beside the timeline',
       (tester) async {
         await pumpNowPlaying(
           tester,
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+          theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
           size: mornye ? const Size(393, 852) : const Size(1080, 1920),
         );
         mediaItems.add(item('first'));
@@ -6894,9 +6937,8 @@ void main() {
         expect(find.byType(PlaybackTempoControls), findsOneWidget);
         if (mornye) {
           expect(
-            Theme.of(
-              tester.element(find.byType(PlaybackTempoControls)),
-            ).brightness,
+            Theme.of(tester.element(find.byType(PlaybackTempoControls)))
+                .brightness,
             Brightness.dark,
           );
         }
@@ -6911,22 +6953,22 @@ void main() {
     );
   }
 
-  testWidgets('Mornye player menu opens Speed and pitch', (tester) async {
+  testWidgets('Mornye Neo player menu opens Speed and pitch', (tester) async {
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: MornyeNeoTheme.build(Brightness.dark),
       size: const Size(393, 780),
     );
     mediaItems.add(item('first'));
     await settlePlayer(tester);
-    ProviderScope.containerOf(
-      tester.element(find.byType(NowPlayingScreen)),
-    ).read(settingsProvider.notifier).setPlaybackKeepPitch(false);
+    ProviderScope.containerOf(tester.element(find.byType(NowPlayingScreen)))
+        .read(settingsProvider.notifier)
+        .setPlaybackKeepPitch(false);
     await settlePlayer(tester);
 
     await tester.tap(findAppIcon(CupertinoIcons.ellipsis).hitTestable());
     await settlePlayer(tester);
-    final menu = find.byType(MornyePlayerActionsSheet);
+    final menu = find.byType(MornyeNeoPlayerActionsSheet);
     final row = find.descendant(
       of: menu,
       matching: find.text('Speed and pitch'),
@@ -7010,12 +7052,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Mornye player menu hides the volume in both orientations', (
+  testWidgets('Mornye Neo player menu hides the volume in both orientations', (
     tester,
   ) async {
     await pumpNowPlaying(
       tester,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: MornyeNeoTheme.build(Brightness.dark),
       size: const Size(393, 780),
     );
     mediaItems.add(item('first'));

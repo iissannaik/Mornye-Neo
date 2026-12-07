@@ -58,12 +58,12 @@ require(rustAndroidAbis.all { it in supportedRustAndroidAbis }) {
 }
 
 android {
-    namespace = "com.zarz.mornye"
+    namespace = "com.mornye.neo"
     compileSdk = 37
     ndkVersion = "30.0.16248370"
 
     androidResources {
-        // Keep only Android resources for Mornye's active UI locales.
+        // Keep only Android resources for Mornye Neo's active UI locales.
         localeFilters += listOf(
             "en",
             "ko",
@@ -153,7 +153,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.zarz.mornye"
+        applicationId = "com.mornye.neo"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = flutter.minSdkVersion
         targetSdk = 37
@@ -262,7 +262,7 @@ flutter {
 
 dependencies {
     compileOnly("org.checkerframework:checker-qual:4.4.0")
-    val discordSdk = file("../../third_party/mornye_discord/sdk/discord_partner_sdk.aar")
+    val discordSdk = file("../../third_party/mornye_neo_discord/sdk/discord_partner_sdk.aar")
     if (discordSdkEnabled && discordSdk.exists()) {
         implementation(files(discordSdk))
     }

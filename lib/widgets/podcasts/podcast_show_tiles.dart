@@ -1,17 +1,17 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/screens/podcasts/podcast_show_screen.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/cover_caption.dart';
-import 'package:mornye/widgets/desktop/desktop_media_row.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/podcasts/podcast_common.dart';
-import 'package:mornye/widgets/shelf_tile_ink.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/providers/podcast_provider.dart';
+import 'package:mornye_neo/screens/podcasts/podcast_show_screen.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/cover_caption.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_media_row.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart';
+import 'package:mornye_neo/widgets/podcasts/podcast_common.dart';
+import 'package:mornye_neo/widgets/shelf_tile_ink.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 
 /// Opens the show behind [feedUrl], followed or not.
 Future<void> openPodcastShow(BuildContext context, String feedUrl) =>
@@ -23,7 +23,7 @@ class PodcastShowRow extends StatelessWidget {
 
   final PodcastSearchResult result;
 
-  /// The place in a chart, shown on a Mornye computer.
+  /// The place in a chart, shown on a Mornye Neo computer.
   final int? rank;
 
   @override
@@ -90,7 +90,7 @@ class PodcastShowRow extends StatelessWidget {
   }
 }
 
-/// The corner radius of a show cover in a grid or shelf: 6 on a Mornye
+/// The corner radius of a show cover in a grid or shelf: 6 on a Mornye Neo
 /// computer, as the reference app's station tiles.
 double podcastCoverRadius(BuildContext context) => !context.isMornye
     ? context.tokens.radiusCover
@@ -155,7 +155,7 @@ class PodcastShowTile extends StatelessWidget {
                   context,
                   theme.textTheme.labelLarge?.copyWith(
                     color: colorScheme.onSurface,
-                    // Small regular type under a cover in Mornye, as on Home.
+                    // Small regular type under a cover in Mornye Neo, as on Home.
                     fontSize: context.isMornye ? 13 : null,
                     fontWeight: context.isMornye ? FontWeight.w400 : null,
                   ),

@@ -1,25 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/album_completeness.dart';
-import 'package:mornye/services/album_gap_fill.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/album_track_metadata.dart';
-import 'package:mornye/utils/provider_resource_ids.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/library_browse_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/album_completeness.dart';
+import 'package:mornye_neo/services/album_gap_fill.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/album_track_metadata.dart';
+import 'package:mornye_neo/utils/provider_resource_ids.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
 
 /// Finds the songs every incomplete Library album misses. Null when no
 /// extension can look albums up. [onProgress] hears each album done.
-typedef AlbumGapFinder =
-    Future<AlbumGapFill?> Function({
-      required void Function(int done, int total) onProgress,
-      required bool Function() cancelled,
-    });
+typedef AlbumGapFinder = Future<AlbumGapFill?> Function({
+  required void Function(int done, int total) onProgress,
+  required bool Function() cancelled,
+});
 
 /// The catalogs asked per album, so one no catalog knows costs few requests.
 const _catalogsPerAlbum = 3;

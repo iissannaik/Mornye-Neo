@@ -5,23 +5,23 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/link/desktop/link_desktop_backend.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/beta_badge.dart';
-import 'package:mornye/widgets/desktop/link_text_input_dialog.dart';
-import 'package:mornye/widgets/link/link_row_action.dart';
-import 'package:mornye/widgets/link/link_transfers_view.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/link/desktop/link_desktop_backend.dart';
+import 'package:mornye_neo/services/link/desktop/link_desktop_host.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/beta_badge.dart';
+import 'package:mornye_neo/widgets/desktop/link_text_input_dialog.dart';
+import 'package:mornye_neo/widgets/link/link_row_action.dart';
+import 'package:mornye_neo/widgets/link/link_transfers_view.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 /// The username third-party Subsonic apps enter; the server accepts any.
 const linkSubsonicUsername = 'mornye';
@@ -30,7 +30,7 @@ const linkSubsonicUsername = 'mornye';
 String _groupedCode(String code) =>
     code.length == 8 ? '${code.substring(0, 4)} ${code.substring(4)}' : code;
 
-/// Desktop settings for Mornye Link: share the Library with the phone app,
+/// Desktop settings for Mornye Neo Link: share the Library with the phone app,
 /// pair phones, remove them, follow the songs copied with them and mint
 /// keys for other Subsonic apps.
 class LinkDesktopSettingsPage extends ConsumerWidget {
@@ -78,7 +78,7 @@ class LinkDesktopSettingsPage extends ConsumerWidget {
                 tone: SettingsInfoTone.error,
                 icon: Icons.error_outline,
                 message: l10n.linkDesktopStatusFailed(host.error ?? ''),
-                action: MornyeSettingsForm.of(context)
+                action: MornyeNeoSettingsForm.of(context)
                     ? SettingsFormPushButton(
                         title: l10n.dialogRetry,
                         onPressed: () => unawaited(notifier.retry()),
@@ -238,9 +238,8 @@ List<Widget> linkHostInfoRows(
             : l10n.linkDesktopSecurityCodeHint,
         trailing: Text(
           _groupedCode(server.shortFingerprint),
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-            fontFeatures: const [FontFeature.tabularFigures()],
-          ),
+          style: Theme.of(context).textTheme.bodyLarge
+              ?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
         ),
         showDivider: host.catalogSongs != null,
       ),
@@ -377,9 +376,9 @@ class _DeviceRow extends ConsumerWidget {
         ? l10n.linkDesktopDeviceConnected
         : device.lastSeenMs > 0
         ? l10n.linkDesktopDeviceLastSeen(
-            DateFormat.yMMMd(locale).add_jm().format(
-              DateTime.fromMillisecondsSinceEpoch(device.lastSeenMs),
-            ),
+            DateFormat.yMMMd(locale)
+                .add_jm()
+                .format(DateTime.fromMillisecondsSinceEpoch(device.lastSeenMs)),
           )
         : l10n.linkDesktopDeviceNeverSeen;
     final name = device.name.isEmpty ? device.deviceId : device.name;

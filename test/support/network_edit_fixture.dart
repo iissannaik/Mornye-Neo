@@ -3,8 +3,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dart_smb2/dart_smb2.dart';
-import 'package:mornye/services/network_smb_client.dart';
-import 'package:mornye/services/network_storage_service.dart';
+import 'package:mornye_neo/services/network_smb_client.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
 
 /// The two writable NAS transports, sharing a tiny in-memory filesystem.
 class NetworkEditFixture {
@@ -87,9 +87,8 @@ class NetworkEditFixture {
   }
 
   Future<void> _handle(HttpRequest request) async {
-    final path = Uri.decodeComponent(
-      request.uri.path,
-    ).substring('/music/'.length);
+    final path = Uri.decodeComponent(request.uri.path)
+        .substring('/music/'.length);
     if (request.headers.value('authorization') !=
         'Basic ${base64Encode(utf8.encode('editor:secret'))}') {
       request.response.statusCode = 401;
@@ -113,9 +112,9 @@ class NetworkEditFixture {
           final lengthProperty = temporary && omitTemporarySize
               ? ''
               : '<d:getcontentlength>$size</d:getcontentlength>';
-          final href = Uri(
-            path: '/music/$name',
-          ).toString().replaceAll('&', '&amp;');
+          final href = Uri(path: '/music/$name')
+              .toString()
+              .replaceAll('&', '&amp;');
           request.response.write(
             '<d:response><d:href>$href</d:href><d:propstat><d:prop>'
             '<d:resourcetype/>$lengthProperty'

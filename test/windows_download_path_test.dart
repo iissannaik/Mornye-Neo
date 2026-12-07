@@ -1,12 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/providers/download_queue_policy.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:mornye_neo/providers/download_queue_policy.dart';
+import 'package:mornye_neo/utils/file_access.dart';
 
 void main() {
   group('isAbsoluteLocalPath', () {
     test('recognizes POSIX and Windows absolute paths', () {
       expect(isAbsoluteLocalPath(r'D:\Music'), isTrue);
-      expect(isAbsoluteLocalPath(r'C:\Users\Mohammed\Music\Mornye'), isTrue);
+      expect(
+        isAbsoluteLocalPath(r'C:\Users\Mohammed\Music\Mornye Neo'),
+        isTrue,
+      );
       expect(isAbsoluteLocalPath(r'\\server\share\Music'), isTrue);
       expect(isAbsoluteLocalPath('/storage/emulated/0/Music'), isTrue);
       expect(isAbsoluteLocalPath(r'\Music'), isFalse);
@@ -24,8 +27,7 @@ void main() {
       expect(
         isStorageWriteFailure(
           errorType: 'permission',
-          errorMessage:
-              'file access denied: absolute paths are not allowed. Use relative paths within extension sandbox',
+          errorMessage: 'file access denied: absolute paths are not allowed. Use relative paths within extension sandbox',
         ),
         isFalse,
       );

@@ -2,22 +2,22 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/screens/repo/extension_details_screen.dart';
-import 'package:mornye/screens/repo/repositories_screen.dart';
-import 'package:mornye/screens/repo_tab.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/repo_provider.dart';
+import 'package:mornye_neo/screens/repo/extension_details_screen.dart';
+import 'package:mornye_neo/screens/repo/repositories_screen.dart';
+import 'package:mornye_neo/screens/repo_tab.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart'
     show DesktopGlyphButton;
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/extension_repo_card.dart';
-import 'package:mornye/widgets/extension_row.dart';
-import 'package:mornye/widgets/profile_avatar.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_plain_row.dart';
+import 'package:mornye_neo/widgets/extension_repo_card.dart';
+import 'package:mornye_neo/widgets/extension_row.dart';
+import 'package:mornye_neo/widgets/profile_avatar.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -147,12 +147,14 @@ Future<void> _settle(WidgetTester tester) async {
 
 void main() {
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     Widget app(_Repo repo, Widget home) => ProviderScope(
       overrides: [repoProvider.overrideWith(() => repo)],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.light)
+            : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: home,
@@ -188,7 +190,7 @@ void main() {
     });
 
     testWidgets('$style repositories on a computer are plain rows only in '
-        'Mornye', (tester) async {
+        'Mornye Neo', (tester) async {
       debugDesktopPlatformOverride = true;
       tester.view.physicalSize = const Size(1100, 760);
       tester.view.devicePixelRatio = 1;
@@ -343,7 +345,7 @@ void main() {
             ],
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.light)
+                  ? MornyeNeoTheme.build(Brightness.light)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -505,7 +507,7 @@ void main() {
           urls.length > 1 ? findsOne : findsNothing,
         );
         // The row says its version and that it is installed in both
-        // styles; Mornye lists it on the page, with no card or outline.
+        // styles; Mornye Neo lists it on the page, with no card or outline.
         final row = find.ancestor(
           of: find.text('Example extension'),
           matching: find.byType(ExtensionRow),
@@ -522,7 +524,7 @@ void main() {
           expect(find.byType(ExtensionRepoCard), findsNothing);
           expect(find.byType(OutlinedButton), findsNothing);
         }
-        // Mornye ends the title's line with the profile, as on every tab,
+        // Mornye Neo ends the title's line with the profile, as on every tab,
         // and the repositories button sits before it.
         final profile = find.byType(HomeProfileButton);
         expect(profile, mornye ? findsOneWidget : findsNothing);

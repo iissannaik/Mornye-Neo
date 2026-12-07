@@ -7,8 +7,8 @@ import 'dart:typed_data';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/audio_analysis_jobs.dart';
-import 'package:mornye/services/music_haptics.dart';
+import 'package:mornye_neo/services/audio_analysis_jobs.dart';
+import 'package:mornye_neo/services/music_haptics.dart';
 
 Uint8List _pcm(double seconds, double Function(double time) sample) {
   final count = (seconds * musicHapticsSampleRate).round();
@@ -142,7 +142,7 @@ void main() {
   testWidgets('music pulses keep the media usage on the native channel', (
     tester,
   ) async {
-    const channel = MethodChannel('com.zarz.mornye/haptics');
+    const channel = MethodChannel('com.mornye.neo/haptics');
     final calls = <Map<Object?, Object?>>[];
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -281,7 +281,7 @@ void main() {
   );
 
   group('document analysis', () {
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.mornye.neo/backend');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     late Directory temporary;
@@ -308,9 +308,8 @@ void main() {
         jobs: AudioAnalysisJobs<bool>(
           start: (arguments) async {
             inputs.add(arguments[arguments.indexOf('-i') + 1]);
-            await File(
-              arguments.last,
-            ).writeAsBytes(_pcm(2, _hits(60, 0.5, 0.25)));
+            await File(arguments.last)
+                .writeAsBytes(_pcm(2, _hits(60, 0.5, 0.25)));
             return (id: inputs.length, completed: Future.value(true));
           },
           cancel: (_) async {},
@@ -349,9 +348,9 @@ void main() {
         native = (call) async {
           expect(call.method, 'runNativeDataJob');
           final args = call.arguments as Map<Object?, Object?>;
-          final request =
-              jsonDecode(args['request_json'] as String)
-                  as Map<String, Object?>;
+          final request = jsonDecode(
+            args['request_json'] as String,
+          ) as Map<String, Object?>;
           pcm = File(request['path'] as String);
           expect(await pcm.exists(), isTrue);
           expect(request, {
@@ -373,45 +372,42 @@ void main() {
       },
     );
 
-    test(
-      'native errors and malformed candidates are not cached or retried in Dart',
-      () async {
-        native = (_) async => throw PlatformException(code: 'FAILED');
-        expect(await analyzer.analyze(uri), isNull);
-        for (final invalid in [
-          {
-            'scores': [1],
-          },
-          {
-            'times': [250, 250],
-          },
-          {
-            'times': [250, 3000],
-          },
-          {
-            'intensity': [-1, 255],
-          },
-          {
-            'sharpness': [0, 256],
-          },
-          {
-            'scores': [1e100, 1],
-          },
-        ]) {
-          native = (_) async => jsonEncode({...candidates, ...invalid});
-          expect(await analyzer.analyze(uri), isNull, reason: '$invalid');
-        }
-        native = (_) async => jsonEncode({
-          'times': <int>[],
-          'intensity': <int>[],
-          'sharpness': <int>[],
-          'scores': <double>[],
-        });
-        final silent = (await analyzer.analyze(uri))!;
-        expect(silent.length, 0);
-        expect(await analyzer.analyze(uri), same(silent));
-      },
-    );
+    test('native errors and malformed candidates are not cached or retried in Dart', () async {
+      native = (_) async => throw PlatformException(code: 'FAILED');
+      expect(await analyzer.analyze(uri), isNull);
+      for (final invalid in [
+        {
+          'scores': [1],
+        },
+        {
+          'times': [250, 250],
+        },
+        {
+          'times': [250, 3000],
+        },
+        {
+          'intensity': [-1, 255],
+        },
+        {
+          'sharpness': [0, 256],
+        },
+        {
+          'scores': [1e100, 1],
+        },
+      ]) {
+        native = (_) async => jsonEncode({...candidates, ...invalid});
+        expect(await analyzer.analyze(uri), isNull, reason: '$invalid');
+      }
+      native = (_) async => jsonEncode({
+        'times': <int>[],
+        'intensity': <int>[],
+        'sharpness': <int>[],
+        'scores': <double>[],
+      });
+      final silent = (await analyzer.analyze(uri))!;
+      expect(silent.length, 0);
+      expect(await analyzer.analyze(uri), same(silent));
+    });
 
     test(
       'cancel retains the PCM until native completion and skips caching',
@@ -427,9 +423,9 @@ void main() {
             return null;
           }
           id = args['request_id'] as String;
-          final request =
-              jsonDecode(args['request_json'] as String)
-                  as Map<String, Object?>;
+          final request = jsonDecode(
+            args['request_json'] as String,
+          ) as Map<String, Object?>;
           started.complete(File(request['path'] as String));
           return finished.future;
         };

@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_window.dart';
 
 void main() {
   tearDown(() {
@@ -26,10 +26,10 @@ void main() {
     debugDesktopPlatformOverride = true;
     await tester.pumpWidget(
       MaterialApp(
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         home: Scaffold(
           body: Center(
-            child: MornyeToolbarDisc(
+            child: MornyeNeoToolbarDisc(
               tooltip: 'Sort',
               icon: Icons.sort,
               onPressed: () {},

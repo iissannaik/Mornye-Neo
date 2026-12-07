@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/motion_artwork_folder.dart';
-import 'package:mornye/services/motion_artwork_store.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/motion_artwork_folder.dart';
+import 'package:mornye_neo/services/motion_artwork_store.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
 
 typedef PlayerArtworkAlbum = ({String album, String artist});
 
@@ -39,10 +39,8 @@ final songMotionArtworkProvider = FutureProvider.autoDispose
       final (beside, saved) = await (
         ref.watch(motionArtworkFolderProvider).find(song.source),
         ref.watch(
-          playerMotionArtworkProvider((
-            album: song.album,
-            artist: song.artist,
-          )).future,
+          playerMotionArtworkProvider((album: song.album, artist: song.artist))
+              .future,
         ),
       ).wait;
       return beside ?? saved;

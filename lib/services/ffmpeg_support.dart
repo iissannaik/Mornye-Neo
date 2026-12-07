@@ -7,14 +7,14 @@ import 'package:ffmpeg_kit_flutter_new_audio/ffprobe_kit.dart';
 import 'package:ffmpeg_kit_flutter_new_audio/media_information.dart';
 import 'package:ffmpeg_kit_flutter_new_audio/return_code.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/services/ffmpeg_desktop.dart';
-import 'package:mornye/services/ffmpeg_metadata_input.dart';
-import 'package:mornye/services/ffmpeg_models.dart';
-import 'package:mornye/services/ffmpeg_probe.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/ffmpeg_desktop.dart';
+import 'package:mornye_neo/services/ffmpeg_metadata_input.dart';
+import 'package:mornye_neo/services/ffmpeg_models.dart';
+import 'package:mornye_neo/services/ffmpeg_probe.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
-export 'package:mornye/services/ffmpeg_desktop.dart'
+export 'package:mornye_neo/services/ffmpeg_desktop.dart'
     show FFmpegUnavailableException;
 
 final _log = AppLogger('FFmpeg');

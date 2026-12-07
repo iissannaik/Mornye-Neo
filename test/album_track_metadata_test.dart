@@ -5,23 +5,23 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/screens/album_screen.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_description.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
-import 'package:mornye/widgets/disc_separator_chip.dart';
-import 'package:mornye/widgets/track_list_tile.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/screens/album_screen.dart';
+import 'package:mornye_neo/screens/home_tab.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/album_description.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/audio_quality_badges.dart';
+import 'package:mornye_neo/widgets/disc_separator_chip.dart';
+import 'package:mornye_neo/widgets/track_list_tile.dart';
 
 import 'support/tooltip_finder.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const backendChannel = MethodChannel('com.zarz.mornye/backend');
+  const backendChannel = MethodChannel('com.mornye.neo/backend');
   final backendMessenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   setUp(() async {
@@ -49,7 +49,7 @@ void main() {
           SharedPreferences.setMockInitialValues({});
           await tester.binding.setSurfaceSize(const Size(430, 1200));
           addTearDown(() => tester.binding.setSurfaceSize(null));
-          const channel = MethodChannel('com.zarz.mornye/backend');
+          const channel = MethodChannel('com.mornye.neo/backend');
           final messenger = tester.binding.defaultBinaryMessenger;
           var requests = 0;
           messenger.setMockMethodCallHandler(channel, (call) async {
@@ -86,7 +86,7 @@ void main() {
           await tester.pumpWidget(
             ProviderScope(
               child: MaterialApp(
-                theme: MornyeTheme.build(Brightness.light),
+                theme: MornyeNeoTheme.build(Brightness.light),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 home: const ExtensionAlbumScreen(
@@ -126,7 +126,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await tester.binding.setSurfaceSize(const Size(430, 1200));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.mornye.neo/backend');
     final messenger = tester.binding.defaultBinaryMessenger;
     var requests = 0;
     messenger.setMockMethodCallHandler(channel, (call) async {
@@ -141,7 +141,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.light),
+          theme: MornyeNeoTheme.build(Brightness.light),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const ExtensionAlbumScreen(
@@ -165,80 +165,85 @@ void main() {
 
   for (final mornye in [false, true]) {
     for (final discs in [1, 2]) {
-      testWidgets('online album disc groups (Mornye: $mornye, discs: $discs)', (
-        tester,
-      ) async {
-        await tester.binding.setSurfaceSize(const Size(430, 1200));
-        addTearDown(() => tester.binding.setSurfaceSize(null));
-        backendMessenger.setMockMethodCallHandler(backendChannel, (call) async {
-          if (call.method != 'getProviderMetadata') return null;
-          return jsonEncode({
-            'album_info': {'name': 'Example Album', 'total_tracks': 2},
-            'track_list': [
-              for (var index = 0; index < 2; index++)
-                {
-                  'id': 'song-$index',
-                  'name': 'Song $index',
-                  'artists': 'Example Artist',
-                  'disc_number': index == 0 ? 1 : discs,
-                  'total_discs': discs,
-                  'track_number': discs == 1 ? index + 1 : 1,
-                },
-            ],
+      testWidgets(
+        'online album disc groups (Mornye Neo: $mornye, discs: $discs)',
+        (tester) async {
+          await tester.binding.setSurfaceSize(const Size(430, 1200));
+          addTearDown(() => tester.binding.setSurfaceSize(null));
+          backendMessenger.setMockMethodCallHandler(backendChannel, (
+            call,
+          ) async {
+            if (call.method != 'getProviderMetadata') return null;
+            return jsonEncode({
+              'album_info': {'name': 'Example Album', 'total_tracks': 2},
+              'track_list': [
+                for (var index = 0; index < 2; index++)
+                  {
+                    'id': 'song-$index',
+                    'name': 'Song $index',
+                    'artists': 'Example Artist',
+                    'disc_number': index == 0 ? 1 : discs,
+                    'total_discs': discs,
+                    'track_number': discs == 1 ? index + 1 : 1,
+                  },
+              ],
+            });
           });
-        });
-        await tester.pumpWidget(
-          ProviderScope(
-            child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
-              supportedLocales: AppLocalizations.supportedLocales,
-              home: ExtensionAlbumScreen(
-                extensionId: 'example-metadata',
-                albumId: 'disc-album-$mornye-$discs',
-                albumName: 'Example Album',
+          await tester.pumpWidget(
+            ProviderScope(
+              child: MaterialApp(
+                theme: mornye
+                    ? MornyeNeoTheme.build(Brightness.dark)
+                    : ThemeData(),
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                home: ExtensionAlbumScreen(
+                  extensionId: 'example-metadata',
+                  albumId: 'disc-album-$mornye-$discs',
+                  albumName: 'Example Album',
+                ),
               ),
             ),
-          ),
-        );
-        await tester.pumpAndSettle();
-        final tiles = tester.widgetList<TrackListTile>(
-          find.byType(TrackListTile),
-        );
-        expect(tiles.map((tile) => tile.track.discNumber), [1, discs]);
-        expect(tiles.map((tile) => tile.track.totalDiscs), [discs, discs]);
-        expect(
-          tiles.map((tile) => tile.track.trackNumber),
-          discs == 1 ? [1, 2] : [1, 1],
-        );
-        if (discs == 1) {
-          expect(find.byType(DiscSeparatorChip), findsNothing);
-        } else {
-          final headers = tester.widgetList<DiscSeparatorChip>(
-            find.byType(DiscSeparatorChip),
           );
-          expect(headers.map((header) => header.discNumber), [1, 2]);
-          expect(
-            tester.getTopLeft(find.text('Disc 2')).dy,
-            inExclusiveRange(
-              tester.getBottomLeft(find.text('Song 0')).dy,
-              tester.getTopLeft(find.text('Song 1')).dy,
-            ),
-          );
-          await tester.longPress(find.text('Song 1'));
           await tester.pumpAndSettle();
-          expect(
-            tester
-                .widgetList<TrackListTile>(find.byType(TrackListTile))
-                .map((tile) => tile.isSelected),
-            [false, true],
+          final tiles = tester.widgetList<TrackListTile>(
+            find.byType(TrackListTile),
           );
-        }
-        expect(tester.takeException(), isNull);
-        await tester.pumpWidget(const SizedBox());
-        // Lets the lookup cache write its pending save.
-        await tester.pump(const Duration(seconds: 1));
-      });
+          expect(tiles.map((tile) => tile.track.discNumber), [1, discs]);
+          expect(tiles.map((tile) => tile.track.totalDiscs), [discs, discs]);
+          expect(
+            tiles.map((tile) => tile.track.trackNumber),
+            discs == 1 ? [1, 2] : [1, 1],
+          );
+          if (discs == 1) {
+            expect(find.byType(DiscSeparatorChip), findsNothing);
+          } else {
+            final headers = tester.widgetList<DiscSeparatorChip>(
+              find.byType(DiscSeparatorChip),
+            );
+            expect(headers.map((header) => header.discNumber), [1, 2]);
+            expect(
+              tester.getTopLeft(find.text('Disc 2')).dy,
+              inExclusiveRange(
+                tester.getBottomLeft(find.text('Song 0')).dy,
+                tester.getTopLeft(find.text('Song 1')).dy,
+              ),
+            );
+            await tester.longPress(find.text('Song 1'));
+            await tester.pumpAndSettle();
+            expect(
+              tester
+                  .widgetList<TrackListTile>(find.byType(TrackListTile))
+                  .map((tile) => tile.isSelected),
+              [false, true],
+            );
+          }
+          expect(tester.takeException(), isNull);
+          await tester.pumpWidget(const SizedBox());
+          // Lets the lookup cache write its pending save.
+          await tester.pump(const Duration(seconds: 1));
+        },
+      );
     }
   }
 
@@ -392,7 +397,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await tester.binding.setSurfaceSize(const Size(430, 1200));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.mornye.neo/backend');
     const payload = <String, dynamic>{
       'id': 'song-1',
       'spotify_id': 'song-1',
@@ -445,7 +450,7 @@ void main() {
 
     final page = ProviderScope(
       child: MaterialApp(
-        theme: MornyeTheme.build(Brightness.light),
+        theme: MornyeNeoTheme.build(Brightness.light),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const AlbumScreen(

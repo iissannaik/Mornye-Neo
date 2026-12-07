@@ -42,7 +42,7 @@ class _ThemePreviewCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 20),
-                MornyeTabBar(
+                MornyeNeoTabBar(
                   destinations: [
                     NavigationDestination(
                       icon: const AppIcon(Icons.home_outlined),
@@ -52,7 +52,7 @@ class _ThemePreviewCard extends StatelessWidget {
                       icon: const AppIcon(Icons.library_music_outlined),
                       label: context.l10n.navLibrary,
                     ),
-                    // The Mornye bar ends in Search; Settings is not a tab.
+                    // The Mornye Neo bar ends in Search; Settings is not a tab.
                     NavigationDestination(
                       icon: const AppIcon(Icons.search),
                       label: context.l10n.mornyeSearch,
@@ -305,7 +305,7 @@ class _MornyeGlassClaritySlider extends ConsumerWidget {
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(18),
-                  child: MornyeGlassPanel(
+                  child: MornyeNeoGlassPanel(
                     radius: 22,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
@@ -318,7 +318,7 @@ class _MornyeGlassClaritySlider extends ConsumerWidget {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              'Mornye',
+                              'Mornye Neo',
                               style: theme.textTheme.titleMedium,
                             ),
                           ),
@@ -372,30 +372,30 @@ class _MornyeGlassClaritySlider extends ConsumerWidget {
 class _MornyeAccentPicker extends StatelessWidget {
   const _MornyeAccentPicker({required this.selected, required this.onChanged});
 
-  final MornyeAccent selected;
-  final ValueChanged<MornyeAccent> onChanged;
+  final MornyeNeoAccent selected;
+  final ValueChanged<MornyeNeoAccent> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final labels = {
-      MornyeAccent.red: l10n.appearanceAccentRed,
-      MornyeAccent.orange: l10n.appearanceAccentOrange,
-      MornyeAccent.green: l10n.appearanceAccentGreen,
-      MornyeAccent.teal: l10n.appearanceAccentTeal,
-      MornyeAccent.blue: l10n.appearanceAccentBlue,
-      MornyeAccent.purple: l10n.appearanceAccentPurple,
-      MornyeAccent.pink: l10n.appearanceAccentPink,
+      MornyeNeoAccent.red: l10n.appearanceAccentRed,
+      MornyeNeoAccent.orange: l10n.appearanceAccentOrange,
+      MornyeNeoAccent.green: l10n.appearanceAccentGreen,
+      MornyeNeoAccent.teal: l10n.appearanceAccentTeal,
+      MornyeNeoAccent.blue: l10n.appearanceAccentBlue,
+      MornyeNeoAccent.purple: l10n.appearanceAccentPurple,
+      MornyeNeoAccent.pink: l10n.appearanceAccentPink,
     };
     // A desktop form's accent row: small swatches, a dot on the chosen one.
-    if (MornyeSettingsForm.of(context)) {
+    if (MornyeNeoSettingsForm.of(context)) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final accent in MornyeAccent.values)
+            for (final accent in MornyeNeoAccent.values)
               _formSwatch(context, accent, labels[accent]!),
           ],
         ),
@@ -406,9 +406,9 @@ class _MornyeAccentPicker extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           const count = 7;
-          assert(MornyeAccent.values.length == count);
+          assert(MornyeNeoAccent.values.length == count);
           final width = constraints.maxWidth;
-          if (MornyeSettingsTheme.desktopList(context)) {
+          if (MornyeNeoSettingsTheme.desktopList(context)) {
             // A computer sets small swatches from the row's leading edge.
             return Align(
               alignment: AlignmentDirectional.centerStart,
@@ -416,7 +416,7 @@ class _MornyeAccentPicker extends StatelessWidget {
                 spacing: 10,
                 runSpacing: 10,
                 children: [
-                  for (final accent in MornyeAccent.values)
+                  for (final accent in MornyeNeoAccent.values)
                     _swatch(context, accent, labels[accent]!, _desktop),
                 ],
               ),
@@ -429,7 +429,7 @@ class _MornyeAccentPicker extends StatelessWidget {
               ? _full
               : ((width - (count - 1) * 6) / count).clamp(_smallest, _full);
           final swatches = [
-            for (final accent in MornyeAccent.values)
+            for (final accent in MornyeNeoAccent.values)
               _swatch(context, accent, labels[accent]!, size),
           ];
           if (roomy || size * count > width) {
@@ -448,8 +448,15 @@ class _MornyeAccentPicker extends StatelessWidget {
   static const double _smallest = 36;
   static const double _desktop = 24;
 
-  Widget _formSwatch(BuildContext context, MornyeAccent accent, String label) {
-    final color = MornyeTheme.accentColor(accent, Theme.of(context).brightness);
+  Widget _formSwatch(
+    BuildContext context,
+    MornyeNeoAccent accent,
+    String label,
+  ) {
+    final color = MornyeNeoTheme.accentColor(
+      accent,
+      Theme.of(context).brightness,
+    );
     final chosen = selected == accent;
     return Semantics(
       button: true,
@@ -492,11 +499,14 @@ class _MornyeAccentPicker extends StatelessWidget {
 
   Widget _swatch(
     BuildContext context,
-    MornyeAccent accent,
+    MornyeNeoAccent accent,
     String label,
     double size,
   ) {
-    final color = MornyeTheme.accentColor(accent, Theme.of(context).brightness);
+    final color = MornyeNeoTheme.accentColor(
+      accent,
+      Theme.of(context).brightness,
+    );
     final foreground =
         ThemeData.estimateBrightnessForColor(color) == Brightness.dark
         ? Colors.white
@@ -651,7 +661,7 @@ class _ThemeModeSelector extends StatelessWidget {
       };
       return Padding(
         padding: settingsRowPadding(context, const EdgeInsets.all(12)),
-        child: MornyeSegmentedControl(
+        child: MornyeNeoSegmentedControl(
           labels: labels.values.toList(),
           selectedIndex: labels.keys.toList().indexOf(currentMode),
           onChanged: (index) => onChanged(labels.keys.elementAt(index)),
@@ -753,7 +763,7 @@ class _HistoryViewSelector extends StatelessWidget {
         'list': context.l10n.appearanceHistoryViewList,
         'grid': context.l10n.appearanceHistoryViewGrid,
       };
-      if (MornyeSettingsForm.of(context)) {
+      if (MornyeNeoSettingsForm.of(context)) {
         return SettingsSearchTarget(
           label: context.l10n.appearanceHistoryView,
           child: SettingsFormChoiceRow(
@@ -779,7 +789,7 @@ class _HistoryViewSelector extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
               const SizedBox(height: 12),
-              MornyeSegmentedControl(
+              MornyeNeoSegmentedControl(
                 labels: labels.values.toList(),
                 selectedIndex: currentMode == 'list' ? 0 : 1,
                 onChanged: (index) => onChanged(labels.keys.elementAt(index)),
@@ -799,9 +809,8 @@ class _HistoryViewSelector extends StatelessWidget {
             padding: const EdgeInsetsDirectional.only(start: 8, bottom: 8),
             child: Text(
               context.l10n.appearanceHistoryView,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: colorScheme.onSurfaceVariant),
             ),
           ),
           SettingsSegmentedChoice<String>(
@@ -849,7 +858,7 @@ class _LanguageSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // The desktop Settings form lists the languages in a pop-up.
-    if (MornyeSettingsForm.of(context)) {
+    if (MornyeNeoSettingsForm.of(context)) {
       return SettingsChoiceItem<String>(
         icon: Icons.language,
         title: context.l10n.appearanceLanguage,

@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/cover_store.dart';
+import 'package:mornye_neo/services/cover_store.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
@@ -14,9 +14,8 @@ void main() {
     final refs = List.generate(1000, (i) => 'network://nas/cover/album-$i');
     for (final ref in refs) {
       final key = sha256.convert(utf8.encode(ref)).toString().substring(0, 32);
-      File(
-        p.join(directory.path, '${key}_0000000000000001.image'),
-      ).writeAsBytesSync([0xff, 0xd8, 0xff]);
+      File(p.join(directory.path, '${key}_0000000000000001.image'))
+          .writeAsBytesSync([0xff, 0xd8, 0xff]);
     }
     final store = CoverStore(directory: () async => directory);
     addTearDown(store.dispose);

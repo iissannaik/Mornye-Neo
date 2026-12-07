@@ -7,14 +7,14 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/mornye_library_screen.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/library_browse_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/mornye_neo_library_screen.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 
 import '../test/support/fixed_settings.dart';
 import '../test/support/library_paging_fixture.dart';
@@ -159,7 +159,7 @@ void main() {
     }
 
     ProviderContainer container() => ProviderScope.containerOf(
-      tester.element(find.byType(MornyeLibraryScreen)),
+      tester.element(find.byType(MornyeNeoLibraryScreen)),
     );
     LibraryBrowseState? current() =>
         container().read(libraryBrowseProvider(_request)).value;
@@ -207,13 +207,13 @@ void main() {
                   ),
               ],
               child: MaterialApp(
-                theme: MornyeTheme.build(brightness),
+                theme: MornyeNeoTheme.build(brightness),
                 locale: const Locale('en'),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 home: Scaffold(
-                  body: MornyeLibraryScreen(
-                    page: MornyeLibraryPage.albums,
+                  body: MornyeNeoLibraryScreen(
+                    page: MornyeNeoLibraryPage.albums,
                     onOpenSection: (_) {},
                   ),
                 ),
@@ -333,15 +333,12 @@ void main() {
         'fixture':
             'Isolated actual SQLite schema17, 1000 two-source albums/2000 tracks, '
             '50 mirrored tracks and one unavailable source; shared decoded 384px PNG, no network.',
-        'baseline':
-            'Previous growing-prefix reads through production SQL; same MornyeLibraryScreen.',
-        'paging':
-            'Production AsyncNotifier and bounded page adapter; same SQL/store and UI.',
+        'baseline': 'Previous growing-prefix reads through production SQL; same MornyeNeoLibraryScreen.',
+        'paging': 'Production AsyncNotifier and bounded page adapter; same SQL/store and UI.',
         'runs': runCounters,
         'pixel_checks': pixelChecks,
         'paired_order': 'AB/BA/AB/BA',
-        'known_total_fixture':
-            '25 pages, stops at 1000 entries without an additional end-of-list probe',
+        'known_total_fixture': '25 pages, stops at 1000 entries without an additional end-of-list probe',
       },
     );
   });

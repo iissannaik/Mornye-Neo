@@ -6,16 +6,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/l10n/l10n.dart' show appLocalizationsDelegates;
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/extension_detail_page.dart';
-import 'package:mornye/screens/settings/extensions_page.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/extension_icon_image.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/l10n/l10n.dart' show appLocalizationsDelegates;
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/settings/extension_detail_page.dart';
+import 'package:mornye_neo/screens/settings/extensions_page.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/extension_icon_image.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -48,8 +48,7 @@ class _Extensions extends ExtensionNotifier {
             label: 'Connect my music account and complete verification',
             type: 'button',
             action: 'connectAccount',
-            description:
-                'Sign in using your own account. You may be asked for a verification code.',
+            description: 'Sign in using your own account. You may be asked for a verification code.',
           ),
         ],
       ),
@@ -89,7 +88,7 @@ class _PermissionExtensions extends _Extensions {
 }
 
 void main() {
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
   setUp(() => SharedPreferences.setMockInitialValues({}));
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -180,13 +179,14 @@ void main() {
               extensionProvider.overrideWith(_Extensions.new),
             ],
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: mornye
+                  ? MornyeNeoTheme.build(Brightness.dark)
+                  : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               builder: (context, child) => MediaQuery(
-                data: MediaQuery.of(
-                  context,
-                ).copyWith(textScaler: const TextScaler.linear(1.3)),
+                data: MediaQuery.of(context)
+                    .copyWith(textScaler: const TextScaler.linear(1.3)),
                 child: child!,
               ),
               home: const ExtensionDetailPage(extensionId: 'example.account'),
@@ -331,7 +331,7 @@ void main() {
             extensionProvider.overrideWith(_Extensions.new),
           ],
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: MornyeNeoTheme.build(Brightness.dark),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: page,
@@ -345,10 +345,10 @@ void main() {
               ? 'Install Extension'
               : 'Music with optional personal account access.',
         ),
-        matching: find.byType(MornyeGlass),
+        matching: find.byType(MornyeNeoGlass),
       );
       expect(glass, findsOneWidget);
-      expect(tester.widget<MornyeGlass>(glass).samplesBackdrop, isFalse);
+      expect(tester.widget<MornyeNeoGlass>(glass).samplesBackdrop, isFalse);
       expect(
         find.descendant(of: glass, matching: find.byType(BackdropFilter)),
         findsNothing,

@@ -3,19 +3,15 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/csv_import_service.dart';
-import 'package:mornye/services/network_storage_service.dart';
+import 'package:mornye_neo/services/csv_import_service.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  final fixtures =
-      jsonDecode(
-            File(
-              'test/fixtures/native_metadata_parsers.json',
-            ).readAsStringSync(),
-          )
-          as Map<String, dynamic>;
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  final fixtures = jsonDecode(
+    File('test/fixtures/native_metadata_parsers.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
+  const channel = MethodChannel('com.mornye.neo/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 

@@ -2,13 +2,13 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_slider.dart';
-import 'package:mornye/widgets/settings_form.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/mornye_neo_slider.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
 
 /// Settings slider with the Material 3 Expressive track and handle.
-/// Mornye draws its iOS slider ([MornyeSlider]), or the small form slider in
+/// Mornye Neo draws its iOS slider ([MornyeNeoSlider]), or the small form slider in
 /// the desktop Settings pane; Material under reduced motion keeps [Slider].
 class AppSlider extends StatelessWidget {
   const AppSlider({
@@ -73,8 +73,8 @@ class AppSlider extends StatelessWidget {
   Widget _buildSlider(BuildContext context) {
     // A computer's Settings takes the thin slider with the small knob.
     if (!vertical &&
-        (MornyeSettingsForm.of(context) ||
-            MornyeSettingsTheme.desktopList(context))) {
+        (MornyeNeoSettingsForm.of(context) ||
+            MornyeNeoSettingsTheme.desktopList(context))) {
       return SettingsFormSlider(
         value: value,
         min: min,
@@ -87,7 +87,7 @@ class AppSlider extends StatelessWidget {
       );
     }
     if (context.isMornye) {
-      return MornyeSlider(
+      return MornyeNeoSlider(
         value: value,
         min: min,
         max: max,

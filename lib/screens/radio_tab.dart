@@ -1,23 +1,23 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_widgets.dart';
-import 'package:mornye/widgets/audiobooks/audiobooks_view.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/podcasts/podcasts_view.dart';
-import 'package:mornye/widgets/profile_avatar.dart';
-import 'package:mornye/widgets/radio/radio_tab_toolbar.dart';
-import 'package:mornye/widgets/radio/radio_view.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/audiobooks/audiobook_widgets.dart';
+import 'package:mornye_neo/widgets/audiobooks/audiobooks_view.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/podcasts/podcasts_view.dart';
+import 'package:mornye_neo/widgets/profile_avatar.dart';
+import 'package:mornye_neo/widgets/radio/radio_tab_toolbar.dart';
+import 'package:mornye_neo/widgets/radio/radio_view.dart';
 
 /// The pages of the Radio tab, in the order its switcher lists them.
 enum RadioTabPage { stations, podcasts, audiobooks }
 
 /// The glyph of [page]'s kind, wherever an item of it has no art. Artists
-/// already take the microphone in Mornye.
+/// already take the microphone in Mornye Neo.
 IconData radioTabPageIcon(RadioTabPage page, {required bool mornye}) =>
     switch (page) {
       RadioTabPage.stations =>
@@ -33,7 +33,7 @@ IconData radioTabPageIcon(RadioTabPage page, {required bool mornye}) =>
 final radioTabPage = ValueNotifier<RadioTabPage>(RadioTabPage.stations);
 
 /// Live radio, podcasts and audiobooks under one destination. Material
-/// switches them with primary tabs, Mornye with a segmented control, and a
+/// switches them with primary tabs, Mornye Neo with a segmented control, and a
 /// sideways swipe changes the page in both.
 class RadioTab extends StatefulWidget {
   const RadioTab({super.key, this.pages});
@@ -128,7 +128,7 @@ class _RadioTabState extends State<RadioTab> with TickerProviderStateMixin {
           PodcastsView(showHeader: false),
           AudiobooksView(showHeader: false),
         ];
-    // A Mornye computer's pages each lead with one toolbar: the switcher,
+    // A Mornye Neo computer's pages each lead with one toolbar: the switcher,
     // then the page's own buttons and search, as a Library section's.
     if (mornye && isDesktopPlatform) {
       return Scaffold(
@@ -167,7 +167,7 @@ class _RadioTabState extends State<RadioTab> with TickerProviderStateMixin {
                     ? ValueListenableBuilder<int>(
                         valueListenable: _nearest,
                         builder: (context, nearest, _) =>
-                            MornyeSegmentedControl(
+                            MornyeNeoSegmentedControl(
                               labels: labels,
                               selectedIndex: nearest,
                               onChanged: (index) => radioTabPage.value =
@@ -186,7 +186,7 @@ class _RadioTabState extends State<RadioTab> with TickerProviderStateMixin {
           body: TabBarView(
             controller: controller,
             // A page swapped in at once would show its loading rows for a
-            // frame on every return, so Mornye keeps the pages it has shown.
+            // frame on every return, so Mornye Neo keeps the pages it has shown.
             children: mornye
                 ? [
                     for (final (index, page) in pages.indexed)

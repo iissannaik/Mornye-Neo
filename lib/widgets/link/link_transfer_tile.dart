@@ -5,21 +5,21 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/link/link_transfers.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/desktop_download_row.dart';
-import 'package:mornye/widgets/mornye_squircle_border.dart';
-import 'package:mornye/widgets/track_card.dart' show TrackCoverPlaceholder;
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/services/link/link_transfers.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_download_row.dart';
+import 'package:mornye_neo/widgets/mornye_neo_squircle_border.dart';
+import 'package:mornye_neo/widgets/track_card.dart' show TrackCoverPlaceholder;
 
 /// Separates the parts of a transfer's status line.
 const _separator = ' · ';
@@ -196,7 +196,7 @@ class LinkTransferRing extends StatelessWidget {
 }
 
 /// The linear progress of transfers, easing between status updates: the
-/// expressive track on Material, a thin capsule on Mornye.
+/// expressive track on Material, a thin capsule on Mornye Neo.
 class LinkTransferProgressBar extends StatelessWidget {
   const LinkTransferProgressBar({super.key, required this.value});
 
@@ -245,7 +245,7 @@ class LinkTransferGlyph extends StatelessWidget {
         status.state == LinkTransferState.done &&
             status.total > 0 &&
             status.failed.length >= status.total;
-    // Mornye's accent may be red, so only a failure is colored once the
+    // Mornye Neo's accent may be red, so only a failure is colored once the
     // transfer stopped.
     final (Color fill, Color ink) = active
         ? (Colors.transparent, scheme.primary)
@@ -340,7 +340,7 @@ class LinkTransferTile extends ConsumerWidget {
   /// Clips the tap feedback to the row's surface.
   final BorderRadius inkRadius;
 
-  /// Draws a hairline under the row; Mornye on a computer only.
+  /// Draws a hairline under the row; Mornye Neo on a computer only.
   final bool rule;
 
   @override
@@ -515,14 +515,14 @@ class _StopButton extends StatelessWidget {
   }
 }
 
-/// Where an open transfer's songs start on a Mornye computer: under the
+/// Where an open transfer's songs start on a Mornye Neo computer: under the
 /// transfer's title.
 const double _desktopSongIndent =
     DesktopDownloadLayout.gutter +
     DesktopDownloadLayout.cover +
     DesktopDownloadLayout.coverGap;
 
-/// A transfer on a Mornye computer, as a Downloads row: a gray direction
+/// A transfer on a Mornye Neo computer, as a Downloads row: a gray direction
 /// glyph in the cover slot, a 13 pt title over an 11 pt gray line, the
 /// 3 pt bar in the status column, a gray stop glyph and the disclosure
 /// chevron. No ripple or fill.
@@ -730,7 +730,7 @@ class LinkTransferSliver extends StatefulWidget {
   final bool expanded;
   final VoidCallback onToggle;
 
-  /// Draws a hairline under the transfer's row on a Mornye computer.
+  /// Draws a hairline under the transfer's row on a Mornye Neo computer.
   final bool rule;
 
   /// The transfer's own surface; null when its group draws one.
@@ -895,7 +895,7 @@ class _TransferSongRow extends StatelessWidget {
     final desktop = isDesktopPlatform && mornye;
     final glyph = desktop ? 14.0 : 20.0;
     final Widget? trailing = switch (state) {
-      // Mornye's accent may be red, which would read as a failure.
+      // Mornye Neo's accent may be red, which would read as a failure.
       LinkTransferEntryState.saved => AppIcon(
         mornye ? CupertinoIcons.checkmark_circle_fill : Icons.check_circle,
         size: glyph,
@@ -938,7 +938,7 @@ class _TransferSongRow extends StatelessWidget {
             children: [
               ClipPath(
                 clipper: const ShapeBorderClipper(
-                  shape: MornyeSquircleBorder(3),
+                  shape: MornyeNeoSquircleBorder(3),
                 ),
                 child: _TransferCover(path: entry.coverPath, size: 24),
               ),

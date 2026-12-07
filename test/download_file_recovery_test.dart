@@ -3,10 +3,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/download_file_recovery.dart';
-import 'package:mornye/services/history_database.dart';
+import 'package:mornye_neo/models/download_history.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/services/download_file_recovery.dart';
+import 'package:mornye_neo/services/history_database.dart';
 
 const oldTree = 'content://example/tree/xxx';
 const newTree = 'content://example/tree/yyy';
@@ -83,71 +83,65 @@ void main() {
     preferences = await SharedPreferences.getInstance();
   });
 
-  test(
-    'changing folder alone keeps the old file; moving it repairs its URI and tree',
-    () async {
-      final history = _History(oldUri);
-      final files = {oldUri};
-      var inspections = 0;
-      var notifications = 0;
-      addTearDown(DownloadFileRecovery.subscribe(() => notifications++));
-      final recovery = DownloadFileRecovery(
-        history: history,
-        preferences: () async => preferences,
-        exists: (path) async => files.contains(path),
-        inspect: (requests) async {
-          inspections++;
-          expect(requests.single, {
-            'key': 'download',
-            'tree_uri': newTree,
-            'relative_dir': 'Artist/Album',
-            'current_uri': '',
-            'file_names': ['Song.flac'],
-            'exact_relative_dir': true,
-          });
-          return [found()];
-        },
-      );
-      expect(await recovery.recover(oldUri, settings: destination), isNull);
-      expect(inspections, 0);
-      files
-        ..remove(oldUri)
-        ..add(newUri);
-      expect(await recovery.recover(oldUri, settings: destination), newUri);
-      expect(history.item!['filePath'], newUri);
-      expect(history.item!['downloadTreeUri'], newTree);
-      expect(history.item!['hasReplayGain'], true);
-      expect(history.item!['hasLyrics'], true);
-      expect(history.item!['trackName'], 'Song');
-      expect(history.writes, 1);
-      expect(notifications, 1);
-      // A second old queue or a saved session uses the repaired history ID.
-      expect(
-        await recovery.recover(
-          oldUri,
-          historyId: 'download',
-          settings: destination,
-        ),
-        newUri,
-      );
-      expect(inspections, 1);
-    },
-  );
+  test('changing folder alone keeps the old file; moving it repairs its URI and tree', () async {
+    final history = _History(oldUri);
+    final files = {oldUri};
+    var inspections = 0;
+    var notifications = 0;
+    addTearDown(DownloadFileRecovery.subscribe(() => notifications++));
+    final recovery = DownloadFileRecovery(
+      history: history,
+      preferences: () async => preferences,
+      exists: (path) async => files.contains(path),
+      inspect: (requests) async {
+        inspections++;
+        expect(requests.single, {
+          'key': 'download',
+          'tree_uri': newTree,
+          'relative_dir': 'Artist/Album',
+          'current_uri': '',
+          'file_names': ['Song.flac'],
+          'exact_relative_dir': true,
+        });
+        return [found()];
+      },
+    );
+    expect(await recovery.recover(oldUri, settings: destination), isNull);
+    expect(inspections, 0);
+    files
+      ..remove(oldUri)
+      ..add(newUri);
+    expect(await recovery.recover(oldUri, settings: destination), newUri);
+    expect(history.item!['filePath'], newUri);
+    expect(history.item!['downloadTreeUri'], newTree);
+    expect(history.item!['hasReplayGain'], true);
+    expect(history.item!['hasLyrics'], true);
+    expect(history.item!['trackName'], 'Song');
+    expect(history.writes, 1);
+    expect(notifications, 1);
+    // A second old queue or a saved session uses the repaired history ID.
+    expect(
+      await recovery.recover(
+        oldUri,
+        historyId: 'download',
+        settings: destination,
+      ),
+      newUri,
+    );
+    expect(inspections, 1);
+  });
 
   test(
     'real files moved between app folders retain their relative album path',
     () async {
       final root = await Directory.systemTemp.createTemp('moved-download-');
       addTearDown(() => root.delete(recursive: true));
-      final xxx = await Directory(
-        '${root.path}/xxx/Artist/Album',
-      ).create(recursive: true);
-      final yyy = await Directory(
-        '${root.path}/yyy/Artist/Album',
-      ).create(recursive: true);
-      final original = await File(
-        '${xxx.path}/Song.flac',
-      ).writeAsString('audio bytes');
+      final xxx = await Directory('${root.path}/xxx/Artist/Album')
+          .create(recursive: true);
+      final yyy = await Directory('${root.path}/yyy/Artist/Album')
+          .create(recursive: true);
+      final original = await File('${xxx.path}/Song.flac')
+          .writeAsString('audio bytes');
       final history = _History(original.path, saf: false);
       await DownloadFileRecovery.rememberDirectories(preferences, [
         '${root.path}/xxx',

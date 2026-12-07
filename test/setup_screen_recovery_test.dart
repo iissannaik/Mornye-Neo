@@ -10,11 +10,11 @@ import 'package:material_3_expressive/material_3_expressive.dart'
     show M3EExtendedFab;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/setup_screen.dart';
-import 'package:mornye/utils/android_tv.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/setup_screen.dart';
+import 'package:mornye_neo/utils/android_tv.dart';
 
 class _Settings extends SettingsNotifier {
   @override
@@ -24,7 +24,7 @@ class _Settings extends SettingsNotifier {
   Future<void> ensureLoaded() async {}
 }
 
-const _backend = MethodChannel('com.zarz.mornye/backend');
+const _backend = MethodChannel('com.mornye.neo/backend');
 const _device = MethodChannel('dev.fluttercommunity.plus/device_info');
 const _permissions = MethodChannel('flutter.baseflow.com/permissions/methods');
 const _treeUri =
@@ -126,9 +126,9 @@ void main() {
           picker = Completer<String?>();
           pickerCalls++;
           expect(call.arguments, {'for_setup': true});
-          final draft =
-              jsonDecode(prefs.getString('setup_progress_v1')!)
-                  as Map<String, dynamic>;
+          final draft = jsonDecode(
+            prefs.getString('setup_progress_v1')!,
+          ) as Map<String, dynamic>;
           expect(draft['step'], 4);
           return picker.future;
         case 'readSetupFolderSelection':
@@ -137,9 +137,9 @@ void main() {
           expect((call.arguments as Map)['payload'], retainedSelection);
           if (retainedSelection == _selection) {
             // The native copy must not be removed before the Dart draft is safe.
-            final draft =
-                jsonDecode(prefs.getString('setup_progress_v1')!)
-                    as Map<String, dynamic>;
+            final draft = jsonDecode(
+              prefs.getString('setup_progress_v1')!,
+            ) as Map<String, dynamic>;
             expect(draft['treeUri'], _treeUri);
           }
           retainedSelection = null;
@@ -192,7 +192,7 @@ void main() {
         await tester.pumpAndSettle();
       }
       expect(find.text('3/3'), findsOneWidget);
-      expect(find.text('${directory.path}/Mornye'), findsOneWidget);
+      expect(find.text('${directory.path}/Mornye Neo'), findsOneWidget);
       expect(find.text('Get Started'), findsOneWidget);
       expect(permissionRequests, 0);
       expect(pickerCalls, 0);
@@ -399,7 +399,7 @@ void main() {
   ) async {
     final directory = Directory.systemTemp.createTempSync('mornye-setup-');
     addTearDown(() => directory.deleteSync(recursive: true));
-    final folder = '${directory.path}/Mornye';
+    final folder = '${directory.path}/Mornye Neo';
     await prefs.setString(
       'setup_progress_v1',
       jsonEncode({'step': 4, 'directory': folder, 'treeUri': ''}),

@@ -1,21 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/features/link_auto_keep.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/library_tracks_folder_screen.dart';
+import 'package:mornye_neo/services/link/desktop/link_desktop_host.dart';
+import 'package:mornye_neo/services/link/features/link_auto_keep.dart';
+import 'package:mornye_neo/services/link/features/link_phone_client.dart';
+import 'package:mornye_neo/services/link/link_client_api.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -104,7 +104,9 @@ void main() {
           ),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: mornye
+              ? MornyeNeoTheme.build(Brightness.dark)
+              : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: LibraryTracksFolderScreen(
@@ -128,7 +130,7 @@ void main() {
       (LibraryTracksFolderMode.loved, linkKeptLoved),
     ]) {
       testWidgets('keeps ${mode.name} on this phone from its menu '
-          '(Mornye: $mornye)', (tester) async {
+          '(Mornye Neo: $mornye)', (tester) async {
         await open(
           tester,
           mornye: mornye,
@@ -150,7 +152,7 @@ void main() {
               find.ancestor(of: sign, matching: find.byType(Opacity)).first,
             )
             .opacity;
-        // Material fades the label in on the effects spring; the Mornye
+        // Material fades the label in on the effects spring; the Mornye Neo
         // header meta stays still.
         expect(opacity(), mornye ? 1 : lessThan(1));
         await tester.pumpAndSettle();
@@ -172,18 +174,19 @@ void main() {
       });
     }
 
-    testWidgets('no keep entry without a paired computer (Mornye: $mornye)', (
-      tester,
-    ) async {
-      await open(
-        tester,
-        mornye: mornye,
-        mode: LibraryTracksFolderMode.playlist,
-      );
-      await openMenu(tester);
-      expect(find.text('Export as M3U8'), findsOneWidget);
-      expect(find.text('Keep on this phone'), findsNothing);
-    });
+    testWidgets(
+      'no keep entry without a paired computer (Mornye Neo: $mornye)',
+      (tester) async {
+        await open(
+          tester,
+          mornye: mornye,
+          mode: LibraryTracksFolderMode.playlist,
+        );
+        await openMenu(tester);
+        expect(find.text('Export as M3U8'), findsOneWidget);
+        expect(find.text('Keep on this phone'), findsNothing);
+      },
+    );
   }
 
   testWidgets('a kept playlist shows its sign at once when opened', (

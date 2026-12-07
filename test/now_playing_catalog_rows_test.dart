@@ -4,25 +4,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_search_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/track_list_table.dart';
-import 'package:mornye/widgets/library_search_results.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
-import 'package:mornye/widgets/song_row_tap.dart';
-import 'package:mornye/widgets/track_card.dart';
-import 'package:mornye/widgets/track_list_tile.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/library_search_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/library_tracks_folder_screen.dart';
+import 'package:mornye_neo/services/library_search.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/desktop/track_list_table.dart';
+import 'package:mornye_neo/widgets/library_search_results.dart';
+import 'package:mornye_neo/widgets/now_playing_indicator.dart';
+import 'package:mornye_neo/widgets/song_row_tap.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
+import 'package:mornye_neo/widgets/track_list_tile.dart';
 
 import 'support/fixed_settings.dart';
 import 'support/tooltip_finder.dart';
@@ -132,7 +132,7 @@ Widget _app(
     ...overrides,
   ],
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+    theme: mornye ? MornyeNeoTheme.build(Brightness.light) : AppTheme.light(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: home,
@@ -164,13 +164,13 @@ TrackCard _card(WidgetTester tester, String title) => tester.widget<TrackCard>(
   find.ancestor(of: find.text(title), matching: find.byType(TrackCard)),
 );
 
-/// Mornye marks the current row with its title's colour alone.
+/// Mornye Neo marks the current row with its title's colour alone.
 void _expectOnlyCurrentAccented(WidgetTester tester) {
   Color? titleColor(String title) =>
       tester.widget<Text>(find.text(title)).style?.color;
-  final accent = Theme.of(
-    tester.element(find.text('Current song')),
-  ).colorScheme.primary;
+  final accent = Theme.of(tester.element(find.text('Current song')))
+      .colorScheme
+      .primary;
   expect(titleColor('Current song'), accent);
   expect(titleColor('Other song'), isNot(accent));
   expect(titleColor('Same id song'), isNot(accent));
@@ -218,7 +218,7 @@ void main() {
       expect(find.byType(NowPlayingIndicator), findsNothing);
     });
 
-    testWidgets('Mornye rows show only the current title in the accent', (
+    testWidgets('Mornye Neo rows show only the current title in the accent', (
       tester,
     ) async {
       await tester.pumpWidget(_app(list(), mornye: true));
@@ -265,14 +265,13 @@ void main() {
             ),
           )
           .first;
-      final scheme = Theme.of(
-        tester.element(find.text('Current song')),
-      ).colorScheme;
+      final scheme = Theme.of(tester.element(find.text('Current song')))
+          .colorScheme;
       expect(surface.color, scheme.primaryContainer);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Mornye rows show no current-track state', (tester) async {
+    testWidgets('Mornye Neo rows show no current-track state', (tester) async {
       debugDesktopPlatformOverride = true;
       tester.view.physicalSize = const Size(1200, 800);
       tester.view.devicePixelRatio = 1;
@@ -384,7 +383,7 @@ void main() {
       });
     }
 
-    testWidgets('Mornye rows show only the current title in the accent', (
+    testWidgets('Mornye Neo rows show only the current title in the accent', (
       tester,
     ) async {
       await tester.pumpWidget(

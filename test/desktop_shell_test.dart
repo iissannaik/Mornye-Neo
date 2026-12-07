@@ -9,41 +9,43 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/remote_playback.dart';
-import 'package:mornye/services/music_player_service.dart' show SleepTimerMode;
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/services/user_profile_store.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart' show CompactMenu;
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_downloads_button.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart';
-import 'package:mornye/widgets/desktop/desktop_now_playing.dart';
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_shortcuts.dart';
-import 'package:mornye/widgets/settings_group.dart' show SettingsItem;
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/expressive_navigation_bar.dart';
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/mornye_bottom_bar.dart';
-import 'package:mornye/widgets/mornye_chrome.dart' show MornyeGlassPanel;
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/system_volume_provider.dart';
+import 'package:mornye_neo/services/playback_deck.dart';
+import 'package:mornye_neo/services/link/desktop/link_desktop_host.dart';
+import 'package:mornye_neo/services/remote_playback.dart';
+import 'package:mornye_neo/services/music_player_service.dart'
+    show SleepTimerMode;
+import 'package:mornye_neo/services/shell_navigation_service.dart';
+import 'package:mornye_neo/services/user_profile_store.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_slider.dart';
+import 'package:mornye_neo/widgets/audio_quality_badges.dart';
+import 'package:mornye_neo/widgets/desktop/compact_menu.dart' show CompactMenu;
+import 'package:mornye_neo/widgets/desktop/desktop_commands.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_downloads_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_inspector.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_navigation.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_now_playing.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_player_bar.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_shortcuts.dart';
+import 'package:mornye_neo/widgets/settings_group.dart' show SettingsItem;
+import 'package:mornye_neo/widgets/desktop/desktop_window.dart';
+import 'package:mornye_neo/widgets/desktop/track_table.dart';
+import 'package:mornye_neo/widgets/expressive_navigation_bar.dart';
+import 'package:mornye_neo/widgets/mini_player.dart';
+import 'package:mornye_neo/widgets/mornye_neo_bottom_bar.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart'
+    show MornyeNeoGlassPanel;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -230,7 +232,7 @@ void main() {
   /// The colors asked of a native title bar, as on Windows.
   List<int> titleBarColors(WidgetTester tester) {
     final sent = <int>[];
-    const channel = MethodChannel('com.zarz.mornye/window');
+    const channel = MethodChannel('com.mornye.neo/window');
     final messenger = tester.binding.defaultBinaryMessenger;
     debugDesktopNativeTitleBarColoredOverride = true;
     DesktopTitleBarColor.debugReset();
@@ -286,14 +288,13 @@ void main() {
         ),
         child: MaterialApp(
           theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+              ? MornyeNeoTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(disableAnimations: reducedMotion),
+            data: MediaQuery.of(context)
+                .copyWith(disableAnimations: reducedMotion),
             child: child!,
           ),
           home: Scaffold(
@@ -330,7 +331,7 @@ void main() {
   void expectNoTouchNavigation() {
     expect(find.byType(NavigationBar), findsNothing);
     expect(find.byType(ExpressiveNavigationBar), findsNothing);
-    expect(find.byType(MornyeBottomBar), findsNothing);
+    expect(find.byType(MornyeNeoBottomBar), findsNothing);
     expect(find.byType(MiniPlayer), findsNothing);
   }
 
@@ -571,7 +572,7 @@ void main() {
     ) async {
       await pumpShell(tester, mornye: mornye, width: 1400);
       final button = find.byKey(const ValueKey('desktop-downloads-button'));
-      // The Mornye capsule keeps downloads in its More.
+      // The Mornye Neo capsule keeps downloads in its More.
       if (mornye) {
         expect(button, findsNothing);
         return;
@@ -696,9 +697,9 @@ void main() {
       await pumpShell(tester, mornye: false, width: 1400);
       await tester.pump();
 
-      final rail = Theme.of(
-        tester.element(find.byType(DesktopNavigationRail)),
-      ).colorScheme.surfaceContainer;
+      final rail = Theme.of(tester.element(find.byType(DesktopNavigationRail)))
+          .colorScheme
+          .surfaceContainer;
       expect(sent.last, rail.toARGB32() & 0xffffff);
     });
 
@@ -1291,52 +1292,55 @@ void main() {
       expect(selections, [ShellTab.library]);
     });
 
-    testWidgets('a right click on a Mornye sidebar playlist opens its menu', (
-      tester,
-    ) async {
-      final opened = <String>[];
-      await pumpShell(
-        tester,
-        mornye: true,
-        width: 1400,
-        libraryLinks: _libraryLinks,
-        onOpenLibraryLink: opened.add,
-      );
-
-      Future<void> rightClick(String label) async {
-        final gesture = await tester.startGesture(
-          tester.getCenter(find.text(label)),
-          kind: PointerDeviceKind.mouse,
-          buttons: kSecondaryMouseButton,
+    testWidgets(
+      'a right click on a Mornye Neo sidebar playlist opens its menu',
+      (tester) async {
+        final opened = <String>[];
+        await pumpShell(
+          tester,
+          mornye: true,
+          width: 1400,
+          libraryLinks: _libraryLinks,
+          onOpenLibraryLink: opened.add,
         );
-        await gesture.up();
+
+        Future<void> rightClick(String label) async {
+          final gesture = await tester.startGesture(
+            tester.getCenter(find.text(label)),
+            kind: PointerDeviceKind.mouse,
+            buttons: kSecondaryMouseButton,
+          );
+          await gesture.up();
+          await tester.pumpAndSettle();
+        }
+
+        // All Playlists is a page, not a playlist: it has no menu.
+        await rightClick('All Playlists');
+        expect(find.byType(CompactMenu), findsNothing);
+
+        await rightClick('Road trip');
+        final menu = find.byType(CompactMenu);
+        for (final row in [
+          'Play',
+          'Shuffle',
+          'Open',
+          'Rename playlist',
+          'Pin to Home',
+          'Delete playlist',
+        ]) {
+          expect(
+            find.descendant(of: menu, matching: find.text(row)),
+            findsOneWidget,
+          );
+        }
+        await tester.tap(
+          find.descendant(of: menu, matching: find.text('Open')),
+        );
         await tester.pumpAndSettle();
-      }
-
-      // All Playlists is a page, not a playlist: it has no menu.
-      await rightClick('All Playlists');
-      expect(find.byType(CompactMenu), findsNothing);
-
-      await rightClick('Road trip');
-      final menu = find.byType(CompactMenu);
-      for (final row in [
-        'Play',
-        'Shuffle',
-        'Open',
-        'Rename playlist',
-        'Pin to Home',
-        'Delete playlist',
-      ]) {
-        expect(
-          find.descendant(of: menu, matching: find.text(row)),
-          findsOneWidget,
-        );
-      }
-      await tester.tap(find.descendant(of: menu, matching: find.text('Open')));
-      await tester.pumpAndSettle();
-      expect(opened, ['playlist:mix']);
-      expect(tester.takeException(), isNull);
-    });
+        expect(opened, ['playlist:mix']);
+        expect(tester.takeException(), isNull);
+      },
+    );
 
     testWidgets('expanded rail pills span the rail and take the clicks', (
       tester,
@@ -1359,7 +1363,7 @@ void main() {
     });
   });
 
-  group('Mornye shell', () {
+  group('Mornye Neo shell', () {
     testWidgets('a native title bar takes the sidebar color and its tint', (
       tester,
     ) async {
@@ -1392,7 +1396,7 @@ void main() {
           tester.getSize(find.byType(DesktopSidebar)).width,
           DesktopSidebar.width,
         );
-        // The Material rail must not appear in the Mornye style.
+        // The Material rail must not appear in the Mornye Neo style.
         expect(find.byType(DesktopNavigationRail), findsNothing);
         expect(find.byType(NavigationRail), findsNothing);
         expectNoTouchNavigation();
@@ -1521,7 +1525,7 @@ void main() {
       expect(volumeWrites, hasLength(1), reason: 'no mute on the release');
 
       final pill = find.byWidgetPredicate(
-        (widget) => widget is MornyeGlassPanel && widget.radius == 20,
+        (widget) => widget is MornyeNeoGlassPanel && widget.radius == 20,
       );
       final pillRect = tester.getRect(pill);
       expect(pillRect.size, const Size(113, 40));
@@ -1581,7 +1585,7 @@ void main() {
 
       final pill = tester.getRect(
         find.byWidgetPredicate(
-          (widget) => widget is MornyeGlassPanel && widget.radius == 20,
+          (widget) => widget is MornyeNeoGlassPanel && widget.radius == 20,
         ),
       );
       expect(pill.width, 113);
@@ -2206,7 +2210,7 @@ void main() {
     expect(touchGestures(), findsWidgets);
   });
 
-  testWidgets('the Mornye capsule marks an explicit song with the library '
+  testWidgets('the Mornye Neo capsule marks an explicit song with the library '
       'square', (tester) async {
     await pumpShell(
       tester,
@@ -2225,7 +2229,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the Mornye capsule keeps downloads, the mini player and '
+  testWidgets('the Mornye Neo capsule keeps downloads, the mini player and '
       'dismiss in its More', (tester) async {
     final owner = Object();
     final links = <String>[];
@@ -2298,7 +2302,7 @@ void main() {
   });
 
   for (final (format, mark) in [('flac', true), ('mp3', false)]) {
-    testWidgets('the Mornye capsule shows the lossless mark for $format', (
+    testWidgets('the Mornye Neo capsule shows the lossless mark for $format', (
       tester,
     ) async {
       final semantics = tester.ensureSemantics();

@@ -8,28 +8,28 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_search_provider.dart';
-import 'package:mornye/providers/library_lyrics_search_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/services/library_lyrics_search.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_media_row.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/library_search_results.dart';
-import 'package:mornye/widgets/song_row_tap.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/library_search_provider.dart';
+import 'package:mornye_neo/providers/library_lyrics_search_provider.dart';
+import 'package:mornye_neo/providers/playback_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/track_metadata_screen.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/library_search.dart';
+import 'package:mornye_neo/services/library_lyrics_search.dart';
+import 'package:mornye_neo/services/music_player_service.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_choice_chip.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_media_row.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/library_search_results.dart';
+import 'package:mornye_neo/widgets/song_row_tap.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 
 import 'support/app_icon_finder.dart';
 import 'support/fixed_settings.dart';
@@ -205,7 +205,7 @@ void main() {
               ],
               child: MaterialApp(
                 theme: mornye
-                    ? MornyeTheme.build(Brightness.light)
+                    ? MornyeNeoTheme.build(Brightness.light)
                     : ThemeData(),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
@@ -241,7 +241,7 @@ void main() {
           expect(started, 1);
           expect(find.textContaining('8 songs checked'), findsOneWidget);
           expect(find.text('Matching songs 0'), findsOneWidget);
-          // A Mornye computer draws its own list row.
+          // A Mornye Neo computer draws its own list row.
           final rowType = desktop && mornye ? DesktopMediaRow : TrackCard;
           expect(find.byType(rowType), findsWidgets);
           var rowBuilds = 0;
@@ -288,7 +288,7 @@ void main() {
         (tester) async {
           SharedPreferences.setMockInitialValues({});
           FlutterSecureStorage.setMockInitialValues({});
-          const channel = MethodChannel('com.zarz.mornye/backend');
+          const channel = MethodChannel('com.mornye.neo/backend');
           tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
             channel,
             (call) async => switch (call.method) {
@@ -366,7 +366,7 @@ void main() {
               ],
               child: MaterialApp(
                 theme: mornye
-                    ? MornyeTheme.build(Brightness.dark)
+                    ? MornyeNeoTheme.build(Brightness.dark)
                     : ThemeData(),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
@@ -487,7 +487,9 @@ void main() {
               }),
             ],
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: mornye
+                  ? MornyeNeoTheme.build(Brightness.dark)
+                  : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(
@@ -556,7 +558,7 @@ void main() {
             }),
           ],
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
@@ -759,7 +761,9 @@ void main() {
               ),
             ],
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: mornye
+                  ? MornyeNeoTheme.build(Brightness.dark)
+                  : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(
@@ -857,7 +861,7 @@ void main() {
             ),
           ],
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
@@ -921,61 +925,68 @@ void main() {
     });
   }
 
-  testWidgets('a right press on a Mornye computer opens a cover menu at once', (
-    tester,
-  ) async {
-    debugDesktopPlatformOverride = true;
-    addTearDown(() => debugDesktopPlatformOverride = null);
-    SharedPreferences.setMockInitialValues({});
-    FlutterSecureStorage.setMockInitialValues({});
-    tester.view.physicalSize = const Size(1280, 1600);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          librarySearchProvider.overrideWith(
-            (ref, request) async => List.generate(
-              request.limit,
-              (i) => _hit(request.kind, request.offset + i),
+  testWidgets(
+    'a right press on a Mornye Neo computer opens a cover menu at once',
+    (tester) async {
+      debugDesktopPlatformOverride = true;
+      addTearDown(() => debugDesktopPlatformOverride = null);
+      SharedPreferences.setMockInitialValues({});
+      FlutterSecureStorage.setMockInitialValues({});
+      tester.view.physicalSize = const Size(1280, 1600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            librarySearchProvider.overrideWith(
+              (ref, request) async => List.generate(
+                request.limit,
+                (i) => _hit(request.kind, request.offset + i),
+              ),
             ),
-          ),
-        ],
-        child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(
-            body: CustomScrollView(
-              slivers: [
-                LibrarySearchResults(query: 'Found', onOpenArtist: (_) {}),
-              ],
+          ],
+          child: MaterialApp(
+            theme: MornyeNeoTheme.build(Brightness.dark),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: CustomScrollView(
+                slivers: [
+                  LibrarySearchResults(query: 'Found', onOpenArtist: (_) {}),
+                ],
+              ),
             ),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(findByTooltip('Grid'));
-    await tester.pumpAndSettle();
-    expect(find.text('Open'), findsNothing);
-    // Shelf covers take the online search's sizes on a computer.
-    expect(tester.getSize(find.byKey(const ValueKey('albums::0'))).width, 204);
-    expect(tester.getSize(find.byKey(const ValueKey('artists::0'))).width, 160);
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(findByTooltip('Grid'));
+      await tester.pumpAndSettle();
+      expect(find.text('Open'), findsNothing);
+      // Shelf covers take the online search's sizes on a computer.
+      expect(
+        tester.getSize(find.byKey(const ValueKey('albums::0'))).width,
+        204,
+      );
+      expect(
+        tester.getSize(find.byKey(const ValueKey('artists::0'))).width,
+        160,
+      );
 
-    final gesture = await tester.startGesture(
-      tester.getCenter(find.byKey(const ValueKey('albums::0'))),
-      kind: PointerDeviceKind.mouse,
-      buttons: kSecondaryButton,
-    );
-    await tester.pumpAndSettle();
-    // As in the reference app, the menu is up before the release.
-    expect(find.text('Open'), findsOneWidget);
-    await gesture.up();
-    await tester.pumpAndSettle();
-    expect(find.text('Open'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.byKey(const ValueKey('albums::0'))),
+        kind: PointerDeviceKind.mouse,
+        buttons: kSecondaryButton,
+      );
+      await tester.pumpAndSettle();
+      // As in the reference app, the menu is up before the release.
+      expect(find.text('Open'), findsOneWidget);
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(find.text('Open'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('crossing the cover breakpoint keeps the overview hits', (
     tester,
@@ -1045,7 +1056,7 @@ void main() {
             }),
           ],
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
@@ -1070,7 +1081,7 @@ void main() {
   }
 
   for (final mornye in [false, true]) {
-    testWidgets('a computer lists results as small rows only in Mornye '
+    testWidgets('a computer lists results as small rows only in Mornye Neo '
         '($mornye)', (tester) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
@@ -1089,7 +1100,7 @@ void main() {
             }),
           ],
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
@@ -1131,7 +1142,7 @@ void main() {
     });
 
     testWidgets('a failed kind offers retry as a push button only on a '
-        'Mornye computer ($mornye)', (tester) async {
+        'Mornye Neo computer ($mornye)', (tester) async {
       debugDesktopPlatformOverride = true;
       addTearDown(() => debugDesktopPlatformOverride = null);
       SharedPreferences.setMockInitialValues({});
@@ -1151,7 +1162,7 @@ void main() {
             }),
           ],
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(

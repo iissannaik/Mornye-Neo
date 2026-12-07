@@ -1,9 +1,9 @@
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/extension.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/models/extension.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 class LocalTrackRedownloadResolution {
   final Track? match;
@@ -308,9 +308,10 @@ class LocalTrackRedownloadService {
   }
 
   static String _primaryArtist(String value) {
-    final parts = _normalizedArtistGroup(
-      value,
-    ).split(',').map((part) => part.trim()).where((part) => part.isNotEmpty);
+    final parts = _normalizedArtistGroup(value)
+        .split(',')
+        .map((part) => part.trim())
+        .where((part) => part.isNotEmpty);
     return parts.isEmpty ? value.trim() : parts.first;
   }
 

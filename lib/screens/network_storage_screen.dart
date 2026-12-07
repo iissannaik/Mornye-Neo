@@ -1,45 +1,45 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/network_upload_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/link/link_source_names.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/network_storage_error.dart';
-import 'package:mornye/services/network_certificate.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/network_desktop_list.dart';
-import 'package:mornye/widgets/discard_changes_dialog.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/link/link_transfer_tile.dart';
-import 'package:mornye/widgets/network_upload_actions.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/playback_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/network_upload_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/link/link_source_names.dart';
+import 'package:mornye_neo/services/music_player_service.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/services/network_storage_error.dart';
+import 'package:mornye_neo/services/network_certificate.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/app_search_field.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/page_transitions.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_info_section.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/desktop/network_desktop_list.dart';
+import 'package:mornye_neo/widgets/discard_changes_dialog.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/expressive_icon_button.dart';
+import 'package:mornye_neo/widgets/link/link_transfer_tile.dart';
+import 'package:mornye_neo/widgets/network_upload_actions.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_form_choice.dart'
     show SettingsFormPopUp;
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 class NetworkStorageScreen extends ConsumerStatefulWidget {
   const NetworkStorageScreen({
@@ -387,7 +387,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
         ? connection.name
         : widget.displayName ??
               widget.path.split('/').where((p) => p.isNotEmpty).last;
-    // Paired computers are served over Subsonic but are Mornye Link, which
+    // Paired computers are served over Subsonic but are Mornye Neo Link, which
     // manages them, so they show as that and are not edited here.
     final links = ref.watch(linkSourceNamesProvider);
     final visible = _entries
@@ -404,7 +404,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
         isDownloadDestination: isDownloadDestination,
       );
     }
-    return MornyeSettingsTheme(
+    return MornyeNeoSettingsTheme(
       child: Scaffold(
         body: CustomScrollView(
           slivers: [
@@ -432,7 +432,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
             // form's groups find their column themselves.
             SliverPadding(
               padding: EdgeInsets.symmetric(
-                horizontal: MornyeSettingsForm.of(context)
+                horizontal: MornyeNeoSettingsForm.of(context)
                     ? 0
                     : wideListInset(context),
               ),
@@ -449,7 +449,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
                                 10,
                               )
                             : EdgeInsets.all(context.tokens.gapLg),
-                        // A Mornye computer keeps the search a short field.
+                        // A Mornye Neo computer keeps the search a short field.
                         child: Align(
                           alignment: AlignmentDirectional.centerStart,
                           child: ConstrainedBox(
@@ -668,9 +668,9 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
                           '${_subsonic ? '' : '\n/${widget.path}'}',
                           style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(
-                                color: Theme.of(
-                                  context,
-                                ).colorScheme.onSurfaceVariant,
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurfaceVariant,
                               ),
                         ),
                       ),
@@ -765,7 +765,7 @@ class _NetworkStorageScreenState extends ConsumerState<NetworkStorageScreen> {
     );
   }
 
-  /// Mornye on a computer: a file list on the window background, a large
+  /// Mornye Neo on a computer: a file list on the window background, a large
   /// title with small capsules, and the toolbar's discs.
   Widget _buildDesktop(
     BuildContext context, {
@@ -1226,9 +1226,8 @@ class _NetworkConnectionFormState extends State<_NetworkConnectionForm> {
             style: desktopInfoValueStyle(context),
             decoration: desktopInfoFieldDecoration(context, hintText: hint)
                 .copyWith(
-                  errorStyle: desktopInfoNoteStyle(
-                    context,
-                  ).copyWith(fontSize: 11, color: _desktopRed(context)),
+                  errorStyle: desktopInfoNoteStyle(context)
+                      .copyWith(fontSize: 11, color: _desktopRed(context)),
                 ),
             validator: validate,
             textInputAction: TextInputAction.next,
@@ -1336,7 +1335,7 @@ class _NetworkConnectionFormState extends State<_NetworkConnectionForm> {
       ? CupertinoColors.systemRed.darkColor
       : CupertinoColors.systemRed.highContrastColor;
 
-  /// A form row on a Mornye computer: the gray [label] right-aligned in the
+  /// A form row on a Mornye Neo computer: the gray [label] right-aligned in the
   /// label column, then [control]. An empty label leaves the column blank.
   /// [labelTop] centers the 12pt label on a 22pt pop-up; fields pass less.
   Widget _desktopRow(String label, Widget control, {double labelTop = 3.5}) =>
@@ -1382,7 +1381,7 @@ class _NetworkConnectionFormState extends State<_NetworkConnectionForm> {
     ),
   );
 
-  /// Mornye on a computer: a labeled form on the window background, as the
+  /// Mornye Neo on a computer: a labeled form on the window background, as the
   /// song info editor, with Cancel and Save at the bottom right.
   Widget _buildDesktopPage(BuildContext context) {
     final l10n = context.l10n;
@@ -1527,9 +1526,8 @@ class _NetworkConnectionFormState extends State<_NetworkConnectionForm> {
                                       ),
                                       child: Text(
                                         l10n.networkSmbEncryptDescription,
-                                        style: desktopInfoNoteStyle(
-                                          context,
-                                        ).copyWith(fontSize: 11),
+                                        style: desktopInfoNoteStyle(context)
+                                            .copyWith(fontSize: 11),
                                       ),
                                     ),
                                   ],
@@ -1567,9 +1565,8 @@ class _NetworkConnectionFormState extends State<_NetworkConnectionForm> {
                                         protocol: _protocol,
                                       ),
                                     },
-                                    style: desktopInfoNoteStyle(
-                                      context,
-                                    ).copyWith(color: colors.onSurface),
+                                    style: desktopInfoNoteStyle(context)
+                                        .copyWith(color: colors.onSurface),
                                   ),
                                 ),
                               ],
@@ -1597,7 +1594,7 @@ class _NetworkConnectionFormState extends State<_NetworkConnectionForm> {
                         const SizedBox(height: 14),
                         Container(
                           height: 1,
-                          color: MornyeTheme.metadataDividerColor(context),
+                          color: MornyeNeoTheme.metadataDividerColor(context),
                         ),
                         const SizedBox(height: 16),
                         Row(
@@ -1801,9 +1798,9 @@ class _NetworkConnectionFormState extends State<_NetworkConnectionForm> {
                             context.l10n.networkStorageDescription,
                             style: Theme.of(context).textTheme.bodySmall
                                 ?.copyWith(
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onSurfaceVariant,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurfaceVariant,
                                 ),
                           ),
                         ),
@@ -1859,9 +1856,9 @@ class _NetworkConnectionFormState extends State<_NetworkConnectionForm> {
                                     child: Text(
                                       context.l10n.networkRemoveConnection,
                                       style: TextStyle(
-                                        color: Theme.of(
-                                          context,
-                                        ).colorScheme.error,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .error,
                                       ),
                                     ),
                                   )
@@ -1870,9 +1867,9 @@ class _NetworkConnectionFormState extends State<_NetworkConnectionForm> {
                                     onPressed: _busy ? null : _remove,
                                     icon: const Icon(Icons.link_off),
                                     style: TextButton.styleFrom(
-                                      foregroundColor: Theme.of(
-                                        context,
-                                      ).colorScheme.error,
+                                      foregroundColor: Theme.of(context)
+                                          .colorScheme
+                                          .error,
                                     ),
                                     child: Text(
                                       context.l10n.networkRemoveConnection,
@@ -1913,11 +1910,11 @@ String _protocolLabel(NetworkProtocol protocol) => switch (protocol) {
   NetworkProtocol.subsonic => 'Subsonic',
 };
 
-/// What [connection] is: Mornye Link for a paired computer ([links]), else
+/// What [connection] is: Mornye Neo Link for a paired computer ([links]), else
 /// its protocol.
 String _kindLabel(NetworkConnection connection, Map<String, String> links) =>
     links.containsKey(connection.id)
-    ? 'Mornye Link'
+    ? 'Mornye Neo Link'
     : _protocolLabel(connection.protocol);
 
 /// Why [error] happened. Only SMB has a domain, so only its sign-in error
@@ -1963,7 +1960,7 @@ class _NetworkIconAction extends StatelessWidget {
   final bool onBar;
 
   @override
-  Widget build(BuildContext context) => MornyeSettingsForm.of(context)
+  Widget build(BuildContext context) => MornyeNeoSettingsForm.of(context)
       // The form's 22 pt glyph button, sized by its button theme.
       ? AppIconButton(
           tooltip: tooltip,
@@ -2051,7 +2048,7 @@ class _NetworkUploadStatus extends ConsumerWidget {
     );
   }
 
-  /// A compact row under the page heading on a Mornye computer, with a
+  /// A compact row under the page heading on a Mornye Neo computer, with a
   /// hairline under it.
   Widget _desktop(
     BuildContext context,
@@ -2184,7 +2181,7 @@ class _NetworkMessage extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final action = this.action;
     // The form shows the message as a note with its button, no glyph tile.
-    if (MornyeSettingsForm.of(context)) {
+    if (MornyeNeoSettingsForm.of(context)) {
       return SettingsGroup(
         children: [
           Padding(
@@ -2212,7 +2209,7 @@ class _NetworkMessage extends StatelessWidget {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: context.isMornye
-                        ? MornyeTheme.controlFill(context)
+                        ? MornyeNeoTheme.controlFill(context)
                         : scheme.secondaryContainer,
                     borderRadius: BorderRadius.circular(
                       context.isMornye ? 16 : 24,
@@ -2233,10 +2230,8 @@ class _NetworkMessage extends StatelessWidget {
               const SizedBox(height: 20),
               Text(
                 message,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                  height: 1.45,
-                ),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: scheme.onSurfaceVariant, height: 1.45),
               ),
               if (action != null) ...[const SizedBox(height: 24), action],
             ],

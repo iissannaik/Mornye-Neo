@@ -2,14 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/app_crash_report.dart';
-import 'package:mornye/providers/app_crash_provider.dart';
-import 'package:mornye/services/app_crash_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_crash_banner.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/app_crash_report.dart';
+import 'package:mornye_neo/providers/app_crash_provider.dart';
+import 'package:mornye_neo/services/app_crash_service.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
+import 'package:mornye_neo/widgets/app_crash_banner.dart';
 
 Map<String, dynamic> _report() => {
   'id': '123456',
@@ -42,7 +42,7 @@ void main() {
   });
 
   TestWidgetsFlutterBinding.ensureInitialized();
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.mornye.neo/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   Map<String, dynamic>? stored;
@@ -147,24 +147,18 @@ void main() {
     expect(report, contains('Android did not provide a stack trace'));
   });
 
-  test(
-    'reading alone does not consume a notice and dismissal preserves diagnostics',
-    () async {
-      var container = ProviderContainer();
-      expect((await container.read(appCrashProvider.future))?.id, '123456');
-      container.dispose();
-      container = ProviderContainer();
-      addTearDown(container.dispose);
-      expect((await container.read(appCrashProvider.future))?.id, '123456');
-      await container.read(appCrashProvider.notifier).dismiss('123456');
-      expect(container.read(appCrashProvider).value, isNull);
-      expect(stored, isNotNull);
-      expect(
-        (await container.read(latestAppCrashProvider.future))?.id,
-        '123456',
-      );
-    },
-  );
+  test('reading alone does not consume a notice and dismissal preserves diagnostics', () async {
+    var container = ProviderContainer();
+    expect((await container.read(appCrashProvider.future))?.id, '123456');
+    container.dispose();
+    container = ProviderContainer();
+    addTearDown(container.dispose);
+    expect((await container.read(appCrashProvider.future))?.id, '123456');
+    await container.read(appCrashProvider.notifier).dismiss('123456');
+    expect(container.read(appCrashProvider).value, isNull);
+    expect(stored, isNotNull);
+    expect((await container.read(latestAppCrashProvider.future))?.id, '123456');
+  });
 
   test('ANR classification uses the native reason code', () {
     expect(AppCrashReport.fromMap(_report()).isAnr, isFalse);
@@ -309,7 +303,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
             locale: const Locale('id'),
             localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,

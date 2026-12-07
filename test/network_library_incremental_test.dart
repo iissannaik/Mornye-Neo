@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/library_ingestion_store.dart';
-import 'package:mornye/services/network_library_scanner.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/services/library_ingestion_store.dart';
+import 'package:mornye_neo/services/network_library_scanner.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 import 'support/library_native_fixture.dart';
 import 'support/sqlite_process_database.dart';
@@ -386,9 +386,9 @@ void main() {
           storage.tree[''] = [track('song.flac')];
           await scan();
           final original = await database.query('library');
-          final outputs = await Directory(
-            '${directory.path}/network_scans',
-          ).list().length;
+          final outputs = await Directory('${directory.path}/network_scans')
+              .list()
+              .length;
           reads.clear();
           afterLookup = () => cancelled = true;
           await expectLater(scan(), throwsStateError);
@@ -401,27 +401,24 @@ void main() {
         },
       );
 
-      test(
-        'missing artwork is recovered and changed server identity invalidates rows',
-        () async {
-          storage.tree[''] = [track('song.flac')];
-          coverPath = (await File(
-            '${directory.path}/embedded.image',
-          ).writeAsBytes([1, 2, 3])).path;
-          final first = await scan();
-          final row = (await first.rows().toList()).single;
-          reads.clear();
-          await scan();
-          expect(reads, isEmpty);
-          await File(row['coverPath'] as String).delete();
-          await scan();
-          expect(reads, ['song.flac']);
-          reads.clear();
-          storage.server = 'replacement.test';
-          await scan();
-          expect(reads, ['song.flac']);
-        },
-      );
+      test('missing artwork is recovered and changed server identity invalidates rows', () async {
+        storage.tree[''] = [track('song.flac')];
+        coverPath = (await File(
+          '${directory.path}/embedded.image',
+        ).writeAsBytes([1, 2, 3])).path;
+        final first = await scan();
+        final row = (await first.rows().toList()).single;
+        reads.clear();
+        await scan();
+        expect(reads, isEmpty);
+        await File(row['coverPath'] as String).delete();
+        await scan();
+        expect(reads, ['song.flac']);
+        reads.clear();
+        storage.server = 'replacement.test';
+        await scan();
+        expect(reads, ['song.flac']);
+      });
 
       test(
         'cache lookup failure aborts without publishing an empty source',

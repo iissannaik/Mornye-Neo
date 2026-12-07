@@ -1,25 +1,25 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_refresh_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/desktop/desktop_media_row.dart';
-import 'package:mornye/widgets/desktop/network_desktop_list.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/podcasts/podcast_common.dart';
-import 'package:mornye/widgets/podcasts/podcast_episode_row.dart';
-import 'package:mornye/widgets/podcasts/podcast_shelves.dart';
-import 'package:mornye/widgets/podcasts/podcast_show_tiles.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/podcast_provider.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_refresh_indicator.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_media_row.dart';
+import 'package:mornye_neo/widgets/desktop/network_desktop_list.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/podcasts/podcast_common.dart';
+import 'package:mornye_neo/widgets/podcasts/podcast_episode_row.dart';
+import 'package:mornye_neo/widgets/podcasts/podcast_shelves.dart';
+import 'package:mornye_neo/widgets/podcasts/podcast_show_tiles.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 
 /// The newest episodes across followed shows.
 class PodcastLatestScreen extends ConsumerWidget {
@@ -91,7 +91,7 @@ class PodcastEpisodeSliver extends StatelessWidget {
   );
 }
 
-/// A list's side padding: the wide column, and on a Mornye computer the
+/// A list's side padding: the wide column, and on a Mornye Neo computer the
 /// Downloads page's gutter as well.
 EdgeInsetsGeometry _podcastListPadding(BuildContext context) =>
     context.isMornye && isDesktopPlatform
@@ -102,7 +102,7 @@ EdgeInsetsGeometry _podcastListPadding(BuildContext context) =>
     : EdgeInsets.symmetric(horizontal: wideListInset(context));
 
 /// A lazy connected run of shows found by a search or the chart. A
-/// [ranked] chart numbers its rows on a Mornye computer.
+/// [ranked] chart numbers its rows on a Mornye Neo computer.
 class PodcastShowSliver extends StatelessWidget {
   const PodcastShowSliver({
     super.key,
@@ -163,7 +163,7 @@ class PodcastDirectoryErrorState extends StatelessWidget {
         );
 }
 
-/// An empty list: the phone's [EmptyState], or on a Mornye computer a
+/// An empty list: the phone's [EmptyState], or on a Mornye Neo computer a
 /// short centered gray line with the message under it.
 class PodcastEmptyNote extends StatelessWidget {
   const PodcastEmptyNote({

@@ -2,31 +2,31 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/artist_picture_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/screens/library_mix_screen.dart';
-import 'package:mornye/services/library_mixes.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/library_mix_cover.dart';
-import 'package:mornye/widgets/library_radio_art.dart';
-import 'package:mornye/widgets/library_track_selection_bar.dart';
-import 'package:mornye/widgets/mornye_mix_banner.dart';
-import 'package:mornye/widgets/mornye_radio_pick.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/artist_picture_provider.dart';
+import 'package:mornye_neo/providers/explore_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/library_mixes_provider.dart';
+import 'package:mornye_neo/providers/recent_access_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/home_tab.dart';
+import 'package:mornye_neo/screens/library_mix_screen.dart';
+import 'package:mornye_neo/services/library_mixes.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/decorative_phase.dart';
+import 'package:mornye_neo/widgets/desktop/track_table.dart';
+import 'package:mornye_neo/widgets/library_mix_cover.dart';
+import 'package:mornye_neo/widgets/library_radio_art.dart';
+import 'package:mornye_neo/widgets/library_track_selection_bar.dart';
+import 'package:mornye_neo/widgets/mornye_neo_mix_banner.dart';
+import 'package:mornye_neo/widgets/mornye_neo_radio_pick.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 
 import 'support/fixed_settings.dart';
 import 'support/tooltip_finder.dart';
@@ -89,7 +89,7 @@ void main() {
   for (final desktop in [false, true]) {
     for (final mornye in [false, true]) {
       testWidgets('Home lists the mixes and opens one '
-          '(desktop: $desktop, Mornye: $mornye)', (tester) async {
+          '(desktop: $desktop, Mornye Neo: $mornye)', (tester) async {
         debugDesktopPlatformOverride = desktop;
         addTearDown(() => debugDesktopPlatformOverride = null);
         tester.view.physicalSize = desktop
@@ -111,14 +111,14 @@ void main() {
         if (mornye) {
           expect(find.text('Top Picks for You'), findsOneWidget);
           expect(find.text('Made for You'), findsOneWidget);
-          expect(find.byType(MornyeMixBanner), findsOneWidget);
+          expect(find.byType(MornyeNeoMixBanner), findsOneWidget);
           expect(find.text('Mixes for you'), findsNothing);
           // Music's Home has no tools.
           expect(find.text('Shortcuts', skipOffstage: false), findsNothing);
         } else {
           expect(find.text('Mixes for you'), findsOneWidget);
           expect(find.byType(LibraryMixCover), findsOneWidget);
-          expect(find.byType(MornyeMixBanner), findsNothing);
+          expect(find.byType(MornyeNeoMixBanner), findsNothing);
         }
 
         await tester.tap(title);
@@ -139,7 +139,7 @@ void main() {
     }
   }
 
-  testWidgets('the Mornye Top Picks keep their banners when Home hides and '
+  testWidgets('the Mornye Neo Top Picks keep their banners when Home hides and '
       'shows again', (tester) async {
     debugDesktopPlatformOverride = false;
     addTearDown(() => debugDesktopPlatformOverride = null);
@@ -149,26 +149,26 @@ void main() {
     final tickers = ValueNotifier(true);
     addTearDown(tickers.dispose);
     await _pumpHome(tester, mornye: true, mixes: [_mix], tickers: tickers);
-    final banner = find.byType(MornyeMixBanner);
+    final banner = find.byType(MornyeNeoMixBanner);
     expect(banner, findsOneWidget);
-    final made = tester.widget<MornyeMixBanner>(banner);
+    final made = tester.widget<MornyeNeoMixBanner>(banner);
     expect(DecorativePhase.debugClockRunning, isTrue);
 
     // Another tab only stops the drift.
     tickers.value = false;
     await tester.pump();
-    expect(tester.widget<MornyeMixBanner>(banner), same(made));
+    expect(tester.widget<MornyeNeoMixBanner>(banner), same(made));
     expect(DecorativePhase.debugClockRunning, isFalse);
     tickers.value = true;
     await tester.pump();
-    expect(tester.widget<MornyeMixBanner>(banner), same(made));
+    expect(tester.widget<MornyeNeoMixBanner>(banner), same(made));
     expect(DecorativePhase.debugClockRunning, isTrue);
     expect(tester.takeException(), isNull);
   });
 
   for (final mornye in [false, true]) {
     testWidgets('a long press on a phone row selects songs for the Library '
-        'actions (Mornye: $mornye)', (tester) async {
+        'actions (Mornye Neo: $mornye)', (tester) async {
       debugDesktopPlatformOverride = false;
       addTearDown(() => debugDesktopPlatformOverride = null);
       tester.view.physicalSize = const Size(430, 932);
@@ -221,7 +221,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('a station shows three artists in circles, its name and '
-        '"Radio Station", and opens as a mix (Mornye: $mornye)', (
+        '"Radio Station", and opens as a mix (Mornye Neo: $mornye)', (
       tester,
     ) async {
       debugDesktopPlatformOverride = false;
@@ -251,10 +251,10 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       expect(find.text('Radio Station'), findsOneWidget);
       expect(
-        find.byType(mornye ? MornyeRadioPick : LibraryRadioCover),
+        find.byType(mornye ? MornyeNeoRadioPick : LibraryRadioCover),
         findsOneWidget,
       );
-      expect(find.byType(MornyeMixBanner), findsNothing);
+      expect(find.byType(MornyeNeoMixBanner), findsNothing);
       expect(find.byType(LibraryMixCover), findsNothing);
       // The station's artist large, two similar artists smaller; the fourth
       // has no circle.
@@ -284,7 +284,7 @@ void main() {
   }
 
   for (final mornye in [false, true]) {
-    testWidgets('an emptied mix says so without Play (Mornye: $mornye)', (
+    testWidgets('an emptied mix says so without Play (Mornye Neo: $mornye)', (
       tester,
     ) async {
       debugDesktopPlatformOverride = false;
@@ -305,7 +305,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Play on a mix without files says so (Mornye: $mornye)', (
+    testWidgets('Play on a mix without files says so (Mornye Neo: $mornye)', (
       tester,
     ) async {
       debugDesktopPlatformOverride = false;
@@ -343,12 +343,12 @@ void main() {
               ),
             ],
             child: MaterialApp(
-              theme: MornyeTheme.build(Brightness.dark),
+              theme: MornyeNeoTheme.build(Brightness.dark),
               home: MediaQuery(
                 data: MediaQueryData(textScaler: TextScaler.linear(scale)),
                 child: Align(
                   alignment: Alignment.topLeft,
-                  child: MornyeRadioPick(
+                  child: MornyeNeoRadioPick(
                     seed: mornyeBannerSeed('artistRadio/nova lane'),
                     title: 'Nova Lane & Similar Artists',
                     subtitle: 'Radio Station',
@@ -557,7 +557,7 @@ Future<void> _pumpMix(
         downloadHistoryProvider.overrideWith(_History.new),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: LibraryMixScreen(view: view ?? _mix),
@@ -604,7 +604,9 @@ Future<void> _pumpHome(
           return child!;
         },
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+          theme: mornye
+              ? MornyeNeoTheme.build(Brightness.dark)
+              : AppTheme.dark(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: tickers == null

@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/audio_file_open_service.dart';
+import 'package:mornye_neo/services/audio_file_open_service.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
@@ -49,12 +49,10 @@ void main() {
     'recursively queues audio in order, deduplicating explicit selections',
     () async {
       final album = await Directory(p.join(directory.path, 'Album')).create();
-      final first = await File(
-        p.join(album.path, '01. First.FLAC'),
-      ).writeAsString('audio');
-      final second = await File(
-        p.join(album.path, '02. Second.mp3'),
-      ).writeAsString('audio');
+      final first = await File(p.join(album.path, '01. First.FLAC'))
+          .writeAsString('audio');
+      final second = await File(p.join(album.path, '02. Second.mp3'))
+          .writeAsString('audio');
       await File(p.join(album.path, 'cover.jpg')).writeAsString('image');
       final files = await collectOpenAudioFiles([
         OpenAudioFile(directory.path),
@@ -69,12 +67,10 @@ void main() {
   test(
     'keeps explicitly selected file order and ignores missing files',
     () async {
-      final first = await File(
-        p.join(directory.path, 'a.wav'),
-      ).writeAsString('a');
-      final second = await File(
-        p.join(directory.path, 'b.m4a'),
-      ).writeAsString('b');
+      final first = await File(p.join(directory.path, 'a.wav'))
+          .writeAsString('a');
+      final second = await File(p.join(directory.path, 'b.m4a'))
+          .writeAsString('b');
       final files = await collectOpenAudioFiles([
         OpenAudioFile(second.path),
         OpenAudioFile(first.path),

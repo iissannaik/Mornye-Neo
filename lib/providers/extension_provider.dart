@@ -1,21 +1,22 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/extension.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/extension_storage_service.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
+import 'package:mornye_neo/models/extension.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/extension_storage_service.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/providers/repo_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
 
-export 'package:mornye/models/extension.dart';
+export 'package:mornye_neo/models/extension.dart';
 
 part 'extension_provider_priority.dart';
 
@@ -751,9 +752,8 @@ class ExtensionNotifier extends Notifier<ExtensionState> {
       final repoState = ref.read(repoProvider);
       if (repoState.isInitialized) configuredUrls = repoState.registryUrls;
       final tmp = await getTemporaryDirectory();
-      destDir = await Directory(
-        '${tmp.path}/mornye_restore_ext',
-      ).create(recursive: true);
+      destDir = await Directory('${tmp.path}/mornye_restore_ext')
+          .create(recursive: true);
     } catch (e) {
       _log.w('Restore: failed to prepare extension store: $e');
     }

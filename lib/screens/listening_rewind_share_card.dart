@@ -166,10 +166,8 @@ class _ShareCardHeading extends StatelessWidget {
       text,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-        fontWeight: FontWeight.w700,
-        color: Colors.white,
-      ),
+      style: Theme.of(context).textTheme.titleSmall
+          ?.copyWith(fontWeight: FontWeight.w700, color: Colors.white),
     ),
   );
 }
@@ -330,9 +328,8 @@ class _RewindShareSheetState extends State<_RewindShareSheet> {
                 child: Text(
                   notice,
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.error,
-                  ),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: Theme.of(context).colorScheme.error),
                 ),
               ),
               const SizedBox(height: 8),

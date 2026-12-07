@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('ConnectivityMonitor');
 

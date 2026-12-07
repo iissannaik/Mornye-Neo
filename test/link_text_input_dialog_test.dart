@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/desktop/link_text_input_dialog.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/desktop/link_text_input_dialog.dart';
 
 final _l10n = lookupAppLocalizations(const Locale('en'));
 
@@ -18,14 +18,14 @@ Future<void> _settle(WidgetTester tester) async {
 void main() {
   for (final mornye in [false, true]) {
     testWidgets(
-      '${mornye ? 'Mornye' : 'Material'}: a tap beside the dialog keeps the typed text',
+      '${mornye ? 'Mornye Neo' : 'Material'}: a tap beside the dialog keeps the typed text',
       (tester) async {
         String? result = 'unset';
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.light)
+                  ? MornyeNeoTheme.build(Brightness.light)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,

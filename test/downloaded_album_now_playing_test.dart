@@ -5,21 +5,21 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/album_track_time.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/downloaded_album_screen.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_track_tile.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
-import 'package:mornye/widgets/song_row_tap.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/album_track_time.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/downloaded_album_screen.dart';
+import 'package:mornye_neo/services/downloaded_embedded_cover_resolver.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/album_track_tile.dart';
+import 'package:mornye_neo/widgets/desktop/track_table.dart';
+import 'package:mornye_neo/widgets/mornye_neo_context_menu.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/now_playing_indicator.dart';
+import 'package:mornye_neo/widgets/song_row_tap.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/app_icon_finder.dart';
@@ -115,7 +115,9 @@ Future<void> _rowsFollowPlayback(
         playbackLoadingProvider.overrideWith((ref) => false),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.light)
+            : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const DownloadedAlbumScreen(
@@ -137,9 +139,8 @@ Future<void> _rowsFollowPlayback(
 
   if (desktop) {
     final table = find.byType(SliverTrackTable);
-    final notifier = ProviderScope.containerOf(
-      tester.element(table),
-    ).read(settingsProvider.notifier);
+    final notifier = ProviderScope.containerOf(tester.element(table))
+        .read(settingsProvider.notifier);
     Finder text(String label) =>
         find.descendant(of: table, matching: find.text(label));
     expect(text('3:00'), findsNWidgets(2));
@@ -163,13 +164,12 @@ Future<void> _rowsFollowPlayback(
   expect(row('Second'), findsOneWidget);
   Finder rowText(String value) =>
       find.descendant(of: row('Second'), matching: find.text(value));
-  // A Mornye phone row leaves out the album's own artist.
+  // A Mornye Neo phone row leaves out the album's own artist.
   final credit = mornye ? 'FLAC' : 'Artist • FLAC';
   expect(rowText('Artist'), mornye ? findsNothing : findsOneWidget);
   expect(rowText('3:00'), findsOneWidget);
-  final settings = ProviderScope.containerOf(
-    tester.element(row('Second')),
-  ).read(settingsProvider.notifier);
+  final settings = ProviderScope.containerOf(tester.element(row('Second')))
+      .read(settingsProvider.notifier);
   settings.setShowAlbumTrackFormat(true);
   settings.setAlbumTrackTime(AlbumTrackTime.padded);
   await tester.pump();
@@ -181,7 +181,7 @@ Future<void> _rowsFollowPlayback(
   expect(rowText(credit), findsOneWidget);
   expect(tester.widget<AlbumTrackTile>(row('Second')).isCurrent, isTrue);
   expect(tester.widget<AlbumTrackTile>(row('First')).isCurrent, isFalse);
-  // A Mornye phone row shows a More glyph in place of the play button.
+  // A Mornye Neo phone row shows a More glyph in place of the play button.
   final rowGlyph = tapPlays || mornye ? findsNothing : findsOneWidget;
   expect(
     find.descendant(of: row('Second'), matching: findByTooltip('Pause')),
@@ -216,7 +216,7 @@ Future<void> _rowsFollowPlayback(
     find.descendant(of: row('Second'), matching: findByTooltip('Show menu')),
   );
   await tester.pumpAndSettle();
-  final menu = find.byType(MornyeContextMenu);
+  final menu = find.byType(MornyeNeoContextMenu);
   expect(find.descendant(of: menu, matching: find.text('Pause')), findsOne);
   expect(find.descendant(of: menu, matching: find.text('Play')), findsNothing);
 }

@@ -4,10 +4,10 @@ import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/page_transitions.dart';
 
 void main() {
   test('spring curves start at rest and settle within their duration', () {
@@ -27,9 +27,9 @@ void main() {
   });
 
   test('spatial springs overshoot while effects springs do not', () {
-    double peak(SpringCurve curve) => [
-      for (var t = 0.0; t <= 1; t += 0.01) curve.transform(t),
-    ].reduce((a, b) => a > b ? a : b);
+    double peak(SpringCurve curve) =>
+        [for (var t = 0.0; t <= 1; t += 0.01) curve.transform(t)]
+            .reduce((a, b) => a > b ? a : b);
 
     expect(
       peak(SpringCurve(M3EMotion.expressiveSpatialDefault)),
@@ -40,8 +40,8 @@ void main() {
 
   test('a leaving child goes the way the spring moves, fastest first', () {
     for (final spec in [
-      MornyeMotion.standard,
-      MornyeMotion.effects,
+      MornyeNeoMotion.standard,
+      MornyeNeoMotion.effects,
       AppMotionSpec(
         SpringCurve(M3EMotion.effectsDefault).duration,
         SpringCurve(M3EMotion.effectsDefault),
@@ -59,37 +59,40 @@ void main() {
     }
   });
 
-  test('Mornye springs settle without overshoot, except the snappy one', () {
-    double peak(AppMotionSpec spec) => [
-      for (var t = 0.0; t <= 1; t += 0.005) spec.curve.transform(t),
-    ].reduce((a, b) => a > b ? a : b);
+  test(
+    'Mornye Neo springs settle without overshoot, except the snappy one',
+    () {
+      double peak(AppMotionSpec spec) =>
+          [for (var t = 0.0; t <= 1; t += 0.005) spec.curve.transform(t)]
+              .reduce((a, b) => a > b ? a : b);
 
-    for (final spec in [
-      MornyeMotion.fast,
-      MornyeMotion.standard,
-      MornyeMotion.slow,
-      MornyeMotion.effectsFast,
-      MornyeMotion.effects,
-    ]) {
-      expect(spec.curve.transform(0), 0);
-      expect(spec.curve.transform(1), 1);
-      expect(peak(spec), lessThanOrEqualTo(1));
-      expect(spec.duration.inMilliseconds, inInclusiveRange(150, 800));
-    }
-    expect(peak(MornyeMotion.snappy), inExclusiveRange(1, 1.05));
-    expect(peak(MornyeMotion.glassPress), inExclusiveRange(1.01, 1.05));
-    expect(peak(MornyeMotion.glassMorph), inExclusiveRange(1.01, 1.04));
-    // Most of the way early: a spring is not a slow ease.
-    expect(MornyeMotion.standard.curve.transform(0.5), greaterThan(0.9));
-    expect(
-      MornyeMotion.fast.duration,
-      lessThan(MornyeMotion.standard.duration),
-    );
-    expect(
-      MornyeMotion.standard.duration,
-      lessThan(MornyeMotion.slow.duration),
-    );
-  });
+      for (final spec in [
+        MornyeNeoMotion.fast,
+        MornyeNeoMotion.standard,
+        MornyeNeoMotion.slow,
+        MornyeNeoMotion.effectsFast,
+        MornyeNeoMotion.effects,
+      ]) {
+        expect(spec.curve.transform(0), 0);
+        expect(spec.curve.transform(1), 1);
+        expect(peak(spec), lessThanOrEqualTo(1));
+        expect(spec.duration.inMilliseconds, inInclusiveRange(150, 800));
+      }
+      expect(peak(MornyeNeoMotion.snappy), inExclusiveRange(1, 1.05));
+      expect(peak(MornyeNeoMotion.glassPress), inExclusiveRange(1.01, 1.05));
+      expect(peak(MornyeNeoMotion.glassMorph), inExclusiveRange(1.01, 1.04));
+      // Most of the way early: a spring is not a slow ease.
+      expect(MornyeNeoMotion.standard.curve.transform(0.5), greaterThan(0.9));
+      expect(
+        MornyeNeoMotion.fast.duration,
+        lessThan(MornyeNeoMotion.standard.duration),
+      );
+      expect(
+        MornyeNeoMotion.standard.duration,
+        lessThan(MornyeNeoMotion.slow.duration),
+      );
+    },
+  );
 
   const eased = AppMotionSpec(Duration(milliseconds: 250), Curves.easeOutCubic);
 
@@ -125,10 +128,10 @@ void main() {
   ) async {
     final material = await resolve(tester, theme: AppTheme.light());
     expect(material.curve, isA<SpringCurve>());
-    expect(material, isNot(same(MornyeMotion.standard)));
+    expect(material, isNot(same(MornyeNeoMotion.standard)));
     for (final theme in [
       AppTheme.light(),
-      MornyeTheme.build(Brightness.light),
+      MornyeNeoTheme.build(Brightness.light),
     ]) {
       final spec = await resolve(tester, theme: theme, reduceMotion: true);
       expect(spec.curve, Curves.easeOutCubic);
@@ -314,34 +317,37 @@ void main() {
     tearDown(() => MotionPace.speed = 1);
 
     test('leaves the designed motion alone at normal speed', () {
-      final designed = MornyeMotion.standard;
-      expect(MornyeMotion.standard, same(designed));
+      final designed = MornyeNeoMotion.standard;
+      expect(MornyeNeoMotion.standard, same(designed));
       expect(
         MotionPace.duration(const Duration(milliseconds: 300)),
         const Duration(milliseconds: 300),
       );
-      expect(MornyeMotion.standardSpring, same(MornyeMotion.standardSpring));
+      expect(
+        MornyeNeoMotion.standardSpring,
+        same(MornyeNeoMotion.standardSpring),
+      );
     });
 
     test('shortens and lengthens the presets, keeping their curves', () {
-      final designed = MornyeMotion.standard;
+      final designed = MornyeNeoMotion.standard;
       final page = AppMotion.materialPage;
       MotionPace.speed = 2;
-      expect(MornyeMotion.standard.duration, designed.duration * 0.5);
-      expect(MornyeMotion.standard.curve, same(designed.curve));
+      expect(MornyeNeoMotion.standard.duration, designed.duration * 0.5);
+      expect(MornyeNeoMotion.standard.curve, same(designed.curve));
       expect(AppMotion.materialPage.duration, page.duration * 0.5);
       MotionPace.speed = 0.5;
-      expect(MornyeMotion.standard.duration, designed.duration * 2);
+      expect(MornyeNeoMotion.standard.duration, designed.duration * 2);
       for (final invalid in [0.0, -1.0, double.nan, double.infinity]) {
         MotionPace.speed = invalid;
-        expect(MornyeMotion.standard, same(designed));
+        expect(MornyeNeoMotion.standard, same(designed));
       }
     });
 
     test('a paced spring is the designed spring on a faster clock', () {
-      final designed = MornyeMotion.snappySpring;
+      final designed = MornyeNeoMotion.snappySpring;
       MotionPace.speed = 2;
-      final paced = MornyeMotion.snappySpring;
+      final paced = MornyeNeoMotion.snappySpring;
       final a = SpringSimulation(designed, 0, 1, 0);
       final b = SpringSimulation(paced, 0, 1, 0);
       for (final t in [0.05, 0.1, 0.2, 0.35, 0.6]) {
@@ -349,9 +355,9 @@ void main() {
       }
     });
 
-    testWidgets('Material and Mornye sites follow it; reduced motion does '
+    testWidgets('Material and Mornye Neo sites follow it; reduced motion does '
         'not', (tester) async {
-      final themes = [AppTheme.light(), MornyeTheme.build(Brightness.light)];
+      final themes = [AppTheme.light(), MornyeNeoTheme.build(Brightness.light)];
       for (final theme in themes) {
         final designed = await resolve(tester, theme: theme);
         MotionPace.speed = 2;
@@ -365,28 +371,28 @@ void main() {
     });
   });
 
-  testWidgets('Mornye uses its own spring where the site animates', (
+  testWidgets('Mornye Neo uses its own spring where the site animates', (
     tester,
   ) async {
-    final theme = MornyeTheme.build(Brightness.light);
-    expect(await resolve(tester, theme: theme), same(MornyeMotion.standard));
+    final theme = MornyeNeoTheme.build(Brightness.light);
+    expect(await resolve(tester, theme: theme), same(MornyeNeoMotion.standard));
 
     // A site that does not move outside Material stays still.
     const still = AppMotionSpec(Duration.zero, Curves.linear);
     expect(await resolve(tester, theme: theme, fallback: still), same(still));
 
-    // A site may name its own Mornye motion.
+    // A site may name its own Mornye Neo motion.
     expect(
-      await resolve(tester, theme: theme, mornye: MornyeMotion.snappy),
-      same(MornyeMotion.snappy),
+      await resolve(tester, theme: theme, mornye: MornyeNeoMotion.snappy),
+      same(MornyeNeoMotion.snappy),
     );
     expect(
       await resolve(
         tester,
         theme: AppTheme.light(),
-        mornye: MornyeMotion.snappy,
+        mornye: MornyeNeoMotion.snappy,
       ),
-      isNot(same(MornyeMotion.snappy)),
+      isNot(same(MornyeNeoMotion.snappy)),
     );
   });
 
@@ -417,15 +423,17 @@ void main() {
         return style;
       }
 
-      final mornyeStyle = await readStyle(MornyeTheme.build(Brightness.light));
+      final mornyeStyle = await readStyle(
+        MornyeNeoTheme.build(Brightness.light),
+      );
       expect(mornyeStyle, isNotNull);
-      expect(mornyeStyle!.duration, MornyeMotion.slow.duration);
-      expect(mornyeStyle.curve, MornyeMotion.slow.curve);
-      expect(mornyeStyle.reverseDuration, MornyeMotion.fast.duration);
-      expect(mornyeStyle.reverseCurve, same(MornyeMotion.fastLeaving));
+      expect(mornyeStyle!.duration, MornyeNeoMotion.slow.duration);
+      expect(mornyeStyle.curve, MornyeNeoMotion.slow.curve);
+      expect(mornyeStyle.reverseDuration, MornyeNeoMotion.fast.duration);
+      expect(mornyeStyle.reverseCurve, same(MornyeNeoMotion.fastLeaving));
       expect(
         mornyeStyle.reverseCurve!.transform(0.75),
-        closeTo(MornyeMotion.fast.leaving.transform(0.75), 1e-9),
+        closeTo(MornyeNeoMotion.fast.leaving.transform(0.75), 1e-9),
       );
 
       final materialStyle = await readStyle(AppTheme.light());
@@ -436,14 +444,16 @@ void main() {
       expect(materialStyle.reverseCurve!.transform(0.75), lessThan(0.6));
 
       MotionPace.speed = 2;
-      final fastMornye = await readStyle(MornyeTheme.build(Brightness.light));
+      final fastMornye = await readStyle(
+        MornyeNeoTheme.build(Brightness.light),
+      );
       expect(fastMornye!.duration, mornyeStyle.duration! * 0.5);
       expect(fastMornye.reverseDuration, mornyeStyle.reverseDuration! * 0.5);
       MotionPace.speed = 1;
 
       for (final theme in [
         AppTheme.light(),
-        MornyeTheme.build(Brightness.light),
+        MornyeNeoTheme.build(Brightness.light),
       ]) {
         final reduced = await readStyle(theme, reduceMotion: true);
         expect(reduced, AnimationStyle.noAnimation);

@@ -1,11 +1,11 @@
 import 'package:flutter/rendering.dart' show ShaderMaskLayer;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/decorative_phase.dart';
+import 'package:mornye_neo/widgets/loaded_sliver_fade_in.dart';
 
 Widget _app(Widget child, {bool reduced = false}) => MaterialApp(
   theme: AppTheme.light(),
@@ -163,12 +163,12 @@ void main() {
       expect(itemOpacities(tester), isEmpty);
     });
 
-    testWidgets('Mornye skips list stagger and shows rows at once', (
+    testWidgets('Mornye Neo skips list stagger and shows rows at once', (
       tester,
     ) async {
       await tester.pumpWidget(
         MaterialApp(
-          theme: MornyeTheme.build(Brightness.light),
+          theme: MornyeNeoTheme.build(Brightness.light),
           home: const Scaffold(
             body: StaggeredListItem(index: 2, child: Text('row')),
           ),

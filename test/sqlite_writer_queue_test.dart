@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/history_schema.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
+import 'package:mornye_neo/models/download_history.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/history_schema.dart';
+import 'package:mornye_neo/services/sqlite_helpers.dart' as sqlite;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 /// Counts the transactions History starts; every lost race starts another.
@@ -276,9 +276,8 @@ void main() {
   });
 
   test('the Library connection joins the queue where it attaches History', () {
-    final source = File(
-      'lib/services/library_database.dart',
-    ).readAsStringSync();
+    final source = File('lib/services/library_database.dart')
+        .readAsStringSync();
     final attach = source.indexOf("'ATTACH DATABASE ? AS history_db'");
     final join = source.indexOf(
       'sqlite.joinWriterQueue(db, sqlite.historyWriterQueue)',

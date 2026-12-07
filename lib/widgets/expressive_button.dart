@@ -1,23 +1,24 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoButton;
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
 
-/// Under this, a Mornye phone or tablet draws the shared button as an accent
+/// Under this, a Mornye Neo phone or tablet draws the shared button as an accent
 /// text action, as the reference app's empty pages offer their next step.
-class MornyePlainActionScope extends InheritedWidget {
-  const MornyePlainActionScope({super.key, required super.child});
+class MornyeNeoPlainActionScope extends InheritedWidget {
+  const MornyeNeoPlainActionScope({super.key, required super.child});
 
   static bool of(BuildContext context) =>
-      context.getInheritedWidgetOfExactType<MornyePlainActionScope>() != null;
+      context.getInheritedWidgetOfExactType<MornyeNeoPlainActionScope>() !=
+      null;
 
   @override
-  bool updateShouldNotify(MornyePlainActionScope oldWidget) => false;
+  bool updateShouldNotify(MornyeNeoPlainActionScope oldWidget) => false;
 }
 
 /// Expressive actions retain caller colors, disabled states and flexible labels.
@@ -77,7 +78,7 @@ class ExpressiveButton extends StatelessWidget {
         );
       }
       if (!isDesktopPlatform &&
-          MornyePlainActionScope.of(context) &&
+          MornyeNeoPlainActionScope.of(context) &&
           style?.backgroundColor == null &&
           style?.foregroundColor == null) {
         return _buildMornyePlain(context);
@@ -219,7 +220,7 @@ class ExpressiveButton extends StatelessWidget {
     } else if (tonal) {
       background =
           customBg ??
-          MornyeTheme.controlFill(context, enabled: onPressed != null);
+          MornyeNeoTheme.controlFill(context, enabled: onPressed != null);
       foreground =
           customFg ??
           (onPressed == null
@@ -229,7 +230,7 @@ class ExpressiveButton extends StatelessWidget {
       background =
           customBg ??
           (onPressed == null
-              ? MornyeTheme.controlFill(context, enabled: false)
+              ? MornyeNeoTheme.controlFill(context, enabled: false)
               : scheme.primary);
       foreground =
           customFg ??
@@ -258,7 +259,7 @@ class ExpressiveButton extends StatelessWidget {
       color: background == Colors.transparent ? null : background,
       disabledColor: text || outlined
           ? Colors.transparent
-          : MornyeTheme.controlFill(context, enabled: false),
+          : MornyeNeoTheme.controlFill(context, enabled: false),
       padding: padding,
       borderRadius: BorderRadius.circular(radius),
       minimumSize: minSize == null || minSize == Size.zero

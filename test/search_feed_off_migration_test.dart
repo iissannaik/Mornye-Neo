@@ -4,8 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -37,9 +37,9 @@ void main() {
     final preferences = await SharedPreferences.getInstance();
     expect(preferences.getInt('settings_migration_version'), 17);
     // What is stored must agree with what the app holds.
-    final stored =
-        jsonDecode(preferences.getString('app_settings')!)
-            as Map<String, dynamic>;
+    final stored = jsonDecode(
+      preferences.getString('app_settings')!,
+    ) as Map<String, dynamic>;
     expect(
       AppSettings.fromJson(stored).homeFeedProvider,
       container.read(settingsProvider).homeFeedProvider,

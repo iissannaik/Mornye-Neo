@@ -6,14 +6,14 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
+import 'package:mornye_neo/services/cover_cache_manager.dart';
+import 'package:mornye_neo/services/cover_store.dart';
+import 'package:mornye_neo/services/downloaded_embedded_cover_resolver.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/cover_palette.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/image_cache_utils.dart';
 
 class CachedCoverImage extends StatelessWidget {
   static const int _defaultMinCacheExtent = 64;
@@ -150,9 +150,9 @@ class CachedCoverImage extends StatelessWidget {
 
   static int? _cacheExtentForLogicalSize(BuildContext context, double? size) {
     if (size == null || !size.isFinite || size <= 0) return null;
-    final dpr = MediaQuery.devicePixelRatioOf(
-      context,
-    ).clamp(1.0, 3.0).toDouble();
+    final dpr = MediaQuery.devicePixelRatioOf(context)
+        .clamp(1.0, 3.0)
+        .toDouble();
     return (size * dpr)
         .round()
         .clamp(_defaultMinCacheExtent, _defaultMaxCacheExtent)
@@ -804,9 +804,8 @@ Future<void> prepareTrackDetailsCover(
 Future<String?> trackDetailsEmbeddedCover(String filePath) async {
   if (filePath.startsWith('network://')) return null;
   try {
-    return await DownloadedEmbeddedCoverResolver.resolveOrExtract(
-      filePath,
-    ).timeout(const Duration(milliseconds: 300));
+    return await DownloadedEmbeddedCoverResolver.resolveOrExtract(filePath)
+        .timeout(const Duration(milliseconds: 300));
   } catch (_) {
     return null;
   }

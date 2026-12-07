@@ -11,31 +11,31 @@ import 'package:material_3_expressive/material_3_expressive.dart'
     show M3EShapeKind;
 import 'package:share_plus/share_plus.dart' show ShareParams, SharePlus, XFile;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/utils/lyrics_timeline.dart';
-import 'package:mornye/utils/text_direction.dart';
-import 'package:mornye/utils/widget_capture.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/cover_palette.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/page_transitions.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
+import 'package:mornye_neo/utils/lyrics_timeline.dart';
+import 'package:mornye_neo/utils/text_direction.dart';
+import 'package:mornye_neo/utils/widget_capture.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_shape.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_plain_row.dart'
     show desktopPlainRule;
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart'
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart'
     show DesktopSegmentedControl;
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_window.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/player_artwork.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 /// Story-sized lyric cards stay short, like quoting a song rather than
 /// reproducing its lyrics.
@@ -584,7 +584,7 @@ class _LyricsShareScreenState extends State<LyricsShareScreen> {
     );
   }
 
-  /// A Mornye computer: the card beside one column with the lines, the
+  /// A Mornye Neo computer: the card beside one column with the lines, the
   /// style and the two actions, under the window's title bar row.
   Widget _desktopPage(BuildContext context) {
     final theme = Theme.of(context);
@@ -727,7 +727,7 @@ class _LyricsShareScreenState extends State<LyricsShareScreen> {
   );
 }
 
-/// The lyric card page's top row on a Mornye computer: it drags the window,
+/// The lyric card page's top row on a Mornye Neo computer: it drags the window,
 /// with close after the window controls and the title centered.
 class _DesktopShareBar extends StatelessWidget {
   const _DesktopShareBar({required this.title});
@@ -782,7 +782,7 @@ class _DesktopShareBar extends StatelessWidget {
   }
 }
 
-/// One lyric line of a Mornye computer: a small checkbox, 13 pt text that
+/// One lyric line of a Mornye Neo computer: a small checkbox, 13 pt text that
 /// wraps, and a hairline under the text.
 class _DesktopLineChoice extends StatelessWidget {
   const _DesktopLineChoice({
@@ -826,7 +826,7 @@ class _DesktopLineChoice extends StatelessWidget {
   );
 }
 
-/// The card's look on a Mornye computer: a gray label beside each small
+/// The card's look on a Mornye Neo computer: a gray label beside each small
 /// control.
 class _DesktopStylePane extends StatelessWidget {
   const _DesktopStylePane({required this.style, required this.onChanged});
@@ -1026,9 +1026,8 @@ class _StylePane extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final tokens = context.tokens;
-    final label = Theme.of(context).textTheme.titleSmall?.copyWith(
-      color: Theme.of(context).colorScheme.onSurfaceVariant,
-    );
+    final label = Theme.of(context).textTheme.titleSmall
+        ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
     Widget group(String title, Widget choice) => Padding(
       padding: EdgeInsets.only(bottom: tokens.gapMd),
       child: Column(
@@ -1142,11 +1141,11 @@ class ShareCardBackgroundPicker extends StatelessWidget {
     final labels = _backgroundLabels(l10n);
     final swatches = _backgroundSwatches(colors);
     // A small control: the fast spatial spring overshoots by itself in
-    // Material, Mornye settles without a bounce, reduced motion jumps.
+    // Material, Mornye Neo settles without a bounce, reduced motion jumps.
     final morph = AppMotion.spatialFast(
       context,
       _still,
-      mornye: MornyeMotion.fast,
+      mornye: MornyeNeoMotion.fast,
     );
     return Container(
       height: 64,
@@ -1246,7 +1245,7 @@ class _SelectionCount extends StatelessWidget {
     final tint = AppMotion.effectsFast(
       context,
       _still,
-      mornye: MornyeMotion.effectsFast,
+      mornye: MornyeNeoMotion.effectsFast,
     );
     return AnimatedContainer(
       duration: tint.duration,
@@ -1302,12 +1301,12 @@ class _LineChoice extends StatelessWidget {
     final reshape = AppMotion.spatial(
       context,
       _still,
-      mornye: MornyeMotion.standard,
+      mornye: MornyeNeoMotion.standard,
     );
     final check = AppMotion.spatialFast(
       context,
       _still,
-      mornye: MornyeMotion.fast,
+      mornye: MornyeNeoMotion.fast,
     );
     return Padding(
       padding: EdgeInsets.only(bottom: last ? 0 : 2),

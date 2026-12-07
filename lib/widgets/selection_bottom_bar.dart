@@ -5,19 +5,19 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart'
     show DesktopGlyphButton, DesktopTextAction;
-import 'package:mornye/widgets/desktop/detail_header.dart'
+import 'package:mornye_neo/widgets/desktop/detail_header.dart'
     show desktopDetailBottomInset;
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/l10n/l10n.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/expressive_icon_button.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
 
 /// Hosts selection bars above the shell navigation while keeping modal routes
 /// above the bar. A raw entry in the root [Overlay] stays above routes pushed
@@ -231,7 +231,7 @@ class _AnimatedSelectionBottomBarState extends State<AnimatedSelectionBottomBar>
     final slide = AppMotion.spatial(
       context,
       const AppMotionSpec(Duration.zero, Curves.linear),
-      mornye: MornyeMotion.standard,
+      mornye: MornyeNeoMotion.standard,
     );
     final fade = AppMotion.effects(
       context,
@@ -273,7 +273,7 @@ class _AnimatedSelectionBottomBarState extends State<AnimatedSelectionBottomBar>
       position: _slideAnimation,
       child: widget.child,
     );
-    // An opacity layer isolates Mornye's glass BackdropFilter during entrance.
+    // An opacity layer isolates Mornye Neo's glass BackdropFilter during entrance.
     if (context.isMornye) return slide;
     return FadeTransition(opacity: _fadeAnimation, child: slide);
   }
@@ -353,11 +353,10 @@ class SelectionBottomBar extends StatelessWidget {
               children: [
                 if (context.isMornye)
                   Tooltip(
-                    message: MaterialLocalizations.of(
-                      context,
-                    ).closeButtonTooltip,
+                    message: MaterialLocalizations.of(context)
+                        .closeButtonTooltip,
                     child: CupertinoButton(
-                      color: MornyeTheme.controlFill(context),
+                      color: MornyeNeoTheme.controlFill(context),
                       borderRadius: BorderRadius.circular(28),
                       padding: const EdgeInsets.all(12),
                       onPressed: onClose,
@@ -371,9 +370,8 @@ class SelectionBottomBar extends StatelessWidget {
                 else
                   ExpressiveIconButton(
                     onPressed: onClose,
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).closeButtonTooltip,
+                    tooltip: MaterialLocalizations.of(context)
+                        .closeButtonTooltip,
                     icon: const Icon(Icons.close),
                     foregroundColor: colorScheme.onSecondaryContainer,
                     backgroundColor: colorScheme.surfaceContainerHighest,
@@ -444,7 +442,7 @@ class SelectionBottomBar extends StatelessWidget {
     const floatingMargin = 12.0;
     Widget surface(Widget content) {
       if (context.isMornye) {
-        final glass = MornyeGlassPanel.overlay(
+        final glass = MornyeNeoGlassPanel.overlay(
           child: MediaQuery.removePadding(
             context: context,
             removeBottom: !isDesktopPlatform,
@@ -525,7 +523,7 @@ class SelectionBottomBar extends StatelessWidget {
         children: children,
       );
     }
-    // Desktop: a bounded toolbar over the page, clear of Mornye's floating
+    // Desktop: a bounded toolbar over the page, clear of Mornye Neo's floating
     // player, rather than a sheet across the whole pane. There is no drag
     // handle, since pointer input has no gesture to tuck the actions away;
     // the close button ends the selection.
@@ -675,7 +673,7 @@ class _SelectionPanelDragState extends State<_SelectionPanelDrag>
 
   /// The style's slow spatial spring, critically damped in both styles.
   SpringDescription get _spring => context.isMornye
-      ? MornyeMotion.slowSpring
+      ? MornyeNeoMotion.slowSpring
       : MotionPace.spring(M3EMotion.expressiveSpatialSlow.toDescription());
 
   /// Tucks the actions away or brings them back. A drag hands over its
@@ -716,7 +714,7 @@ class _SelectionPanelDragState extends State<_SelectionPanelDrag>
 
   /// Moves the panel back to its place on the slow spring, from the drag's
   /// [velocity] when one hands over, or off the screen when closing: Apple's
-  /// fast spring in Mornye (preserving velocity), or M3's standard accelerate
+  /// fast spring in Mornye Neo (preserving velocity), or M3's standard accelerate
   /// exit in Material.
   Future<void> _animateToRest(double target, {double? velocity}) async {
     try {
@@ -727,7 +725,7 @@ class _SelectionPanelDragState extends State<_SelectionPanelDrag>
           await _offset
               .animateWith(
                 SpringSimulation(
-                  MornyeMotion.fastSpring,
+                  MornyeNeoMotion.fastSpring,
                   _offset.value,
                   target,
                   velocity ?? _offset.velocity,
@@ -816,12 +814,10 @@ class _SelectionPanelDragState extends State<_SelectionPanelDrag>
                         button: true,
                         expanded: _expanded,
                         label: _expanded
-                            ? MaterialLocalizations.of(
-                                context,
-                              ).expandedIconTapHint
-                            : MaterialLocalizations.of(
-                                context,
-                              ).collapsedIconTapHint,
+                            ? MaterialLocalizations.of(context)
+                                  .expandedIconTapHint
+                            : MaterialLocalizations.of(context)
+                                  .collapsedIconTapHint,
                         onTap: _toggleExpanded,
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,

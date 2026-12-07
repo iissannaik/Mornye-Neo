@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/services/shell_navigation_service.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 void main() {
   test('Radio follows Library, Search follows the Store', () {
@@ -29,7 +29,7 @@ void main() {
           mornye: mornye,
           showRadio: showRadio,
         );
-        // Material lists Settings while Radio is off; Mornye never does.
+        // Material lists Settings while Radio is off; Mornye Neo never does.
         expect(settingsTab, !mornye && !showRadio);
         for (final showStore in [false, true]) {
           final order = shellTabOrder(

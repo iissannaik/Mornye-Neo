@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/playback_deck.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('SwitchingPlaybackDeck');
 
@@ -178,9 +178,8 @@ abstract class SwitchingPlaybackDeck
   void _triggerChanged() {
     if (_disposed || !reloadsOnChange) return;
     unawaited(
-      _queueSwitch(
-        reload: true,
-      ).catchError((Object error) => _log.w('$switchName: $error')),
+      _queueSwitch(reload: true)
+          .catchError((Object error) => _log.w('$switchName: $error')),
     );
   }
 

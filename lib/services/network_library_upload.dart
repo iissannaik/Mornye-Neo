@@ -1,14 +1,14 @@
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/services/folder_path_template.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/services/lyrics_sidecar.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/file_access.dart'
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/services/folder_path_template.dart';
+import 'package:mornye_neo/services/link/features/link_save_offline.dart';
+import 'package:mornye_neo/services/lyrics_sidecar.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/file_access.dart'
     show deleteFileQuietly, isContentUri, isCueVirtualPath;
 
 /// Whether [item] is a file on this device that can be copied to network
@@ -192,14 +192,13 @@ class _Cancelled implements Exception {
   const _Cancelled();
 }
 
-typedef NetworkUploadPublish =
-    Future<void> Function(
-      String target,
-      File file,
-      String transferId, {
-      required void Function() checkpoint,
-      required void Function(int sent, int total) progress,
-    });
+typedef NetworkUploadPublish = Future<void> Function(
+  String target,
+  File file,
+  String transferId, {
+  required void Function() checkpoint,
+  required void Function(int sent, int total) progress,
+});
 
 /// Copies Library files to a network folder, never replacing a remote file:
 /// a name already there counts as skipped, and the transfer itself publishes

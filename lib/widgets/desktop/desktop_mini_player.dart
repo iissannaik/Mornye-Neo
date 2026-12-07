@@ -74,7 +74,7 @@ Future<void> _toggleMiniPlayerLyrics() async {
 /// floats above other apps while it shows; dragging anywhere but a control
 /// moves it.
 ///
-/// Material takes the track's artwork scheme on `surfaceContainer`; Mornye
+/// Material takes the track's artwork scheme on `surfaceContainer`; Mornye Neo
 /// uses the dark Now Playing background.
 class DesktopMiniPlayer extends ConsumerStatefulWidget {
   const DesktopMiniPlayer({super.key, this.metadataControllerFactory});
@@ -134,7 +134,7 @@ class _DesktopMiniPlayerState extends ConsumerState<DesktopMiniPlayer> {
   Widget _buildPanel(BuildContext context, MediaItem? mediaItem) {
     final mornye = context.isMornye;
     final theme = mornye
-        ? MornyeTheme.fromContext(context, brightness: Brightness.dark)
+        ? MornyeNeoTheme.fromContext(context, brightness: Brightness.dark)
         : Theme.of(context);
     final colorScheme = theme.colorScheme;
     return Theme(
@@ -145,7 +145,7 @@ class _DesktopMiniPlayerState extends ConsumerState<DesktopMiniPlayer> {
           fit: StackFit.expand,
           children: [
             if (mornye)
-              MornyePlayerBackground(artUri: mediaItem?.artUri)
+              MornyeNeoPlayerBackground(artUri: mediaItem?.artUri)
             else
               PlayerArtworkSurface(surface: colorScheme.surfaceContainer),
             // Behind the content, so empty space and text drag the window
@@ -206,9 +206,8 @@ class _DesktopMiniPlayerState extends ConsumerState<DesktopMiniPlayer> {
                     if (mediaItem == null)
                       Text(
                         l10n.desktopPlayerIdle,
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
+                        style: Theme.of(context).textTheme.titleSmall
+                            ?.copyWith(color: colorScheme.onSurfaceVariant),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       )
@@ -278,9 +277,8 @@ class _DesktopMiniPlayerState extends ConsumerState<DesktopMiniPlayer> {
                 ? Center(
                     child: Text(
                       l10n.nowPlayingNothingPlaying,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: colorScheme.onSurfaceVariant),
                     ),
                   )
                 : _MiniPlayerLyrics(metadata: _metadata),
@@ -461,7 +459,7 @@ class _MiniPlayerLyricsState extends ConsumerState<_MiniPlayerLyrics>
           final lineFade = AppMotion.effects(
             context,
             const AppMotionSpec(Duration.zero, Curves.linear),
-            mornye: MornyeMotion.effects,
+            mornye: MornyeNeoMotion.effects,
           );
           return Padding(
             padding: const EdgeInsets.only(top: 10),

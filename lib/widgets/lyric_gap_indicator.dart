@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/utils/synced_lyrics_scroll.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/utils/synced_lyrics_scroll.dart';
+import 'package:mornye_neo/widgets/decorative_phase.dart';
 
 /// Playback controls the fill; a gentle pulse accompanies instrumental gaps.
 class LyricGapIndicator extends ConsumerStatefulWidget {

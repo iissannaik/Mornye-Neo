@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/listening_statistics_screen.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/listening_statistics_screen.dart';
+import 'package:mornye_neo/services/listening_statistics.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -47,7 +47,7 @@ Future<void> _pump(
         ),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+        theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const ListeningStatisticsScreen(),
@@ -58,7 +58,7 @@ Future<void> _pump(
 }
 
 void main() {
-  testWidgets('Mornye on a computer lists ranked rows without cards', (
+  testWidgets('Mornye Neo on a computer lists ranked rows without cards', (
     tester,
   ) async {
     await _pump(tester, mornye: true, desktop: true);
@@ -81,7 +81,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Mornye on a computer toggles recording with a checkbox', (
+  testWidgets('Mornye Neo on a computer toggles recording with a checkbox', (
     tester,
   ) async {
     await _pump(tester, mornye: true, desktop: true);
@@ -94,7 +94,7 @@ void main() {
     expect(container.read(settingsProvider).listeningStatisticsEnabled, false);
   });
 
-  testWidgets('Mornye on a computer switches to a year and back a year', (
+  testWidgets('Mornye Neo on a computer switches to a year and back a year', (
     tester,
   ) async {
     final year = DateTime.now().year;
@@ -107,7 +107,7 @@ void main() {
     expect(find.text('${year - 1}'), findsOneWidget);
   });
 
-  testWidgets('Mornye on a computer says so when nothing was played', (
+  testWidgets('Mornye Neo on a computer says so when nothing was played', (
     tester,
   ) async {
     await _pump(

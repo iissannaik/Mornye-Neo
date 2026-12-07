@@ -4,17 +4,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/artist_screen.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/screens/artist_screen.dart'
     show DiscographyFetchingDialog;
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/batch_progress_dialog.dart';
-import 'package:mornye/widgets/desktop/desktop_alert_panel.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/batch_progress_dialog.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_alert_panel.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
 
 late BuildContext _page;
 
@@ -25,7 +25,7 @@ Future<void> _pump(WidgetTester tester, {bool mornye = true}) async {
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+        theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -87,7 +87,7 @@ void main() {
   setUp(() => debugDesktopPlatformOverride = true);
   tearDown(() => debugDesktopPlatformOverride = null);
 
-  testWidgets('a Mornye computer draws the alert as a 440 pt panel', (
+  testWidgets('a Mornye Neo computer draws the alert as a 440 pt panel', (
     tester,
   ) async {
     await _pump(tester);
@@ -96,7 +96,7 @@ void main() {
 
     expect(find.byType(DesktopAlertPanel), findsOneWidget);
     expect(
-      tester.getSize(find.byType(MornyeGlassPanel)).width,
+      tester.getSize(find.byType(MornyeNeoGlassPanel)).width,
       desktopAlertPanelWidth,
     );
     // The app's mark stands in for a missing icon beside a title.
@@ -112,9 +112,9 @@ void main() {
     expect(message.fontSize, 11);
     expect(
       message.color,
-      Theme.of(
-        tester.element(find.text('Remove example')),
-      ).colorScheme.onSurfaceVariant,
+      Theme.of(tester.element(find.text('Remove example')))
+          .colorScheme
+          .onSurfaceVariant,
     );
 
     final cancel = _push('Cancel');
@@ -128,7 +128,7 @@ void main() {
     );
     expect(
       tester.getRect(confirm).right,
-      lessThan(tester.getRect(find.byType(MornyeGlassPanel)).right),
+      lessThan(tester.getRect(find.byType(MornyeNeoGlassPanel)).right),
     );
     expect(
       tester
@@ -230,9 +230,10 @@ void main() {
     expect(controller.text, 'Example');
     // The field reads at the panel's 13 pt instead of the phone body size.
     expect(
-      Theme.of(
-        tester.element(find.byType(TextField)),
-      ).textTheme.bodyLarge?.fontSize,
+      Theme.of(tester.element(find.byType(TextField)))
+          .textTheme
+          .bodyLarge
+          ?.fontSize,
       13,
     );
   }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
@@ -337,10 +338,10 @@ void main() {
   }
 
   for (final mornye in [false, true]) {
-    testWidgets('other layouts keep their dialogs (Mornye: $mornye)', (
+    testWidgets('other layouts keep their dialogs (Mornye Neo: $mornye)', (
       tester,
     ) async {
-      // Material on a computer, or Mornye on a phone.
+      // Material on a computer, or Mornye Neo on a phone.
       if (mornye) debugDesktopPlatformOverride = false;
       await _pump(tester, mornye: mornye);
       _open(tester);

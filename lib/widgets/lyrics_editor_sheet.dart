@@ -5,35 +5,35 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/lyrics_draft.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/utils/text_direction.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/lyrics_draft.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
+import 'package:mornye_neo/utils/text_direction.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart'
     show DesktopGlyphButton, DesktopTextAction;
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart'
+import 'package:mornye_neo/widgets/desktop/desktop_plain_row.dart'
     show desktopPlainRule;
-import 'package:mornye/widgets/desktop/desktop_push_button.dart'
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart'
     show DesktopPushButton;
-import 'package:mornye/widgets/discard_changes_dialog.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_button_group.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
+import 'package:mornye_neo/widgets/discard_changes_dialog.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/expressive_button_group.dart';
+import 'package:mornye_neo/widgets/playback_seek_slider.dart';
 
 final _log = AppLogger('LyricsEditor');
 
@@ -206,11 +206,11 @@ class _LyricsEditorSheetState extends ConsumerState<LyricsEditorSheet> {
       if (context == null || !context.mounted) return;
       // The list moves as content, on a spring that stops at its place
       // instead of scrolling past it: Material's slow spatial spring is
-      // critically damped, and Mornye's standard one has no bounce.
+      // critically damped, and Mornye Neo's standard one has no bounce.
       final motion = AppMotion.spatialSlow(
         context,
         const AppMotionSpec(Duration.zero, Curves.linear),
-        mornye: MornyeMotion.standard,
+        mornye: MornyeNeoMotion.standard,
       );
       Scrollable.ensureVisible(
         context,
@@ -790,7 +790,7 @@ class _LyricsEditorSheetState extends ConsumerState<LyricsEditorSheet> {
   static bool _desktop(BuildContext context) =>
       context.isMornye && isDesktopPlatform;
 
-  /// Mornye's seek bar is white for the player: here it takes the sheet's ink.
+  /// Mornye Neo's seek bar is white for the player: here it takes the sheet's ink.
   Widget _seekInk(BuildContext context, Widget slider) {
     if (!context.isMornye) return slider;
     final ink = Theme.of(context).colorScheme.onSurface;
@@ -868,7 +868,7 @@ class _LyricsEditorRow extends StatelessWidget {
     final fill = selected
         ? scheme.secondaryContainer
         : mornye
-        ? MornyeTheme.controlFill(context)
+        ? MornyeNeoTheme.controlFill(context)
         : scheme.surfaceContainerHighest;
     final onFill = selected ? scheme.onSecondaryContainer : scheme.onSurface;
     final time = line.time;

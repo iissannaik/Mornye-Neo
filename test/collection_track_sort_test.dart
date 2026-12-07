@@ -3,20 +3,20 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/collection_track_sort_provider.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/collection_reorder_sliver.dart';
-import 'package:mornye/widgets/desktop/track_list_table.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/collection_track_sort_provider.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/library_tracks_folder_screen.dart';
+import 'package:mornye_neo/services/link/desktop/link_desktop_host.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/collection_reorder_sliver.dart';
+import 'package:mornye_neo/widgets/desktop/track_list_table.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -142,7 +142,9 @@ Future<void> _open(
         ),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.dark)
+            : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: LibraryTracksFolderScreen(
@@ -258,7 +260,9 @@ void main() {
   for (final desktop in [false, true]) {
     for (final mornye in [false, true]) {
       testWidgets('a playlist lists its songs by the chosen sort and keeps '
-          'the choice (desktop: $desktop, Mornye: $mornye)', (tester) async {
+          'the choice (desktop: $desktop, Mornye Neo: $mornye)', (
+        tester,
+      ) async {
         await _open(tester, desktop: desktop, mornye: mornye);
         expect(_shown(tester, desktop: desktop), [
           'Zebra',
@@ -339,7 +343,7 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    testWidgets('a playlist header on a computer, Mornye=$mornye', (
+    testWidgets('a playlist header on a computer, Mornye Neo=$mornye', (
       tester,
     ) async {
       await _open(tester, desktop: true, mornye: mornye);

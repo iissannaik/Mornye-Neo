@@ -6,8 +6,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart' show RenderMouseRegion;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 /// Overrides [desktopTitleBarInContent] in tests.
 bool? debugDesktopTitleBarInContentOverride;
@@ -50,7 +50,7 @@ double desktopTitleBarHeightFor(BuildContext context) =>
 double desktopWindowControlsWidthFor(BuildContext context) =>
     desktopWindowControlsWidth / AdaptiveUiScale.of(context);
 
-const _windowChannel = MethodChannel('com.zarz.mornye/window');
+const _windowChannel = MethodChannel('com.mornye.neo/window');
 
 enum DesktopWindowMode { windowed, fullscreen, borderless }
 
@@ -227,7 +227,7 @@ Future<bool> openDesktopMiniPlayerWindow(Size size) async {
 /// Returns the window from the mini player to its full size and place.
 Future<void> closeDesktopMiniPlayerWindow() => _invokeWindow('closeMiniPlayer');
 
-/// Whether the app is the active one. Like a native window's, Mornye's
+/// Whether the app is the active one. Like a native window's, Mornye Neo's
 /// desktop chrome dims while another app is in front.
 ValueListenable<bool> get desktopWindowActive {
   _windowActivity ??= AppLifecycleListener(

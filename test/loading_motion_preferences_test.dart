@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
 
 void main() {
   for (final reduced in [false, true]) {
@@ -19,9 +19,8 @@ void main() {
               builder: (context, setState) {
                 update = setState;
                 return MediaQuery(
-                  data: MediaQuery.of(
-                    context,
-                  ).copyWith(disableAnimations: reduced && stopped),
+                  data: MediaQuery.of(context)
+                      .copyWith(disableAnimations: reduced && stopped),
                   child: TickerMode(
                     enabled: reduced || !stopped,
                     child: const Column(

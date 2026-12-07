@@ -2,10 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_chrome.dart' show MornyeGlassPanel;
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart'
+    show MornyeNeoGlassPanel;
 
 Widget _app(
   Locale locale,
@@ -13,7 +14,7 @@ Widget _app(
   bool mornye = false,
 }) => ProviderScope(
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.light) : null,
+    theme: mornye ? MornyeNeoTheme.build(Brightness.light) : null,
     locale: locale,
     localizationsDelegates: appLocalizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
@@ -61,7 +62,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('the message uses the Mornye glass in the Mornye style', (
+  testWidgets('the message uses the Mornye Neo glass in the Mornye Neo style', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -76,7 +77,7 @@ void main() {
     final message = find.text('Artist information not available');
     expect(message, findsOneWidget);
     expect(
-      find.ancestor(of: message, matching: find.byType(MornyeGlassPanel)),
+      find.ancestor(of: message, matching: find.byType(MornyeNeoGlassPanel)),
       findsOneWidget,
     );
     await tester.pumpWidget(const SizedBox());

@@ -1,30 +1,30 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_crash_banner.dart';
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
+import 'package:mornye_neo/widgets/app_crash_banner.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderScope;
 import 'package:share_plus/share_plus.dart' show ShareParams, SharePlus;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart'
     show mornyeGlassLevelProvider;
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_menu_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/utils/ordered_range_selection.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_form_choice.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_menu_button.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/app_search_field.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/sliver_layout_info_builder.dart';
+import 'package:mornye_neo/utils/ordered_range_selection.dart';
 
 part 'log_screen_widgets.dart';
 
@@ -325,7 +325,7 @@ class _LogScreenState extends State<LogScreen> {
     final logs = _filteredLogs;
     final isFiltered = _selectedLevel != 'ALL' || _searchQuery.isNotEmpty;
 
-    return MornyeSettingsTheme(
+    return MornyeNeoSettingsTheme(
       child: PopScope(
         canPop: !_selectionMode,
         onPopInvokedWithResult: (didPop, result) {
@@ -341,9 +341,8 @@ class _LogScreenState extends State<LogScreen> {
                     : context.l10n.logTitle,
                 leading: _selectionMode
                     ? AppIconButton(
-                        tooltip: MaterialLocalizations.of(
-                          context,
-                        ).closeButtonTooltip,
+                        tooltip: MaterialLocalizations.of(context)
+                            .closeButtonTooltip,
                         icon: const AppIcon.adaptive(Icons.close),
                         onPressed: _exitSelectionMode,
                       )
@@ -398,9 +397,8 @@ class _LogScreenState extends State<LogScreen> {
                         ),
                         AppMenuButton<String>(
                           icon: const AppIcon.adaptive(Icons.more_vert),
-                          tooltip: MaterialLocalizations.of(
-                            context,
-                          ).showMenuTooltip,
+                          tooltip: MaterialLocalizations.of(context)
+                              .showMenuTooltip,
                           onSelected: (value) {
                             switch (value) {
                               case 'share':
@@ -433,7 +431,7 @@ class _LogScreenState extends State<LogScreen> {
               ...settingsSectionSlivers(
                 title: context.l10n.logFilterSection,
                 children: [
-                  if (MornyeSettingsForm.of(context))
+                  if (MornyeNeoSettingsForm.of(context))
                     SettingsFormChoiceRow(
                       title: context.l10n.logFilterLevel,
                       labels: [
@@ -457,7 +455,7 @@ class _LogScreenState extends State<LogScreen> {
                       child: Row(
                         children: [
                           // A computer's rows carry no leading glyph.
-                          if (!MornyeSettingsTheme.desktopList(context)) ...[
+                          if (!MornyeNeoSettingsTheme.desktopList(context)) ...[
                             AppIcon(
                               Icons.filter_list,
                               color: colorScheme.onSurfaceVariant,
@@ -510,8 +508,8 @@ class _LogScreenState extends State<LogScreen> {
                       ),
                     ),
                   if (context.isMornye &&
-                      !MornyeSettingsForm.of(context) &&
-                      !MornyeSettingsTheme.desktopList(context))
+                      !MornyeNeoSettingsForm.of(context) &&
+                      !MornyeNeoSettingsTheme.desktopList(context))
                     Divider(
                       height: 1,
                       indent: 56,
@@ -525,8 +523,8 @@ class _LogScreenState extends State<LogScreen> {
                     ),
                     child: AppSearchField(
                       compact:
-                          MornyeSettingsForm.of(context) ||
-                          MornyeSettingsTheme.desktopList(context),
+                          MornyeNeoSettingsForm.of(context) ||
+                          MornyeNeoSettingsTheme.desktopList(context),
                       controller: _searchController,
                       hintText: context.l10n.logSearchHint,
                       clearTooltip: context.l10n.logClearSearch,
@@ -551,7 +549,7 @@ class _LogScreenState extends State<LogScreen> {
               ),
 
               // The desktop Settings form says it as a note on its column.
-              logs.isEmpty && MornyeSettingsForm.of(context)
+              logs.isEmpty && MornyeNeoSettingsForm.of(context)
                   ? SliverToBoxAdapter(
                       child: SettingsInfoCard(
                         icon: Icons.article_outlined,
@@ -611,7 +609,7 @@ class _LogScreenState extends State<LogScreen> {
                       builder: (context, width) => SliverSettingsGroup(
                         // In the desktop form the rows' text starts on the
                         // control column, under the section header.
-                        margin: MornyeSettingsForm.of(context)
+                        margin: MornyeNeoSettingsForm.of(context)
                             ? EdgeInsetsDirectional.fromSTEB(
                                 settingsFormColumn(width).controls - 8,
                                 4,

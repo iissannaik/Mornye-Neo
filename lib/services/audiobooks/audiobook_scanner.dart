@@ -3,12 +3,12 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/services/audiobooks/audiobook_listing.dart';
-import 'package:mornye/services/audiobooks/audiobook_models.dart';
-import 'package:mornye/services/audiobooks/audiobook_names.dart';
-import 'package:mornye/services/audiobooks/audiobook_probe.dart';
-import 'package:mornye/services/media_chapters.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/services/audiobooks/audiobook_listing.dart';
+import 'package:mornye_neo/services/audiobooks/audiobook_models.dart';
+import 'package:mornye_neo/services/audiobooks/audiobook_names.dart';
+import 'package:mornye_neo/services/audiobooks/audiobook_probe.dart';
+import 'package:mornye_neo/services/media_chapters.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 /// How far a scan of one folder got.
 @immutable
@@ -69,16 +69,16 @@ typedef AudiobookFolderOpening = ({
   Future<void> Function() close,
 });
 
-typedef AudiobookFolderOpener =
-    Future<AudiobookFolderOpening> Function(AudiobookFolder folder);
+typedef AudiobookFolderOpener = Future<AudiobookFolderOpening> Function(
+  AudiobookFolder folder,
+);
 
 /// Receives the chapters a probe read for a file at its signature.
-typedef AudiobookChapterSink =
-    Future<void> Function(
-      String source,
-      String signature,
-      List<MediaChapter> chapters,
-    );
+typedef AudiobookChapterSink = Future<void> Function(
+  String source,
+  String signature,
+  List<MediaChapter> chapters,
+);
 
 /// Finds the books in an audiobook folder. A folder that directly holds
 /// audio files is one book; disc folders inside it join it; a lone file in

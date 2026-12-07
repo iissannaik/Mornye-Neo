@@ -1,29 +1,29 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoButton;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/link/link_transfers.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/desktop/desktop_download_row.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/services/link/link_transfers.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_download_row.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_info_section.dart'
     show desktopInfoHeadingStyle;
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/network_desktop_list.dart'
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/desktop/network_desktop_list.dart'
     show NetworkDesktopNote;
-import 'package:mornye/widgets/error_card.dart' show EmptyState;
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/link/link_transfer_tile.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:mornye_neo/widgets/error_card.dart' show EmptyState;
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/link/link_transfer_tile.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/sliver_layout_info_builder.dart';
 
 /// Opens the Transfers list: a page on phones, a dialog of the list size
 /// class on desktop.
@@ -38,7 +38,7 @@ Future<void> showLinkTransfers(BuildContext context) {
   }
   return Navigator.of(context).push(
     slidePageRoute<void>(
-      page: const MornyeSettingsTheme(child: LinkTransfersPage()),
+      page: const MornyeNeoSettingsTheme(child: LinkTransfersPage()),
     ),
   );
 }
@@ -177,7 +177,7 @@ class _TransfersListState extends ConsumerState<_TransfersList> {
       message: l10n.linkTransfersEmptyMessage,
     );
 
-    // Mornye on a computer: plain rows under 15 pt headings, and a gray
+    // Mornye Neo on a computer: plain rows under 15 pt headings, and a gray
     // line while there are none.
     final desk = isDesktopPlatform && context.isMornye;
     final sections = [
@@ -291,7 +291,7 @@ class _TransfersListState extends ConsumerState<_TransfersList> {
 
 /// A group of transfers drawn like a [SettingsGroup], in its fill as the
 /// Devices sheet is: connected surfaces on Material, one inset grouped
-/// surface with separators on Mornye.
+/// surface with separators on Mornye Neo.
 class _TransferGroup extends StatelessWidget {
   const _TransferGroup({
     required this.transfers,
@@ -299,7 +299,7 @@ class _TransferGroup extends StatelessWidget {
     required this.onToggle,
   });
 
-  /// The corner of a Mornye group, as [SettingsGroup] draws it.
+  /// The corner of a Mornye Neo group, as [SettingsGroup] draws it.
   static const _mornyeRadius = Radius.circular(28);
 
   final List<LinkTransfer> transfers;
@@ -387,7 +387,7 @@ class _TransferGroup extends StatelessWidget {
 }
 
 /// Clear finished: an icon in the Material page header, a text button in
-/// the desktop dialog's footer ([text]) and in Mornye.
+/// the desktop dialog's footer ([text]) and in Mornye Neo.
 class _ClearFinishedButton extends StatelessWidget {
   const _ClearFinishedButton({required this.onPressed, this.text = false});
 
@@ -409,9 +409,8 @@ class _ClearFinishedButton extends StatelessWidget {
         onPressed: onPressed,
         child: Text(
           label,
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-            color: Theme.of(context).colorScheme.primary,
-          ),
+          style: Theme.of(context).textTheme.bodyLarge
+              ?.copyWith(color: Theme.of(context).colorScheme.primary),
         ),
       );
     }

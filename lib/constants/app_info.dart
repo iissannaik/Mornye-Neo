@@ -15,21 +15,22 @@ class AppInfo {
   static String versionLabel({bool debug = kDebugMode}) =>
       debug ? 'Internal' : version;
 
-  static const String appName = 'Mornye';
+  static const String appName = 'Mornye Neo';
   static const String license = 'LGPL-3.0-only';
-  static const String copyright = '© 2026 Zarz Eleutherius';
+  static const String copyright = '© 2026 Issan Naik';
 
-  static const String mobileAuthor = 'zarzet';
+  static const String mobileAuthor = 'Issan Naik';
+  static const String mobileAuthorGithub = 'iissannaik';
 
-  static const String githubRepo = 'mornyeapp/Mornye';
+  static const String githubRepo = 'iissannaik/Mornye-Neo';
   static const String githubUrl = 'https://github.com/$githubRepo';
 
   /// Desktop packages are published here; the source stays in [githubRepo].
-  static const String desktopGithubRepo = 'mornyeapp/Mornye-Desktop';
+  static const String desktopGithubRepo = 'iissannaik/Mornye-Neo';
   // The server keeps the endpoint name from before the rename.
   static const String remoteConfigApiUrl =
       'https://api.zarz.moe/v1/spotiflac-mobile/config';
 
-  static const String kofiUrl = 'https://ko-fi.com/zarzet';
-  static const String githubSponsorsUrl = 'https://github.com/sponsors/zarzet/';
+  static const String kofiUrl = '';
+  static const String githubSponsorsUrl = 'https://github.com/iissannaik';
 }

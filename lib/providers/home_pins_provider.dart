@@ -2,15 +2,15 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/home_pin.dart';
-import 'package:mornye/providers/library_artist_songs_provider.dart';
-import 'package:mornye/providers/library_song_reads.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_directory_provider.dart';
-import 'package:mornye/providers/library_genres_provider.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/models/home_pin.dart';
+import 'package:mornye_neo/providers/library_artist_songs_provider.dart';
+import 'package:mornye_neo/providers/library_song_reads.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/library_directory_provider.dart';
+import 'package:mornye_neo/providers/library_genres_provider.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/utils/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final _log = AppLogger('HomePins');
@@ -124,9 +124,8 @@ final homePinTargetExistsProvider = Provider<Future<bool> Function(HomePin)>(
               collections.playlists.any((playlist) => playlist.id == pin.id);
         case HomePinKind.album:
           if (pin.source == 'mixed') {
-            return (await ref.read(
-              libraryAlbumSongsProvider(pin.id).future,
-            )).isNotEmpty;
+            return (await ref.read(libraryAlbumSongsProvider(pin.id).future))
+                .isNotEmpty;
           }
           final rows = pin.source == 'local'
               ? await LibraryDatabase.instance.getQueueLocalAlbumTracksByKey(

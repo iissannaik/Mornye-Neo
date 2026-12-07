@@ -4,14 +4,14 @@ import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/lyric_scroll_motion.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
+import 'package:mornye_neo/widgets/lyric_scroll_motion.dart';
+import 'package:mornye_neo/widgets/player_lyrics.dart';
 
 void main() {
   tearDown(() => debugDesktopPlatformOverride = null);
@@ -33,7 +33,7 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
     testWidgets(
       '$style desktop keeps upcoming rows continuous on fast phrases',
       (tester) async {
@@ -47,7 +47,7 @@ void main() {
         addTearDown(playback.close);
         addTearDown(preview.dispose);
         final theme = mornye
-            ? MornyeTheme.build(Brightness.dark)
+            ? MornyeNeoTheme.build(Brightness.dark)
             : AppTheme.dark();
         final lyrics = ParsedLyrics(
           synced: true,
@@ -155,7 +155,7 @@ void main() {
       addTearDown(playback.close);
       addTearDown(preview.dispose);
       final theme = mornye
-          ? MornyeTheme.build(Brightness.dark)
+          ? MornyeNeoTheme.build(Brightness.dark)
           : AppTheme.dark();
       const lyrics = ParsedLyrics(
         synced: true,
@@ -258,7 +258,7 @@ void main() {
       addTearDown(playback.close);
       addTearDown(preview.dispose);
       final theme = mornye
-          ? MornyeTheme.build(Brightness.dark)
+          ? MornyeNeoTheme.build(Brightness.dark)
           : AppTheme.dark();
       var colorScheme = theme.colorScheme;
       var writers = 'Fixture writer';
@@ -385,7 +385,7 @@ void main() {
       final preview = ValueNotifier<Duration?>(null);
       addTearDown(preview.dispose);
       final theme = mornye
-          ? MornyeTheme.build(Brightness.dark)
+          ? MornyeNeoTheme.build(Brightness.dark)
           : AppTheme.dark();
       var direction = TextDirection.ltr;
       late StateSetter rebuildParent;

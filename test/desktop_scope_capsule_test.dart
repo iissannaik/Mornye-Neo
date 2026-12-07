@@ -2,15 +2,15 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_choice_chip.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
 
 Widget _app({required bool mornye, required Widget child}) => ProviderScope(
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+    theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
     home: Scaffold(body: Center(child: child)),
   ),
 );
@@ -18,7 +18,7 @@ Widget _app({required bool mornye, required Widget child}) => ProviderScope(
 void main() {
   tearDown(() => debugDesktopPlatformOverride = null);
 
-  testWidgets('a Mornye computer draws choice chips as scope capsules', (
+  testWidgets('a Mornye Neo computer draws choice chips as scope capsules', (
     tester,
   ) async {
     debugDesktopPlatformOverride = true;
@@ -43,7 +43,7 @@ void main() {
               count: 12,
               onSelected: (_) => picked = [...picked, 'albums'],
             ),
-            MornyeFilterChip(
+            MornyeNeoFilterChip(
               label: 'Lyrics',
               selected: false,
               onTap: () => picked = [...picked, 'lyrics'],
@@ -73,7 +73,7 @@ void main() {
   });
 
   testWidgets('phones and Material keep their chips', (tester) async {
-    // A Mornye phone keeps the tall tinted pill with its check.
+    // A Mornye Neo phone keeps the tall tinted pill with its check.
     debugDesktopPlatformOverride = false;
     await tester.pumpWidget(
       _app(

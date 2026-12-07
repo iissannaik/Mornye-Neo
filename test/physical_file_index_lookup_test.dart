@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/sqlite_helpers.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/path_match_keys.dart';
+import 'package:mornye_neo/services/sqlite_helpers.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/path_match_keys.dart';
 import 'package:sqflite/sqflite.dart';
 
 class _SqliteRows implements DatabaseExecutor {
@@ -69,9 +69,8 @@ void main() {
         'library-delete-',
       );
       addTearDown(() => directory.delete(recursive: true));
-      final file = await File(
-        '${directory.path}/song.flac',
-      ).writeAsString('audio');
+      final file = await File('${directory.path}/song.flac')
+          .writeAsString('audio');
       expect(await deleteFile('EXISTS:${file.path}'), isTrue);
       expect(await file.exists(), isFalse);
       expect(await deleteFile('EXISTS:'), isFalse);

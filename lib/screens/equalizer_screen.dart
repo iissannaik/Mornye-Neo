@@ -9,43 +9,44 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/providers/equalizer_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_menu_button.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/beta_badge.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart' show CompactMenuPress;
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/equalizer_settings.dart';
+import 'package:mornye_neo/providers/equalizer_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/playback_equalizer.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_choice_chip.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_menu_button.dart';
+import 'package:mornye_neo/widgets/app_slider.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/app_switch.dart';
+import 'package:mornye_neo/widgets/app_text_field.dart';
+import 'package:mornye_neo/widgets/beta_badge.dart';
+import 'package:mornye_neo/widgets/desktop/compact_menu.dart'
+    show CompactMenuPress;
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart'
     show DesktopSheetButtons, DesktopSlider, DesktopValueLabel;
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/mornye_level_slider.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/slider_value_header.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/expressive_icon_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/mornye_neo_context_menu.dart';
+import 'package:mornye_neo/widgets/mornye_neo_level_slider.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_form_choice.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/slider_value_header.dart';
 
 part 'equalizer_widgets.dart';
 part 'equalizer_curve.dart';
@@ -203,9 +204,9 @@ class _EqualizerScreenState extends ConsumerState<EqualizerScreen> {
                                 if (mornye && preset == selected)
                                   AppIcon(
                                     Icons.check,
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.primary,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .primary,
                                   ),
                                 if (state.presets.contains(preset))
                                   IconButton(
@@ -281,13 +282,13 @@ class _EqualizerScreenState extends ConsumerState<EqualizerScreen> {
   @override
   Widget build(BuildContext context) => context.isMornye && isDesktopPlatform
       ? _buildDesktop(context)
-      : MornyeSettingsTheme(
+      : MornyeNeoSettingsTheme(
           // Reached from Playback and Now Playing alike, so the page brings
-          // its own inset grouped surfaces in Mornye.
+          // its own inset grouped surfaces in Mornye Neo.
           child: Builder(builder: _buildPage),
         );
 
-  /// Mornye on a computer: a compact utility layout on the window background,
+  /// Mornye Neo on a computer: a compact utility layout on the window background,
   /// with an On checkbox, a preset pop-up and thin faders.
   Widget _buildDesktop(BuildContext context) {
     final settings = ref.watch(
@@ -546,7 +547,7 @@ class _EqualizerScreenState extends ConsumerState<EqualizerScreen> {
     final l10n = context.l10n;
     final mornye = context.isMornye;
     // The desktop form's group lines already part the groups.
-    final groupGap = MornyeSettingsForm.of(context) ? 0.0 : 28.0;
+    final groupGap = MornyeNeoSettingsForm.of(context) ? 0.0 : 28.0;
     void update(EqualizerSettings next) => notifier.update(next);
     void setEnabled(bool v) =>
         update(ref.read(equalizerProvider).settings.copyWith(enabled: v));
@@ -594,7 +595,7 @@ class _EqualizerScreenState extends ConsumerState<EqualizerScreen> {
             section(
               SettingsGroup(
                 children: [
-                  if (MornyeSettingsForm.of(context))
+                  if (MornyeNeoSettingsForm.of(context))
                     _FormPresetRow(onManage: _presets)
                   else
                     SettingsItem(
@@ -861,9 +862,8 @@ EqualizerPreset? _matchingPreset(EqualizerState state) {
         same(current.bass, tone.bass) &&
         same(current.treble, tone.treble) &&
         current.gains.length == tone.gains.length &&
-        Iterable<int>.generate(
-          current.gains.length,
-        ).every((i) => same(current.gains[i], tone.gains[i]))) {
+        Iterable<int>.generate(current.gains.length)
+            .every((i) => same(current.gains[i], tone.gains[i]))) {
       return preset;
     }
   }

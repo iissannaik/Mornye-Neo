@@ -1,15 +1,17 @@
 import 'dart:io';
 import 'dart:math';
 
-import 'package:mornye/services/autoplay_personalization.dart';
-import 'package:mornye/services/autoplay_signal.dart';
-import 'package:mornye/services/listening_statistics.dart' show listeningDay;
-import 'package:mornye/services/music_player_service.dart'
+import 'package:mornye_neo/services/autoplay_personalization.dart';
+import 'package:mornye_neo/services/autoplay_signal.dart';
+import 'package:mornye_neo/services/listening_statistics.dart'
+    show listeningDay;
+import 'package:mornye_neo/services/music_player_service.dart'
     show rankAutoplayTracks;
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/sqlite_helpers.dart' show normalizeLookupText;
-import 'package:mornye/utils/artist_utils.dart' show splitArtistTagValues;
-import 'package:mornye/utils/file_access.dart'
+import 'package:mornye_neo/services/playable_media.dart';
+import 'package:mornye_neo/services/sqlite_helpers.dart'
+    show normalizeLookupText;
+import 'package:mornye_neo/utils/artist_utils.dart' show splitArtistTagValues;
+import 'package:mornye_neo/utils/file_access.dart'
     show isContentUri, stripCueTrackSuffix;
 
 /// A Library with fewer playable songs than this gets no mixes.
@@ -670,9 +672,8 @@ class _MixSignal extends AutoplaySignal {
     if (anchor.isNotEmpty) {
       if (_artistKey(candidate.artist) == anchor) {
         score += 2;
-      } else if (splitArtistTagValues(
-        candidate.artist,
-      ).any((name) => credits.contains(_artistKey(name)))) {
+      } else if (splitArtistTagValues(candidate.artist)
+          .any((name) => credits.contains(_artistKey(name)))) {
         score += 1;
       }
     }
@@ -1124,9 +1125,8 @@ class _MixBuilder {
       if (artist.isEmpty ||
           artist == seed ||
           own.length < _minRadioArtistSongs ||
-          splitArtistTagValues(
-            artistNames[artist] ?? artist,
-          ).any((credit) => seedCredits.contains(_artistKey(credit)))) {
+          splitArtistTagValues(artistNames[artist] ?? artist)
+              .any((credit) => seedCredits.contains(_artistKey(credit)))) {
         continue;
       }
       final session = seedVector == null

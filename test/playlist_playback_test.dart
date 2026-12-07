@@ -8,31 +8,31 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/preview_button.dart';
-import 'package:mornye/widgets/song_row_tap.dart';
-import 'package:mornye/widgets/track_card.dart';
-import 'package:mornye/widgets/selection_action_button.dart';
-import 'package:mornye/widgets/destructive_selection_button.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/playback_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/library_tracks_folder_screen.dart';
+import 'package:mornye_neo/services/music_player_service.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/preview_button.dart';
+import 'package:mornye_neo/widgets/song_row_tap.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
+import 'package:mornye_neo/widgets/selection_action_button.dart';
+import 'package:mornye_neo/widgets/destructive_selection_button.dart';
+import 'package:mornye_neo/widgets/selection_bottom_bar.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 import 'support/app_icon_finder.dart';
 import 'support/tooltip_finder.dart';
@@ -373,7 +373,7 @@ Widget _selectionApp({
     localLibraryFirstCoverProvider.overrideWith((ref, request) async => null),
   ],
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+    theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : AppTheme.light(),
     localizationsDelegates: appLocalizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: const SelectionOverlayHost(
@@ -806,7 +806,7 @@ void main() {
           ],
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -829,7 +829,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Wishlist enqueues one selection (Mornye: $mornye)', (
+    testWidgets('Wishlist enqueues one selection (Mornye Neo: $mornye)', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(800, 1100);
@@ -865,7 +865,7 @@ void main() {
           ],
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -900,57 +900,59 @@ void main() {
 
   for (final mode in LibraryTracksFolderMode.values) {
     for (final mornye in [false, true]) {
-      testWidgets('empty ${mode.name} names its menu item (Mornye: $mornye)', (
-        tester,
-      ) async {
-        tester.view.physicalSize = const Size(400, 850);
-        tester.view.devicePixelRatio = 1;
-        addTearDown(tester.view.reset);
-        await tester.pumpWidget(
-          ProviderScope(
-            overrides: [
-              settingsProvider.overrideWith(_Settings.new),
-              musicPlayerControllerProvider.overrideWithValue(_Player()),
-              playbackProvider.overrideWith(_Playback.new),
-              libraryCollectionsProvider.overrideWith(_EmptyCollections.new),
-              localLibraryProvider.overrideWith(_Library.new),
-              downloadHistoryProvider.overrideWith(_History.new),
-              localLibraryCoverProvider.overrideWith(
-                (ref, request) async => null,
-              ),
-              localLibraryFirstCoverProvider.overrideWith(
-                (ref, request) async => null,
-              ),
-            ],
-            child: MaterialApp(
-              theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
-                  : AppTheme.light(),
-              localizationsDelegates: appLocalizationsDelegates,
-              supportedLocales: AppLocalizations.supportedLocales,
-              home: LibraryTracksFolderScreen(
-                mode: mode,
-                playlistId: mode == LibraryTracksFolderMode.playlist
-                    ? 'playlist'
-                    : null,
+      testWidgets(
+        'empty ${mode.name} names its menu item (Mornye Neo: $mornye)',
+        (tester) async {
+          tester.view.physicalSize = const Size(400, 850);
+          tester.view.devicePixelRatio = 1;
+          addTearDown(tester.view.reset);
+          await tester.pumpWidget(
+            ProviderScope(
+              overrides: [
+                settingsProvider.overrideWith(_Settings.new),
+                musicPlayerControllerProvider.overrideWithValue(_Player()),
+                playbackProvider.overrideWith(_Playback.new),
+                libraryCollectionsProvider.overrideWith(_EmptyCollections.new),
+                localLibraryProvider.overrideWith(_Library.new),
+                downloadHistoryProvider.overrideWith(_History.new),
+                localLibraryCoverProvider.overrideWith(
+                  (ref, request) async => null,
+                ),
+                localLibraryFirstCoverProvider.overrideWith(
+                  (ref, request) async => null,
+                ),
+              ],
+              child: MaterialApp(
+                theme: mornye
+                    ? MornyeNeoTheme.build(Brightness.dark)
+                    : AppTheme.light(),
+                localizationsDelegates: appLocalizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                home: LibraryTracksFolderScreen(
+                  mode: mode,
+                  playlistId: mode == LibraryTracksFolderMode.playlist
+                      ? 'playlist'
+                      : null,
+                ),
               ),
             ),
-          ),
-        );
-        await tester.pumpAndSettle();
-        final action = switch (mode) {
-          LibraryTracksFolderMode.wishlist => 'Add to Wishlist',
-          LibraryTracksFolderMode.loved => mornye ? 'Favorite' : 'Add to Loved',
-          LibraryTracksFolderMode.playlist => 'Add to playlist',
-        };
-        expect(find.byType(EmptyState), findsOneWidget);
-        expect(find.textContaining('Choose $action in'), findsOneWidget);
-        expect(find.textContaining('+'), findsNothing);
-        expect(tester.takeException(), isNull);
-      });
+          );
+          await tester.pumpAndSettle();
+          final action = switch (mode) {
+            LibraryTracksFolderMode.wishlist => 'Add to Wishlist',
+            LibraryTracksFolderMode.loved =>
+              mornye ? 'Favorite' : 'Add to Loved',
+            LibraryTracksFolderMode.playlist => 'Add to playlist',
+          };
+          expect(find.byType(EmptyState), findsOneWidget);
+          expect(find.textContaining('Choose $action in'), findsOneWidget);
+          expect(find.textContaining('+'), findsNothing);
+          expect(tester.takeException(), isNull);
+        },
+      );
 
       testWidgets(
-        'selection dispatches one ${mode.name} removal (Mornye: $mornye)',
+        'selection dispatches one ${mode.name} removal (Mornye Neo: $mornye)',
         (tester) async {
           tester.view.physicalSize = const Size(400, 850);
           tester.view.devicePixelRatio = 1;
@@ -981,7 +983,7 @@ void main() {
               ],
               child: MaterialApp(
                 theme: mornye
-                    ? MornyeTheme.build(Brightness.dark)
+                    ? MornyeNeoTheme.build(Brightness.dark)
                     : AppTheme.light(),
                 localizationsDelegates: appLocalizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
@@ -1027,7 +1029,7 @@ void main() {
   for (final mornye in [false, true]) {
     for (final tapPlays in [false, true]) {
       testWidgets('playlist row queues its neighbors from '
-          '${tapPlays ? 'a tap' : 'its Play button'} (Mornye: $mornye)', (
+          '${tapPlays ? 'a tap' : 'its Play button'} (Mornye Neo: $mornye)', (
         tester,
       ) async {
         final player = _Player();
@@ -1056,7 +1058,7 @@ void main() {
             ],
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: appLocalizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -1100,7 +1102,7 @@ void main() {
       });
     }
 
-    testWidgets('playlist header shuffles every song (Mornye: $mornye)', (
+    testWidgets('playlist header shuffles every song (Mornye Neo: $mornye)', (
       tester,
     ) async {
       // A narrow phone, so Play, Shuffle and Download all must share it.
@@ -1126,7 +1128,7 @@ void main() {
           ],
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -1176,7 +1178,7 @@ void main() {
           ],
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -1229,7 +1231,7 @@ void main() {
           ],
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -1281,7 +1283,7 @@ void main() {
           ],
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -1315,7 +1317,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('playlist header mirrors in Arabic (Mornye: $mornye)', (
+    testWidgets('playlist header mirrors in Arabic (Mornye Neo: $mornye)', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(360, 780);
@@ -1340,7 +1342,7 @@ void main() {
           child: MaterialApp(
             locale: const Locale('ar'),
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: const [
               _EnglishStrings(),
@@ -1503,7 +1505,7 @@ void main() {
   test('external mode opens only the selected available file', () async {
     container.read(settingsProvider.notifier).setPlayerMode('external');
     final calls = <MethodCall>[];
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.mornye.neo/backend');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(channel, (call) async {
@@ -1529,7 +1531,7 @@ void main() {
   test('external mode skips unavailable and CUE candidates lazily', () async {
     container.read(settingsProvider.notifier).setPlayerMode('external');
     playback.paths['Selected'] = '/album.cue#track02';
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.mornye.neo/backend');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     final calls = <MethodCall>[];
@@ -1552,25 +1554,22 @@ void main() {
     );
   });
 
-  test(
-    'external mode opens the selected network fallback without an internal queue',
-    () async {
-      container.read(settingsProvider.notifier).setPlayerMode('external');
-      final opened = <String>[];
-      playback = _Playback(openExternal: (source) async => opened.add(source))
-        ..paths['Selected'] = 'network://storage/track.flac';
-      await container
-          .read(playbackProvider.notifier)
-          .playTrackList(_tracks, startIndex: 1);
-      expect(opened, ['network://storage/track.flac']);
-      expect(player.queue, isEmpty);
-      expect(player.initializations, 0);
-      expect(playback.resolvedRequests, [
-        ['Unavailable'],
-        ['Selected'],
-      ]);
-    },
-  );
+  test('external mode opens the selected network fallback without an internal queue', () async {
+    container.read(settingsProvider.notifier).setPlayerMode('external');
+    final opened = <String>[];
+    playback = _Playback(openExternal: (source) async => opened.add(source))
+      ..paths['Selected'] = 'network://storage/track.flac';
+    await container
+        .read(playbackProvider.notifier)
+        .playTrackList(_tracks, startIndex: 1);
+    expect(opened, ['network://storage/track.flac']);
+    expect(player.queue, isEmpty);
+    expect(player.initializations, 0);
+    expect(playback.resolvedRequests, [
+      ['Unavailable'],
+      ['Selected'],
+    ]);
+  });
 
   for (final source in [
     'network://storage/track.flac',

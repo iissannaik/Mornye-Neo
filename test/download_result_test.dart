@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/download_result.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/download_result.dart';
 
 void main() {
   test('typed updates retain unknown extension fields in the original map', () {
@@ -46,9 +46,8 @@ void main() {
         expect(DownloadResult.fromMap(raw).outputExtension(), expected);
       }
       expect(
-        DownloadResult.fromMap({
-          'file_path': '/source.flac',
-        }).outputExtension(path: '/final.mp3'),
+        DownloadResult.fromMap({'file_path': '/source.flac'})
+            .outputExtension(path: '/final.mp3'),
         '.mp3',
       );
       expect(DownloadResult.fromMap({}).outputExtension(), isNull);

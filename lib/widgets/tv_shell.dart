@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoButton;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mini_player.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/mini_player.dart';
 
 /// Remote destinations stay visible while the content and player own focus.
 class TvShell extends StatefulWidget {
@@ -70,7 +70,7 @@ class _TvShellState extends State<TvShell> {
           width: 112,
           child: ColoredBox(
             color: context.isMornye
-                ? MornyeTheme.controlFill(context)
+                ? MornyeNeoTheme.controlFill(context)
                 : scheme.surfaceContainer,
             child: ListView(
               padding: const EdgeInsets.all(8),
@@ -121,9 +121,8 @@ class _TvShellState extends State<TvShell> {
         color: selected ? scheme.primary.withValues(alpha: 0.16) : null,
         onPressed: () => _select(index),
         child: DefaultTextStyle.merge(
-          style: Theme.of(context).textTheme.labelLarge!.copyWith(
-            color: selected ? scheme.primary : scheme.onSurface,
-          ),
+          style: Theme.of(context).textTheme.labelLarge!
+              .copyWith(color: selected ? scheme.primary : scheme.onSurface),
           child: IconTheme.merge(
             data: IconThemeData(
               color: selected ? scheme.primary : scheme.onSurface,

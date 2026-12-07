@@ -1,16 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/local_track_batch_actions.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/controllers/local_track_batch_actions.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
 
-typedef LibraryTrackPageReader =
-    Future<QueueLibraryDbPage> Function(QueueLibraryDbQuery query);
+typedef LibraryTrackPageReader = Future<QueueLibraryDbPage> Function(
+  QueueLibraryDbQuery query,
+);
 
 /// Every Library song whose file this device can write tags to, in Library
 /// order: downloads and the songs of enabled Library folders. Songs served

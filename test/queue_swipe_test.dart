@@ -3,23 +3,23 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
-import 'package:mornye/widgets/swipe_progress_haptic.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/android_tv.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/queue_swipe.dart';
+import 'package:mornye_neo/widgets/swipe_progress_haptic.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 
 import 'support/fixed_settings.dart';
 
 void main() {
-  const hapticsChannel = MethodChannel('com.zarz.mornye/haptics');
+  const hapticsChannel = MethodChannel('com.mornye.neo/haptics');
   late List<bool> queued;
 
   /// Intensities sent to the native pulse channel.
@@ -92,7 +92,7 @@ void main() {
         ],
         child: MaterialApp(
           theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+              ? MornyeNeoTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -137,7 +137,7 @@ void main() {
       expect(queued, [false, true]);
     });
 
-    testWidgets('Mornye rows take the same directions', (tester) async {
+    testWidgets('Mornye Neo rows take the same directions', (tester) async {
       await pumpList(tester, mornye: true);
       await slowDrag(tester, song(0), const Offset(220, 0));
       await slowDrag(tester, song(1), const Offset(-220, 0));
@@ -156,7 +156,7 @@ void main() {
   group('release', () {
     for (final mornye in [false, true]) {
       testWidgets('a flung row keeps the finger\'s speed before it returns '
-          '(Mornye: $mornye)', (tester) async {
+          '(Mornye Neo: $mornye)', (tester) async {
         await pumpList(tester, mornye: mornye);
         final rest = tester.getTopLeft(song(0)).dx;
         await tester.fling(song(0), const Offset(100, 0), 1500);
@@ -172,7 +172,7 @@ void main() {
       });
 
       testWidgets('a flick back toward rest never carries the row past it '
-          '(Mornye: $mornye)', (tester) async {
+          '(Mornye Neo: $mornye)', (tester) async {
         await pumpList(tester, mornye: mornye);
         final rest = tester.getTopLeft(song(0)).dx;
         final gesture = await tester.startGesture(tester.getCenter(song(0)));

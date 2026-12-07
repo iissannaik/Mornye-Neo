@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/keyboard_shortcuts_page.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/settings/keyboard_shortcuts_page.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_commands.dart';
 
 class _Settings extends SettingsNotifier {
   @override
@@ -51,7 +51,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     for (final platform in [TargetPlatform.macOS, TargetPlatform.windows]) {
-      final style = mornye ? 'Mornye' : 'Material';
+      final style = mornye ? 'Mornye Neo' : 'Material';
       testWidgets('$style lists every ${platform.name} shortcut', (
         tester,
       ) async {
@@ -63,7 +63,7 @@ void main() {
             overrides: [settingsProvider.overrideWith(_Settings.new)],
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.light)
+                  ? MornyeNeoTheme.build(Brightness.light)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,

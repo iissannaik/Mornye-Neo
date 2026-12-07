@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/utils/retail_barcode.dart';
+import 'package:mornye_neo/utils/retail_barcode.dart';
 
 class MetadataBarcode extends StatelessWidget {
   final String value;
@@ -63,16 +63,14 @@ class MetadataBarcode extends StatelessWidget {
                     Expanded(
                       child: Text(
                         label,
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: Theme.of(context).textTheme.labelLarge
+                            ?.copyWith(fontWeight: FontWeight.w600),
                       ),
                     ),
                     Text(
                       barcode.symbology,
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
+                      style: Theme.of(context).textTheme.labelSmall
+                          ?.copyWith(color: colorScheme.onSurfaceVariant),
                     ),
                     if (onCopy != null) ...[
                       const SizedBox(width: 8),

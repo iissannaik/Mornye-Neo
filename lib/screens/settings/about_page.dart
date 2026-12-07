@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/services/cover_cache_manager.dart';
+import 'package:mornye_neo/constants/app_info.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
 
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
@@ -48,7 +48,7 @@ class AboutPage extends StatelessWidget {
                 _ContributorItem(
                   name: AppInfo.mobileAuthor,
                   description: context.l10n.aboutMobileDeveloper,
-                  githubUsername: AppInfo.mobileAuthor,
+                  githubUsername: AppInfo.mobileAuthorGithub,
                   showDivider: true,
                 ),
                 _ContributorItem(
@@ -59,8 +59,7 @@ class AboutPage extends StatelessWidget {
                 ),
                 _ContributorItem(
                   name: 'Ruubiiiii',
-                  description:
-                      'Provided many APIs and backend resources. A huge help for the project!',
+                  description: 'Provided many APIs and backend resources. A huge help for the project!',
                   githubUsername: 'Ruubiiiii',
                   showDivider: false,
                 ),
@@ -138,6 +137,12 @@ class AboutPage extends StatelessWidget {
                   subtitle: context.l10n.aboutPaxsenixSubtitle,
                   onTap: () =>
                       _launchUrl(context, 'https://lyrics.paxsenix.org'),
+                  showDivider: true,
+                ),
+                _ContributorItem(
+                  name: 'zarzet',
+                  description: 'Original Mornye project',
+                  githubUsername: 'zarzet',
                   showDivider: false,
                 ),
               ],
@@ -188,29 +193,6 @@ class AboutPage extends StatelessWidget {
             ),
 
             ...settingsSectionSlivers(
-              title: context.l10n.aboutSocial,
-              connected: true,
-              children: [
-                _AboutSettingsItem(
-                  icon: Icons.telegram,
-                  title: context.l10n.aboutTelegramChannel,
-                  subtitle: context.l10n.aboutTelegramChannelSubtitle,
-                  onTap: () =>
-                      _launchUrl(context, 'https://t.me/mornyeupdates'),
-                  showDivider: true,
-                ),
-                _AboutSettingsItem(
-                  icon: Icons.forum_outlined,
-                  title: context.l10n.aboutTelegramChat,
-                  subtitle: context.l10n.aboutTelegramChatSubtitle,
-                  onTap: () =>
-                      _launchUrl(context, 'https://t.me/mornyecommunity'),
-                  showDivider: false,
-                ),
-              ],
-            ),
-
-            ...settingsSectionSlivers(
               title: context.l10n.aboutApp,
               connected: true,
               children: [
@@ -245,9 +227,8 @@ class AboutPage extends StatelessWidget {
                         ? AppInfo.copyright
                         : '${AppInfo.copyright} · ${AppInfo.shortGitCommit}',
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: colorScheme.onSurfaceVariant),
                   ),
                 ),
               ),
@@ -298,11 +279,11 @@ class _AppHeaderCard extends StatelessWidget {
       builder: (context, constraints) {
         final cardWidth = constraints.maxWidth;
         final shortestSide = MediaQuery.sizeOf(context).shortestSide;
-        final textScale = MediaQuery.textScalerOf(
-          context,
-        ).scale(1.0).clamp(1.0, 1.4);
+        final textScale = MediaQuery.textScalerOf(context)
+            .scale(1.0)
+            .clamp(1.0, 1.4);
         // A computer shows the mark and name on the page, without a card.
-        final plain = MornyeSettingsTheme.desktopList(context);
+        final plain = MornyeNeoSettingsTheme.desktopList(context);
         final logoSize = plain ? 64.0 : (shortestSide * 0.22).clamp(72.0, 88.0);
         final contentPadding = plain
             ? 8.0
@@ -355,9 +336,8 @@ class _AppHeaderCard extends StatelessWidget {
               Text(
                 AppInfo.appName,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(context).textTheme.headlineSmall
+                    ?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 4),
               Container(
@@ -381,9 +361,8 @@ class _AppHeaderCard extends StatelessWidget {
               Text(
                 context.l10n.aboutAppDescription,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: colorScheme.onSurfaceVariant),
               ),
             ],
           ),
@@ -437,7 +416,7 @@ class _ContributorItem extends StatelessWidget {
       );
     }
 
-    if (MornyeSettingsForm.of(context)) {
+    if (MornyeNeoSettingsForm.of(context)) {
       return SettingsFormLinkRow(
         leading: avatar(24),
         title: name,
@@ -447,7 +426,7 @@ class _ContributorItem extends StatelessWidget {
     }
 
     // A computer's row: a small portrait on the column's edge.
-    final desktop = MornyeSettingsTheme.desktopList(context);
+    final desktop = MornyeNeoSettingsTheme.desktopList(context);
     final edge = desktop ? context.tokens.rowPaddingH : 20.0;
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -473,9 +452,8 @@ class _ContributorItem extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         description,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
+                        style: Theme.of(context).textTheme.bodyMedium
+                            ?.copyWith(color: colorScheme.onSurfaceVariant),
                       ),
                     ],
                   ),
@@ -587,7 +565,7 @@ class _TranslatorsSection extends StatelessWidget {
 
     // The desktop form lists the names in two columns of plain text on its
     // control column, without a card or chips.
-    if (MornyeSettingsForm.of(context)) {
+    if (MornyeNeoSettingsForm.of(context)) {
       return SettingsFormGroup(
         children: [
           Padding(
@@ -613,10 +591,10 @@ class _TranslatorsSection extends StatelessWidget {
       );
     }
 
-    if (MornyeSettingsTheme.desktopList(context)) {
+    if (MornyeNeoSettingsTheme.desktopList(context)) {
       // A computer lists the names as plain text in three columns.
       final edge =
-          MornyeSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH;
+          MornyeNeoSettingsTheme.desktopColumnEdge + context.tokens.rowPaddingH;
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: edge),
         child: LayoutBuilder(
@@ -776,7 +754,7 @@ class _AboutSettingsItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    if (MornyeSettingsForm.of(context)) {
+    if (MornyeNeoSettingsForm.of(context)) {
       return SettingsSearchTarget(
         label: title,
         child: SettingsFormLinkRow(
@@ -792,7 +770,7 @@ class _AboutSettingsItem extends StatelessWidget {
       );
     }
 
-    final desktop = MornyeSettingsTheme.desktopList(context);
+    final desktop = MornyeNeoSettingsTheme.desktopList(context);
     final edge = desktop ? context.tokens.rowPaddingH : 20.0;
     final content = Column(
       mainAxisSize: MainAxisSize.min,

@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/theme_settings.dart';
+import 'package:mornye_neo/models/theme_settings.dart';
 
 final initialThemeSettingsProvider = Provider<ThemeSettings>(
   (ref) => ThemeSettings(style: defaultAppThemeStyle()),
@@ -76,15 +76,15 @@ class DynamicColors {
 /// The accent to load, moving an install off the old default once. Every
 /// theme save wrote the accent, so a stored red usually only means red was
 /// the default. Red picked after this stays.
-MornyeAccent _loadMornyeAccent(SharedPreferences prefs) {
+MornyeNeoAccent _loadMornyeAccent(SharedPreferences prefs) {
   final stored = prefs.getString(kMornyeAccentKey);
   if (prefs.getBool(kMornyeAccentMovedToBlueKey) ?? false) {
     return mornyeAccentFromString(stored);
   }
   unawaited(prefs.setBool(kMornyeAccentMovedToBlueKey, true));
-  if (stored == MornyeAccent.red.name) {
-    unawaited(prefs.setString(kMornyeAccentKey, MornyeAccent.blue.name));
-    return MornyeAccent.blue;
+  if (stored == MornyeNeoAccent.red.name) {
+    unawaited(prefs.setString(kMornyeAccentKey, MornyeNeoAccent.blue.name));
+    return MornyeNeoAccent.blue;
   }
   return mornyeAccentFromString(stored);
 }
@@ -260,7 +260,7 @@ class ThemeNotifier extends Notifier<ThemeSettings> {
     await _saveToStorage();
   }
 
-  Future<void> setMornyeAccent(MornyeAccent accent) async {
+  Future<void> setMornyeAccent(MornyeNeoAccent accent) async {
     _editState((current) => current.copyWith(mornyeAccent: accent));
     await _saveToStorage();
   }

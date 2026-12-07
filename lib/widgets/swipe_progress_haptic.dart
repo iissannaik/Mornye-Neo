@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
-import 'package:mornye/services/music_haptics.dart';
+import 'package:mornye_neo/services/music_haptics.dart';
 
 /// A swipe's haptics that build up toward its commit point.
 ///

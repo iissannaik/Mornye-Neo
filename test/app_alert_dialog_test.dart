@@ -2,10 +2,10 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
 
 void main() {
   for (final brightness in Brightness.values) {
@@ -16,11 +16,10 @@ void main() {
           await tester.pumpWidget(
             ProviderScope(
               child: MaterialApp(
-                theme: MornyeTheme.build(brightness),
+                theme: MornyeNeoTheme.build(brightness),
                 builder: (context, child) => MediaQuery(
-                  data: MediaQuery.of(
-                    context,
-                  ).copyWith(disableAnimations: reduceMotion),
+                  data: MediaQuery.of(context)
+                      .copyWith(disableAnimations: reduceMotion),
                   child: child!,
                 ),
                 home: Builder(
@@ -73,7 +72,7 @@ void main() {
           }
           // Let the fast spring settle, so the dialog closes from fully open.
           await tester.pump(const Duration(milliseconds: 150));
-          final panel = find.byType(MornyeGlassPanel);
+          final panel = find.byType(MornyeNeoGlassPanel);
           final openWidth = tester.getRect(panel).width;
           await tester.tap(find.text('Cancel'));
           await tester.pump();
@@ -94,13 +93,15 @@ void main() {
 
   for (final mornye in [true, false]) {
     testWidgets(
-      'confirmation preserves cancel and confirm results (Mornye: $mornye)',
+      'confirmation preserves cancel and confirm results (Mornye Neo: $mornye)',
       (tester) async {
         bool? result;
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: mornye
+                  ? MornyeNeoTheme.build(Brightness.dark)
+                  : ThemeData(),
               home: Builder(
                 builder: (context) => Scaffold(
                   body: TextButton(
@@ -137,7 +138,7 @@ void main() {
         await tester.tap(find.text('Open'));
         await tester.pumpAndSettle();
         expect(
-          find.byType(MornyeGlassPanel),
+          find.byType(MornyeNeoGlassPanel),
           mornye ? findsOneWidget : findsNothing,
         );
         expect(
@@ -153,9 +154,9 @@ void main() {
           );
           expect(tester.getRect(remove).width, tester.getRect(cancel).width);
           expect(
-            DefaultTextStyle.of(
-              tester.element(find.text('Remove')),
-            ).style.color,
+            DefaultTextStyle.of(tester.element(find.text('Remove')))
+                .style
+                .color,
             CupertinoColors.systemRed.darkColor,
           );
           expect(find.byType(CupertinoAlertDialog), findsNothing);
@@ -213,30 +214,32 @@ void main() {
       )
       .fold(1.0, (scale, transition) => scale * transition.scale.value);
 
-  testWidgets('Mornye sheet dialogs keep their glass frosted while entering', (
-    tester,
-  ) async {
-    await pumpOpener(
-      tester,
-      theme: MornyeTheme.build(Brightness.light),
-      open: (context) => showAppSheetDialog<void>(
-        context: context,
-        builder: (context) => const SizedBox(height: 200, child: Text('Sheet')),
-      ),
-    );
-    await tester.tap(find.text('Open'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 50));
-    final blur = find.descendant(
-      of: find.byType(AppSheetDialog),
-      matching: find.byType(BackdropFilter),
-    );
-    expect(blur, findsWidgets);
-    expect(opacityAbove(tester, blur.first), 1);
-    expect(scaleAbove(tester, blur.first), lessThan(1));
-    await tester.pumpAndSettle();
-    expect(scaleAbove(tester, blur.first), 1);
-  });
+  testWidgets(
+    'Mornye Neo sheet dialogs keep their glass frosted while entering',
+    (tester) async {
+      await pumpOpener(
+        tester,
+        theme: MornyeNeoTheme.build(Brightness.light),
+        open: (context) => showAppSheetDialog<void>(
+          context: context,
+          builder: (context) =>
+              const SizedBox(height: 200, child: Text('Sheet')),
+        ),
+      );
+      await tester.tap(find.text('Open'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      final blur = find.descendant(
+        of: find.byType(AppSheetDialog),
+        matching: find.byType(BackdropFilter),
+      );
+      expect(blur, findsWidgets);
+      expect(opacityAbove(tester, blur.first), 1);
+      expect(scaleAbove(tester, blur.first), lessThan(1));
+      await tester.pumpAndSettle();
+      expect(scaleAbove(tester, blur.first), 1);
+    },
+  );
 
   for (final sheet in [false, true]) {
     testWidgets('Material ${sheet ? 'sheet ' : ''}dialog exits with a short '
@@ -327,7 +330,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.light),
+          theme: MornyeNeoTheme.build(Brightness.light),
           home: MediaQuery(
             data: const MediaQueryData(textScaler: TextScaler.linear(1.5)),
             child: AppAlertDialog(

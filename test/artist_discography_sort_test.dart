@@ -5,16 +5,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/screens/artist_screen.dart';
-import 'package:mornye/services/backend/native_backend_transport.dart';
-import 'package:mornye/services/backend/rust_ffi_backend.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/track_provider.dart';
+import 'package:mornye_neo/screens/artist_screen.dart';
+import 'package:mornye_neo/services/backend/native_backend_transport.dart';
+import 'package:mornye_neo/services/backend/rust_ffi_backend.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _FakeTransport implements NativeBackendTransport {
@@ -87,7 +87,7 @@ Future<void> _pumpArtist(
     desktop ? const Size(1200, 1600) : const Size(430, 932),
   );
   addTearDown(() => tester.binding.setSurfaceSize(null));
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(channel, backend ?? (_) async => null);
@@ -107,7 +107,9 @@ Future<void> _pumpArtist(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.light)
+            : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: ArtistScreen(
@@ -169,7 +171,7 @@ void main() {
     for (final mornye in [false, true]) {
       final variant =
           '${desktop ? 'desktop' : 'mobile'} '
-          '${mornye ? 'Mornye' : 'Material'}';
+          '${mornye ? 'Mornye Neo' : 'Material'}';
       testWidgets('$variant: each artist shelf is newest first', (
         tester,
       ) async {
@@ -225,7 +227,7 @@ void main() {
           backend: (call) async {
             if (call.method != 'getProviderMetadata') return null;
             final args = call.arguments as Map<Object?, Object?>;
-            // Mornye's newest album card also reads that album's note.
+            // Mornye Neo's newest album card also reads that album's note.
             if (args['resource_type'] != 'artist') return null;
             final id = args['resource_id'] as String;
             calls.add(id);

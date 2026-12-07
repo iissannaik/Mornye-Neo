@@ -3,15 +3,15 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/autoplay_history.dart';
-import 'package:mornye/services/autoplay_personalization.dart';
-import 'package:mornye/services/autoplay_ranker.dart';
-import 'package:mornye/services/autoplay_taste.dart';
-import 'package:mornye/services/learning_backup.dart';
-import 'package:mornye/services/link/sync/link_history_sync_schema.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/sqlite_helpers.dart';
-import 'package:mornye/services/suggestion_outcomes.dart';
+import 'package:mornye_neo/services/autoplay_history.dart';
+import 'package:mornye_neo/services/autoplay_personalization.dart';
+import 'package:mornye_neo/services/autoplay_ranker.dart';
+import 'package:mornye_neo/services/autoplay_taste.dart';
+import 'package:mornye_neo/services/learning_backup.dart';
+import 'package:mornye_neo/services/link/sync/link_history_sync_schema.dart';
+import 'package:mornye_neo/services/listening_statistics.dart';
+import 'package:mornye_neo/services/sqlite_helpers.dart';
+import 'package:mornye_neo/services/suggestion_outcomes.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 Future<Directory> _directory() async {
@@ -131,9 +131,8 @@ void main() {
         'parts': '{"x":$i}',
       });
     }
-    final backedUp = await AutoplayRanker(
-      open: () async => source,
-    ).backupOutcomes();
+    final backedUp = await AutoplayRanker(open: () async => source)
+        .backupOutcomes();
 
     final target = await _database(AutoplayRanker.openWithFactory);
     await target.insert('outcomes', {
@@ -209,9 +208,8 @@ void main() {
     'restored listening totals are not sent to Link as new playback',
     () async {
       final db = await _database(ListeningStatisticsStore.openWithFactory);
-      final device = (await db.query(
-        listeningSyncStateTable,
-      )).single['device_id'];
+      final device = (await db.query(listeningSyncStateTable))
+          .single['device_id'];
       await db.insert('listening', _listening('before'));
 
       await restoreListeningBackup(db, {

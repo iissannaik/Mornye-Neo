@@ -3,25 +3,24 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/services/link/desktop/link_phone_sources.dart';
-import 'package:mornye/services/link/desktop/link_transfer_songs.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/link/link_transfers.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/link/desktop/link_phone_sources.dart';
+import 'package:mornye_neo/services/link/desktop/link_transfer_songs.dart';
+import 'package:mornye_neo/services/link/features/link_save_offline.dart';
+import 'package:mornye_neo/services/link/link_host_router.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/link/link_transfers.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('LinkDesktopTransfers');
 
 /// The whole file of the phone song `name` from the phone `deviceId`, once
 /// it is in the received folder; `onProgress` hears the bytes so far.
-typedef LinkPhoneSongFetch =
-    Future<String> Function(
-      String deviceId,
-      String name, {
-      void Function(int received, int size)? onProgress,
-    });
+typedef LinkPhoneSongFetch = Future<String> Function(
+  String deviceId,
+  String name, {
+  void Function(int received, int size)? onProgress,
+});
 
 LinkException _invalid(String message) => LinkException('invalid', message);
 

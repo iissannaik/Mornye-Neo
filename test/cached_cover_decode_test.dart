@@ -4,9 +4,9 @@ import 'dart:ui' as ui;
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/image_cache_utils.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -316,9 +316,8 @@ void main() {
         });
         try {
           final decoded = await tester.runAsync(() async {
-            final bytes = await File(
-              '${directory!.path}/cover.png',
-            ).readAsBytes();
+            final bytes = await File('${directory!.path}/cover.png')
+                .readAsBytes();
             return _decodedImageSize(
               ResizeImage.resizeIfNeeded(
                 image.memCacheWidth,
@@ -869,9 +868,8 @@ Future<void> _writeCover(Directory directory, Size size) async {
   final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
   image.dispose();
   picture.dispose();
-  await File(
-    '${directory.path}/cover.png',
-  ).writeAsBytes(bytes!.buffer.asUint8List());
+  await File('${directory.path}/cover.png')
+      .writeAsBytes(bytes!.buffer.asUint8List());
 }
 
 Future<Size> _decodedImageSize(ImageProvider provider) async {

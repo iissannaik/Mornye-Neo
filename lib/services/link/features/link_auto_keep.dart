@@ -3,17 +3,17 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/link/features/link_library_lookup.dart';
-import 'package:mornye/services/link/features/link_phone_features.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/link/features/link_library_lookup.dart';
+import 'package:mornye_neo/services/link/features/link_phone_features.dart';
+import 'package:mornye_neo/services/link/features/link_save_offline.dart';
+import 'package:mornye_neo/services/link/link_client_api.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('LinkAutoKeep');
 
@@ -73,8 +73,9 @@ Map<String, int> linkKeptMembership(
 
 /// Queues [songs] as one incoming transfer and completes with its last
 /// status, or with null when nothing was queued.
-typedef LinkKeepQueue =
-    Future<LinkTransferStatus?> Function(List<LinkOfflineSong> songs);
+typedef LinkKeepQueue = Future<LinkTransferStatus?> Function(
+  List<LinkOfflineSong> songs,
+);
 
 /// Saves the paired computer's songs of the kept collections to this phone
 /// through the existing saver and Transfers. A run starts [debounce] after
@@ -289,16 +290,17 @@ Future<List<LinkOfflineSong>> linkSongsNotOnThisPhone(
   Future<bool> Function(String path) exists = fileExists,
 }) async {
   if (songs.isEmpty) return songs;
-  final copies = await (history ?? HistoryDatabase.instance)
-      .findExistingTracks([
-        for (final song in songs)
-          HistoryLookupRequest(
-            spotifyId: '',
-            isrc: song.item.isrc,
-            trackName: song.item.trackName,
-            artistName: song.item.artistName,
-          ),
-      ]);
+  final copies = await (history ?? HistoryDatabase.instance).findExistingTracks(
+    [
+      for (final song in songs)
+        HistoryLookupRequest(
+          spotifyId: '',
+          isrc: song.item.isrc,
+          trackName: song.item.trackName,
+          artistName: song.item.artistName,
+        ),
+    ],
+  );
   final missing = <LinkOfflineSong>[];
   for (var i = 0; i < songs.length; i++) {
     final path = copies[i]?['filePath'] as String? ?? '';

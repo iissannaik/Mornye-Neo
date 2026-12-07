@@ -4,24 +4,24 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/scroll_edge_fade.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_step_panel.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/tv_navigation.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/scroll_edge_fade.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/app_search_field.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_step_panel.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/tv_navigation.dart';
 
 class TutorialScreen extends ConsumerStatefulWidget {
   const TutorialScreen({super.key});
@@ -108,7 +108,7 @@ class _TutorialScreenState extends ConsumerState<TutorialScreen> {
       (Icons.palette_rounded, l10n.tutorialSettingsTip3),
     ];
 
-    // A Mornye computer goes on from setup's small centered panel.
+    // A Mornye Neo computer goes on from setup's small centered panel.
     final tutorial = _desktopPanel(context)
         ? Scaffold(
             backgroundColor: colorScheme.surface,
@@ -174,9 +174,8 @@ class _TutorialScreenState extends ConsumerState<TutorialScreen> {
                 actions: [
                   if (_currentPage > 0)
                     DesktopPushButton(
-                      label: MaterialLocalizations.of(
-                        context,
-                      ).backButtonTooltip,
+                      label: MaterialLocalizations.of(context)
+                          .backButtonTooltip,
                       onPressed: _prevPage,
                     ),
                   DesktopPushButton(
@@ -268,7 +267,7 @@ class _TutorialScreenState extends ConsumerState<TutorialScreen> {
     final indicatorMotion = AppMotion.spatialFast(
       context,
       const AppMotionSpec(Duration.zero, Curves.linear),
-      mornye: MornyeMotion.fast,
+      mornye: MornyeNeoMotion.fast,
     );
 
     return Scaffold(
@@ -291,9 +290,8 @@ class _TutorialScreenState extends ConsumerState<TutorialScreen> {
                       opacity: _currentPage > 0 ? 1.0 : 0.0,
                       child: AppIconButton.filledTonal(
                         onPressed: _currentPage > 0 ? _prevPage : null,
-                        tooltip: MaterialLocalizations.of(
-                          context,
-                        ).backButtonTooltip,
+                        tooltip: MaterialLocalizations.of(context)
+                            .backButtonTooltip,
                         icon: const Icon(Icons.arrow_back),
                         style: IconButton.styleFrom(
                           backgroundColor: colorScheme.surfaceContainerHighest,
@@ -393,7 +391,7 @@ class _TutorialScreenState extends ConsumerState<TutorialScreen> {
                       children: List.generate(_totalPages, (index) {
                         final isActive = _currentPage == index;
                         // The fast spatial spring overshoots by itself in
-                        // Material; Mornye settles without a bounce.
+                        // Material; Mornye Neo settles without a bounce.
                         return AnimatedContainer(
                           duration: indicatorMotion.duration,
                           curve: indicatorMotion.curve,
@@ -510,7 +508,7 @@ class _TutorialScreenState extends ConsumerState<TutorialScreen> {
   }
 }
 
-/// The Mornye computer tips: a small gray glyph beside each 13 pt line,
+/// The Mornye Neo computer tips: a small gray glyph beside each 13 pt line,
 /// on the window with no tile behind the glyph.
 class _DesktopTipList extends StatelessWidget {
   const _DesktopTipList(this.tips);
@@ -561,7 +559,7 @@ class _DesktopTipList extends StatelessWidget {
   }
 }
 
-/// True where the tutorial goes on from setup's Mornye computer panel.
+/// True where the tutorial goes on from setup's Mornye Neo computer panel.
 bool _desktopPanel(BuildContext context) =>
     isDesktopPlatform && context.isMornye;
 
@@ -641,7 +639,7 @@ class _InteractiveSearchExampleState extends State<_InteractiveSearchExample> {
     final grow = AppMotion.spatial(
       context,
       const AppMotionSpec(Duration.zero, Curves.linear),
-      mornye: MornyeMotion.standard,
+      mornye: MornyeNeoMotion.standard,
     );
     if (_desktopPanel(context)) {
       // The toolbar's small field and a result row, with no frame around.
@@ -1017,7 +1015,7 @@ class _InteractiveDownloadExampleState
   }
 }
 
-/// A sample song row as a Mornye computer list draws one: a 34 pt cover,
+/// A sample song row as a Mornye Neo computer list draws one: a 34 pt cover,
 /// gray bars for the title and artist, hairlines above and below.
 class _DesktopDemoRow extends StatelessWidget {
   const _DesktopDemoRow({required this.cover, required this.trailing});
@@ -1099,19 +1097,19 @@ class _TutorialPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final shortestSide = MediaQuery.sizeOf(context).shortestSide;
-    final textScale = MediaQuery.textScalerOf(
-      context,
-    ).scale(1.0).clamp(1.0, 1.4);
+    final textScale = MediaQuery.textScalerOf(context)
+        .scale(1.0)
+        .clamp(1.0, 1.4);
     final scale = (shortestSide / 390).clamp(0.86, 1.05);
 
     final isActive = currentIndex == index;
     // The icon drops into place on the default spatial spring, which lands
-    // with a slight overshoot in Material and none in Mornye; the text
+    // with a slight overshoot in Material and none in Mornye Neo; the text
     // fades on the effects spring.
     final drop = AppMotion.spatial(
       context,
       const AppMotionSpec(Duration.zero, Curves.linear),
-      mornye: MornyeMotion.standard,
+      mornye: MornyeNeoMotion.standard,
     );
     final fade = AppMotion.effects(
       context,

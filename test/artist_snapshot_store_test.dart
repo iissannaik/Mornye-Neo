@@ -4,11 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/track_provider.dart';
-import 'package:mornye/screens/artist_screen.dart';
-import 'package:mornye/services/artist_snapshot_store.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/track_provider.dart';
+import 'package:mornye_neo/screens/artist_screen.dart';
+import 'package:mornye_neo/services/artist_snapshot_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _album = ArtistAlbum(
@@ -68,9 +68,10 @@ void main() {
   test('an artist never saved and a damaged file read as nothing', () async {
     expect(await store().read('Nobody'), isNull);
     await store().save(_snapshot);
-    final file = Directory(
-      '${directory.path}/artist_snapshots',
-    ).listSync().whereType<File>().single;
+    final file = Directory('${directory.path}/artist_snapshots')
+        .listSync()
+        .whereType<File>()
+        .single;
     file.writeAsStringSync('{');
     expect(await store().read('Example Artist'), isNull);
   });
@@ -90,7 +91,7 @@ void main() {
 
   testWidgets('a saved copy says so and shows the page', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.mornye.neo/backend');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(channel, (_) async => null);

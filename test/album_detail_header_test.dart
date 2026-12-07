@@ -4,9 +4,9 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/settled_blur.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/settled_blur.dart';
 
 const _page = ValueKey('page');
 
@@ -64,9 +64,9 @@ Future<Uint8List> _pixels(WidgetTester tester) async =>
       );
       final image = await boundary.toImage(pixelRatio: 2.625);
       try {
-        return (await image.toByteData(
-          format: ui.ImageByteFormat.rawRgba,
-        ))!.buffer.asUint8List();
+        return (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!
+            .buffer
+            .asUint8List();
       } finally {
         image.dispose();
       }

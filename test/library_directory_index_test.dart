@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/library_directory_index.dart';
+import 'package:mornye_neo/services/library_directory_index.dart';
 
 LibraryDirectoryEntry _entry(
   String id,
@@ -83,8 +83,7 @@ void main() {
       final saved = libraryFileLocation(
         'content://com.android.externalstorage.documents/tree/primary%3AMusic'
         '/document/msf%3A42',
-        safTreeUri:
-            'content://com.android.externalstorage.documents/tree/primary%3AMusic',
+        safTreeUri: 'content://com.android.externalstorage.documents/tree/primary%3AMusic',
         safRelativeDir: 'Artist/Album',
         safFileName: 'song.flac',
       )!;
@@ -145,13 +144,13 @@ void main() {
         _entry('a2', '/storage/emulated/0/Music/a/Album/1.flac'),
         _entry(
           'l1',
-          '/storage/emulated/0/Music/Mornye/Single.flac',
+          '/storage/emulated/0/Music/Mornye Neo/Single.flac',
           source: 'local',
         ),
       ]);
       final root = index.root;
       expect(root.path, '/storage/emulated/0/Music');
-      expect(_names(root), ['a', 'B', 'Mornye']);
+      expect(_names(root), ['a', 'B', 'Mornye Neo']);
       expect(root.tracks, isEmpty);
       expect(root.trackCount, 3);
       expect(root.cover, isNull);

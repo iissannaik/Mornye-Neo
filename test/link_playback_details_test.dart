@@ -5,17 +5,17 @@ import 'dart:typed_data';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/services/link/desktop/link_catalog_index.dart';
-import 'package:mornye/services/link/desktop/link_desktop_ops.dart';
-import 'package:mornye/services/link/desktop/link_player.dart';
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/link_playback_details.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/music_player_runtime.dart';
-import 'package:mornye/services/music_player_service.dart'
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/services/cover_store.dart';
+import 'package:mornye_neo/services/link/desktop/link_catalog_index.dart';
+import 'package:mornye_neo/services/link/desktop/link_desktop_ops.dart';
+import 'package:mornye_neo/services/link/desktop/link_player.dart';
+import 'package:mornye_neo/services/link/link_host_router.dart';
+import 'package:mornye_neo/services/link/link_playback_details.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/playable_media.dart';
+import 'package:mornye_neo/services/music_player_runtime.dart';
+import 'package:mornye_neo/services/music_player_service.dart'
     show MusicPlayerHandler;
 
 import 'support/link_desktop_fakes.dart';
@@ -297,48 +297,42 @@ void main() {
     expect(jsonEncode(reply), isNot(contains('received')));
   });
 
-  test(
-    'runtime snapshots keep current cover and tags while reusing position ticks',
-    () async {
-      final handler = _SnapshotHandler();
-      addTearDown(() async {
-        await handler.queue.close();
-        await handler.mediaItem.close();
-        await handler.playbackState.close();
-      });
-      const basic = MediaItem(
-        id: 'song',
-        title: 'Song',
-        extras: {'source': '/song.flac'},
-      );
-      final rich = basic.copyWith(
-        artUri: Uri.file('/cover.jpg'),
-        extras: {
-          'source': '/song.flac',
-          'resolvedSource': '/received/song.flac',
-          'format': 'flac',
-          'sample_rate': 96000,
-        },
-      );
-      handler.queue.add([basic]);
-      handler.mediaItem.add(rich);
-      handler.playbackState.add(PlaybackState(queueIndex: 0));
-      final port = RuntimeLinkPlayerPort(_SnapshotRuntime(handler));
-      final snapshot = port.snapshot();
-      expect(snapshot.current!.artwork, rich.artUri.toString());
-      expect(snapshot.current!.metadataSource, '/received/song.flac');
-      expect(snapshot.current!.audioMetadata['sample_rate'], 96000);
-      handler.playbackState.add(
-        PlaybackState(
-          queueIndex: 0,
-          updatePosition: const Duration(seconds: 3),
-        ),
-      );
-      expect(port.snapshot().queue, same(snapshot.queue));
-      handler.queue.add([]);
-      expect(port.snapshot().current!.title, 'Song');
-    },
-  );
+  test('runtime snapshots keep current cover and tags while reusing position ticks', () async {
+    final handler = _SnapshotHandler();
+    addTearDown(() async {
+      await handler.queue.close();
+      await handler.mediaItem.close();
+      await handler.playbackState.close();
+    });
+    const basic = MediaItem(
+      id: 'song',
+      title: 'Song',
+      extras: {'source': '/song.flac'},
+    );
+    final rich = basic.copyWith(
+      artUri: Uri.file('/cover.jpg'),
+      extras: {
+        'source': '/song.flac',
+        'resolvedSource': '/received/song.flac',
+        'format': 'flac',
+        'sample_rate': 96000,
+      },
+    );
+    handler.queue.add([basic]);
+    handler.mediaItem.add(rich);
+    handler.playbackState.add(PlaybackState(queueIndex: 0));
+    final port = RuntimeLinkPlayerPort(_SnapshotRuntime(handler));
+    final snapshot = port.snapshot();
+    expect(snapshot.current!.artwork, rich.artUri.toString());
+    expect(snapshot.current!.metadataSource, '/received/song.flac');
+    expect(snapshot.current!.audioMetadata['sample_rate'], 96000);
+    handler.playbackState.add(
+      PlaybackState(queueIndex: 0, updatePosition: const Duration(seconds: 3)),
+    );
+    expect(port.snapshot().queue, same(snapshot.queue));
+    handler.queue.add([]);
+    expect(port.snapshot().current!.title, 'Song');
+  });
 
   test('album thumbnails are encoded once across queue entries', () async {
     final cover = File('${root.path}/album.jpg');

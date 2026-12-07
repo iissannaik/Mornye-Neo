@@ -4,9 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/utils/file_access.dart';
 
 class _HistoryNotifier extends DownloadHistoryNotifier {
   _HistoryNotifier(HistoryDatabase database, this._items)
@@ -125,9 +125,8 @@ void main() {
 
     setUp(() async {
       root = await Directory.systemTemp.createTemp('stored_file_state_');
-      album = await Directory(
-        p.join(root.path, 'Artist', 'Album'),
-      ).create(recursive: true);
+      album = await Directory(p.join(root.path, 'Artist', 'Album'))
+          .create(recursive: true);
     });
 
     tearDown(() => root.delete(recursive: true));
@@ -154,45 +153,40 @@ void main() {
     });
   });
 
-  test(
-    'orphan cleanup removes deleted downloads and keeps those on missing storage',
-    () async {
-      final root = await Directory.systemTemp.createTemp('orphan_storage_');
-      addTearDown(() => root.delete(recursive: true));
-      final album = await Directory(
-        p.join(root.path, 'Artist', 'Album'),
-      ).create(recursive: true);
-      final kept = await File(
-        p.join(album.path, '01 Kept.flac'),
-      ).writeAsString('');
-      final db = _HistoryRows([
-        _download('kept', kept.path),
-        _download('deleted', p.join(album.path, '02 Deleted.flac')),
-        _download(
-          'folder',
-          p.join(root.path, 'Artist', 'Removed Album', '01.flac'),
+  test('orphan cleanup removes deleted downloads and keeps those on missing storage', () async {
+    final root = await Directory.systemTemp.createTemp('orphan_storage_');
+    addTearDown(() => root.delete(recursive: true));
+    final album = await Directory(p.join(root.path, 'Artist', 'Album'))
+        .create(recursive: true);
+    final kept = await File(p.join(album.path, '01 Kept.flac'))
+        .writeAsString('');
+    final db = _HistoryRows([
+      _download('kept', kept.path),
+      _download('deleted', p.join(album.path, '02 Deleted.flac')),
+      _download(
+        'folder',
+        p.join(root.path, 'Artist', 'Removed Album', '01.flac'),
+      ),
+      _download('unplugged', _unpluggedPath('01 Song.flac')),
+    ]);
+    final container = ProviderContainer(
+      overrides: [
+        downloadHistoryProvider.overrideWith(
+          () => _HistoryNotifier(db, db.rows.values.toList()),
         ),
-        _download('unplugged', _unpluggedPath('01 Song.flac')),
-      ]);
-      final container = ProviderContainer(
-        overrides: [
-          downloadHistoryProvider.overrideWith(
-            () => _HistoryNotifier(db, db.rows.values.toList()),
-          ),
-        ],
-      );
-      addTearDown(container.dispose);
+      ],
+    );
+    addTearDown(container.dispose);
 
-      final removed = await container
-          .read(downloadHistoryProvider.notifier)
-          .cleanupOrphanedDownloads();
+    final removed = await container
+        .read(downloadHistoryProvider.notifier)
+        .cleanupOrphanedDownloads();
 
-      expect(removed, 2);
-      expect(db.rows.keys, unorderedEquals(['kept', 'unplugged']));
-      expect(
-        container.read(downloadHistoryProvider).items.map((item) => item.id),
-        unorderedEquals(['kept', 'unplugged']),
-      );
-    },
-  );
+    expect(removed, 2);
+    expect(db.rows.keys, unorderedEquals(['kept', 'unplugged']));
+    expect(
+      container.read(downloadHistoryProvider).items.map((item) => item.id),
+      unorderedEquals(['kept', 'unplugged']),
+    );
+  });
 }

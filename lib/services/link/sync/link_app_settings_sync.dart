@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/constants/language_choices.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_handlers.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_protocol.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_runner.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_store.dart';
+import 'package:mornye_neo/constants/language_choices.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/link/link_host_router.dart';
+import 'package:mornye_neo/services/link/sync/link_sound_sync_handlers.dart';
+import 'package:mornye_neo/services/link/sync/link_sound_sync_protocol.dart';
+import 'package:mornye_neo/services/link/sync/link_sound_sync_runner.dart';
+import 'package:mornye_neo/services/link/sync/link_sound_sync_store.dart';
 
 /// The app settings in [LinkAppSettingKeys], through the settings provider.
 /// They travel while the phone's "Sync settings" switch is on.

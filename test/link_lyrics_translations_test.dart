@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/link/link_lyrics_translations.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/services/lyrics_translation_alignment.dart';
-import 'package:mornye/services/lyrics_translation_sharing.dart';
+import 'package:mornye_neo/services/link/link_lyrics_translations.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/lyrics_translation.dart';
+import 'package:mornye_neo/services/lyrics_translation_alignment.dart';
+import 'package:mornye_neo/services/lyrics_translation_sharing.dart';
 
 SharedLyricsTranslation update({int version = 1}) => SharedLyricsTranslation(
   sourceHash: List.filled(64, 'a').join(),
@@ -60,41 +60,35 @@ void main() {
     phone.dispose();
   });
 
-  test(
-    'AI translations and romanizations arrive in both directions without echoes',
-    () async {
-      desktop.publish(update());
-      await flush();
-      expect(phone.receivedFor(update().sourceHash)?.result.romanizations, [
-        'Reading',
-      ]);
-      expect(
-        phone
-            .receivedFor(update().sourceHash)
-            ?.result
-            .alignments
-            .single
-            .single
-            .source,
-        0,
-      );
-      expect(messages, hasLength(1));
-      expect(
-        phone.receivedFor(update().sourceHash)?.result.romanizationWordSynced,
-        isTrue,
-      );
-      phone.publish(update(version: 2));
-      await flush();
-      expect(desktop.receivedFor(update().sourceHash)?.result.translations, [
-        'Terjemahan 2',
-      ]);
-      expect(
-        desktop.receivedFor(update().sourceHash)?.result.wordSynced,
-        isTrue,
-      );
-      expect(messages, hasLength(2));
-    },
-  );
+  test('AI translations and romanizations arrive in both directions without echoes', () async {
+    desktop.publish(update());
+    await flush();
+    expect(phone.receivedFor(update().sourceHash)?.result.romanizations, [
+      'Reading',
+    ]);
+    expect(
+      phone
+          .receivedFor(update().sourceHash)
+          ?.result
+          .alignments
+          .single
+          .single
+          .source,
+      0,
+    );
+    expect(messages, hasLength(1));
+    expect(
+      phone.receivedFor(update().sourceHash)?.result.romanizationWordSynced,
+      isTrue,
+    );
+    phone.publish(update(version: 2));
+    await flush();
+    expect(desktop.receivedFor(update().sourceHash)?.result.translations, [
+      'Terjemahan 2',
+    ]);
+    expect(desktop.receivedFor(update().sourceHash)?.result.wordSynced, isTrue);
+    expect(messages, hasLength(2));
+  });
 
   test('opening lyrics requests a completed result from the peer', () async {
     host.dispose();

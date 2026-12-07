@@ -4,24 +4,24 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/audiobooks/audiobooks_screen.dart';
-import 'package:mornye/screens/podcasts/podcasts_screen.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/screens/radio_tab.dart';
-import 'package:mornye/screens/settings/podcasts_settings_page.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/podcast_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/audiobooks/audiobooks_screen.dart';
+import 'package:mornye_neo/screens/podcasts/podcasts_screen.dart';
+import 'package:mornye_neo/screens/settings/playback_settings_page.dart';
+import 'package:mornye_neo/screens/radio_tab.dart';
+import 'package:mornye_neo/screens/settings/podcasts_settings_page.dart';
+import 'package:mornye_neo/services/shell_navigation_service.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/settings_search_catalog.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 class _Library extends LocalLibraryNotifier {
   @override
@@ -67,7 +67,9 @@ Future<ProviderContainer> _pump(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.dark)
+            : AppTheme.light(),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: page,
@@ -103,7 +105,7 @@ Future<AppLocalizations> _l10n(WidgetTester tester) async {
 
 void main() {
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     testWidgets('the podcast switches write their settings ($style)', (
       tester,
@@ -145,7 +147,7 @@ void main() {
       );
       AppSettings settings() => container.read(settingsProvider);
       expect(
-        find.text('Inside the app, where only Mornye plays them'),
+        find.text('Inside the app, where only Mornye Neo plays them'),
         findsOne,
       );
 
@@ -264,7 +266,9 @@ void main() {
       });
       await _pump(
         tester,
-        const Scaffold(body: MornyeSettingsForm(child: PodcastsSettingsPage())),
+        const Scaffold(
+          body: MornyeNeoSettingsForm(child: PodcastsSettingsPage()),
+        ),
         mornye: true,
         settings: const AppSettings(showRadioTab: true),
       );
@@ -279,7 +283,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('Playback sets the skips and the resume rewind '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
+        '(${mornye ? 'Mornye Neo' : 'Material'})', (tester) async {
       final container = await _pump(
         tester,
         const PlaybackSettingsPage(),

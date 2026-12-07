@@ -3,34 +3,34 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_counts_provider.dart';
-import 'package:mornye/providers/library_genres_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/profile_overview_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/screens/listening_statistics_screen.dart';
-import 'package:mornye/screens/settings/profile_edit_page.dart';
-import 'package:mornye/screens/settings/profile_share_screen.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/services/user_profile_store.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/utils/string_utils.dart' show formatClock;
-import 'package:mornye/widgets/animation_utils.dart' show slidePageRoute;
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/hires_report_view.dart' show HiResSongColors;
-import 'package:mornye/widgets/now_playing_indicator.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/profile_avatar.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/library_counts_provider.dart';
+import 'package:mornye_neo/providers/library_genres_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/profile_overview_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/user_profile_provider.dart';
+import 'package:mornye_neo/screens/listening_statistics_screen.dart';
+import 'package:mornye_neo/screens/settings/profile_edit_page.dart';
+import 'package:mornye_neo/screens/settings/profile_share_screen.dart';
+import 'package:mornye_neo/services/listening_rewind.dart';
+import 'package:mornye_neo/services/user_profile_store.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/utils/string_utils.dart' show formatClock;
+import 'package:mornye_neo/widgets/animation_utils.dart' show slidePageRoute;
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/app_shape.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/hires_report_view.dart' show HiResSongColors;
+import 'package:mornye_neo/widgets/now_playing_indicator.dart';
+import 'package:mornye_neo/widgets/player_artwork.dart';
+import 'package:mornye_neo/widgets/profile_avatar.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 part 'profile_sections.dart';
 
@@ -56,7 +56,7 @@ class ProfileSettingsPage extends ConsumerWidget {
     final overview = recording ? ref.watch(profileOverviewProvider) : null;
     final data = overview?.value;
     final heard = data != null && !data.allTime.isEmpty;
-    return MornyeSettingsTheme(
+    return MornyeNeoSettingsTheme(
       child: Scaffold(
         body: CustomScrollView(
           slivers: [
@@ -376,7 +376,7 @@ class _Header extends StatelessWidget {
             AppActionButton(
               onPressed: () => Navigator.of(context).push(
                 slidePageRoute<void>(
-                  page: MornyeSettingsTheme(
+                  page: MornyeNeoSettingsTheme(
                     child: ProfileEditPage(profile: profile),
                   ),
                 ),

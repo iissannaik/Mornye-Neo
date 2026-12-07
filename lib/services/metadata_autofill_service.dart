@@ -1,7 +1,7 @@
-import 'package:mornye/models/extension.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:mornye_neo/models/extension.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
 
 class MetadataAutofillResult {
   final Map<String, String> values;

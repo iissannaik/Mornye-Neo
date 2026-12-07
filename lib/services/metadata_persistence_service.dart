@@ -1,11 +1,11 @@
 import 'dart:io';
 
-import 'package:mornye/services/ffmpeg_metadata.dart';
-import 'package:mornye/services/metadata_cover_resources.dart';
-import 'package:mornye/services/network_file_editor.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:mornye_neo/services/ffmpeg_metadata.dart';
+import 'package:mornye_neo/services/metadata_cover_resources.dart';
+import 'package:mornye_neo/services/network_file_editor.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/source_metadata_events.dart';
+import 'package:mornye_neo/utils/artist_utils.dart';
 
 enum MetadataSaveFailure {
   backend,
@@ -49,14 +49,13 @@ class MetadataSaveRequest {
 
 enum MetadataSaveCodec { mp3, m4a, opus }
 
-typedef MetadataEmbed =
-    Future<String?> Function(
-      MetadataSaveCodec codec,
-      String path,
-      String? coverPath,
-      Map<String, String> metadata,
-      String artistTagMode,
-    );
+typedef MetadataEmbed = Future<String?> Function(
+  MetadataSaveCodec codec,
+  String path,
+  String? coverPath,
+  Map<String, String> metadata,
+  String artistTagMode,
+);
 
 /// Writes tags without widget state, and owns resources until every writer ends.
 class MetadataPersistenceService {

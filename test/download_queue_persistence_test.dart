@@ -6,11 +6,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/app_state_database.dart';
-import 'package:mornye/services/download_queue_persistence.dart';
-import 'package:mornye/utils/chunked_list.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/services/app_state_database.dart';
+import 'package:mornye_neo/services/download_queue_persistence.dart';
+import 'package:mornye_neo/utils/chunked_list.dart';
 
 DownloadItem _item(
   String id, {
@@ -83,65 +83,62 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  test(
-    'verification waits and failures survive a restart; a failure is not retried',
-    () async {
-      final store = _Store();
-      var items = [
-        _item(
-          'waiting',
-          status: DownloadStatus.downloading,
-        ).copyWith(errorType: DownloadErrorType.verificationRequired),
-        _item(
-          'timeout',
-          status: DownloadStatus.failed,
-        ).copyWith(errorType: DownloadErrorType.verificationRequired),
-        _item(
-          'unavailable',
-          status: DownloadStatus.failed,
-        ).copyWith(errorType: DownloadErrorType.notFound, error: 'No match'),
-        _item('done', status: DownloadStatus.completed),
-        _item('cancelled', status: DownloadStatus.skipped),
-      ];
-      DownloadQueuePersistence create() => DownloadQueuePersistence(
-        currentItems: () => items,
-        onError: (error) => fail('$error'),
-        loadRows: store.load,
-        applyChanges: store.apply,
-      );
-      final first = create();
-      await first.flush(requireDurable: true);
-      first.dispose();
-      items = [];
-      final restarted = create();
-      addTearDown(restarted.dispose);
-      items = await restarted.restore();
-      expect(items.map((item) => item.id), [
+  test('verification waits and failures survive a restart; a failure is not retried', () async {
+    final store = _Store();
+    var items = [
+      _item(
         'waiting',
+        status: DownloadStatus.downloading,
+      ).copyWith(errorType: DownloadErrorType.verificationRequired),
+      _item(
         'timeout',
+        status: DownloadStatus.failed,
+      ).copyWith(errorType: DownloadErrorType.verificationRequired),
+      _item(
         'unavailable',
-        'cancelled',
-      ]);
-      expect(items.map((item) => item.status), [
-        DownloadStatus.queued,
-        DownloadStatus.queued,
-        DownloadStatus.failed,
-        DownloadStatus.skipped,
-      ]);
-      expect(items[2].errorType, DownloadErrorType.notFound);
-      expect(items[2].error, 'No match');
-      expect(store.rows['timeout']!['status'], 'queued');
-      expect(store.rows['unavailable']!['status'], 'failed');
-      // Dismissing the failed song removes it for good.
-      items = [
-        for (final item in items)
-          if (item.id != 'unavailable') item,
-      ];
-      await restarted.flush(requireDurable: true);
-      expect(store.rows.keys, isNot(contains('unavailable')));
-      expect(items.first.qualityOverride, 'HI_RES');
-    },
-  );
+        status: DownloadStatus.failed,
+      ).copyWith(errorType: DownloadErrorType.notFound, error: 'No match'),
+      _item('done', status: DownloadStatus.completed),
+      _item('cancelled', status: DownloadStatus.skipped),
+    ];
+    DownloadQueuePersistence create() => DownloadQueuePersistence(
+      currentItems: () => items,
+      onError: (error) => fail('$error'),
+      loadRows: store.load,
+      applyChanges: store.apply,
+    );
+    final first = create();
+    await first.flush(requireDurable: true);
+    first.dispose();
+    items = [];
+    final restarted = create();
+    addTearDown(restarted.dispose);
+    items = await restarted.restore();
+    expect(items.map((item) => item.id), [
+      'waiting',
+      'timeout',
+      'unavailable',
+      'cancelled',
+    ]);
+    expect(items.map((item) => item.status), [
+      DownloadStatus.queued,
+      DownloadStatus.queued,
+      DownloadStatus.failed,
+      DownloadStatus.skipped,
+    ]);
+    expect(items[2].errorType, DownloadErrorType.notFound);
+    expect(items[2].error, 'No match');
+    expect(store.rows['timeout']!['status'], 'queued');
+    expect(store.rows['unavailable']!['status'], 'failed');
+    // Dismissing the failed song removes it for good.
+    items = [
+      for (final item in items)
+        if (item.id != 'unavailable') item,
+    ];
+    await restarted.flush(requireDurable: true);
+    expect(store.rows.keys, isNot(contains('unavailable')));
+    expect(items.first.qualityOverride, 'HI_RES');
+  });
 
   test(
     'browser handoff flush reports disk failure and a later flush retries',

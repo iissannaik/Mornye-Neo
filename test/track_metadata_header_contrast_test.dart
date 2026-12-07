@@ -5,23 +5,23 @@ import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/cover_palette.dart' show HeaderPalette;
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_metadata_row.dart';
-import 'package:mornye/widgets/network_offline_actions.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/screens/track_metadata_screen.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/cover_palette.dart' show HeaderPalette;
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/audio_quality_badges.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/mornye_neo_metadata_row.dart';
+import 'package:mornye_neo/widgets/network_offline_actions.dart';
 
 void main() {
   for (final useFileUri in [false, true]) {
-    testWidgets('Mornye metadata renders local artwork (URI=$useFileUri)', (
+    testWidgets('Mornye Neo metadata renders local artwork (URI=$useFileUri)', (
       tester,
     ) async {
       final cover = await tester.runAsync(() async {
@@ -53,7 +53,7 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: MornyeTheme.build(Brightness.dark),
+              theme: MornyeNeoTheme.build(Brightness.dark),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: TrackMetadataScreen(localItem: item),
@@ -85,7 +85,7 @@ void main() {
 
   for (final brightness in Brightness.values) {
     testWidgets(
-      'Mornye metadata has single-level sections and stacked values ($brightness)',
+      'Mornye Neo metadata has single-level sections and stacked values ($brightness)',
       (tester) async {
         await tester.binding.setSurfaceSize(const Size(320, 780));
         addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -102,13 +102,12 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: MornyeTheme.build(brightness),
+              theme: MornyeNeoTheme.build(brightness),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               builder: (context, child) => MediaQuery(
-                data: MediaQuery.of(
-                  context,
-                ).copyWith(textScaler: TextScaler.linear(1.6)),
+                data: MediaQuery.of(context)
+                    .copyWith(textScaler: TextScaler.linear(1.6)),
                 child: child!,
               ),
               home: TrackMetadataScreen(item: item),
@@ -126,9 +125,9 @@ void main() {
           scrollable: find.byType(Scrollable).first,
         );
         await tester.pumpAndSettle();
-        final row = find.widgetWithText(MornyeMetadataRow, 'Track name');
+        final row = find.widgetWithText(MornyeNeoMetadataRow, 'Track name');
         expect(
-          find.ancestor(of: row, matching: find.byType(MornyeGlass)),
+          find.ancestor(of: row, matching: find.byType(MornyeNeoGlass)),
           findsNothing,
         );
         expect(
@@ -137,7 +136,8 @@ void main() {
             matching: find.byWidgetPredicate(
               (widget) =>
                   widget is Material &&
-                  widget.color == MornyeTheme.controlFill(tester.element(row)),
+                  widget.color ==
+                      MornyeNeoTheme.controlFill(tester.element(row)),
             ),
           ),
           findsOneWidget,
@@ -152,7 +152,7 @@ void main() {
         );
         expect(
           tester.widget<Text>(value).style?.color,
-          MornyeTheme.build(brightness).colorScheme.onSurface,
+          MornyeNeoTheme.build(brightness).colorScheme.onSurface,
         );
         await tester.tap(find.byIcon(CupertinoIcons.ellipsis));
         await tester.pumpAndSettle();
@@ -256,7 +256,7 @@ void main() {
         ProviderScope(
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : ThemeData.dark(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,

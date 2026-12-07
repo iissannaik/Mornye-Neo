@@ -4,22 +4,22 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/donate_icons.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/services/app_remote_config_service.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/donate_icons.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 /// Fill of the donate cards. Material puts them on the settings group tier;
-/// Mornye keeps the tone it blends over its surface.
+/// Mornye Neo keeps the tone it blends over its surface.
 Color _donateCardColor(BuildContext context) {
   final theme = Theme.of(context);
   final colorScheme = theme.colorScheme;
@@ -153,9 +153,9 @@ class _DonatePageState extends State<DonatePage> {
     final colorScheme = Theme.of(context).colorScheme;
     final monthlyGoal = _config.monthlyGoal;
 
-    if (MornyeSettingsForm.of(context)) return _buildForm(context);
+    if (MornyeNeoSettingsForm.of(context)) return _buildForm(context);
 
-    return MornyeSettingsTheme(
+    return MornyeNeoSettingsTheme(
       child: Scaffold(
         body: CustomScrollView(
           slivers: [
@@ -215,7 +215,7 @@ class _MonthlyDonationGoalCard extends StatelessWidget {
     }
     final cardColor = _donateCardColor(context);
     // The form names the goal in its section header, without a card.
-    final form = MornyeSettingsForm.of(context);
+    final form = MornyeNeoSettingsForm.of(context);
 
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -371,7 +371,7 @@ class _DonateLinksCard extends StatelessWidget {
               ),
             ),
           ),
-          // Material groups rows by the card alone; dividers are Mornye's.
+          // Material groups rows by the card alone; dividers are Mornye Neo's.
           if (context.isMornye)
             Divider(
               height: 1,
@@ -383,9 +383,8 @@ class _DonateLinksCard extends StatelessWidget {
               padding: const EdgeInsets.all(20),
               child: Text(
                 'Donation links are currently unavailable.',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: colorScheme.onSurfaceVariant),
               ),
             )
           else
@@ -564,7 +563,7 @@ class _DonateMethodItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (MornyeSettingsForm.of(context)) {
+    if (MornyeNeoSettingsForm.of(context)) {
       return SettingsFormLinkRow(
         leading: FittedBox(
           child: _methodIcon(method, colorScheme.onSurfaceVariant),
@@ -680,7 +679,7 @@ class _NoticeLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // The form lists the notes as plain lines with gray glyphs.
-    if (MornyeSettingsForm.of(context)) {
+    if (MornyeNeoSettingsForm.of(context)) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 3),
         child: Row(
@@ -711,9 +710,8 @@ class _NoticeLine extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: colorScheme.onSurface),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: colorScheme.onSurface),
           ),
         ),
       ],

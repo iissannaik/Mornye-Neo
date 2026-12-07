@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/services/playback_deck.dart' show PlaybackPitch;
+import 'package:mornye_neo/models/equalizer_settings.dart';
+import 'package:mornye_neo/services/playback_deck.dart' show PlaybackPitch;
 
 /// One filter in the equalizer's libavfilter graph.
 @immutable

@@ -5,8 +5,8 @@ import 'package:audio_service_platform_interface/audio_service_platform_interfac
 import 'package:audio_service_platform_interface/no_op_audio_service.dart';
 import 'package:dbus/dbus.dart';
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/playback_deck.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('Mpris');
 
@@ -149,8 +149,8 @@ class MprisPlayerObject extends DBusObject {
     'CanQuit': DBusBoolean(false),
     'CanRaise': DBusBoolean(false),
     'HasTrackList': DBusBoolean(false),
-    'Identity': DBusString('Mornye'),
-    'DesktopEntry': DBusString('com.zarz.mornye'),
+    'Identity': DBusString('Mornye Neo'),
+    'DesktopEntry': DBusString('com.mornye.neo'),
     'SupportedUriSchemes': DBusArray(DBusSignature('s')),
     'SupportedMimeTypes': DBusArray(DBusSignature('s')),
   };

@@ -1,23 +1,23 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/screens/radio/radio_station_list_screen.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/desktop/network_desktop_list.dart'
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/radio_provider.dart';
+import 'package:mornye_neo/screens/radio/radio_station_list_screen.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_search_field.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_plain_row.dart';
+import 'package:mornye_neo/widgets/desktop/network_desktop_list.dart'
     show networkDesktopInset;
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/radio/radio_common.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/radio/radio_common.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 
 /// The station genres, most used first; each opens its stations.
 class RadioGenresScreen extends ConsumerWidget {
@@ -130,7 +130,7 @@ class _RadioBrowsePageState extends State<_RadioBrowsePage> {
       for (final entry in entries.value ?? const <_BrowseEntry>[])
         if (query.isEmpty || entry.label.toLowerCase().contains(query)) entry,
     ];
-    // A Mornye computer lists plain rows at a list page's inset.
+    // A Mornye Neo computer lists plain rows at a list page's inset.
     final desktop = context.isMornye && isDesktopPlatform;
     final inset = desktop ? networkDesktopInset : wideListInset(context);
     final Widget body;

@@ -7,32 +7,32 @@ import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/network_upload_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/network_storage_screen.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/services/link/link_source_names.dart';
-import 'package:mornye/services/local_network_access.dart';
-import 'package:mornye/services/network_certificate.dart';
-import 'package:mornye/services/network_library_upload.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/music_player_service.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/network_upload_provider.dart';
+import 'package:mornye_neo/providers/playback_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/network_storage_screen.dart';
+import 'package:mornye_neo/services/link/features/link_save_offline.dart';
+import 'package:mornye_neo/services/link/link_source_names.dart';
+import 'package:mornye_neo/services/local_network_access.dart';
+import 'package:mornye_neo/services/network_certificate.dart';
+import 'package:mornye_neo/services/network_library_upload.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/services/playable_media.dart';
+import 'package:mornye_neo/services/music_player_service.dart'
     show MusicPlayerHandler;
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/network_desktop_list.dart';
-import 'package:mornye/widgets/settings_form_choice.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_info_section.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/desktop/network_desktop_list.dart';
+import 'package:mornye_neo/widgets/settings_form_choice.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -47,7 +47,7 @@ Future<void> _reveal(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
-  group('Mornye on a computer', () {
+  group('Mornye Neo on a computer', () {
     setUp(() => debugDesktopPlatformOverride = true);
     tearDown(() => debugDesktopPlatformOverride = null);
 
@@ -86,7 +86,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: MornyeNeoTheme.build(Brightness.dark),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: NetworkStorageScreen(service: service),
@@ -173,7 +173,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.light),
+            theme: MornyeNeoTheme.build(Brightness.light),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: NetworkStorageScreen(
@@ -200,7 +200,7 @@ void main() {
     testWidgets('the connection form is a labeled form with push buttons', (
       tester,
     ) async {
-      await pumpFolder(tester, MornyeTheme.build(Brightness.dark));
+      await pumpFolder(tester, MornyeNeoTheme.build(Brightness.dark));
       await tester.tap(
         find.widgetWithText(NetworkDesktopCapsule, 'Add connection'),
       );
@@ -251,7 +251,7 @@ void main() {
     });
   });
 
-  testWidgets('a Mornye phone keeps the settings rows', (tester) async {
+  testWidgets('a Mornye Neo phone keeps the settings rows', (tester) async {
     final service = _NetworkFixture();
     await service.save(
       const NetworkConnection(
@@ -264,7 +264,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: NetworkStorageScreen(service: service),
@@ -449,7 +449,7 @@ void main() {
   for (final mornye in [false, true]) {
     for (final failure in ['listing', 'save']) {
       testWidgets(
-        'HTTP reports $failure failure separately (Mornye: $mornye)',
+        'HTTP reports $failure failure separately (Mornye Neo: $mornye)',
         (tester) async {
           final service = _NetworkFixture();
           if (failure == 'listing') {
@@ -461,7 +461,7 @@ void main() {
             ProviderScope(
               child: MaterialApp(
                 theme: mornye
-                    ? MornyeTheme.build(Brightness.dark)
+                    ? MornyeNeoTheme.build(Brightness.dark)
                     : ThemeData(useMaterial3: true),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
@@ -504,13 +504,13 @@ void main() {
     }
     for (final protocol in [NetworkProtocol.smb, NetworkProtocol.webdav]) {
       testWidgets('sign-in error names a domain only for SMB '
-          '(${protocol.name}, Mornye: $mornye)', (tester) async {
+          '(${protocol.name}, Mornye Neo: $mornye)', (tester) async {
         final service = _NetworkFixture()..error = 'server returned 401';
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : ThemeData(useMaterial3: true),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -541,7 +541,7 @@ void main() {
       });
     }
     testWidgets(
-      'a folder already in Library reads as added (Mornye: $mornye)',
+      'a folder already in Library reads as added (Mornye Neo: $mornye)',
       (tester) async {
         await tester.pumpWidget(
           ProviderScope(
@@ -562,7 +562,7 @@ void main() {
             ],
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : ThemeData(useMaterial3: true),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -590,53 +590,54 @@ void main() {
         expect(tester.takeException(), isNull);
       },
     );
-    testWidgets('adding during a Library scan says to wait (Mornye: $mornye)', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            localLibraryProvider.overrideWith(
-              () => _Library(LocalLibraryState(isScanning: true)),
-            ),
-          ],
-          child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
-                : ThemeData(useMaterial3: true),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: NetworkStorageScreen(
-              service: _CoverFolder(),
-              path: 'Album',
-              connection: const NetworkConnection(
-                id: 'nas',
-                name: 'NAS',
-                protocol: NetworkProtocol.webdav,
-                address: 'https://nas.test/music/',
+    testWidgets(
+      'adding during a Library scan says to wait (Mornye Neo: $mornye)',
+      (tester) async {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              localLibraryProvider.overrideWith(
+                () => _Library(LocalLibraryState(isScanning: true)),
+              ),
+            ],
+            child: MaterialApp(
+              theme: mornye
+                  ? MornyeNeoTheme.build(Brightness.dark)
+                  : ThemeData(useMaterial3: true),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: NetworkStorageScreen(
+                service: _CoverFolder(),
+                path: 'Album',
+                connection: const NetworkConnection(
+                  id: 'nas',
+                  name: 'NAS',
+                  protocol: NetworkProtocol.webdav,
+                  address: 'https://nas.test/music/',
+                ),
               ),
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Add folder to Library'));
-      await tester.pump();
-      expect(
-        find.textContaining('Try again when the scan finishes'),
-        findsOneWidget,
-      );
-      expect(find.text('Add folder to Library'), findsOneWidget);
-      await tester.pumpAndSettle(const Duration(seconds: 5));
-      expect(tester.takeException(), isNull);
-    });
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Add folder to Library'));
+        await tester.pump();
+        expect(
+          find.textContaining('Try again when the scan finishes'),
+          findsOneWidget,
+        );
+        expect(find.text('Add folder to Library'), findsOneWidget);
+        await tester.pumpAndSettle(const Duration(seconds: 5));
+        expect(tester.takeException(), isNull);
+      },
+    );
     testWidgets('a folder without folders says so while picking an upload '
-        'folder (Mornye: $mornye)', (tester) async {
+        'folder (Mornye Neo: $mornye)', (tester) async {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : ThemeData(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -661,14 +662,14 @@ void main() {
       expect(tester.takeException(), isNull);
     });
     testWidgets(
-      'back asks before losing a typed connection (Mornye: $mornye)',
+      'back asks before losing a typed connection (Mornye Neo: $mornye)',
       (tester) async {
         final service = _NetworkFixture();
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : ThemeData(useMaterial3: true),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -719,46 +720,47 @@ void main() {
         expect(tester.takeException(), isNull);
       },
     );
-    testWidgets('local permission denial can be retried (Mornye: $mornye)', (
-      tester,
-    ) async {
-      final service = _NetworkFixture()
-        ..error = const LocalNetworkPermissionException();
-      await tester.pumpWidget(
-        ProviderScope(
-          child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
-                : ThemeData(useMaterial3: true),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: NetworkStorageScreen(
-              service: service,
-              connection: const NetworkConnection(
-                id: 'nas',
-                name: 'NAS',
-                protocol: NetworkProtocol.smb,
-                address: 'smb://nas.local/music/',
+    testWidgets(
+      'local permission denial can be retried (Mornye Neo: $mornye)',
+      (tester) async {
+        final service = _NetworkFixture()
+          ..error = const LocalNetworkPermissionException();
+        await tester.pumpWidget(
+          ProviderScope(
+            child: MaterialApp(
+              theme: mornye
+                  ? MornyeNeoTheme.build(Brightness.dark)
+                  : ThemeData(useMaterial3: true),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: NetworkStorageScreen(
+                service: service,
+                connection: const NetworkConnection(
+                  id: 'nas',
+                  name: 'NAS',
+                  protocol: NetworkProtocol.smb,
+                  address: 'smb://nas.local/music/',
+                ),
               ),
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.textContaining('Allow Nearby devices'), findsOneWidget);
-      expect(
-        find.textContaining('The server rejected the sign-in'),
-        findsNothing,
-      );
-      service.error = null;
-      await tester.tap(find.text('Retry'));
-      await tester.pumpAndSettle();
-      expect(find.textContaining('Allow Nearby devices'), findsNothing);
-      expect(tester.takeException(), isNull);
-    });
+        );
+        await tester.pumpAndSettle();
+        expect(find.textContaining('Allow Nearby devices'), findsOneWidget);
+        expect(
+          find.textContaining('The server rejected the sign-in'),
+          findsNothing,
+        );
+        service.error = null;
+        await tester.tap(find.text('Retry'));
+        await tester.pumpAndSettle();
+        expect(find.textContaining('Allow Nearby devices'), findsNothing);
+        expect(tester.takeException(), isNull);
+      },
+    );
 
     testWidgets(
-      'certificate trust requires a tap and stays on its server (Mornye: $mornye)',
+      'certificate trust requires a tap and stays on its server (Mornye Neo: $mornye)',
       (tester) async {
         const certificate = NetworkCertificateException(
           origin: 'https://nas.test:6008',
@@ -769,7 +771,7 @@ void main() {
           ProviderScope(
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : ThemeData(useMaterial3: true),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -824,7 +826,7 @@ void main() {
       },
     );
     testWidgets(
-      'saved networks open their own browser and retry (Mornye: $mornye)',
+      'saved networks open their own browser and retry (Mornye Neo: $mornye)',
       (tester) async {
         final service = _NetworkFixture();
         await service.save(
@@ -839,7 +841,7 @@ void main() {
           ProviderScope(
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : ThemeData(useMaterial3: true),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -870,7 +872,7 @@ void main() {
         expect(tester.takeException(), isNull);
       },
     );
-    testWidgets('removing a connection asks first (Mornye: $mornye)', (
+    testWidgets('removing a connection asks first (Mornye Neo: $mornye)', (
       tester,
     ) async {
       final service = _NetworkFixture();
@@ -886,7 +888,7 @@ void main() {
         ProviderScope(
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : ThemeData(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -913,7 +915,7 @@ void main() {
       expect(await service.connections(), isEmpty);
       expect(tester.takeException(), isNull);
     });
-    testWidgets('the upload stays reachable here (Mornye: $mornye)', (
+    testWidgets('the upload stays reachable here (Mornye Neo: $mornye)', (
       tester,
     ) async {
       final upload = _Uploading(
@@ -926,7 +928,7 @@ void main() {
           overrides: [networkUploadProvider.overrideWith(() => upload)],
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : ThemeData(useMaterial3: true),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -969,58 +971,59 @@ void main() {
       expect(find.text('Last upload'), findsNothing);
       expect(tester.takeException(), isNull);
     });
-    testWidgets('a paired computer shows as Mornye Link (Mornye: $mornye)', (
-      tester,
-    ) async {
-      final service = _NetworkFixture();
-      await service.save(
-        const NetworkConnection(
-          id: 'desk',
-          name: 'Studio Mac',
-          protocol: NetworkProtocol.subsonic,
-          address: 'https://192.168.1.20:4533/',
-        ),
-      );
-      await service.save(
-        const NetworkConnection(
-          id: 'nas',
-          name: 'My NAS',
-          protocol: NetworkProtocol.subsonic,
-          address: 'https://nas.test/',
-        ),
-      );
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            linkSourceNamesProvider.overrideWithValue(const {
-              'desk': 'Studio Mac',
-            }),
-          ],
-          child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
-                : ThemeData(useMaterial3: true),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: NetworkStorageScreen(service: service),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.text('Mornye Link · 192.168.1.20'), findsOneWidget);
-      expect(find.text('Subsonic · nas.test'), findsOneWidget);
-      // The connections are rows of one group, not a card each.
-      final group = find.ancestor(
-        of: find.text('My NAS'),
-        matching: find.byType(SettingsGroup),
-      );
-      expect(tester.widget<SettingsGroup>(group).children, hasLength(2));
-      // Link manages the computer, so only the NAS can be edited here.
-      expect(findByTooltip('Edit connection'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
     testWidgets(
-      'connection form saves in the selected theme (Mornye: $mornye)',
+      'a paired computer shows as Mornye Neo Link (Mornye Neo: $mornye)',
+      (tester) async {
+        final service = _NetworkFixture();
+        await service.save(
+          const NetworkConnection(
+            id: 'desk',
+            name: 'Studio Mac',
+            protocol: NetworkProtocol.subsonic,
+            address: 'https://192.168.1.20:4533/',
+          ),
+        );
+        await service.save(
+          const NetworkConnection(
+            id: 'nas',
+            name: 'My NAS',
+            protocol: NetworkProtocol.subsonic,
+            address: 'https://nas.test/',
+          ),
+        );
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              linkSourceNamesProvider.overrideWithValue(const {
+                'desk': 'Studio Mac',
+              }),
+            ],
+            child: MaterialApp(
+              theme: mornye
+                  ? MornyeNeoTheme.build(Brightness.dark)
+                  : ThemeData(useMaterial3: true),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: NetworkStorageScreen(service: service),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Mornye Neo Link · 192.168.1.20'), findsOneWidget);
+        expect(find.text('Subsonic · nas.test'), findsOneWidget);
+        // The connections are rows of one group, not a card each.
+        final group = find.ancestor(
+          of: find.text('My NAS'),
+          matching: find.byType(SettingsGroup),
+        );
+        expect(tester.widget<SettingsGroup>(group).children, hasLength(2));
+        // Link manages the computer, so only the NAS can be edited here.
+        expect(findByTooltip('Edit connection'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+    testWidgets(
+      'connection form saves in the selected theme (Mornye Neo: $mornye)',
       (tester) async {
         tester.view.physicalSize = const Size(390, 844);
         tester.view.devicePixelRatio = 1;
@@ -1031,7 +1034,7 @@ void main() {
           ProviderScope(
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.light)
+                  ? MornyeNeoTheme.build(Brightness.light)
                   : ThemeData(useMaterial3: true),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,

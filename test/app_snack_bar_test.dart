@@ -4,15 +4,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/selection_bottom_bar.dart';
-import 'package:mornye/widgets/view_queue_snackbar_action.dart';
-import 'package:mornye/widgets/track_detail_actions.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/selection_bottom_bar.dart';
+import 'package:mornye_neo/widgets/view_queue_snackbar_action.dart';
+import 'package:mornye_neo/widgets/track_detail_actions.dart';
+import 'package:mornye_neo/services/shell_navigation_service.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -29,7 +29,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(brightness),
+            theme: MornyeNeoTheme.build(brightness),
             builder: (_, child) => RepaintBoundary(
               key: capture,
               child: AppScaffoldMessenger(child: child!),
@@ -66,7 +66,7 @@ void main() {
       await tester.pump();
       for (final elapsed in [16, 80, 250]) {
         await tester.pump(Duration(milliseconds: elapsed));
-        final rect = tester.getRect(find.byType(MornyeGlassPanel));
+        final rect = tester.getRect(find.byType(MornyeNeoGlassPanel));
         final colors = await tester.runAsync(() async {
           final boundary = tester.renderObject<RenderRepaintBoundary>(
             find.byKey(capture),
@@ -96,7 +96,9 @@ void main() {
         // backdrop hues must remain visibly distinct throughout the transition.
         expect(colors![0].b - colors[0].r, greaterThan(0.16));
         expect(colors[1].r - colors[1].b, greaterThan(0.16));
-        final foreground = MornyeTheme.build(brightness).colorScheme.onSurface;
+        final foreground = MornyeNeoTheme.build(brightness)
+            .colorScheme
+            .onSurface;
         for (final background in colors) {
           final luminances = [
             foreground.computeLuminance(),
@@ -114,13 +116,15 @@ void main() {
 
   for (final mornye in [true, false]) {
     testWidgets(
-      'new messages replace old ones and still dismiss (Mornye: $mornye)',
+      'new messages replace old ones and still dismiss (Mornye Neo: $mornye)',
       (tester) async {
         late BuildContext messageContext;
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+              theme: mornye
+                  ? MornyeNeoTheme.build(Brightness.dark)
+                  : ThemeData(),
               builder: (_, child) => AppScaffoldMessenger(child: child!),
               home: Builder(
                 builder: (context) {
@@ -161,7 +165,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+            theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
             builder: (_, child) => AppScaffoldMessenger(child: child!),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -179,7 +183,7 @@ void main() {
       expect(find.text('View Queue'), findsOneWidget);
       expect(findByTooltip('Close'), findsOneWidget);
       expect(
-        find.byType(MornyeGlassPanel),
+        find.byType(MornyeNeoGlassPanel),
         mornye ? findsOneWidget : findsNothing,
       );
       await tester.pump(const Duration(seconds: 3));
@@ -213,11 +217,12 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: mornye ? MornyeTheme.build(Brightness.light) : ThemeData(),
+            theme: mornye
+                ? MornyeNeoTheme.build(Brightness.light)
+                : ThemeData(),
             builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: TextScaler.linear(mornye ? 2 : 1)),
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(mornye ? 2 : 1)),
               child: AppScaffoldMessenger(child: child!),
             ),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -244,7 +249,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.byType(MornyeGlassPanel),
+        find.byType(MornyeNeoGlassPanel),
         mornye ? findsOneWidget : findsNothing,
       );
       expect(tester.takeException(), isNull);
@@ -260,9 +265,8 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(disableAnimations: reducedMotion),
+              data: MediaQuery.of(context)
+                  .copyWith(disableAnimations: reducedMotion),
               child: AppScaffoldMessenger(child: child!),
             ),
             home: Builder(
@@ -275,9 +279,9 @@ void main() {
         );
         ScaffoldFeatureController<SnackBar, SnackBarClosedReason> show(
           String text,
-        ) => ScaffoldMessenger.of(
-          messageContext,
-        ).showSnackBar(SnackBar(content: Text(text)));
+        ) =>
+            ScaffoldMessenger.of(messageContext)
+                .showSnackBar(SnackBar(content: Text(text)));
 
         final first = show('First');
         await tester.pumpAndSettle();
@@ -330,7 +334,7 @@ void main() {
         ProviderScope(
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+                ? MornyeNeoTheme.build(Brightness.light)
                 : AppTheme.light(),
             builder: (_, child) => AppScaffoldMessenger(child: child!),
             home: SelectionOverlayHost(
@@ -350,7 +354,9 @@ void main() {
       );
       double messageBottom() => tester
           .getRect(
-            mornye ? find.byType(MornyeGlassPanel) : find.text('Nothing here'),
+            mornye
+                ? find.byType(MornyeNeoGlassPanel)
+                : find.text('Nothing here'),
           )
           .bottom;
 
@@ -436,9 +442,9 @@ void main() {
     );
     ScaffoldFeatureController<SnackBar, SnackBarClosedReason> show(
       String text,
-    ) => ScaffoldMessenger.of(
-      messageContext,
-    ).showSnackBar(SnackBar(content: Text(text)));
+    ) =>
+        ScaffoldMessenger.of(messageContext)
+            .showSnackBar(SnackBar(content: Text(text)));
 
     final first = show('First');
     await tester.pumpAndSettle();

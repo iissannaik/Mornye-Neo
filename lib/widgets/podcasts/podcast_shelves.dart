@@ -1,16 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/screens/podcasts/podcast_list_screens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
-import 'package:mornye/widgets/podcasts/podcast_common.dart';
-import 'package:mornye/widgets/podcasts/podcast_show_tiles.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/podcast_provider.dart';
+import 'package:mornye_neo/screens/podcasts/podcast_list_screens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:mornye_neo/widgets/podcasts/podcast_common.dart';
+import 'package:mornye_neo/widgets/podcasts/podcast_show_tiles.dart';
+import 'package:mornye_neo/widgets/sliver_layout_info_builder.dart';
 
 /// The directory's top-level show categories, the most browsed first.
 enum PodcastCategory {
@@ -107,7 +107,7 @@ class PodcastTileShelf extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final builder = itemBuilder;
-    // A Mornye computer takes the reference app's 204pt tiles, 20 apart.
+    // A Mornye Neo computer takes the reference app's 204pt tiles, 20 apart.
     final desktopMornye = isDesktopPlatform && context.isMornye;
     final size = desktopMornye
         ? 204.0

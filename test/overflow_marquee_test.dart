@@ -4,16 +4,16 @@ import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/player_artwork_video_provider.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/services/motion_artwork_store.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/overflow_marquee.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/player_artwork_video_provider.dart';
+import 'package:mornye_neo/providers/player_motion_artwork_provider.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/services/motion_artwork_store.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/audio_quality_badges.dart';
+import 'package:mornye_neo/widgets/mini_player.dart';
+import 'package:mornye_neo/widgets/overflow_marquee.dart';
 import 'package:video_player/video_player.dart';
 
 void main() {
@@ -390,7 +390,7 @@ void main() {
 
   for (final liquid in [false, true]) {
     testWidgets(
-      'Mornye mini player prepares the motion cover only with liquid glass '
+      'Mornye Neo mini player prepares the motion cover only with liquid glass '
       '(liquid: $liquid)',
       (tester) async {
         final prepared = <String>[];
@@ -420,7 +420,7 @@ void main() {
               }),
             ],
             child: MaterialApp(
-              theme: MornyeTheme.build(Brightness.dark),
+              theme: MornyeNeoTheme.build(Brightness.dark),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: const Scaffold(
@@ -441,82 +441,85 @@ void main() {
   }
 
   for (final liquid in [false, true]) {
-    testWidgets('Mornye mini player rests title and artist after two passes '
-        '(liquid: $liquid)', (tester) async {
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            currentMediaItemProvider.overrideWithBuild(
-              (ref, notifier) => Stream.value(
-                const MediaItem(
-                  id: 'long-track',
-                  title: longTitle,
-                  artist: 'First artist, second artist and another artist',
+    testWidgets(
+      'Mornye Neo mini player rests title and artist after two passes '
+      '(liquid: $liquid)',
+      (tester) async {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              currentMediaItemProvider.overrideWithBuild(
+                (ref, notifier) => Stream.value(
+                  const MediaItem(
+                    id: 'long-track',
+                    title: longTitle,
+                    artist: 'First artist, second artist and another artist',
+                  ),
                 ),
               ),
-            ),
-            playbackStateProvider.overrideWith((ref) => const Stream.empty()),
-            playbackPlayingProvider.overrideWithValue(true),
-            deviceSupportsLiquidGlassProvider.overrideWithValue(liquid),
-            lowEndDeviceProvider.overrideWithValue(false),
-            backdropBlurEnabledProvider.overrideWithValue(false),
-          ],
-          child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: const Scaffold(
-              body: Center(child: SizedBox(width: 320, child: MiniPlayer())),
+              playbackStateProvider.overrideWith((ref) => const Stream.empty()),
+              playbackPlayingProvider.overrideWithValue(true),
+              deviceSupportsLiquidGlassProvider.overrideWithValue(liquid),
+              lowEndDeviceProvider.overrideWithValue(false),
+              backdropBlurEnabledProvider.overrideWithValue(false),
+            ],
+            child: MaterialApp(
+              theme: MornyeNeoTheme.build(Brightness.dark),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const Scaffold(
+                body: Center(child: SizedBox(width: 320, child: MiniPlayer())),
+              ),
             ),
           ),
-        ),
-      );
-      for (var i = 0; i < 4; i++) {
-        await tester.pump();
-      }
-      final scrolls = tester
-          .widgetList<SingleChildScrollView>(
-            find.descendant(
-              of: find.byType(MiniPlayer),
-              matching: find.byType(SingleChildScrollView),
-            ),
-          )
-          .map((view) => view.controller!)
-          .toList();
-      expect(scrolls, hasLength(2));
-      // The first pass still starts after the pause at the usual speed.
-      await tester.pump(const Duration(seconds: 3));
-      await tester.pump(const Duration(seconds: 1));
-      for (final scroll in scrolls) {
-        expect(scroll.offset, closeTo(28, 1));
-      }
-      final passes = [0, 0];
-      final moving = [true, true];
-      for (var i = 0; i < 600; i++) {
-        await tester.pump(const Duration(milliseconds: 250));
-        for (var j = 0; j < scrolls.length; j++) {
-          if (scrolls[j].offset > 0) {
-            moving[j] = true;
-          } else if (moving[j]) {
-            moving[j] = false;
-            passes[j]++;
+        );
+        for (var i = 0; i < 4; i++) {
+          await tester.pump();
+        }
+        final scrolls = tester
+            .widgetList<SingleChildScrollView>(
+              find.descendant(
+                of: find.byType(MiniPlayer),
+                matching: find.byType(SingleChildScrollView),
+              ),
+            )
+            .map((view) => view.controller!)
+            .toList();
+        expect(scrolls, hasLength(2));
+        // The first pass still starts after the pause at the usual speed.
+        await tester.pump(const Duration(seconds: 3));
+        await tester.pump(const Duration(seconds: 1));
+        for (final scroll in scrolls) {
+          expect(scroll.offset, closeTo(28, 1));
+        }
+        final passes = [0, 0];
+        final moving = [true, true];
+        for (var i = 0; i < 600; i++) {
+          await tester.pump(const Duration(milliseconds: 250));
+          for (var j = 0; j < scrolls.length; j++) {
+            if (scrolls[j].offset > 0) {
+              moving[j] = true;
+            } else if (moving[j]) {
+              moving[j] = false;
+              passes[j]++;
+            }
           }
         }
-      }
-      expect(passes, [2, 2]);
-      for (final scroll in scrolls) {
-        expect(scroll.offset, 0);
-      }
-      expect(tester.binding.transientCallbackCount, 0);
-      expect(tester.binding.hasScheduledFrame, isFalse);
-      await tester.pumpWidget(const SizedBox.shrink());
-    });
+        expect(passes, [2, 2]);
+        for (final scroll in scrolls) {
+          expect(scroll.offset, 0);
+        }
+        expect(tester.binding.transientCallbackCount, 0);
+        expect(tester.binding.hasScheduledFrame, isFalse);
+        await tester.pumpWidget(const SizedBox.shrink());
+      },
+    );
   }
 
   for (final mornye in [false, true]) {
     for (final compact in [false, true]) {
       testWidgets(
-        'mini player scrolls title and artist (Mornye: $mornye, compact: $compact)',
+        'mini player scrolls title and artist (Mornye Neo: $mornye, compact: $compact)',
         (tester) async {
           await tester.pumpWidget(
             ProviderScope(
@@ -540,7 +543,7 @@ void main() {
               ],
               child: MaterialApp(
                 theme: mornye
-                    ? MornyeTheme.build(Brightness.light)
+                    ? MornyeNeoTheme.build(Brightness.light)
                     : ThemeData(),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,

@@ -1,9 +1,9 @@
 part of 'setup_screen.dart';
 
-/// Height of the Mornye computer setup's fields, level with its buttons.
+/// Height of the Mornye Neo computer setup's fields, level with its buttons.
 const double _desktopControlHeight = DesktopPushButton.height;
 
-/// Setup on a Mornye computer: one centered panel of small type, a glyph,
+/// Setup on a Mornye Neo computer: one centered panel of small type, a glyph,
 /// a bold title, a gray note and push buttons at the bottom right.
 extension _SetupScreenDesktop on _SetupScreenState {
   Widget _buildDesktopPanel(ColorScheme colorScheme) {
@@ -124,9 +124,8 @@ class _DesktopPathField extends StatelessWidget {
     final colors = theme.colorScheme;
     return Container(
       constraints: BoxConstraints(
-        minHeight: MediaQuery.textScalerOf(
-          context,
-        ).scale(_desktopControlHeight),
+        minHeight: MediaQuery.textScalerOf(context)
+            .scale(_desktopControlHeight),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 8),
       decoration: BoxDecoration(
@@ -199,12 +198,12 @@ class _DesktopPopUpButtonState extends State<_DesktopPopUpButton> {
     final chosen = await showMornyeContextMenu<int>(
       context: button,
       anchor: anchor,
-      builder: (menuContext) => MornyeContextMenu(
+      builder: (menuContext) => MornyeNeoContextMenu(
         dense: true,
         groups: [
           [
             for (final (index, label) in widget.labels.indexed)
-              MornyeMenuAction(
+              MornyeNeoMenuAction(
                 icon: null,
                 label: label,
                 selected: index == widget.selectedIndex,

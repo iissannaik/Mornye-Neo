@@ -1,13 +1,13 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
-export 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+export 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart'
     show DesktopGlyphButton;
 
 /// Whether a song's details take the desktop info layout: plain groups of
-/// labeled rows instead of filled cards. Mornye on a computer only.
+/// labeled rows instead of filled cards. Mornye Neo on a computer only.
 bool desktopInfoLayout(BuildContext context) =>
     isDesktopPlatform && context.isMornye;
 
@@ -107,7 +107,10 @@ class DesktopInfoSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(height: 1, color: MornyeTheme.metadataDividerColor(context)),
+        Container(
+          height: 1,
+          color: MornyeNeoTheme.metadataDividerColor(context),
+        ),
         const SizedBox(height: 14),
         _tappable(
           ConstrainedBox(
@@ -242,9 +245,8 @@ InputDecoration desktopInfoFieldDecoration(
   return InputDecoration(
     isDense: true,
     hintText: hintText,
-    hintStyle: desktopInfoValueStyle(
-      context,
-    ).copyWith(color: colors.onSurfaceVariant),
+    hintStyle: desktopInfoValueStyle(context)
+        .copyWith(color: colors.onSurfaceVariant),
     filled: true,
     fillColor: light ? Colors.white : colors.onSurface.withValues(alpha: 0.05),
     contentPadding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),

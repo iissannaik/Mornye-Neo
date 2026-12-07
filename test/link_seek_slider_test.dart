@@ -1,14 +1,14 @@
 import 'package:audio_service/audio_service.dart' show PlaybackState;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/services/link/desktop/link_phone_playback.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/mornye_player_slider.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
+import 'package:mornye_neo/services/cover_store.dart';
+import 'package:mornye_neo/services/link/desktop/link_phone_playback.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/playback_seek_preview.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_slider.dart';
+import 'package:mornye_neo/widgets/playback_seek_slider.dart';
 
 void main() {
   const song = TrackRef(
@@ -53,7 +53,7 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+                ? MornyeNeoTheme.build(Brightness.light)
                 : AppTheme.light(),
             home: Scaffold(
               body: StreamBuilder<PlaybackState>(
@@ -78,8 +78,8 @@ void main() {
         );
         await tester.pumpAndSettle();
         if (mornye) {
-          final slider = tester.widget<MornyePlayerSlider>(
-            find.byType(MornyePlayerSlider),
+          final slider = tester.widget<MornyeNeoPlayerSlider>(
+            find.byType(MornyeNeoPlayerSlider),
           );
           slider.onChangeStart!(38000);
           slider.onChanged(38000);
@@ -105,7 +105,9 @@ void main() {
         expect(
           mornye
               ? tester
-                    .widget<MornyePlayerSlider>(find.byType(MornyePlayerSlider))
+                    .widget<MornyeNeoPlayerSlider>(
+                      find.byType(MornyeNeoPlayerSlider),
+                    )
                     .value
               : tester.widget<Slider>(find.byType(Slider)).value,
           38000,

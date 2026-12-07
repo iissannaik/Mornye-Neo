@@ -2,19 +2,19 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/hires_batch_check_sheet.dart';
-import 'package:mornye/widgets/link/link_actions.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
-import 'package:mornye/widgets/selection_action_button.dart';
-import 'package:mornye/services/network_offline_saver.dart';
-import 'package:mornye/widgets/network_offline_actions.dart';
-import 'package:mornye/providers/network_upload_provider.dart';
-import 'package:mornye/widgets/network_upload_actions.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/hires_batch_check_sheet.dart';
+import 'package:mornye_neo/widgets/link/link_actions.dart';
+import 'package:mornye_neo/widgets/playlist_picker_sheet.dart';
+import 'package:mornye_neo/widgets/selection_action_button.dart';
+import 'package:mornye_neo/services/network_offline_saver.dart';
+import 'package:mornye_neo/widgets/network_offline_actions.dart';
+import 'package:mornye_neo/providers/network_upload_provider.dart';
+import 'package:mornye_neo/widgets/network_upload_actions.dart';
 
 /// Collection actions stay separate from actions that modify audio files.
 class LibrarySelectionPlaybackActions extends ConsumerWidget {
@@ -97,7 +97,7 @@ class LibrarySelectionPlaybackActions extends ConsumerWidget {
                   if (context.mounted) onClose();
                 },
         ),
-      // Copying songs to or from the paired computer (Mornye Link).
+      // Copying songs to or from the paired computer (Mornye Neo Link).
       ...linkTransferSelectionActions(context, ref, items, onClose: onClose),
       if (hiResCheckableItems(items).isNotEmpty)
         SelectionActionButton(

@@ -5,25 +5,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/theme_settings.dart';
+import 'package:mornye_neo/providers/lyrics_translation_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/song_lyrics_offset_provider.dart';
+import 'package:mornye_neo/providers/theme_provider.dart';
+import 'package:mornye_neo/services/lyrics_translation.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
+import 'package:mornye_neo/widgets/app_slider.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart'
     show DesktopGlyphButton;
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/lyrics_options_button.dart';
-import 'package:mornye/widgets/lyrics_size_setting.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:mornye_neo/widgets/lyrics_options_button.dart';
+import 'package:mornye_neo/widgets/lyrics_size_setting.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 import 'lyrics_translation_provider_test.dart' show MemoryLyricsAiKeyStore;
 import 'support/fixed_settings.dart';
@@ -180,7 +180,10 @@ void main() {
           container: container,
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+                ? MornyeNeoTheme.build(
+                    Brightness.dark,
+                    accent: MornyeNeoAccent.blue,
+                  )
                 : AppTheme.dark(),
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -350,8 +353,8 @@ void main() {
   for (final computer in [true, false]) {
     testWidgets(
       computer
-          ? 'a Mornye computer panel shows the timing as thin sliders'
-          : 'a Mornye phone keeps the timing group',
+          ? 'a Mornye Neo computer panel shows the timing as thin sliders'
+          : 'a Mornye Neo phone keeps the timing group',
       (tester) async {
         debugDesktopPlatformOverride = computer;
         addTearDown(() => debugDesktopPlatformOverride = null);
@@ -364,7 +367,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: MornyeTheme.build(Brightness.dark),
+              theme: MornyeNeoTheme.build(Brightness.dark),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Builder(

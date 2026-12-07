@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mornye/services/download_request_payload.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/services/download_request_payload.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 import '../test/support/library_collections_benchmark.dart';
 
@@ -13,8 +13,7 @@ void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   final report = <String, dynamic>{
     'platform': Platform.operatingSystem,
-    'note':
-        'Five alternating old/new pairs, queued IDs without active transfers. Measures synchronous dispatch, total native cancel/clear completion and caller heartbeat, not UI frames or download throughput. Reset setup and 50ms settle excluded. iOS debug is correctness only.',
+    'note': 'Five alternating old/new pairs, queued IDs without active transfers. Measures synchronous dispatch, total native cancel/clear completion and caller heartbeat, not UI frames or download throughput. Reset setup and 50ms settle excluded. iOS debug is correctness only.',
   };
   late Directory root;
   late Directory output;
@@ -143,7 +142,7 @@ registerExtension({
   );
 
   testWidgets('invalid native batch leaves IDs uncancelled', (tester) async {
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.mornye.neo/backend');
     await expectLater(
       channel.invokeMethod<void>('cancelDownloads', {
         'item_ids': ['untouched', 1],

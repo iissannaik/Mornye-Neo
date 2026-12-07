@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/lazy_tab_view.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/widgets/lazy_tab_view.dart';
 
 void main() {
   testWidgets(
@@ -169,9 +169,8 @@ void main() {
         builder: (context, child) => ValueListenableBuilder<double>(
           valueListenable: keyboard,
           builder: (context, bottom, _) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(viewInsets: EdgeInsets.only(bottom: bottom)),
+            data: MediaQuery.of(context)
+                .copyWith(viewInsets: EdgeInsets.only(bottom: bottom)),
             child: child!,
           ),
         ),

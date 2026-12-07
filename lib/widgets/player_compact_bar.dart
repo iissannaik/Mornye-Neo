@@ -1,19 +1,19 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/expressive_playback_transport.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
-import 'package:mornye/widgets/playback_tempo_sheet.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/utils/playback_seek_preview.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/audio_quality_badges.dart';
+import 'package:mornye_neo/widgets/expressive_icon_button.dart';
+import 'package:mornye_neo/widgets/expressive_playback_transport.dart';
+import 'package:mornye_neo/widgets/playback_seek_slider.dart';
+import 'package:mornye_neo/widgets/playback_tempo_sheet.dart';
 
 /// Material's compact player: idle lyrics shrink the full player to this
 /// smaller one (title, timeline and transport, with the times beside the
@@ -209,9 +209,8 @@ class PlayerCompactBar extends ConsumerWidget {
                           valueListenable: seekPreview,
                           builder: (context, preview, _) => Consumer(
                             builder: (context, ref, _) {
-                              final visible = TickerMode.valuesOf(
-                                context,
-                              ).enabled;
+                              final visible = TickerMode.valuesOf(context)
+                                  .enabled;
                               final position = visible
                                   ? ref.watch(playbackPositionProvider)
                                   : ref.read(playbackPositionProvider);

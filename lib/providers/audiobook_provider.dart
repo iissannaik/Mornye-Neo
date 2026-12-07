@@ -5,27 +5,27 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart'
+import 'package:mornye_neo/providers/music_player_provider.dart'
     show musicPlayerControllerProvider;
-import 'package:mornye/services/audiobooks/audiobook_chapters.dart';
-import 'package:mornye/services/audiobooks/audiobook_database.dart';
-import 'package:mornye/services/audiobooks/audiobook_listing.dart';
-import 'package:mornye/services/audiobooks/audiobook_models.dart';
-import 'package:mornye/services/audiobooks/audiobook_names.dart';
-import 'package:mornye/services/audiobooks/audiobook_progress.dart';
-import 'package:mornye/services/audiobooks/audiobook_scanner.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/media_progress.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/spoken_playables.dart';
-import 'package:mornye/utils/ios_container_paths.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/audiobooks/audiobook_chapters.dart';
+import 'package:mornye_neo/services/audiobooks/audiobook_database.dart';
+import 'package:mornye_neo/services/audiobooks/audiobook_listing.dart';
+import 'package:mornye_neo/services/audiobooks/audiobook_models.dart';
+import 'package:mornye_neo/services/audiobooks/audiobook_names.dart';
+import 'package:mornye_neo/services/audiobooks/audiobook_progress.dart';
+import 'package:mornye_neo/services/audiobooks/audiobook_scanner.dart';
+import 'package:mornye_neo/services/media_kind.dart';
+import 'package:mornye_neo/services/media_progress.dart';
+import 'package:mornye_neo/services/playable_media.dart';
+import 'package:mornye_neo/services/spoken_playables.dart';
+import 'package:mornye_neo/utils/ios_container_paths.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
-export 'package:mornye/services/audiobooks/audiobook_models.dart';
-export 'package:mornye/services/audiobooks/audiobook_progress.dart';
-export 'package:mornye/services/audiobooks/audiobook_scanner.dart'
+export 'package:mornye_neo/services/audiobooks/audiobook_models.dart';
+export 'package:mornye_neo/services/audiobooks/audiobook_progress.dart';
+export 'package:mornye_neo/services/audiobooks/audiobook_scanner.dart'
     show AudiobookScanProgress;
-export 'package:mornye/services/spoken_playables.dart' show bookPlayables;
+export 'package:mornye_neo/services/spoken_playables.dart' show bookPlayables;
 
 final _log = AppLogger('Audiobooks');
 
@@ -106,12 +106,11 @@ final audiobookScannerProvider = Provider<AudiobookScanner>((ref) {
 
 /// Starts [items] at [index]; [position] is an explicit start, else the
 /// player resumes from the progress store by itself.
-typedef AudiobookPlayer =
-    Future<void> Function(
-      List<PlayableMedia> items, {
-      required int index,
-      Duration? position,
-    });
+typedef AudiobookPlayer = Future<void> Function(
+  List<PlayableMedia> items, {
+  required int index,
+  Duration? position,
+});
 
 final audiobookPlayerProvider = Provider<AudiobookPlayer>(
   (ref) =>

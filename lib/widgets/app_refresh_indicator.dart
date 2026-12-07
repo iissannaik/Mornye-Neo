@@ -5,16 +5,16 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoSliverRefreshControl;
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 /// Pull-to-refresh with the expressive shape-morphing indicator on Material.
 /// Reduced motion keeps Flutter's [RefreshIndicator].
 ///
-/// Mornye phones, whose lists bounce, use the iOS refresh control instead.
+/// Mornye Neo phones, whose lists bounce, use the iOS refresh control instead.
 /// It is a sliver, so a [CustomScrollView] under this widget places
-/// [AppRefreshIndicator.sliver] right after its large title. Mornye on
+/// [AppRefreshIndicator.sliver] right after its large title. Mornye Neo on
 /// desktop, or with bouncing off (low-end phones), keeps [RefreshIndicator].
 ///
 /// The page on screen also refreshes through [refreshVisible], which the
@@ -94,9 +94,8 @@ class _AppRefreshIndicatorState extends State<AppRefreshIndicator> {
       : _materialKey.currentState?.show() ?? widget.onRefresh();
 
   static bool _bounces(BuildContext context) {
-    ScrollPhysics? physics = ScrollConfiguration.of(
-      context,
-    ).getScrollPhysics(context);
+    ScrollPhysics? physics = ScrollConfiguration.of(context)
+        .getScrollPhysics(context);
     while (physics != null) {
       if (physics is BouncingScrollPhysics) return true;
       physics = physics.parent;

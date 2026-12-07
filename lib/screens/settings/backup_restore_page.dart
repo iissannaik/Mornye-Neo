@@ -2,29 +2,29 @@ import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/services/file_export.dart';
-import 'package:mornye/l10n/l10n.dart';
+import 'package:mornye_neo/services/file_export.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/podcast_provider.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/services/backup_service.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/learning_backup.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/providers/audiobook_provider.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/podcast_provider.dart';
+import 'package:mornye_neo/providers/radio_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/user_profile_provider.dart';
+import 'package:mornye_neo/services/backup_service.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/learning_backup.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
 
 /// Reads a provider, as `WidgetRef.read` and `ProviderContainer.read` do.
 typedef BackupProviderReader = T Function<T>(ProviderListenable<T> provider);
@@ -71,9 +71,8 @@ Future<bool> restoreListeningBackup(
     restored = true;
   }
   if (bundle.audiobooks.isNotEmpty) {
-    await read(
-      audiobooksProvider.notifier,
-    ).restoreFromBackup(bundle.audiobooks);
+    await read(audiobooksProvider.notifier)
+        .restoreFromBackup(bundle.audiobooks);
     restored = true;
   }
   return restored;
@@ -319,9 +318,8 @@ class _BackupRestorePageState extends ConsumerState<BackupRestorePage> {
           Builder(
             builder: (dialogContext) => Text(
               l10n.backupContentsTitle,
-              style: Theme.of(
-                dialogContext,
-              ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+              style: Theme.of(dialogContext).textTheme.titleSmall
+                  ?.copyWith(fontWeight: FontWeight.w700),
             ),
           ),
           const SizedBox(height: 6),
@@ -393,7 +391,7 @@ class _BackupRestorePageState extends ConsumerState<BackupRestorePage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
-    return MornyeSettingsTheme(
+    return MornyeNeoSettingsTheme(
       child: Scaffold(
         body: CustomScrollView(
           slivers: [

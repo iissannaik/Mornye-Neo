@@ -5,17 +5,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/services/library_collections_database.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/link/sync/link_collection_sync_store.dart';
-import 'package:mornye/services/link/sync/link_history_sync_store.dart';
-import 'package:mornye/services/link/sync/link_sync_handlers.dart';
-import 'package:mornye/services/link/sync/link_sync_runner.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/services/library_collections_database.dart';
+import 'package:mornye_neo/services/link/link_client_api.dart';
+import 'package:mornye_neo/services/link/link_host_router.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/link/sync/link_collection_sync_store.dart';
+import 'package:mornye_neo/services/link/sync/link_history_sync_store.dart';
+import 'package:mornye_neo/services/link/sync/link_sync_handlers.dart';
+import 'package:mornye_neo/services/link/sync/link_sync_runner.dart';
+import 'package:mornye_neo/services/listening_statistics.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 import 'support/link_sync_support.dart';
 
@@ -265,16 +265,15 @@ void main() {
   test('an interrupted pull resumes from the last applied page', () async {
     final desk = await _side('desk', desktop: true);
     final phone = await _side('phone');
-    await LibraryCollectionsDatabase.withDatabase(
-      desk.db,
-    ).upsertLovedTracksBatch([
-      for (var i = 0; i < 1200; i++)
-        {
-          'track_key': 'example:$i',
-          'track_json': linkTestTrackJson('$i'),
-          'added_at': DateTime.now().toIso8601String(),
-        },
-    ]);
+    await LibraryCollectionsDatabase.withDatabase(desk.db)
+        .upsertLovedTracksBatch([
+          for (var i = 0; i < 1200; i++)
+            {
+              'track_key': 'example:$i',
+              'track_json': linkTestTrackJson('$i'),
+              'added_at': DateTime.now().toIso8601String(),
+            },
+        ]);
     final client = _FakeClient(
       desk.container.read(_routerProvider),
       state: LinkConnectionState.disconnected,

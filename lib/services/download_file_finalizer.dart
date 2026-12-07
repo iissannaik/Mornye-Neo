@@ -1,31 +1,29 @@
 import 'dart:io';
 
-import 'package:mornye/models/download_result.dart';
-import 'package:mornye/services/download_saf_file_replacer.dart';
-import 'package:mornye/services/ffmpeg_models.dart';
-import 'package:mornye/services/ffmpeg_probe.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:mornye_neo/models/download_result.dart';
+import 'package:mornye_neo/services/download_saf_file_replacer.dart';
+import 'package:mornye_neo/services/ffmpeg_models.dart';
+import 'package:mornye_neo/services/ffmpeg_probe.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/audio_conversion_utils.dart';
+import 'package:mornye_neo/utils/audio_format_utils.dart';
+import 'package:mornye_neo/utils/file_access.dart';
 
-typedef DecryptDownloadFile =
-    Future<String?> Function({
-      required String inputPath,
-      required DownloadDecryptionDescriptor descriptor,
-      required bool deleteOriginal,
-      Future<void> Function(String)? prepareOutput,
-    });
+typedef DecryptDownloadFile = Future<String?> Function({
+  required String inputPath,
+  required DownloadDecryptionDescriptor descriptor,
+  required bool deleteOriginal,
+  Future<void> Function(String)? prepareOutput,
+});
 
-typedef ConvertDownloadAudio =
-    Future<String?> Function({
-      required String inputPath,
-      required String targetFormat,
-      required String bitrate,
-      required bool deleteOriginal,
-      required LosslessConversionQuality losslessQuality,
-      required LosslessConversionProcessing losslessProcessing,
-    });
+typedef ConvertDownloadAudio = Future<String?> Function({
+  required String inputPath,
+  required String targetFormat,
+  required String bitrate,
+  required bool deleteOriginal,
+  required LosslessConversionQuality losslessQuality,
+  required LosslessConversionProcessing losslessProcessing,
+});
 
 enum DownloadDecryptionFailure { safAccess, decrypt, safWrite }
 

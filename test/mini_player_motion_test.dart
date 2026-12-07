@@ -9,13 +9,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/components/progress_indicators/components/m3e_linear_progress_painter.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/mini_player.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/widgets/decorative_phase.dart';
+import 'package:mornye_neo/widgets/mini_player.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _vsync = Duration(microseconds: 8333);
@@ -47,9 +47,10 @@ Future<List<int>> _pixels(WidgetTester tester) async {
   return (await tester.runAsync(() async {
     final image = await boundary.toImage();
     try {
-      return (await image.toByteData(
-        format: ui.ImageByteFormat.rawRgba,
-      ))!.buffer.asUint8List().toList(growable: false);
+      return (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!
+          .buffer
+          .asUint8List()
+          .toList(growable: false);
     } finally {
       image.dispose();
     }

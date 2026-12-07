@@ -1,28 +1,29 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/services/audio_analysis_jobs.dart';
-import 'package:mornye/services/hires_check_service.dart';
-import 'package:mornye/services/network_audio_analysis_input.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/utils/user_facing_error.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/hires_check_card.dart';
-import 'package:mornye/widgets/hires_report_content.dart';
-import 'package:mornye/widgets/hires_report_view.dart';
-import 'package:mornye/widgets/settings_form.dart' show SettingsFormPushButton;
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/services/audio_analysis_jobs.dart';
+import 'package:mornye_neo/services/hires_check_service.dart';
+import 'package:mornye_neo/services/network_audio_analysis_input.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
+import 'package:mornye_neo/utils/user_facing_error.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_info_section.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_plain_row.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/hires_check_card.dart';
+import 'package:mornye_neo/widgets/hires_report_content.dart';
+import 'package:mornye_neo/widgets/hires_report_view.dart';
+import 'package:mornye_neo/widgets/settings_form.dart'
+    show SettingsFormPushButton;
 import 'package:share_plus/share_plus.dart';
 
 /// The songs among [items] the check can read: FLAC and WAV files.
@@ -392,9 +393,8 @@ class _HiResBatchCheckState extends State<HiResBatchCheck> {
             status,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: desktopInfoNoteStyle(
-              context,
-            ).copyWith(fontSize: 11, height: 14 / 11, color: statusColor),
+            style: desktopInfoNoteStyle(context)
+                .copyWith(fontSize: 11, height: 14 / 11, color: statusColor),
           ),
           trailing: reading && content == null
               ? const AppLoadingIndicator(size: 12, strokeWidth: 1.5)

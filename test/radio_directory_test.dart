@@ -5,8 +5,8 @@ import 'dart:math' as math;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/services/radio/radio_directory.dart';
+import 'package:mornye_neo/constants/app_info.dart';
+import 'package:mornye_neo/services/radio/radio_directory.dart';
 
 const _pool = 'all.api.example.com';
 

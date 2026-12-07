@@ -5,19 +5,19 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/audio_compare_dsp.dart';
-import 'package:mornye/services/audio_compare_engine.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/audio_analysis_widget.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/mornye_chrome.dart'
-    show MornyeGlassPanel, MornyeSegmentedControl;
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/services/audio_compare_dsp.dart';
+import 'package:mornye_neo/services/audio_compare_engine.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
+import 'package:mornye_neo/widgets/audio_analysis_widget.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart'
+    show MornyeNeoGlassPanel, MornyeNeoSegmentedControl;
+import 'package:mornye_neo/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _reference = AudioCompareFileInfo(
@@ -98,7 +98,7 @@ class _FailingPicker extends FilePickerPlatform {
 
 Widget _host(Widget child, {required bool mornye}) => ProviderScope(
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+    theme: mornye ? MornyeNeoTheme.build(Brightness.light) : AppTheme.light(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(body: child),
@@ -121,7 +121,7 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     testWidgets('$style: progress offers cancel', (tester) async {
       var cancelled = false;
@@ -344,7 +344,10 @@ void main() {
       expect(message, findsOneWidget);
       if (mornye) {
         expect(
-          find.ancestor(of: message, matching: find.byType(MornyeGlassPanel)),
+          find.ancestor(
+            of: message,
+            matching: find.byType(MornyeNeoGlassPanel),
+          ),
           findsOneWidget,
         );
       } else {
@@ -376,7 +379,7 @@ void main() {
     );
   });
 
-  group('Mornye on a computer', () {
+  group('Mornye Neo on a computer', () {
     setUp(() => debugDesktopPlatformOverride = true);
     tearDown(() => debugDesktopPlatformOverride = null);
 
@@ -465,7 +468,7 @@ void main() {
         ),
       );
       expect(find.byType(SettingsSectionHeader), findsNothing);
-      expect(find.byType(MornyeSegmentedControl), findsNothing);
+      expect(find.byType(MornyeNeoSegmentedControl), findsNothing);
       expect(
         find.byType(DesktopSegmentedControl<AudioCompareChannel>),
         findsOneWidget,

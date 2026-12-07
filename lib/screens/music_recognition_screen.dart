@@ -4,38 +4,38 @@ import 'dart:math';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/music_recognition_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/services/music_recognition.dart';
-import 'package:mornye/services/music_recognition_library.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/shelf_tile_ink.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/recognized_song.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/music_recognition_provider.dart';
+import 'package:mornye_neo/providers/playback_provider.dart';
+import 'package:mornye_neo/services/music_recognition.dart';
+import 'package:mornye_neo/services/music_recognition_library.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/desktop/track_table.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/shelf_tile_ink.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Identifies a song playing nearby through the microphone.
 ///
 /// Pops with the words to search for when the person asks to find a song
-/// that is not in Mornye.
+/// that is not in Mornye Neo.
 class MusicRecognitionScreen extends ConsumerStatefulWidget {
   const MusicRecognitionScreen({super.key, this.listenOnOpen = true});
 
@@ -66,7 +66,7 @@ class _MusicRecognitionScreenState
   }
 
   Future<void> _listen() async {
-    // The microphone would only hear Mornye's own song.
+    // The microphone would only hear Mornye Neo's own song.
     if (ref.read(playbackPlayingProvider)) {
       unawaited(ref.read(musicPlayerControllerProvider).togglePlayPause(true));
     }
@@ -214,9 +214,9 @@ class _MusicRecognitionScreenState
                                 ?.copyWith(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w600,
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onSurface,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurface,
                                 ),
                           ),
                         ),
@@ -269,7 +269,7 @@ class _MusicRecognitionScreenState
       ),
     );
     // A computer keeps the window's own background.
-    return quiet ? page : MornyeSettingsTheme(child: page);
+    return quiet ? page : MornyeNeoSettingsTheme(child: page);
   }
 
   Widget _failureStage(RecognitionFailure? failure) {
@@ -312,7 +312,7 @@ class _MusicRecognitionScreenState
   }
 }
 
-/// The Mornye style on a computer, which sets this page as a calm centered
+/// The Mornye Neo style on a computer, which sets this page as a calm centered
 /// state in small type instead of a phone page.
 bool _quiet(BuildContext context) => context.isMornye && isDesktopPlatform;
 
@@ -382,9 +382,8 @@ class _DesktopHistoryRow extends StatelessWidget {
                           song.title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: _desktopBody(
-                            context,
-                          )?.copyWith(height: 16 / 13),
+                          style: _desktopBody(context)
+                              ?.copyWith(height: 16 / 13),
                         ),
                         Text(
                           song.artist,
@@ -540,9 +539,8 @@ class _Headline extends StatelessWidget {
             message!,
             textAlign: TextAlign.center,
             style: quiet
-                ? _desktopBody(
-                    context,
-                  )?.copyWith(color: theme.colorScheme.onSurfaceVariant)
+                ? _desktopBody(context)
+                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant)
                 : theme.textTheme.bodyLarge?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -810,7 +808,7 @@ class _ResultStageState extends ConsumerState<_ResultStage> {
       if (webUrl != null)
         AppActionButton(
           tonal: true,
-          // Mornye fills every non-outlined button with the accent.
+          // Mornye Neo fills every non-outlined button with the accent.
           outlined: context.isMornye,
           onPressed: () => _openInShazam(webUrl),
           icon: const Icon(Icons.open_in_new),
@@ -949,9 +947,8 @@ class _ResultStageState extends ConsumerState<_ResultStage> {
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: _desktopBody(
-                  context,
-                )?.copyWith(color: scheme.onSurfaceVariant),
+                style: _desktopBody(context)
+                    ?.copyWith(color: scheme.onSurfaceVariant),
               ),
             ],
           ),

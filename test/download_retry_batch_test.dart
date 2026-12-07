@@ -6,12 +6,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -62,7 +62,7 @@ DownloadItem _item(String id, DownloadStatus status, DownloadErrorType? type) =>
 void main() {
   final messenger =
       TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.mornye.neo/backend');
   const sqlite = MethodChannel('com.tekartik.sqflite');
   const paths = MethodChannel('plugins.flutter.io/path_provider');
   const notifications = MethodChannel(
@@ -103,40 +103,37 @@ void main() {
     }
   });
 
-  test(
-    'bridge snapshots, deduplicates and bounds requests, retaining successful chunks',
-    () async {
-      final ids = [for (var i = 0; i < 600; i++) 'id-$i', 'id-0'];
-      final original = ids.toList();
-      final calls = <List<String>>[];
-      var concurrent = 0;
-      var peak = 0;
-      messenger.setMockMethodCallHandler(backend, (call) async {
-        expect(call.method, 'resetDownloadCancels');
-        final chunk = List<String>.from(
-          (call.arguments as Map)['item_ids'] as List,
-        );
-        calls.add(chunk);
-        concurrent++;
-        if (concurrent > peak) peak = concurrent;
-        await Future<void>.delayed(Duration.zero);
-        concurrent--;
-        if (chunk.first == 'id-256') throw PlatformException(code: 'fixture');
-        return null;
-      });
-      final reset = PlatformBridge.resetDownloadCancels(ids);
-      ids.clear();
-      expect(await reset, {
-        ...original.take(256),
-        ...original.skip(512).take(88),
-      });
-      expect(calls.map((chunk) => chunk.length), [256, 256, 88]);
-      expect(calls.expand((chunk) => chunk), original.take(600));
-      expect(peak, 1);
-      expect(await PlatformBridge.resetDownloadCancels([]), isEmpty);
-      expect(calls, hasLength(3));
-    },
-  );
+  test('bridge snapshots, deduplicates and bounds requests, retaining successful chunks', () async {
+    final ids = [for (var i = 0; i < 600; i++) 'id-$i', 'id-0'];
+    final original = ids.toList();
+    final calls = <List<String>>[];
+    var concurrent = 0;
+    var peak = 0;
+    messenger.setMockMethodCallHandler(backend, (call) async {
+      expect(call.method, 'resetDownloadCancels');
+      final chunk = List<String>.from(
+        (call.arguments as Map)['item_ids'] as List,
+      );
+      calls.add(chunk);
+      concurrent++;
+      if (concurrent > peak) peak = concurrent;
+      await Future<void>.delayed(Duration.zero);
+      concurrent--;
+      if (chunk.first == 'id-256') throw PlatformException(code: 'fixture');
+      return null;
+    });
+    final reset = PlatformBridge.resetDownloadCancels(ids);
+    ids.clear();
+    expect(await reset, {
+      ...original.take(256),
+      ...original.skip(512).take(88),
+    });
+    expect(calls.map((chunk) => chunk.length), [256, 256, 88]);
+    expect(calls.expand((chunk) => chunk), original.take(600));
+    expect(peak, 1);
+    expect(await PlatformBridge.resetDownloadCancels([]), isEmpty);
+    expect(calls, hasLength(3));
+  });
 
   for (final networkOnly in [false, true]) {
     for (final failFirst in [false, true]) {

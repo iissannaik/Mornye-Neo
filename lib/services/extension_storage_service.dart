@@ -6,9 +6,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/services/secure_storage_options.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/secure_storage_options.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 const _extensionMasterKeyName = 'extension_storage_master_key_v2';
 const _localMasterKeyFileName = '.master_key_unsecured';
@@ -319,11 +319,13 @@ class ExtensionStorageService {
         return _noKeyRecord;
       }
       final json = jsonDecode(await file.readAsString());
-      if (json case {
-        'issued': final bool issued,
-        'lost': final int lost,
-        'notice': final bool notice,
-      } when lost >= 0) {
+      if (json
+          case {
+            'issued': final bool issued,
+            'lost': final int lost,
+            'notice': final bool notice,
+          }
+          when lost >= 0) {
         return (issued: issued, lost: lost, notice: notice);
       }
     } on FormatException {

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:mornye_neo/utils/file_access.dart';
 
 void main() {
   group('validateIosPath', () {
@@ -37,8 +37,7 @@ void main() {
         shouldValidateIosOutputDir(
           isIOS: true,
           isSafMode: false,
-          outputDir:
-              '/private/var/mobile/Containers/Data/Application/ABC/Documents/Mornye',
+          outputDir: '/private/var/mobile/Containers/Data/Application/ABC/Documents/Mornye Neo',
           downloadDirectoryBookmark: '',
         ),
         isTrue,
@@ -57,8 +56,7 @@ void main() {
           shouldValidateIosOutputDir(
             isIOS: true,
             isSafMode: false,
-            outputDir:
-                '/private/var/mobile/Library/Mobile Documents/com~apple~CloudDocs/Music',
+            outputDir: '/private/var/mobile/Library/Mobile Documents/com~apple~CloudDocs/Music',
             downloadDirectoryBookmark: 'bookmark-bytes',
           ),
           isFalse,
@@ -71,7 +69,7 @@ void main() {
         shouldValidateIosOutputDir(
           isIOS: false,
           isSafMode: false,
-          outputDir: '/data/user/0/com.zarz.mornye/files/Mornye',
+          outputDir: '/data/user/0/com.mornye.neo/files/Mornye Neo',
           downloadDirectoryBookmark: '',
         ),
         isFalse,

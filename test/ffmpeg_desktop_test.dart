@@ -5,10 +5,10 @@ import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/ffmpeg_desktop.dart';
-import 'package:mornye/services/ffmpeg_probe.dart';
-import 'package:mornye/services/ffmpeg_support.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/services/ffmpeg_desktop.dart';
+import 'package:mornye_neo/services/ffmpeg_probe.dart';
+import 'package:mornye_neo/services/ffmpeg_support.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 class _DiscardingConsumer implements StreamConsumer<List<int>> {
   @override
@@ -130,13 +130,14 @@ void main() {
       expect(
         DesktopFFmpegTools.searchDirectories(
           operatingSystem: 'macos',
-          executablePath: '/Applications/Mornye.app/Contents/MacOS/Mornye',
+          executablePath:
+              '/Applications/Mornye Neo.app/Contents/MacOS/Mornye Neo',
           environment: {'MORNYE_FFMPEG_DIR': '/opt/ff', 'PATH': '/a:/b'},
         ),
         [
           '/opt/ff',
-          '/Applications/Mornye.app/Contents/Resources/ffmpeg',
-          '/Applications/Mornye.app/Contents/MacOS',
+          '/Applications/Mornye Neo.app/Contents/Resources/ffmpeg',
+          '/Applications/Mornye Neo.app/Contents/MacOS',
           '/a',
           '/b',
         ],
@@ -152,10 +153,10 @@ void main() {
       expect(
         DesktopFFmpegTools.searchDirectories(
           operatingSystem: 'windows',
-          executablePath: r'C:\Program Files\Mornye\mornye.exe',
+          executablePath: r'C:\Program Files\Mornye Neo\mornye.exe',
           environment: {'PATH': r'C:\tools;;C:\bin'},
         ),
-        [r'C:\Program Files\Mornye\ffmpeg', r'C:\tools', r'C:\bin'],
+        [r'C:\Program Files\Mornye Neo\ffmpeg', r'C:\tools', r'C:\bin'],
       );
     });
 
@@ -181,11 +182,11 @@ void main() {
     test('appends .exe on Windows and leaves missing tools null', () async {
       final tools = await DesktopFFmpegTools.locate(
         operatingSystem: 'windows',
-        executablePath: r'C:\Mornye\mornye.exe',
+        executablePath: r'C:\Mornye Neo\mornye.exe',
         environment: const {},
-        isFile: (path) async => path == r'C:\Mornye\ffmpeg\ffmpeg.exe',
+        isFile: (path) async => path == r'C:\Mornye Neo\ffmpeg\ffmpeg.exe',
       );
-      expect(tools.ffmpegPath, r'C:\Mornye\ffmpeg\ffmpeg.exe');
+      expect(tools.ffmpegPath, r'C:\Mornye Neo\ffmpeg\ffmpeg.exe');
       expect(tools.ffprobePath, isNull);
     });
   });

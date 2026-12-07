@@ -4,11 +4,11 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:mornye/services/lyrics_ai_client.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/services/lyrics_translation_alignment.dart';
-import 'package:mornye/utils/lyric_supplement_tags.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:mornye_neo/services/lyrics_ai_client.dart';
+import 'package:mornye_neo/services/lyrics_translation.dart';
+import 'package:mornye_neo/services/lyrics_translation_alignment.dart';
+import 'package:mornye_neo/utils/lyric_supplement_tags.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
 
 ParsedLyrics _lyrics(List<String> texts, {int offsetMs = 0}) => ParsedLyrics(
   synced: true,
@@ -707,9 +707,8 @@ void main() {
       ).translate(texts, systemPrompt: 's');
       expect(result.romanizations, [null, 'r1', null, null, null]);
       expect(result.romanized, isTrue);
-      final plain = await LyricsTranslator(
-        _client([]),
-      ).translate(texts, systemPrompt: 's');
+      final plain = await LyricsTranslator(_client([]))
+          .translate(texts, systemPrompt: 's');
       expect(plain.romanizations, isEmpty);
       expect(plain.romanized, isFalse);
     });
@@ -764,9 +763,8 @@ void main() {
           );
         }),
       );
-      final result = await LyricsTranslator(
-        client,
-      ).translate(texts.take(4).toList(), systemPrompt: 's');
+      final result = await LyricsTranslator(client)
+          .translate(texts.take(4).toList(), systemPrompt: 's');
       expect(batches, [
         [0, 1, 2, 3],
         [0, 1],
@@ -777,9 +775,8 @@ void main() {
 
     test('fatal errors stop the whole song', () async {
       await expectLater(
-        LyricsTranslator(
-          _client([], status: 401),
-        ).translate(texts, systemPrompt: 's'),
+        LyricsTranslator(_client([], status: 401))
+            .translate(texts, systemPrompt: 's'),
         throwsA(
           isA<LyricsAiException>().having(
             (e) => e.kind,
@@ -792,9 +789,8 @@ void main() {
 
     test('nothing usable at all is an error', () async {
       await expectLater(
-        LyricsTranslator(
-          _client([], reply: (_, _) => 'nope'),
-        ).translate(texts.take(1).toList(), systemPrompt: 's'),
+        LyricsTranslator(_client([], reply: (_, _) => 'nope'))
+            .translate(texts.take(1).toList(), systemPrompt: 's'),
         throwsA(
           isA<LyricsAiException>().having(
             (e) => e.kind,
@@ -915,9 +911,8 @@ void main() {
     });
 
     test('an unreadable file starts empty', () async {
-      await File(
-        '${directory.path}/lyrics_translations.json',
-      ).writeAsString('{broken');
+      await File('${directory.path}/lyrics_translations.json')
+          .writeAsString('{broken');
       final cache = LyricsTranslationCache(directory: () async => directory);
       expect(await cache.count(), 0);
       await cache.write('a', const LyricsTranslationResult(['a']));

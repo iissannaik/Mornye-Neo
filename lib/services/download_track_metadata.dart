@@ -1,9 +1,9 @@
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/int_utils.dart';
-import 'package:mornye/utils/isrc_utils.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/int_utils.dart';
+import 'package:mornye_neo/utils/isrc_utils.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
 
 /// Shared preparation before either queue chooses folders, filenames or tags.
 Future<Track> enrichIncompleteDownloadTrack(
@@ -32,9 +32,8 @@ Future<Track> enrichIncompleteDownloadTrack(
     if (selectedIsrc.isNotEmpty &&
         resolvedIsrc.isNotEmpty &&
         selectedIsrc != resolvedIsrc) {
-      AppLogger(
-        'DownloadMetadata',
-      ).w('Ignoring supplemental metadata for a different recording');
+      AppLogger('DownloadMetadata')
+          .w('Ignoring supplemental metadata for a different recording');
       return track;
     }
     final durationMs = readPositiveInt(data['duration_ms']);

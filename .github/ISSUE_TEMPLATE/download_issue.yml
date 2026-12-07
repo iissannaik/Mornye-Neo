@@ -37,7 +37,7 @@ body:
     id: source-url
     attributes:
       label: Source URL
-      description: URL pasted or opened in Mornye, if available.
+      description: URL pasted or opened in Mornye Neo, if available.
       placeholder: "https://..."
 
   - type: input
@@ -110,7 +110,7 @@ body:
     id: environment
     attributes:
       label: App Version, Device, and OS
-      placeholder: "4.8.1 (139), device model, Android/iOS version"
+      placeholder: "5.5.1 (182), device model, Android version"
     validations:
       required: true
 

@@ -3,29 +3,29 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_search_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/playable_media.dart' show PlayableMedia;
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/library_search_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/playback_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/queue_tab.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/playable_media.dart' show PlayableMedia;
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 import 'package:material_3_expressive/material_3_expressive.dart'
     show M3EButton;
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/tool_button_group.dart';
+import 'package:mornye_neo/widgets/app_search_field.dart';
+import 'package:mornye_neo/widgets/tool_button_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -205,17 +205,16 @@ void main() {
         ],
         child: MaterialApp(
           theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+              ? MornyeNeoTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(disableAnimations: reduceMotion),
+            data: MediaQuery.of(context)
+                .copyWith(disableAnimations: reduceMotion),
             child: child!,
           ),
-          // Mornye opens Songs as a section page from its Library root.
+          // Mornye Neo opens Songs as a section page from its Library root.
           home: Scaffold(
             body: QueueTab(
               librarySection: librarySection ?? (mornye ? 'all' : null),
@@ -242,7 +241,7 @@ void main() {
         .hitTestable();
   }
 
-  /// Mornye on a computer keeps Shuffle in the toolbar's More menu.
+  /// Mornye Neo on a computer keeps Shuffle in the toolbar's More menu.
   Future<Finder> revealShuffle(
     WidgetTester tester, {
     required bool desktop,
@@ -269,7 +268,7 @@ void main() {
       final views = mornye ? ['list'] : ['list', 'grid'];
       for (final viewMode in views) {
         testWidgets('Songs offers Shuffle (desktop: $desktop, '
-            'Mornye: $mornye, view: $viewMode)', (tester) async {
+            'Mornye Neo: $mornye, view: $viewMode)', (tester) async {
           await pumpLibrary(
             tester,
             desktop: desktop,
@@ -305,7 +304,7 @@ void main() {
       }
 
       testWidgets('Shuffle queues the listed songs with shuffle on '
-          '(desktop: $desktop, Mornye: $mornye)', (tester) async {
+          '(desktop: $desktop, Mornye Neo: $mornye)', (tester) async {
         final lists = <LibrarySongListRequest>[];
         final playback = _Playback();
         final player = _Player();
@@ -341,7 +340,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('Shuffle reads the whole filtered list the page shows in '
-        'part (Mornye: $mornye)', (tester) async {
+        'part (Mornye Neo: $mornye)', (tester) async {
       UnifiedLibraryItem song(String id) =>
           UnifiedLibraryItem.fromDownloadHistory(
             DownloadHistoryItem(
@@ -426,7 +425,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('selecting songs hides Shuffle with the tools '
-        '(Mornye: $mornye)', (tester) async {
+        '(Mornye Neo: $mornye)', (tester) async {
       await pumpLibrary(tester, mornye: mornye);
       expect(shuffleButton(tester, mornye: mornye), findsOneWidget);
 
@@ -456,7 +455,7 @@ void main() {
   });
 
   for (final section in ['albums', 'playlists']) {
-    testWidgets('Mornye shows no Shuffle on the $section section', (
+    testWidgets('Mornye Neo shows no Shuffle on the $section section', (
       tester,
     ) async {
       await pumpLibrary(tester, mornye: true, librarySection: section);
@@ -466,7 +465,7 @@ void main() {
   }
 
   for (final mornye in [false, true]) {
-    testWidgets('an empty Library shows no Shuffle (Mornye: $mornye)', (
+    testWidgets('an empty Library shows no Shuffle (Mornye Neo: $mornye)', (
       tester,
     ) async {
       await pumpLibrary(tester, mornye: mornye, songCount: 0);
@@ -479,7 +478,7 @@ void main() {
     for (final mornye in [false, true]) {
       for (final reduceMotion in [false, true]) {
         testWidgets('a hidden search field comes back from the header '
-            '(desktop: $desktop, Mornye: $mornye, '
+            '(desktop: $desktop, Mornye Neo: $mornye, '
             'reduced motion: $reduceMotion)', (tester) async {
           await pumpLibrary(
             tester,
@@ -504,7 +503,7 @@ void main() {
           // The field shows at the top, so the header repeats nothing.
           expect(action, findsNothing);
 
-          // Mornye on a computer keeps the field in the toolbar.
+          // Mornye Neo on a computer keeps the field in the toolbar.
           if (desktop && mornye) {
             outer.jumpTo(outer.position.maxScrollExtent);
             await settle(tester, 10);

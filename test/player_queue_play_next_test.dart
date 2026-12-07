@@ -4,16 +4,16 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/remote_playback.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/mornye_player_queue.dart';
-import 'package:mornye/widgets/player_queue_sheet.dart';
-import 'package:mornye/widgets/swipe_progress_haptic.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/remote_playback.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_queue.dart';
+import 'package:mornye_neo/widgets/player_queue_sheet.dart';
+import 'package:mornye_neo/widgets/swipe_progress_haptic.dart';
 
 class _Player extends MusicPlayerController {
   final removed = <String>[];
@@ -49,7 +49,7 @@ final _queue = [
 ];
 
 void main() {
-  const hapticsChannel = MethodChannel('com.zarz.mornye/haptics');
+  const hapticsChannel = MethodChannel('com.mornye.neo/haptics');
   late List<double> haptics;
 
   setUp(() {
@@ -79,7 +79,7 @@ void main() {
   }) async {
     final player = _Player();
     final theme = mornye
-        ? MornyeTheme.build(Brightness.dark)
+        ? MornyeNeoTheme.build(Brightness.dark)
         : AppTheme.light();
     await tester.pumpWidget(
       ProviderScope(
@@ -117,7 +117,7 @@ void main() {
                       ),
                     )
                   : mornye
-                  ? MornyePlayerQueue(colorScheme: theme.colorScheme)
+                  ? MornyeNeoPlayerQueue(colorScheme: theme.colorScheme)
                   : PlayerQueueSheet(
                       colorScheme: theme.colorScheme,
                       scrollController: ScrollController(),
@@ -146,7 +146,7 @@ void main() {
   }
 
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
     for (final direction in TextDirection.values) {
       // Toward the row's end: rightward left to right, leftward right to
       // left.

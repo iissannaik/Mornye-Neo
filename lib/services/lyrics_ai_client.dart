@@ -5,8 +5,8 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
-import 'package:mornye/services/lyrics_translation_alignment.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/services/lyrics_translation_alignment.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 /// The services AI lyrics translation can call with the user's own key.
 enum LyricsAiProvider {
@@ -360,7 +360,7 @@ LyricsAiRequest buildLyricsTranslationRequest(
           if (config.apiKey.isNotEmpty)
             'Authorization': 'Bearer ${config.apiKey}',
           if (config.provider == LyricsAiProvider.openRouter)
-            'X-Title': 'Mornye',
+            'X-Title': 'Mornye Neo',
         },
         {
           'model': config.model,
@@ -678,9 +678,9 @@ LyricsAiException lyricsAiErrorForResponse(
   }
   if (status == 429) {
     // Gemini reports its wait in the body instead of a header.
-    final geminiDelay = RegExp(
-      r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"',
-    ).firstMatch(body)?.group(1);
+    final geminiDelay = RegExp(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"')
+        .firstMatch(body)
+        ?.group(1);
     return LyricsAiException(
       LyricsAiErrorKind.rateLimited,
       retryAfter: parseRetryAfter(headers['retry-after'] ?? geminiDelay),

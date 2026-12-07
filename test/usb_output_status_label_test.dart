@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/utils/usb_output_status_label.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/services/music_playback_deck.dart';
+import 'package:mornye_neo/utils/usb_output_status_label.dart';
 
 void main() {
   for (final language in ['en', 'id']) {
@@ -103,48 +103,45 @@ void main() {
       );
     });
 
-    test(
-      'an active lossy source is not shown as lossless in $language',
-      () async {
-        final l10n = await AppLocalizations.delegate.load(Locale(language));
-        const lossless = UsbAudioStatus(
-          reason: 'active',
-          device: 'DAC',
-          sampleRate: 44100,
-          bitDepth: 24,
-          codec: 'ALAC',
-        );
-        const lossy = UsbAudioStatus(
-          reason: 'active',
-          device: 'DAC',
-          sampleRate: 44100,
-          bitDepth: 24,
-          codec: 'AAC',
-          lossy: true,
-        );
-        expect(
-          usbOutputStatusLabel(l10n, lossless),
-          'DAC · 24-bit PCM · 44.1 kHz',
-        );
-        expect(
-          usbOutputStatusLabel(l10n, lossy),
-          'DAC · ${l10n.usbOutputLossySource('AAC')} · 24-bit PCM · 44.1 kHz',
-        );
-        // A rate the DAC refused is named with the rate it plays instead.
-        expect(
-          usbOutputStatusLabel(
-            l10n,
-            const UsbAudioStatus(
-              reason: 'active',
-              device: 'DAC',
-              sampleRate: 96000,
-              bitDepth: 24,
-              outputSampleRate: 48000,
-            ),
+    test('an active lossy source is not shown as lossless in $language', () async {
+      final l10n = await AppLocalizations.delegate.load(Locale(language));
+      const lossless = UsbAudioStatus(
+        reason: 'active',
+        device: 'DAC',
+        sampleRate: 44100,
+        bitDepth: 24,
+        codec: 'ALAC',
+      );
+      const lossy = UsbAudioStatus(
+        reason: 'active',
+        device: 'DAC',
+        sampleRate: 44100,
+        bitDepth: 24,
+        codec: 'AAC',
+        lossy: true,
+      );
+      expect(
+        usbOutputStatusLabel(l10n, lossless),
+        'DAC · 24-bit PCM · 44.1 kHz',
+      );
+      expect(
+        usbOutputStatusLabel(l10n, lossy),
+        'DAC · ${l10n.usbOutputLossySource('AAC')} · 24-bit PCM · 44.1 kHz',
+      );
+      // A rate the DAC refused is named with the rate it plays instead.
+      expect(
+        usbOutputStatusLabel(
+          l10n,
+          const UsbAudioStatus(
+            reason: 'active',
+            device: 'DAC',
+            sampleRate: 96000,
+            bitDepth: 24,
+            outputSampleRate: 48000,
           ),
-          'DAC · 24-bit PCM · ${l10n.usbOutputResampled('96.0 kHz', '48.0 kHz')}',
-        );
-      },
-    );
+        ),
+        'DAC · 24-bit PCM · ${l10n.usbOutputResampled('96.0 kHz', '48.0 kHz')}',
+      );
+    });
   }
 }

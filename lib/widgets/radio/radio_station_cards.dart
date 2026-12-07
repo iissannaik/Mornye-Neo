@@ -2,23 +2,23 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/cover_caption.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_row_grid.dart';
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
-import 'package:mornye/widgets/radio/radio_common.dart';
-import 'package:mornye/widgets/radio/radio_services.dart';
-import 'package:mornye/widgets/radio/radio_station_tile.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/shelf_tile_ink.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/radio_provider.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/cover_caption.dart';
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_row_grid.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:mornye_neo/widgets/now_playing_indicator.dart';
+import 'package:mornye_neo/widgets/radio/radio_common.dart';
+import 'package:mornye_neo/widgets/radio/radio_services.dart';
+import 'package:mornye_neo/widgets/radio/radio_station_tile.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/shelf_tile_ink.dart';
+import 'package:mornye_neo/widgets/sliver_layout_info_builder.dart';
 
 const _presetGap = 8.0;
 const _presetArt = 44.0;
@@ -31,7 +31,7 @@ BorderRadius _presetRadius(BuildContext context) =>
     BorderRadius.circular(context.isMornye ? 12 : 16);
 
 Color _presetFill(BuildContext context) => context.isMornye
-    ? MornyeTheme.controlFill(context)
+    ? MornyeNeoTheme.controlFill(context)
     : settingsGroupColor(context);
 
 SliverGridDelegate _presetDelegate(BuildContext context, double width) =>
@@ -198,7 +198,7 @@ class _PresetSkeleton extends StatelessWidget {
   }
 }
 
-/// The side of a station card in a shelf. A Mornye computer takes the
+/// The side of a station card in a shelf. A Mornye Neo computer takes the
 /// reference app's 204pt station tiles, 20 apart.
 double radioCardSize(BuildContext context) => isDesktopPlatform
     ? (context.isMornye ? 204 : 168)
@@ -373,7 +373,7 @@ class RadioStationCard extends ConsumerWidget {
                     context,
                     theme.textTheme.labelLarge?.copyWith(
                       color: current ? colors.primary : colors.onSurface,
-                      // Small regular type under a cover in Mornye, as on Home.
+                      // Small regular type under a cover in Mornye Neo, as on Home.
                       fontSize: context.isMornye ? 13 : null,
                       fontWeight: current
                           ? FontWeight.w600
@@ -493,7 +493,7 @@ class RadioStationGridCell extends ConsumerWidget {
 }
 
 /// Opens a station's menu on a right-click: on a computer through the shared
-/// region, so Mornye opens it on the press and the menu key works, elsewhere
+/// region, so Mornye Neo opens it on the press and the menu key works, elsewhere
 /// on the click's release.
 class _StationMenuRegion extends StatelessWidget {
   const _StationMenuRegion({required this.menu, required this.child});

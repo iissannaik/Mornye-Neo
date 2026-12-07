@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/view_display.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/android_tv.dart';
+import 'package:mornye_neo/utils/view_display.dart';
 
 const fullPlayerRouteName = '/full-player';
 final _log = AppLogger('Orientation');
@@ -59,11 +59,10 @@ void refreshAppOrientationForDisplay() {
   final applied = _appliedTablet;
   if (applied == null || applied == (!isAndroidTv && isTabletDevice)) return;
   unawaited(
-    setAppOrientation(playerVisible: _appliedPlayerVisible).catchError((
-      Object error,
-    ) {
-      _log.w('Could not update screen orientation: $error');
-    }),
+    setAppOrientation(playerVisible: _appliedPlayerVisible)
+        .catchError((Object error) {
+          _log.w('Could not update screen orientation: $error');
+        }),
   );
 }
 
@@ -77,11 +76,10 @@ class AppOrientationObserver extends NavigatorObserver {
     if (_playerVisible == playerVisible) return;
     _playerVisible = playerVisible;
     unawaited(
-      setAppOrientation(playerVisible: playerVisible).catchError((
-        Object error,
-      ) {
-        _log.w('Could not update screen orientation: $error');
-      }),
+      setAppOrientation(playerVisible: playerVisible)
+          .catchError((Object error) {
+            _log.w('Could not update screen orientation: $error');
+          }),
     );
   }
 

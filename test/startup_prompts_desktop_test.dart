@@ -2,16 +2,16 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoButton;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/services/update_checker.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_announcement_dialog.dart';
-import 'package:mornye/widgets/desktop/desktop_alert_panel.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/update_dialog.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/services/app_remote_config_service.dart';
+import 'package:mornye_neo/services/update_checker.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_announcement_dialog.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_alert_panel.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/update_dialog.dart';
 
 const _update = UpdateInfo(
   version: '9.0.0',
@@ -40,7 +40,7 @@ Future<void> _open(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+        theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -68,7 +68,7 @@ void main() {
   setUp(() => debugDesktopPlatformOverride = true);
   tearDown(() => debugDesktopPlatformOverride = null);
 
-  testWidgets('a Mornye computer shows the update as an alert panel', (
+  testWidgets('a Mornye Neo computer shows the update as an alert panel', (
     tester,
   ) async {
     var disabled = 0;
@@ -101,7 +101,7 @@ void main() {
           .getSize(
             find.descendant(
               of: find.byType(DesktopAlertPanel),
-              matching: find.byType(MornyeGlassPanel),
+              matching: find.byType(MornyeNeoGlassPanel),
             ),
           )
           .width,
@@ -135,7 +135,7 @@ void main() {
     expect(_push('View Release'), findsOneWidget);
   }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
 
-  testWidgets('a Mornye computer closes a notice with a push button', (
+  testWidgets('a Mornye Neo computer closes a notice with a push button', (
     tester,
   ) async {
     var dismissals = 0;
@@ -158,10 +158,10 @@ void main() {
   }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
 
   for (final mornye in [false, true]) {
-    testWidgets('other layouts keep their dialogs (Mornye: $mornye)', (
+    testWidgets('other layouts keep their dialogs (Mornye Neo: $mornye)', (
       tester,
     ) async {
-      // Material on a computer, or Mornye on a phone.
+      // Material on a computer, or Mornye Neo on a phone.
       if (mornye) debugDesktopPlatformOverride = false;
       await _open(
         tester,

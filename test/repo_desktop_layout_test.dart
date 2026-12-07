@@ -2,18 +2,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/screens/repo/extension_details_screen.dart';
-import 'package:mornye/screens/repo/repo_desktop_catalog.dart';
-import 'package:mornye/screens/repo_tab.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/extension_repo_card.dart';
-import 'package:mornye/widgets/extension_row.dart';
-import 'package:mornye/widgets/radio/radio_common.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/repo_provider.dart';
+import 'package:mornye_neo/screens/repo/extension_details_screen.dart';
+import 'package:mornye_neo/screens/repo/repo_desktop_catalog.dart';
+import 'package:mornye_neo/screens/repo_tab.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/extension_repo_card.dart';
+import 'package:mornye_neo/widgets/extension_row.dart';
+import 'package:mornye_neo/widgets/radio/radio_common.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -121,7 +121,9 @@ Future<_Repo> _pump(
         extensionProvider.overrideWith(_Extensions.new),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.dark)
+            : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: home,
@@ -134,7 +136,7 @@ Future<_Repo> _pump(
 }
 
 void main() {
-  testWidgets('Mornye desktop store lists rows in one list with small '
+  testWidgets('Mornye Neo desktop store lists rows in one list with small '
       'capsules and no cards', (tester) async {
     final repo = await _pump(
       tester,
@@ -193,7 +195,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Mornye phone store keeps its rows and full search field', (
+  testWidgets('Mornye Neo phone store keeps its rows and full search field', (
     tester,
   ) async {
     await _pump(tester, const RepoTab(), mornye: true, desktop: false);
@@ -212,41 +214,42 @@ void main() {
   });
 
   for (final mornye in [true, false]) {
-    testWidgets('phone store builds visible rows on demand (Mornye $mornye)', (
-      tester,
-    ) async {
-      final entries = [
-        for (var i = 0; i < 100; i++)
-          _ext('ext-$i', 'Example $i', RepoCategory.utility),
-      ];
-      await _pump(
-        tester,
-        const RepoTab(),
-        mornye: mornye,
-        desktop: false,
-        entries: entries,
-      );
-      final rows = find.byType(ExtensionRow);
-      expect(rows.evaluate().length, inExclusiveRange(0, 20));
-      expect(find.text('Example 25'), findsNothing);
-      final list = find
-          .descendant(
-            of: find.byType(CustomScrollView).first,
-            matching: find.byType(Scrollable),
-          )
-          .first;
-      await tester.scrollUntilVisible(
-        find.text('Example 25'),
-        500,
-        scrollable: list,
-      );
-      expect(find.text('Example 25'), findsOneWidget);
-      expect(rows.evaluate().length, lessThan(20));
-      await tester.pumpWidget(const SizedBox.shrink());
-    });
+    testWidgets(
+      'phone store builds visible rows on demand (Mornye Neo $mornye)',
+      (tester) async {
+        final entries = [
+          for (var i = 0; i < 100; i++)
+            _ext('ext-$i', 'Example $i', RepoCategory.utility),
+        ];
+        await _pump(
+          tester,
+          const RepoTab(),
+          mornye: mornye,
+          desktop: false,
+          entries: entries,
+        );
+        final rows = find.byType(ExtensionRow);
+        expect(rows.evaluate().length, inExclusiveRange(0, 20));
+        expect(find.text('Example 25'), findsNothing);
+        final list = find
+            .descendant(
+              of: find.byType(CustomScrollView).first,
+              matching: find.byType(Scrollable),
+            )
+            .first;
+        await tester.scrollUntilVisible(
+          find.text('Example 25'),
+          500,
+          scrollable: list,
+        );
+        expect(find.text('Example 25'), findsOneWidget);
+        expect(rows.evaluate().length, lessThan(20));
+        await tester.pumpWidget(const SizedBox.shrink());
+      },
+    );
   }
 
-  testWidgets('Mornye desktop extension page sets a 26 pt name on the page '
+  testWidgets('Mornye Neo desktop extension page sets a 26 pt name on the page '
       'with its actions in reach', (tester) async {
     await _pump(
       tester,
@@ -265,7 +268,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Mornye desktop extension page installs from its pill', (
+  testWidgets('Mornye Neo desktop extension page installs from its pill', (
     tester,
   ) async {
     final repo = await _pump(
@@ -280,7 +283,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Mornye phone extension page keeps its card layout', (
+  testWidgets('Mornye Neo phone extension page keeps its card layout', (
     tester,
   ) async {
     await _pump(

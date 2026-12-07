@@ -3,13 +3,13 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show GlassBackdropGroup;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_choice_chip.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/sliver_layout_info_builder.dart';
 
 /// Where a page's tiles and chips start, in line with its rows.
 double browseTileInset(BuildContext context) =>
@@ -42,7 +42,7 @@ class ChoiceChipRow extends StatelessWidget {
       ?leading,
       for (final (index, label) in labels.indexed)
         mornye
-            ? MornyeFilterChip(
+            ? MornyeNeoFilterChip(
                 label: label,
                 selected: index == selected,
                 onTap: () => onSelected(index),
@@ -96,11 +96,11 @@ class BrowseTileGrid extends StatelessWidget {
 
   static const _gap = 8.0;
 
-  /// The narrowest a Mornye column gets: two across a phone.
+  /// The narrowest a Mornye Neo column gets: two across a phone.
   static const _plainColumnWidth = 150.0;
   static const _plainColumnGap = 16.0;
 
-  /// Mornye lists what can be opened as plain rows in columns, each over a
+  /// Mornye Neo lists what can be opened as plain rows in columns, each over a
   /// hairline, where Material fills a tile. No chevron: in half a phone's
   /// width it cut the longer names short.
   Widget _plainRows(BuildContext context, double width) {
@@ -145,7 +145,7 @@ class BrowseTileGrid extends StatelessWidget {
     );
   }
 
-  /// A Mornye computer sets them as the reference app's explore buttons:
+  /// A Mornye Neo computer sets them as the reference app's explore buttons:
   /// filled 56pt capsules in columns, a chevron at the end, dimming while
   /// pressed.
   Widget _exploreButtons(BuildContext context, double width) {
@@ -199,7 +199,7 @@ class BrowseTileGrid extends StatelessWidget {
     final theme = Theme.of(context);
     final mornye = context.isMornye;
     final fill = mornye
-        ? MornyeTheme.controlFill(context)
+        ? MornyeNeoTheme.controlFill(context)
         : settingsGroupColor(context);
     final radius = BorderRadius.circular(mornye ? 12 : 16);
     final height = MediaQuery.textScalerOf(context).scale(20) + 32;

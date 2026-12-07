@@ -6,7 +6,7 @@ import 'dart:ui' as ui;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 class UserProfile {
   const UserProfile({
@@ -20,7 +20,7 @@ class UserProfile {
   final String? photoPath;
 
   /// When the name and the photo were last set or removed, in Unix
-  /// milliseconds, where known. Mornye Link dates an edit by them.
+  /// milliseconds, where known. Mornye Neo Link dates an edit by them.
   final int? nameEditedMs;
   final int? photoEditedMs;
 }
@@ -84,7 +84,7 @@ class UserProfileStore {
   }
 
   /// [nameEditedMs] and [photoEditedMs] date a value that was set elsewhere
-  /// (Mornye Link); without them a changed value is dated now.
+  /// (Mornye Neo Link); without them a changed value is dated now.
   Future<UserProfile> save({
     required String name,
     Uint8List? photo,

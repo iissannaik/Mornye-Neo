@@ -1,17 +1,17 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
 
 void main() {
   tearDown(() => debugDesktopPlatformOverride = null);
 
-  for (final (style, delay) in [('Material', 500), ('Mornye', 800)]) {
-    ThemeData theme() => style == 'Mornye'
-        ? MornyeTheme.build(Brightness.light)
+  for (final (style, delay) in [('Material', 500), ('Mornye Neo', 800)]) {
+    ThemeData theme() => style == 'Mornye Neo'
+        ? MornyeNeoTheme.build(Brightness.light)
         : AppTheme.light();
 
     testWidgets('$style desktop tooltips wait $delay ms for a hover', (
@@ -50,50 +50,53 @@ void main() {
     });
   }
 
-  testWidgets('Mornye desktop toolbar buttons show no tooltip on a hover but '
-      'keep it for screen readers', (tester) async {
-    debugDesktopPlatformOverride = true;
-    final semantics = tester.ensureSemantics();
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: MornyeTheme.build(Brightness.dark),
-        home: Scaffold(
-          body: CustomScrollView(
-            slivers: [
-              AppSliverHeader.page(
-                title: 'Songs',
-                actions: [
-                  IconButton(
-                    tooltip: 'Filters',
-                    icon: const Icon(Icons.filter_list),
-                    onPressed: () {},
-                  ),
-                ],
-              ),
-            ],
+  testWidgets(
+    'Mornye Neo desktop toolbar buttons show no tooltip on a hover but '
+    'keep it for screen readers',
+    (tester) async {
+      debugDesktopPlatformOverride = true;
+      final semantics = tester.ensureSemantics();
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: MornyeNeoTheme.build(Brightness.dark),
+          home: Scaffold(
+            body: CustomScrollView(
+              slivers: [
+                AppSliverHeader.page(
+                  title: 'Songs',
+                  actions: [
+                    IconButton(
+                      tooltip: 'Filters',
+                      icon: const Icon(Icons.filter_list),
+                      onPressed: () {},
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
-      ),
-    );
-    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
-    addTearDown(mouse.removePointer);
-    await mouse.addPointer(location: Offset.zero);
-    await mouse.moveTo(tester.getCenter(find.byIcon(Icons.filter_list)));
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 5));
-    expect(find.text('Filters'), findsNothing);
-    expect(
-      tester.getSemantics(
-        find.ancestor(
-          of: find.byIcon(Icons.filter_list),
-          matching: find.byType(IconButton),
+      );
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(mouse.removePointer);
+      await mouse.addPointer(location: Offset.zero);
+      await mouse.moveTo(tester.getCenter(find.byIcon(Icons.filter_list)));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 5));
+      expect(find.text('Filters'), findsNothing);
+      expect(
+        tester.getSemantics(
+          find.ancestor(
+            of: find.byIcon(Icons.filter_list),
+            matching: find.byType(IconButton),
+          ),
         ),
-      ),
-      isSemantics(tooltip: 'Filters'),
-    );
+        isSemantics(tooltip: 'Filters'),
+      );
 
-    await mouse.moveTo(Offset.zero);
-    await tester.pumpAndSettle();
-    semantics.dispose();
-  });
+      await mouse.moveTo(Offset.zero);
+      await tester.pumpAndSettle();
+      semantics.dispose();
+    },
+  );
 }

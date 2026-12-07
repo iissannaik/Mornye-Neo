@@ -151,13 +151,6 @@ packages:
       relative: true
     source: path
     version: "5.3.0"
-  audioplayers_darwin:
-    dependency: "direct overridden"
-    description:
-      path: "third_party/audioplayers_darwin"
-      relative: true
-    source: path
-    version: "6.5.0"
   audioplayers_linux:
     dependency: transitive
     description:
@@ -1031,13 +1024,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.4"
-  media_kit_libs_windows_audio:
-    dependency: "direct main"
-    description:
-      path: "third_party/media_kit_libs_windows_audio"
-      relative: true
-    source: path
-    version: "1.0.9"
   meta:
     dependency: transitive
     description:
@@ -1054,17 +1040,17 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.0"
-  mornye_discord:
+  mornye_neo_discord:
     dependency: "direct main"
     description:
-      path: "third_party/mornye_discord"
+      path: "third_party/mornye_neo_discord"
       relative: true
     source: path
     version: "0.1.0"
-  mornye_symbols:
+  mornye_neo_symbols:
     dependency: "direct main"
     description:
-      path: "third_party/mornye_symbols"
+      path: "third_party/mornye_neo_symbols"
       relative: true
     source: path
     version: "1.0.0"

@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/widgets/download_queue_feedback.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/widgets/download_queue_feedback.dart';
 
 class _Queue extends DownloadQueueNotifier {
   int _retryCalls = 0;
@@ -95,9 +95,8 @@ void main() {
       queue.reconnect(3);
       await tester.pumpAndSettle();
       expect(find.byType(SnackBar), findsOneWidget);
-      ScaffoldMessenger.of(
-        tester.element(find.byType(Scaffold)),
-      ).removeCurrentSnackBar();
+      ScaffoldMessenger.of(tester.element(find.byType(Scaffold)))
+          .removeCurrentSnackBar();
       await tester.pumpAndSettle();
       await tester.pumpWidget(
         _app(container, feedbackKey: const ValueKey('second')),

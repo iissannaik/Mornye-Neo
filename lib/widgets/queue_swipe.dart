@@ -8,19 +8,19 @@ import 'package:flutter/physics.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/swipe_progress_haptic.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/playable_media.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/android_tv.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/swipe_progress_haptic.dart';
 
 /// What a sideways swipe on a song row queues.
 ///
@@ -177,7 +177,7 @@ class QueueSwipe extends StatefulWidget {
 class _QueueSwipeState extends State<QueueSwipe>
     with SingleTickerProviderStateMixin {
   /// Critically damped, so the row never passes its rest position and
-  /// flashes the other action. Mornye returns on its standard spring, which
+  /// flashes the other action. Mornye Neo returns on its standard spring, which
   /// has no bounce either.
   static final _returnSpring = SpringDescription.withDampingRatio(
     mass: 1,
@@ -323,7 +323,7 @@ class _QueueSwipeState extends State<QueueSwipe>
       return;
     }
     final spring = context.isMornye
-        ? MornyeMotion.standardSpring
+        ? MornyeNeoMotion.standardSpring
         : MotionPace.spring(_returnSpring);
     final offset = _offset.value;
     final limit = math.sqrt(spring.stiffness / spring.mass) * offset.abs();
@@ -429,7 +429,7 @@ class _QueueSwipeState extends State<QueueSwipe>
     final align = fromLeft ? Alignment.centerLeft : Alignment.centerRight;
 
     if (context.isMornye) {
-      // Mornye follows the iOS row actions: a full-height system colour
+      // Mornye Neo follows the iOS row actions: a full-height system colour
       // with a white symbol over its title.
       final color = CupertinoDynamicColor.resolve(
         playNext ? CupertinoColors.systemIndigo : CupertinoColors.systemOrange,
@@ -518,9 +518,8 @@ class _QueueSwipeState extends State<QueueSwipe>
                       Text(
                         label,
                         maxLines: 1,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.labelLarge?.copyWith(color: onFill),
+                        style: Theme.of(context).textTheme.labelLarge
+                            ?.copyWith(color: onFill),
                       ),
                     ],
                   ),

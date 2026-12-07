@@ -1,15 +1,15 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/link_transfers.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/desktop_link_devices_sheet.dart';
-import 'package:mornye/widgets/link/link_transfer_tile.dart';
-import 'package:mornye/widgets/link/link_transfers_view.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/services/link/desktop/link_desktop_host.dart';
+import 'package:mornye_neo/services/link/link_transfers.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_link_devices_sheet.dart';
+import 'package:mornye_neo/widgets/link/link_transfer_tile.dart';
+import 'package:mornye_neo/widgets/link/link_transfers_view.dart';
 
 /// Opens the same device choices as the phone player. Active transfers ring
 /// the glyph without changing the player bar's layout, and playing together
@@ -39,7 +39,7 @@ class DesktopLinkDevicesButton extends ConsumerWidget {
     return AppIconButton(
       key: const ValueKey('desktop-link-devices-button'),
       // Playing together names itself, and Material draws `primary` as the
-      // phone's button does while the computer plays. Mornye keeps its
+      // phone's button does while the computer plays. Mornye Neo keeps its
       // neutral ink: its accent would read as a warning here.
       tooltip: together
           ? context.l10n.linkPlayTogether

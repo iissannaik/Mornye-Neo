@@ -5,34 +5,34 @@ import 'dart:math' as math;
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoButton;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/equalizer_settings.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/audio_route_info.dart';
-import 'package:mornye/services/link/link_source_names.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/playback_equalizer.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/int_utils.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/utils/usb_output_status_label.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/audio_analysis_widget.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/hires_check_card.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/equalizer_settings.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/services/audio_route_info.dart';
+import 'package:mornye_neo/services/link/link_source_names.dart';
+import 'package:mornye_neo/services/music_playback_deck.dart';
+import 'package:mornye_neo/services/playback_deck.dart';
+import 'package:mornye_neo/services/music_player_service.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/playback_equalizer.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/int_utils.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
+import 'package:mornye_neo/utils/usb_output_status_label.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/audio_analysis_widget.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/hires_check_card.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 /// Technical details of the playing track, from the file through the
-/// processing chain to the output device. [linkSources] names the Mornye
+/// processing chain to the output device. [linkSources] names the Mornye Neo
 /// Link devices behind network sources (`linkSourceNamesProvider`).
 Future<void> showAudioInfoSheet(
   BuildContext context, {
@@ -347,12 +347,12 @@ class _AudioInfoSheetState extends State<_AudioInfoSheet>
   }
 }
 
-/// How far a group stands from the sheet's sides. A Mornye group shares its
+/// How far a group stands from the sheet's sides. A Mornye Neo group shares its
 /// edge with the sheet's title; Material groups keep the settings inset.
 double _groupInset(BuildContext context) =>
     context.isMornye ? context.tokens.gapXl : context.tokens.gapLg;
 
-/// Mornye on a computer lists the facts as a small info panel: bold 13 pt
+/// Mornye Neo on a computer lists the facts as a small info panel: bold 13 pt
 /// headings, 13 pt rows with gray values and hairlines, no filled groups.
 bool _desktop(BuildContext context) => context.isMornye && isDesktopPlatform;
 
@@ -379,7 +379,7 @@ class _SectionHeader extends StatelessWidget {
   }
 }
 
-/// Mornye sheets are glass, so a settings cell color would vanish into them;
+/// Mornye Neo sheets are glass, so a settings cell color would vanish into them;
 /// rows use the translucent control fill, like the track details page.
 class _FactGroup extends StatelessWidget {
   const _FactGroup({required this.children});
@@ -403,7 +403,7 @@ class _FactGroup extends StatelessWidget {
         vertical: 4,
       ),
       child: Material(
-        color: MornyeTheme.controlFill(context),
+        color: MornyeNeoTheme.controlFill(context),
         borderRadius: BorderRadius.circular(28),
         clipBehavior: Clip.antiAlias,
         child: Column(mainAxisSize: MainAxisSize.min, children: children),
@@ -448,7 +448,7 @@ class _FactRow extends StatelessWidget {
     if (_desktop(context)) return _buildDesktop(colors);
     final tokens = context.tokens;
     final mornye = context.isMornye;
-    // Mornye rows line up with the section header, as in iOS inset lists.
+    // Mornye Neo rows line up with the section header, as in iOS inset lists.
     final inset = mornye ? 16.0 : tokens.rowPaddingH;
     final valueStyle =
         (mornye ? theme.textTheme.bodyLarge : theme.textTheme.bodyMedium)
@@ -509,7 +509,7 @@ class _FactRow extends StatelessWidget {
               indent: inset,
               endIndent: mornye ? 0 : inset,
               color: mornye
-                  ? MornyeTheme.metadataDividerColor(context)
+                  ? MornyeNeoTheme.metadataDividerColor(context)
                   : colors.outlineVariant.withValues(alpha: 0.3),
             ),
         ],

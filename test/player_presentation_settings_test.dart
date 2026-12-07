@@ -6,23 +6,23 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/material_player_backdrop.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/settings/playback_settings_page.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/settings_search_catalog.dart';
+import 'package:mornye_neo/widgets/app_slider.dart';
+import 'package:mornye_neo/widgets/material_player_backdrop.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   test('cover style and music haptics keep their defaults', () {
     final restored = AppSettings.fromJson(const {});
-    // Unchosen, Material shows the cover full screen and Mornye a card.
+    // Unchosen, Material shows the cover full screen and Mornye Neo a card.
     expect(restored.playerCoverStyle, isEmpty);
     expect(restored.playerCoverStyleFor(mornye: false), 'fullscreen');
     expect(restored.playerCoverStyleFor(mornye: true), 'default');
@@ -117,7 +117,7 @@ void main() {
           container: container,
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -174,7 +174,7 @@ void main() {
           container: container,
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -210,7 +210,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('moving background is a Mornye switch that is saved and '
+    testWidgets('moving background is a Mornye Neo switch that is saved and '
         'searchable, mornye $mornye', (tester) async {
       SharedPreferences.setMockInitialValues({});
       tester.view.physicalSize = const Size(390, 844);
@@ -223,7 +223,7 @@ void main() {
           container: container,
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -417,7 +417,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets(
-      'automatic fullscreen lyrics is saved and searchable (Mornye: $mornye)',
+      'automatic fullscreen lyrics is saved and searchable (Mornye Neo: $mornye)',
       (tester) async {
         SharedPreferences.setMockInitialValues({});
         debugDesktopPlatformOverride = false;
@@ -436,7 +436,7 @@ void main() {
             container: container,
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -490,7 +490,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('fullscreen lyrics switch reflects accessible navigation '
-        '(Mornye: $mornye)', (tester) async {
+        '(Mornye Neo: $mornye)', (tester) async {
       SharedPreferences.setMockInitialValues({});
       debugDesktopPlatformOverride = false;
       addTearDown(() => debugDesktopPlatformOverride = null);
@@ -508,7 +508,7 @@ void main() {
           container: container,
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -556,9 +556,8 @@ void main() {
     tester.view.padding = const FakeViewPadding(top: 24);
     addTearDown(tester.view.reset);
     const key = ValueKey('backdrop');
-    final colors = ColorScheme.fromSeed(
-      seedColor: Colors.blue,
-    ).copyWith(surface: Colors.white, surfaceContainerHighest: Colors.white);
+    final colors = ColorScheme.fromSeed(seedColor: Colors.blue)
+        .copyWith(surface: Colors.white, surfaceContainerHighest: Colors.white);
     await tester.pumpWidget(
       MaterialApp(
         home: RepaintBoundary(

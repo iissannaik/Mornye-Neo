@@ -1,25 +1,25 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/artist_concert.dart';
-import 'package:mornye/screens/concert_detail_screen.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/desktop/artist_album_sections.dart';
-import 'package:mornye/widgets/desktop/detail_header.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/shelf_tile_ink.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/artist_concert.dart';
+import 'package:mornye_neo/screens/concert_detail_screen.dart';
+import 'package:mornye_neo/services/shell_navigation_service.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_shape.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/desktop/artist_album_sections.dart';
+import 'package:mornye_neo/widgets/desktop/detail_header.dart';
+import 'package:mornye_neo/widgets/desktop/track_table.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/shelf_tile_ink.dart';
 
 class ArtistConcertsScreen extends StatefulWidget {
   const ArtistConcertsScreen({
@@ -64,7 +64,7 @@ class _ArtistConcertsScreenState extends State<ArtistConcertsScreen> {
     return _buildPage(context);
   }
 
-  /// A Mornye computer lists the dates as the artist page sets its albums:
+  /// A Mornye Neo computer lists the dates as the artist page sets its albums:
   /// the name over a hairline, then quiet rows with a gray date column.
   Widget _buildDesktop(BuildContext context) {
     final theme = Theme.of(context);
@@ -283,9 +283,8 @@ class _ArtistConcertsScreenState extends State<ArtistConcertsScreen> {
                                   FittedBox(
                                     fit: BoxFit.scaleDown,
                                     child: Text(
-                                      DateFormat.MMM(
-                                        locale,
-                                      ).format(concert.date),
+                                      DateFormat.MMM(locale)
+                                          .format(concert.date),
                                       maxLines: 1,
                                       style: TextStyle(
                                         color: scheme.primary,
@@ -320,16 +319,14 @@ class _ArtistConcertsScreenState extends State<ArtistConcertsScreen> {
                                 Text(
                                   details,
                                   maxLines:
-                                      MediaQuery.textScalerOf(
-                                            context,
-                                          ).scale(1) >
+                                      MediaQuery.textScalerOf(context)
+                                              .scale(1) >
                                           1.3
                                       ? null
                                       : 1,
                                   overflow:
-                                      MediaQuery.textScalerOf(
-                                            context,
-                                          ).scale(1) >
+                                      MediaQuery.textScalerOf(context)
+                                              .scale(1) >
                                           1.3
                                       ? null
                                       : TextOverflow.ellipsis,
@@ -379,7 +376,7 @@ class _ArtistConcertsScreenState extends State<ArtistConcertsScreen> {
   }
 }
 
-/// One date on a Mornye computer: the day in a gray column, the venue in
+/// One date on a Mornye Neo computer: the day in a gray column, the venue in
 /// 13 pt over its city, and a hairline under every row but the last.
 class _DesktopConcertRow extends StatelessWidget {
   const _DesktopConcertRow({

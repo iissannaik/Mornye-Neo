@@ -5,39 +5,39 @@ import 'dart:math' as math;
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/collapsing_header_scroll_mixin.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/audiobook_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/media_progress.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_view_data.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_widgets.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/collection_scaffold.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_media_row.dart';
-import 'package:mornye/widgets/desktop/detail_header.dart';
-import 'package:mornye/widgets/desktop/network_desktop_list.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/mornye_artist_header.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/controllers/collapsing_header_scroll_mixin.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/audiobook_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/services/media_kind.dart';
+import 'package:mornye_neo/services/media_progress.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/cover_palette.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/image_cache_utils.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/app_text_field.dart';
+import 'package:mornye_neo/widgets/audiobooks/audiobook_view_data.dart';
+import 'package:mornye_neo/widgets/audiobooks/audiobook_widgets.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/collection_scaffold.dart';
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_media_row.dart';
+import 'package:mornye_neo/widgets/desktop/detail_header.dart';
+import 'package:mornye_neo/widgets/desktop/network_desktop_list.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_artist_header.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 
 /// One audiobook, built like an album page: cover, title, author, narrator,
 /// length and time left, one wide Start or Continue button, then the
@@ -189,7 +189,7 @@ class _AudiobookScreenState extends ConsumerState<AudiobookScreen>
     }
     final cover = book.coverPath;
     if (!context.isMornye) return _buildPage(context, book);
-    return MornyeArtistSurface(
+    return MornyeNeoArtistSurface(
       imageSource: cover,
       neutralActions: true,
       child: Builder(builder: (context) => _buildPage(context, book)),
@@ -412,9 +412,10 @@ class _AudiobookScreenState extends ConsumerState<AudiobookScreen>
                 style: isDesktopPlatform
                     ? desktopDetailSubtitleStyle(header)
                     : TextStyle(
-                        fontFamily: Theme.of(
-                          header,
-                        ).textTheme.titleMedium?.fontFamily,
+                        fontFamily: Theme.of(header)
+                            .textTheme
+                            .titleMedium
+                            ?.fontFamily,
                         color: context.isMornye
                             ? colorScheme.primary
                             : HeaderPalette.of(header).onSurfaceVariant,
@@ -481,7 +482,7 @@ int? _rowAt(List<AudiobookOutlineRow> rows, int partIndex, Duration position) {
   return low < rows.length && rows[low].partIndex == partIndex ? low : null;
 }
 
-/// The sides of the chapter and bookmark lists: an album list's on a Mornye
+/// The sides of the chapter and bookmark lists: an album list's on a Mornye Neo
 /// computer, lined up with the header's artwork.
 EdgeInsetsGeometry _listPadding(BuildContext context) {
   if (!(context.isMornye && isDesktopPlatform)) {
@@ -491,7 +492,7 @@ EdgeInsetsGeometry _listPadding(BuildContext context) {
   return EdgeInsetsDirectional.only(start: start, end: start - 8);
 }
 
-/// The quiet line on a Mornye computer for files that cannot be found,
+/// The quiet line on a Mornye Neo computer for files that cannot be found,
 /// with a Rescan capsule in place of the warning card.
 class _DesktopMissingLine extends StatelessWidget {
   const _DesktopMissingLine({required this.start, required this.onRescan});

@@ -1,17 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/discard_changes_dialog.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/discard_changes_dialog.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 // The legacy builders below are the hand-written dialogs and sheets the
 // shared helpers replaced, kept here to prove the helpers build the same UI.
@@ -58,7 +58,7 @@ Future<bool?> _legacyOpenSettings(BuildContext context) => showAppDialog<bool>(
 );
 
 ThemeData _theme(bool mornye) =>
-    mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light();
+    mornye ? MornyeNeoTheme.build(Brightness.light) : AppTheme.light();
 
 Future<void> _pumpLauncher(
   WidgetTester tester, {
@@ -207,7 +207,7 @@ List<Object?> _sheetSnapshot(WidgetTester tester) {
 
 void main() {
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     group('showAppConfirmDialog ($style)', () {
       for (final (name, legacy, helper) in [
@@ -229,7 +229,7 @@ void main() {
         ),
       ]) {
         testWidgets('$name matches the hand-written dialog', (tester) async {
-          // Mornye lists the filled confirm action first.
+          // Mornye Neo lists the filled confirm action first.
           Finder action({required bool filled}) => find.byWidgetPredicate(
             (widget) => widget is AppDialogAction && widget.filled == filled,
           );
@@ -574,15 +574,15 @@ void main() {
     });
   }
 
-  testWidgets('Mornye glass groups skip the backdrop pass', (tester) async {
+  testWidgets('Mornye Neo glass groups skip the backdrop pass', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           home: const Scaffold(
             body: Column(
               children: [
-                MornyeGlassPanel(
+                MornyeNeoGlassPanel(
                   key: ValueKey('panel'),
                   child: SizedBox(width: 200, height: 40),
                 ),
@@ -608,9 +608,9 @@ void main() {
 
     final group = find.descendant(
       of: find.byType(SettingsGroup),
-      matching: find.byType(MornyeGlass),
+      matching: find.byType(MornyeNeoGlass),
     );
-    final glass = tester.widget<MornyeGlass>(group);
+    final glass = tester.widget<MornyeNeoGlass>(group);
     expect(glass.samplesBackdrop, isFalse);
     expect(
       find.descendant(
@@ -623,11 +623,11 @@ void main() {
     // Same tint as the default panel, without filtering the flat page.
     final panelGlass = find.descendant(
       of: find.byKey(const ValueKey('panel')),
-      matching: find.byType(MornyeGlass),
+      matching: find.byType(MornyeNeoGlass),
     );
     expect(fillOf(group), isNotNull);
     expect(fillOf(group)!.a, lessThan(1));
-    final panel = tester.widget<MornyeGlass>(panelGlass);
+    final panel = tester.widget<MornyeNeoGlass>(panelGlass);
     expect(
       (glass.radius, glass.strongTint, glass.tintOpacity, glass.tintColor),
       (panel.radius, panel.strongTint, panel.tintOpacity, panel.tintColor),

@@ -6,21 +6,21 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/models/library_collections.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/collection_restore_codec.dart';
-import 'package:mornye/services/link/sync/link_collection_sync_schema.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/collection_track_batch.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
-import 'package:mornye/services/sqlite_native_snapshot.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/models/library_collections.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/services/collection_restore_codec.dart';
+import 'package:mornye_neo/services/link/sync/link_collection_sync_schema.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/collection_track_batch.dart';
+import 'package:mornye_neo/services/sqlite_helpers.dart' as sqlite;
+import 'package:mornye_neo/services/sqlite_native_snapshot.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('LibraryCollectionsDb');
 
 const _dbFileName = 'library_collections.db';
 
-/// v3 adds Mornye Link change tracking (tables and triggers) beside the
+/// v3 adds Mornye Neo Link change tracking (tables and triggers) beside the
 /// unchanged collection tables.
 const _dbVersion = 3;
 
@@ -72,8 +72,9 @@ class LibraryPlaylistTracksSnapshot {
   final int? nativeRowCount;
 }
 
-typedef NativeCollectionsJobRunner =
-    Future<Map<String, dynamic>> Function(Map<String, dynamic> request);
+typedef NativeCollectionsJobRunner = Future<Map<String, dynamic>> Function(
+  Map<String, dynamic> request,
+);
 
 class LibraryCollectionsDatabase {
   static int _restoreAttachmentSequence = 0;
@@ -1216,9 +1217,8 @@ class LibraryCollectionsDatabase {
   }) async {
     final restoreTime = nowIso ?? DateTime.now().toIso8601String();
     if (PlatformBridge.supportsCoreBackend) {
-      final temporary = await Directory(
-        (await getTemporaryDirectory()).path,
-      ).createTemp('collection-restore-');
+      final temporary = await Directory((await getTemporaryDirectory()).path)
+          .createTemp('collection-restore-');
       var detached = true;
       try {
         final path = '${temporary.path}/commands.ndjson';

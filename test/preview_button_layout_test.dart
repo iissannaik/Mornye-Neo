@@ -3,16 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/preview_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/preview_button.dart';
-import 'package:mornye/widgets/track_collection_quick_actions.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/preview_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/preview_button.dart';
+import 'package:mornye_neo/widgets/track_collection_quick_actions.dart';
 
 import 'support/app_icon_finder.dart';
 
@@ -95,11 +95,11 @@ void main() {
     });
   }
 
-  testWidgets('Mornye keeps its own button on a cover', (tester) async {
+  testWidgets('Mornye Neo keeps its own button on a cover', (tester) async {
     await pumpButton(
       tester,
       overArtwork: true,
-      theme: MornyeTheme.build(Brightness.dark),
+      theme: MornyeNeoTheme.build(Brightness.dark),
     );
     expect(findAppIcon(Icons.play_arrow), findsNothing);
   });
@@ -115,9 +115,9 @@ void main() {
     await pumpButton(tester);
     expect(findAppIcon(Icons.play_circle_outline_rounded), findsOneWidget);
 
-    ProviderScope.containerOf(
-      tester.element(find.byType(PreviewButton)),
-    ).read(previewUnavailableLinksProvider.notifier).add(track.previewUrl!);
+    ProviderScope.containerOf(tester.element(find.byType(PreviewButton)))
+        .read(previewUnavailableLinksProvider.notifier)
+        .add(track.previewUrl!);
     await tester.pump();
     expect(findAppIcon(Icons.play_circle_outline_rounded), findsNothing);
   });

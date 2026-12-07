@@ -2,15 +2,15 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye_symbols/symbols.dart';
-import 'package:mornye/theme/material_symbols.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
+import 'package:mornye_neo_symbols/symbols.dart';
+import 'package:mornye_neo/theme/material_symbols.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
 
 Widget _host(Widget child, {bool mornye = false, bool reduceMotion = false}) {
   return MaterialApp(
-    theme: ThemeData(extensions: [if (mornye) const MornyeTheme()]),
+    theme: ThemeData(extensions: [if (mornye) const MornyeNeoTheme()]),
     home: MediaQuery(
       data: MediaQueryData(disableAnimations: reduceMotion),
       child: Scaffold(body: Center(child: child)),
@@ -70,7 +70,7 @@ void main() {
     expect(filled.opticalSize, 20);
   });
 
-  testWidgets('Mornye keeps the original glyph or its Cupertino mapping', (
+  testWidgets('Mornye Neo keeps the original glyph or its Cupertino mapping', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -126,27 +126,30 @@ void main() {
     expect(taps, 1);
   });
 
-  testWidgets('AppIconButton keeps IconButton for dense, Mornye and reduced '
-      'motion layouts', (tester) async {
-    Widget button({EdgeInsets? padding}) => AppIconButton(
-      tooltip: 'Close',
-      icon: const Icon(Icons.close),
-      padding: padding,
-      onPressed: () {},
-    );
+  testWidgets(
+    'AppIconButton keeps IconButton for dense, Mornye Neo and reduced '
+    'motion layouts',
+    (tester) async {
+      Widget button({EdgeInsets? padding}) => AppIconButton(
+        tooltip: 'Close',
+        icon: const Icon(Icons.close),
+        padding: padding,
+        onPressed: () {},
+      );
 
-    await tester.pumpWidget(_host(button(padding: EdgeInsets.zero)));
-    expect(find.byType(IconButton), findsOneWidget);
-    expect(find.byType(M3EIconButton), findsNothing);
+      await tester.pumpWidget(_host(button(padding: EdgeInsets.zero)));
+      expect(find.byType(IconButton), findsOneWidget);
+      expect(find.byType(M3EIconButton), findsNothing);
 
-    // MaterialApp animates theme changes; settle before reading the theme.
-    await tester.pumpWidget(_host(button(), mornye: true));
-    await tester.pumpAndSettle();
-    expect(find.byType(IconButton), findsOneWidget);
-    expect(_drawnIcon(tester).icon, CupertinoIcons.xmark);
+      // MaterialApp animates theme changes; settle before reading the theme.
+      await tester.pumpWidget(_host(button(), mornye: true));
+      await tester.pumpAndSettle();
+      expect(find.byType(IconButton), findsOneWidget);
+      expect(_drawnIcon(tester).icon, CupertinoIcons.xmark);
 
-    await tester.pumpWidget(_host(button(), reduceMotion: true));
-    await tester.pumpAndSettle();
-    expect(find.byType(IconButton), findsOneWidget);
-  });
+      await tester.pumpWidget(_host(button(), reduceMotion: true));
+      await tester.pumpAndSettle();
+      expect(find.byType(IconButton), findsOneWidget);
+    },
+  );
 }

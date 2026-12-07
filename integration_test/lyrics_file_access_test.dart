@@ -5,7 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 const _lyrics = '[00:01.00]First line\n[00:02.00]Second line';
 final _audioPayload = [0xff, 0xf8, ...utf8.encode('unchanged audio payload')];
@@ -79,14 +79,12 @@ void main() {
     testWidgets('embed and read lyrics outside Downloads (alias: $alias)', (
       tester,
     ) async {
-      final audio = await File(
-        '${library.path}/song.flac',
-      ).writeAsBytes(_flac());
+      final audio = await File('${library.path}/song.flac')
+          .writeAsBytes(_flac());
       var path = audio.path;
       if (alias) {
-        final link = await Link(
-          '${root.path}/Library alias',
-        ).create(library.path);
+        final link = await Link('${root.path}/Library alias')
+            .create(library.path);
         path = '${link.path}/song.flac';
       }
 
@@ -152,9 +150,8 @@ void main() {
   testWidgets('lyrics operations cannot grant extension storage', (
     tester,
   ) async {
-    final protected = await File(
-      '${data.path}/private.flac',
-    ).writeAsBytes(_flac());
+    final protected = await File('${data.path}/private.flac')
+        .writeAsBytes(_flac());
     await expectLater(
       PlatformBridge.embedLyricsToFile(protected.path, _lyrics),
       throwsA(

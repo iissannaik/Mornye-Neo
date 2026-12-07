@@ -1,26 +1,26 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_choice_chip.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/app_choice_chip.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_info_section.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart'
     show DesktopCheckRow;
-import 'package:mornye/widgets/settings_form.dart'
+import 'package:mornye_neo/widgets/settings_form.dart'
     show SettingsFormSegments, SettingsFormSlider;
-import 'package:mornye/widgets/settings_form_choice.dart'
+import 'package:mornye_neo/widgets/settings_form_choice.dart'
     show SettingsFormPopUp;
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/slider_value_header.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/app_slider.dart';
+import 'package:mornye_neo/widgets/slider_value_header.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/app_switch.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/utils/audio_conversion_utils.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 /// Conversion options shared by the queue, album and single-track sheets.
 class BatchConvertSheet extends StatefulWidget {
@@ -122,17 +122,15 @@ class _BatchConvertSheetState extends State<BatchConvertSheet> {
               const SizedBox(height: 18),
               Text(
                 widget.title,
-                style: Theme.of(
-                  context,
-                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                style: Theme.of(context).textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.bold),
               ),
               if (widget.subtitle != null) ...[
                 const SizedBox(height: 4),
                 Text(
                   widget.subtitle!,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: cs.onSurfaceVariant),
                 ),
               ],
               const SizedBox(height: 20),
@@ -623,8 +621,8 @@ class _BatchConvertSheetState extends State<BatchConvertSheet> {
     final content = SafeArea(child: child);
     if (!context.isMornye) return content;
     return isDesktopPlatform
-        ? MornyeGlassPanel.desktopPanel(child: content)
-        : MornyeGlassPanel.overlay(refracts: false, child: content);
+        ? MornyeNeoGlassPanel.desktopPanel(child: content)
+        : MornyeNeoGlassPanel.overlay(refracts: false, child: content);
   }
 
   /// Which TPDF Smart dither adds: plain or high-pass.
@@ -794,9 +792,8 @@ class _BatchConvertSheetState extends State<BatchConvertSheet> {
               padding: EdgeInsets.only(top: context.tokens.gapMd),
               child: Text(
                 description,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: cs.onSurfaceVariant),
               ),
             ),
           if (footer != null)
@@ -816,7 +813,7 @@ class _BatchConvertSheetState extends State<BatchConvertSheet> {
     required VoidCallback onTap,
   }) {
     if (context.isMornye) {
-      return MornyeFilterChip(
+      return MornyeNeoFilterChip(
         label: label,
         selected: selected,
         onTap: onTap,

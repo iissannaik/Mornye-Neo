@@ -1,6 +1,6 @@
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
-import 'package:mornye/utils/file_access.dart';
+import 'package:mornye_neo/services/sqlite_helpers.dart' as sqlite;
+import 'package:mornye_neo/utils/file_access.dart';
 
 bool isLibrarySizeSort(String mode) =>
     mode == 'size-desc' || mode == 'size-asc';
@@ -103,12 +103,11 @@ class LibraryFileSizes {
         sizes.addAll(
           await Future.wait([
             for (final row in rows.skip(start).take(4))
-              Future.sync(
-                () => _readSize(row['file_path'] as String),
-              ).then<int?>(
-                (size) => size != null && size >= 0 ? size : null,
-                onError: (Object _) => null,
-              ),
+              Future.sync(() => _readSize(row['file_path'] as String))
+                  .then<int?>(
+                    (size) => size != null && size >= 0 ? size : null,
+                    onError: (Object _) => null,
+                  ),
           ]),
         );
       }

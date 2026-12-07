@@ -4,14 +4,14 @@ import 'dart:io';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoButton, CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/services/metadata_autofill_service.dart';
-import 'package:mornye/services/metadata_cover_resources.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/isrc_utils.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/mornye_squircle_border.dart';
+import 'package:mornye_neo/services/metadata_autofill_service.dart';
+import 'package:mornye_neo/services/metadata_cover_resources.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/isrc_utils.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/mornye_neo_squircle_border.dart';
 
 class MetadataCandidateTile extends StatelessWidget {
   final Map<String, dynamic> candidate;
@@ -74,7 +74,7 @@ class MetadataCandidateTile extends StatelessWidget {
     );
   }
 
-  /// A Mornye computer panel's row: a 48 pt cover, a 13 pt title over 11 pt
+  /// A Mornye Neo computer panel's row: a 48 pt cover, a 13 pt title over 11 pt
   /// gray lines and a small chevron; a press dims it.
   Widget _desktopRow(
     BuildContext context, {
@@ -263,7 +263,9 @@ class _MetadataCandidateArtworkState extends State<_MetadataCandidateArtwork> {
           mainAxisSize: MainAxisSize.min,
           children: [
             ClipPath(
-              clipper: const ShapeBorderClipper(shape: MornyeSquircleBorder(5)),
+              clipper: const ShapeBorderClipper(
+                shape: MornyeNeoSquircleBorder(5),
+              ),
               child: image,
             ),
             if (details != null) ...[

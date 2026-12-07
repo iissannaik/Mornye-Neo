@@ -2,24 +2,24 @@ import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_genres_provider.dart';
-import 'package:mornye/providers/library_song_reads.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_mix_screen.dart';
-import 'package:mornye/screens/mornye_library_screen.dart';
-import 'package:mornye/services/playable_media.dart' show PlayableMedia;
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/library_browse_provider.dart';
+import 'package:mornye_neo/providers/library_genres_provider.dart';
+import 'package:mornye_neo/providers/library_song_reads.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/library_mix_screen.dart';
+import 'package:mornye_neo/screens/mornye_neo_library_screen.dart';
+import 'package:mornye_neo/services/playable_media.dart' show PlayableMedia;
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/desktop/track_table.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 
 import 'support/fixed_settings.dart';
 import 'support/tooltip_finder.dart';
@@ -123,7 +123,7 @@ Future<_Player> _pump(
         musicPlayerControllerProvider.overrideWithValue(player),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+        theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: home,
@@ -181,11 +181,11 @@ void main() {
     },
   );
   for (final desktop in [false, true]) {
-    testWidgets('the Mornye Library lists genres and opens one '
+    testWidgets('the Mornye Neo Library lists genres and opens one '
         '(desktop: $desktop)', (tester) async {
       await _pump(
         tester,
-        Scaffold(body: MornyeLibraryScreen(onOpenSection: (_) {})),
+        Scaffold(body: MornyeNeoLibraryScreen(onOpenSection: (_) {})),
         mornye: true,
         desktop: desktop,
       );
@@ -213,14 +213,14 @@ void main() {
     });
   }
 
-  testWidgets('the Mornye Genres page explains an empty Library', (
+  testWidgets('the Mornye Neo Genres page explains an empty Library', (
     tester,
   ) async {
     await _pump(
       tester,
       Scaffold(
-        body: MornyeLibraryScreen(
-          page: MornyeLibraryPage.genres,
+        body: MornyeNeoLibraryScreen(
+          page: MornyeNeoLibraryPage.genres,
           onOpenSection: (_) {},
         ),
       ),
@@ -260,9 +260,8 @@ void main() {
       await _settle(tester);
       expect(table().rows, same(rows));
       _songs[_rock.key] = [_song('replacement')];
-      ProviderScope.containerOf(
-        tester.element(find.byType(LibraryMixScreen)),
-      ).invalidate(libraryGenreSongsProvider(_rock.key));
+      ProviderScope.containerOf(tester.element(find.byType(LibraryMixScreen)))
+          .invalidate(libraryGenreSongsProvider(_rock.key));
       await _settle(tester);
       expect(table().rows.single.title, 'Song replacement');
       expect(table().selectedIds, isEmpty);
@@ -273,7 +272,9 @@ void main() {
   for (final desktop in [false, true]) {
     for (final mornye in [false, true]) {
       testWidgets('a genre lists exactly its songs, and Play and Shuffle '
-          'queue them (desktop: $desktop, Mornye: $mornye)', (tester) async {
+          'queue them (desktop: $desktop, Mornye Neo: $mornye)', (
+        tester,
+      ) async {
         final player = await _pump(
           tester,
           const LibraryMixScreen.genre(genre: _rock),

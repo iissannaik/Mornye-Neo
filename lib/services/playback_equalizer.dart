@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/models/equalizer_settings.dart';
+import 'package:mornye_neo/models/equalizer_settings.dart';
 
 /// The part of a deck volume above 1, in dB, that a deck raises through its
 /// equalizer's input gain. Half-decibel steps keep a fade across it from

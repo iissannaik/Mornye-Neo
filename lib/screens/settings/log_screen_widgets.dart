@@ -30,7 +30,7 @@ class _LogEntryTile extends StatelessWidget {
     final isError = entry.level == 'ERROR' || entry.level == 'FATAL';
     // The desktop form lists plain rows: the level and the red error line
     // mark an error, and only a selection is filled.
-    final form = MornyeSettingsForm.of(context);
+    final form = MornyeNeoSettingsForm.of(context);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -191,7 +191,7 @@ class _LogSummaryCard extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    if (MornyeSettingsForm.of(context)) return _buildForm(context, analysis);
+    if (MornyeNeoSettingsForm.of(context)) return _buildForm(context, analysis);
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
@@ -237,9 +237,8 @@ class _LogSummaryCard extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 context.l10n.logTotalErrors(analysis.errorCount),
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: colorScheme.onSurfaceVariant),
               ),
             ],
           ),
@@ -437,7 +436,7 @@ class _IssueBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     // The form's issues are plain lines; the glyph and label carry the tint.
-    final form = MornyeSettingsForm.of(context);
+    final form = MornyeNeoSettingsForm.of(context);
 
     return Container(
       width: double.infinity,
@@ -468,9 +467,8 @@ class _IssueBadge extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             description,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: colorScheme.onSurface),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: colorScheme.onSurface),
           ),
           if (domains != null && domains!.isNotEmpty) ...[
             const SizedBox(height: 4),

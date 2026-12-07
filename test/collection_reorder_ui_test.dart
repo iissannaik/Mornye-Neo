@@ -3,21 +3,21 @@ import 'dart:ui' show PointerDeviceKind;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/collection_reorder_sliver.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/library_tracks_folder_screen.dart';
+import 'package:mornye_neo/services/link/desktop/link_desktop_host.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/collection_reorder_sliver.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -144,7 +144,9 @@ void main() {
           ),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: mornye
+              ? MornyeNeoTheme.build(Brightness.dark)
+              : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: LibraryTracksFolderScreen(
@@ -227,7 +229,7 @@ void main() {
                 find.text('Drag a track by its handle to move it.'),
                 desktop && mornye ? findsOneWidget : findsNothing,
               );
-              // A Mornye computer saves from a capsule push button.
+              // A Mornye Neo computer saves from a capsule push button.
               expect(
                 find.descendant(
                   of: find.byKey(const ValueKey('collection-order-save')),
@@ -259,7 +261,7 @@ void main() {
     (true, true),
   ]) {
     testWidgets('playlist actions open from one More button '
-        '(desktop: $desktop, Mornye: $mornye)', (tester) async {
+        '(desktop: $desktop, Mornye Neo: $mornye)', (tester) async {
       await open(
         tester,
         desktop: desktop,
@@ -302,7 +304,7 @@ void main() {
     (true, false),
     (false, true),
   ]) {
-    testWidgets('order rows (desktop: $desktop, Mornye: $mornye)', (
+    testWidgets('order rows (desktop: $desktop, Mornye Neo: $mornye)', (
       tester,
     ) async {
       await open(
@@ -322,7 +324,7 @@ void main() {
         expect(cards, findsNWidgets(3));
         return;
       }
-      // Mornye on a computer: 44 pt rows numbered in the table's column, a
+      // Mornye Neo on a computer: 44 pt rows numbered in the table's column, a
       // 13 pt title, a 28 pt handle and a 12 pt note above.
       expect(cards, findsNothing);
       expect(tester.getSize(find.byKey(const ValueKey('a')).first).height, 44);

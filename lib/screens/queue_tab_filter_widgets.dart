@@ -230,9 +230,9 @@ extension _QueueTabFilterWidgets on _QueueTabState {
 
     final leadCount = activeDownloadIds.length + bridgeIds.length;
     // The tab-root Library keeps Songs to songs: collections live on the
-    // Playlists page. Section pages opened from Mornye keep them inline.
+    // Playlists page. Section pages opened from Mornye Neo keep them inline.
     final rootLibrary = widget.librarySection == null;
-    // A Mornye computer's Songs table is songs alone as well: its
+    // A Mornye Neo computer's Songs table is songs alone as well: its
     // collections lead All Playlists.
     final desktopSections =
         context.isMornye && isDesktopPlatform && !rootLibrary;
@@ -454,7 +454,7 @@ extension _QueueTabFilterWidgets on _QueueTabState {
         context,
         context.l10n.queueTrackCount(totalTrackCount),
         [
-          // Material keeps Shuffle with the page's tools; Mornye shows its
+          // Material keeps Shuffle with the page's tools; Mornye Neo shows its
           // capsule above this row.
           if (rootLibrary && !_isSelectionMode)
             ..._buildLibraryTools(
@@ -574,9 +574,8 @@ extension _QueueTabFilterWidgets on _QueueTabState {
                   const SizedBox(width: 12),
                   Text(
                     context.l10n.queueFilteringIndicator,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: colorScheme.onSurfaceVariant),
                   ),
                 ],
               ),
@@ -1337,16 +1336,14 @@ extension _QueueTabFilterWidgets on _QueueTabState {
                 albumName,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(fontWeight: FontWeight.w600),
               ),
               ClickableArtistName(
                 artistName: artistName,
                 coverUrl: coverUrl,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: colorScheme.onSurfaceVariant),
               ),
             ],
           ),

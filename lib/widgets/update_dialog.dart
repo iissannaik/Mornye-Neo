@@ -2,24 +2,24 @@ import 'dart:io' show exit;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/services/update_checker.dart';
-import 'package:mornye/services/apk_downloader.dart';
-import 'package:mornye/services/desktop_diagnostics.dart';
-import 'package:mornye/services/desktop_updater.dart';
-import 'package:mornye/services/media_kit_playback_deck.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/update_progress_notifications.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_alert_panel.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:mornye_neo/constants/app_info.dart';
+import 'package:mornye_neo/services/update_checker.dart';
+import 'package:mornye_neo/services/apk_downloader.dart';
+import 'package:mornye_neo/services/desktop_diagnostics.dart';
+import 'package:mornye_neo/services/desktop_updater.dart';
+import 'package:mornye_neo/services/media_kit_playback_deck.dart';
+import 'package:mornye_neo/services/notification_service.dart';
+import 'package:mornye_neo/services/update_progress_notifications.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_alert_panel.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 
 class UpdateDialog extends StatefulWidget {
   final UpdateInfo updateInfo;
@@ -297,7 +297,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
     Navigator.pop(context);
   }
 
-  /// A Mornye computer shows the update as an alert panel: the app mark, a
+  /// A Mornye Neo computer shows the update as an alert panel: the app mark, a
   /// small title and note, the notes in a thin-bordered box and push buttons.
   Widget _buildDesktopPanel(BuildContext context) {
     final theme = Theme.of(context);
@@ -522,7 +522,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
                   // the row is not boxed a second time.
                   decoration: context.isMornye
                       ? BoxDecoration(
-                          color: MornyeTheme.controlFill(context),
+                          color: MornyeNeoTheme.controlFill(context),
                           borderRadius: BorderRadius.circular(16),
                         )
                       : null,
@@ -563,7 +563,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
                         : EdgeInsets.zero,
                     decoration: context.isMornye
                         ? BoxDecoration(
-                            color: MornyeTheme.controlFill(context),
+                            color: MornyeNeoTheme.controlFill(context),
                             borderRadius: BorderRadius.circular(16),
                           )
                         : null,
@@ -628,9 +628,8 @@ class _UpdateDialogState extends State<UpdateDialog> {
                 ] else ...[
                   Text(
                     context.l10n.updateWhatsNew,
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.titleSmall
+                        ?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
                   Container(
@@ -639,7 +638,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
                     // dialog surface.
                     decoration: BoxDecoration(
                       color: context.isMornye
-                          ? MornyeTheme.controlFill(context)
+                          ? MornyeNeoTheme.controlFill(context)
                           : colorScheme.surfaceContainerHighest,
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -650,9 +649,8 @@ class _UpdateDialogState extends State<UpdateDialog> {
                           widget.updateInfo.changelog,
                           context.l10n.updateSeeReleaseNotes,
                         ),
-                        style: Theme.of(
-                          context,
-                        ).textTheme.bodySmall?.copyWith(height: 1.5),
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(height: 1.5),
                       ),
                     ),
                   ),
@@ -663,9 +661,8 @@ class _UpdateDialogState extends State<UpdateDialog> {
                     liveRegion: true,
                     child: Text(
                       _notice!,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: colorScheme.error,
-                      ),
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(color: colorScheme.error),
                     ),
                   ),
                 ],
@@ -858,9 +855,8 @@ class _VersionChip extends StatelessWidget {
       children: [
         Text(
           label,
-          style: Theme.of(
-            context,
-          ).textTheme.labelSmall?.copyWith(color: colorScheme.onSurfaceVariant),
+          style: Theme.of(context).textTheme.labelSmall
+              ?.copyWith(color: colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 4),
         Container(

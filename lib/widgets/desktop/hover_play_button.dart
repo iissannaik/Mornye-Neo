@@ -3,17 +3,17 @@ import 'dart:math' show Random;
 import 'package:flutter/gestures.dart' show kPrimaryButton;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/album_track_order.dart';
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/library_song_reads.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/models/album_track_order.dart';
+import 'package:mornye_neo/models/download_history.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/library_song_reads.dart';
+import 'package:mornye_neo/providers/playback_provider.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 /// A play button that appears over artwork while the pointer is on it, on
 /// desktop, over the [DesktopCoverHover] feedback. Place it in the
@@ -37,7 +37,7 @@ class DesktopHoverPlayButton extends StatelessWidget {
 }
 
 /// Hover feedback for a clickable cover on desktop: the click cursor, an 8%
-/// state layer on Material (10% while pressed) or a dimming scrim on Mornye,
+/// state layer on Material (10% while pressed) or a dimming scrim on Mornye Neo,
 /// and a Play button in the bottom-leading corner when [onPlay] is set.
 /// Place it in the cover's [Stack], after the artwork; it fills the stack and
 /// lets clicks through to the tile. [borderRadius] matches the cover's
@@ -60,7 +60,7 @@ class DesktopCoverHover extends StatefulWidget {
   static const double _mornyeDiameter = 30;
   static const double _target = 40;
 
-  /// Dims the artwork behind the Mornye button, a little more while pressed.
+  /// Dims the artwork behind the Mornye Neo button, a little more while pressed.
   static const Color _mornyeScrim = Color(0x4D333333);
   static const Color _mornyePressedScrim = Color(0x66333333);
 
@@ -188,7 +188,7 @@ class _DesktopCoverHoverState extends State<DesktopCoverHover> {
   Widget _playButton(BuildContext context, bool visible) {
     final colorScheme = Theme.of(context).colorScheme;
     final mornye = context.isMornye;
-    // Mornye emphasizes primary actions with accent color; Material uses its
+    // Mornye Neo emphasizes primary actions with accent color; Material uses its
     // primary container.
     final background = mornye
         ? colorScheme.primary
@@ -206,7 +206,7 @@ class _DesktopCoverHoverState extends State<DesktopCoverHover> {
     return Align(
       alignment: AlignmentDirectional.bottomStart,
       child: Padding(
-        // The visible circle sits 10 from the Mornye artwork's corner; the
+        // The visible circle sits 10 from the Mornye Neo artwork's corner; the
         // target around it is larger.
         padding: EdgeInsets.all(mornye ? 5 : 6),
         child: AnimatedOpacity(

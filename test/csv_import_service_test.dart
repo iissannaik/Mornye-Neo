@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/constants/music_services.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/csv_import_service.dart';
-import 'package:mornye/utils/service_track_link.dart';
+import 'package:mornye_neo/constants/music_services.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/services/csv_import_service.dart';
+import 'package:mornye_neo/utils/service_track_link.dart';
 
 void main() {
   test(

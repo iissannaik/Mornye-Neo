@@ -1,23 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/desktop/link_phone_playback.dart';
-import 'package:mornye/services/link/desktop/link_player.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/link/link_transfers.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_link_devices_button.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/link/link_devices_sheet.dart';
-import 'package:mornye/widgets/link/link_transfers_view.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/link/desktop/link_desktop_host.dart';
+import 'package:mornye_neo/services/link/desktop/link_phone_playback.dart';
+import 'package:mornye_neo/services/link/desktop/link_player.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/link/link_transfers.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_link_devices_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_plain_row.dart';
+import 'package:mornye_neo/widgets/link/link_devices_sheet.dart';
+import 'package:mornye_neo/widgets/link/link_transfers_view.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/link_desktop_fakes.dart';
@@ -60,7 +60,7 @@ void main() {
   Finder button() => find.byKey(const ValueKey('desktop-link-devices-button'));
   Finder sheet() => find.byKey(const ValueKey('desktop-link-devices-sheet'));
   Finder phone() => find.byKey(const ValueKey('link-device-phone-p1'));
-  // Mornye on a computer draws plain rows; Material keeps settings rows.
+  // Mornye Neo on a computer draws plain rows; Material keeps settings rows.
   bool? selected(WidgetTester tester, Finder finder) =>
       switch (tester.widget(finder)) {
         SettingsItem(:final selected) => selected,
@@ -91,7 +91,7 @@ void main() {
         ],
         child: MaterialApp(
           theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+              ? MornyeNeoTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -157,7 +157,7 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     testWidgets('$style: device choices replace the phone command menu', (
       tester,
@@ -243,9 +243,8 @@ void main() {
       await pumpButton(tester, mornye: mornye);
       await connectPhone(tester);
       final size = tester.getSize(button());
-      final store = ProviderScope.containerOf(
-        tester.element(button()),
-      ).read(linkTransfersProvider.notifier);
+      final store = ProviderScope.containerOf(tester.element(button()))
+          .read(linkTransfersProvider.notifier);
       store.add(
         LinkTransfer(
           direction: LinkTransferDirection.incoming,

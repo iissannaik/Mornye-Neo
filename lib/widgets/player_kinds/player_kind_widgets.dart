@@ -2,21 +2,21 @@ import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/mornye_playback_button.dart';
-import 'package:mornye/widgets/mornye_player_favorite_button.dart';
-import 'package:mornye/widgets/playback_tempo_sheet.dart';
-import 'package:mornye/widgets/player_kinds/player_chapters_sheet.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_actions.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_kinds/player_sleep_timer.dart';
-import 'package:mornye/widgets/player_timeline_pill.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/expressive_icon_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_playback_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_favorite_button.dart';
+import 'package:mornye_neo/widgets/playback_tempo_sheet.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_chapters_sheet.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_kind_actions.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_kind_state.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_sleep_timer.dart';
+import 'package:mornye_neo/widgets/player_timeline_pill.dart';
 
 /// The seconds the skip buttons of a spoken item jump, from the settings.
 ({int back, int forward}) watchSkipSeconds(WidgetRef ref) => ref.watch(
@@ -53,7 +53,7 @@ String playerNextTooltip(
 };
 
 /// The circular arrow of a skip by [seconds], with the number inside it in
-/// Material. Mornye uses the system glyph that carries the number, where
+/// Material. Mornye Neo uses the system glyph that carries the number, where
 /// one exists.
 class SkipSecondsIcon extends StatelessWidget {
   const SkipSecondsIcon({
@@ -444,7 +444,7 @@ class _PlayerStationFavoriteButtonState
       key: const ValueKey('player-station-favorite'),
       toggled: saved,
       child: context.isMornye
-          ? MornyePlaybackButton(
+          ? MornyeNeoPlaybackButton(
               icon: saved ? CupertinoIcons.star_fill : CupertinoIcons.star,
               tooltip: tooltip,
               color: color,
@@ -472,7 +472,7 @@ class _PlayerStationFavoriteButtonState
   }
 }
 
-/// The star beside the title in Mornye: Love for a song, the station's
+/// The star beside the title in Mornye Neo: Love for a song, the station's
 /// place in the listener's stations for a station, nothing for talk.
 class PlayerFavoriteSlot extends StatelessWidget {
   const PlayerFavoriteSlot({
@@ -492,7 +492,7 @@ class PlayerFavoriteSlot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => switch (mediaKindOf(mediaItem)) {
-    MediaKind.song => MornyePlayerFavoriteButton(
+    MediaKind.song => MornyeNeoPlayerFavoriteButton(
       mediaItem: mediaItem,
       compact: compact,
       color: color,
@@ -524,7 +524,7 @@ class PlayerSleepButton extends ConsumerWidget {
   /// The Material pill's width, as a footer segment.
   final double? width;
 
-  /// The Mornye glyph's colour over the player's backdrop.
+  /// The Mornye Neo glyph's colour over the player's backdrop.
   final Color mornyeColor;
 
   @override

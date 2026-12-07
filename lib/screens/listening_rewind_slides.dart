@@ -1,7 +1,7 @@
 part of 'listening_rewind_screen.dart';
 
 /// Colors of one slide. Material cycles through the tonal containers;
-/// Mornye stays dark over blurred artwork.
+/// Mornye Neo stays dark over blurred artwork.
 class _RewindPalette {
   const _RewindPalette(this.background, this.foreground, this.accent);
 
@@ -90,9 +90,9 @@ class _RewindSlide extends StatelessWidget {
     final artwork = rewind.summary.artistArtwork;
     final yearDetails = rewind.year;
     final yearLabel = '${rewind.range.start.year}';
-    String monthName(int month) => DateFormat.MMMM(
-      locale,
-    ).format(DateTime(rewind.range.start.year, month));
+    String monthName(int month) =>
+        DateFormat.MMMM(locale)
+            .format(DateTime(rewind.range.start.year, month));
 
     switch (slide) {
       case _Slide.intro:
@@ -169,9 +169,8 @@ class _RewindSlide extends StatelessWidget {
               months: [
                 for (final month in months)
                   (
-                    DateFormat.MMM(
-                      locale,
-                    ).format(DateTime(rewind.range.start.year, month)),
+                    DateFormat.MMM(locale)
+                        .format(DateTime(rewind.range.start.year, month)),
                     yearDetails.monthlyTopArtists[month]!,
                   ),
               ],
@@ -337,9 +336,8 @@ class _RewindSlide extends StatelessWidget {
               _Fact(
                 label: l10n.listeningRewindFavoriteDay,
                 // 1 January 2024 was a Monday.
-                value: DateFormat.EEEE(
-                  locale,
-                ).format(DateTime(2024, 1, weekday)),
+                value: DateFormat.EEEE(locale)
+                    .format(DateTime(2024, 1, weekday)),
               ),
             _Fact(
               label: l10n.listeningRewindStreak,
@@ -412,7 +410,7 @@ class _RewindSlide extends StatelessWidget {
   }
 }
 
-/// Artwork the Mornye backdrop shows behind [slide].
+/// Artwork the Mornye Neo backdrop shows behind [slide].
 String? _slideArtwork(_Slide slide, ListeningRewind rewind) => switch (slide) {
   _Slide.topArtist ||
   _Slide.artists ||
@@ -429,7 +427,7 @@ String? _slideArtwork(_Slide slide, ListeningRewind rewind) => switch (slide) {
 /// One background behind every slide, so colors blend while swiping.
 ///
 /// Material floats large expressive shapes that drift, turn and follow the
-/// swipe. Mornye cross-fades the slides' blurred artwork while it slowly
+/// swipe. Mornye Neo cross-fades the slides' blurred artwork while it slowly
 /// zooms. Reduced motion keeps the shapes and artwork still.
 ///
 /// The drift advances on the 30 Hz decorative clock. Each artwork blurs once

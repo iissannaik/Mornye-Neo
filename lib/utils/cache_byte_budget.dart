@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:isolate';
-import 'package:mornye/services/native_cache_maintenance.dart';
+
+import 'package:mornye_neo/services/native_cache_maintenance.dart';
 
 /// Trims old cached payloads to a byte budget. Repository metadata, symlinks,
 /// and recently written files (possibly active downloads) are left alone.

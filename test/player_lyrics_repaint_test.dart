@@ -5,11 +5,11 @@ import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
+import 'package:mornye_neo/widgets/player_lyrics.dart';
 
 const _text = 'AAAA BBBB';
 const _lyrics = ParsedLyrics(
@@ -71,71 +71,71 @@ void main() {
   for (final mornye in [false, true]) {
     for (final reducedMotion in [false, true]) {
       for (final milliseconds in [200, 650]) {
-        testWidgets('short final word completes its lift clock '
-            '(Mornye: $mornye, reduced: $reducedMotion, ms: $milliseconds)', (
-          tester,
-        ) async {
-          final playback = StreamController<PlaybackState>.broadcast();
-          final preview = ValueNotifier<Duration?>(null);
-          addTearDown(playback.close);
-          addTearDown(preview.dispose);
-          final theme = mornye
-              ? MornyeTheme.build(Brightness.dark)
-              : ThemeData.dark();
-          final position = Duration(milliseconds: milliseconds);
-          await tester.pumpWidget(
-            ProviderScope(
-              overrides: [
-                playbackStateProvider.overrideWith((ref) => playback.stream),
-              ],
-              child: MaterialApp(
-                theme: theme,
-                builder: (context, child) => MediaQuery(
-                  data: MediaQuery.of(
-                    context,
-                  ).copyWith(disableAnimations: reducedMotion),
-                  child: child!,
-                ),
-                home: Scaffold(
-                  body: WordTimedLyricLine(
-                    line: const LyricLine(
-                      time: Duration.zero,
-                      end: Duration(milliseconds: 100),
-                      text: _text,
-                      words: [
-                        LyricWord(
-                          time: Duration.zero,
-                          end: Duration(milliseconds: 100),
-                          text: _text,
-                        ),
-                      ],
+        testWidgets(
+          'short final word completes its lift clock '
+          '(Mornye Neo: $mornye, reduced: $reducedMotion, ms: $milliseconds)',
+          (tester) async {
+            final playback = StreamController<PlaybackState>.broadcast();
+            final preview = ValueNotifier<Duration?>(null);
+            addTearDown(playback.close);
+            addTearDown(preview.dispose);
+            final theme = mornye
+                ? MornyeNeoTheme.build(Brightness.dark)
+                : ThemeData.dark();
+            final position = Duration(milliseconds: milliseconds);
+            await tester.pumpWidget(
+              ProviderScope(
+                overrides: [
+                  playbackStateProvider.overrideWith((ref) => playback.stream),
+                ],
+                child: MaterialApp(
+                  theme: theme,
+                  builder: (context, child) => MediaQuery(
+                    data: MediaQuery.of(context)
+                        .copyWith(disableAnimations: reducedMotion),
+                    child: child!,
+                  ),
+                  home: Scaffold(
+                    body: WordTimedLyricLine(
+                      line: const LyricLine(
+                        time: Duration.zero,
+                        end: Duration(milliseconds: 100),
+                        text: _text,
+                        words: [
+                          LyricWord(
+                            time: Duration.zero,
+                            end: Duration(milliseconds: 100),
+                            text: _text,
+                          ),
+                        ],
+                      ),
+                      initialPosition: position,
+                      seekPreview: preview,
+                      style: theme.textTheme.titleLarge!,
                     ),
-                    initialPosition: position,
-                    seekPreview: preview,
-                    style: theme.textTheme.titleLarge!,
                   ),
                 ),
               ),
-            ),
-          );
-          playback.add(
-            PlaybackState(
-              playing: true,
-              processingState: AudioProcessingState.ready,
-              updatePosition: position,
-            ),
-          );
-          await tester.pump();
-          final painter = tester.widget<CustomPaint>(_paint).painter!;
-          var paints = 0;
-          void onPaint() => paints++;
-          painter.addListener(onPaint);
-          await tester.pump(const Duration(milliseconds: 16));
-          expect(paints > 0, !reducedMotion && milliseconds == 200);
-          painter.removeListener(onPaint);
-          expect(tester.takeException(), isNull);
-          await tester.pumpWidget(const SizedBox.shrink());
-        });
+            );
+            playback.add(
+              PlaybackState(
+                playing: true,
+                processingState: AudioProcessingState.ready,
+                updatePosition: position,
+              ),
+            );
+            await tester.pump();
+            final painter = tester.widget<CustomPaint>(_paint).painter!;
+            var paints = 0;
+            void onPaint() => paints++;
+            painter.addListener(onPaint);
+            await tester.pump(const Duration(milliseconds: 16));
+            expect(paints > 0, !reducedMotion && milliseconds == 200);
+            painter.removeListener(onPaint);
+            expect(tester.takeException(), isNull);
+            await tester.pumpWidget(const SizedBox.shrink());
+          },
+        );
       }
     }
   }
@@ -149,7 +149,7 @@ void main() {
         addTearDown(playback.close);
         addTearDown(preview.dispose);
         final theme = mornye
-            ? MornyeTheme.build(Brightness.dark)
+            ? MornyeNeoTheme.build(Brightness.dark)
             : ThemeData.dark();
         await tester.pumpWidget(
           ProviderScope(
@@ -280,7 +280,7 @@ void main() {
       addTearDown(playback.close);
       addTearDown(preview.dispose);
       final theme = mornye
-          ? MornyeTheme.build(Brightness.dark)
+          ? MornyeNeoTheme.build(Brightness.dark)
           : ThemeData.dark();
       await tester.pumpWidget(
         ProviderScope(
@@ -342,7 +342,7 @@ void main() {
       addTearDown(playback.close);
       addTearDown(preview.dispose);
       final theme = mornye
-          ? MornyeTheme.build(Brightness.dark)
+          ? MornyeNeoTheme.build(Brightness.dark)
           : ThemeData.dark();
       await tester.pumpWidget(
         ProviderScope(
@@ -485,7 +485,7 @@ void main() {
       final preview = ValueNotifier<Duration?>(null);
       addTearDown(playback.close);
       addTearDown(preview.dispose);
-      final theme = MornyeTheme.build(Brightness.dark);
+      final theme = MornyeNeoTheme.build(Brightness.dark);
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -529,14 +529,14 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets(
-      'sung words rise in both styles, glow only in Mornye ($mornye)',
+      'sung words rise in both styles, glow only in Mornye Neo ($mornye)',
       (tester) async {
         final playback = StreamController<PlaybackState>.broadcast();
         final preview = ValueNotifier<Duration?>(null);
         addTearDown(playback.close);
         addTearDown(preview.dispose);
         final theme = mornye
-            ? MornyeTheme.build(Brightness.dark)
+            ? MornyeNeoTheme.build(Brightness.dark)
             : ThemeData.dark();
         await tester.pumpWidget(
           ProviderScope(
@@ -613,7 +613,7 @@ void main() {
         AppLifecycleState.resumed,
       ),
     );
-    final theme = MornyeTheme.build(Brightness.dark);
+    final theme = MornyeNeoTheme.build(Brightness.dark);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -695,7 +695,7 @@ void main() {
             ),
           ],
         );
-        final theme = MornyeTheme.build(Brightness.dark);
+        final theme = MornyeNeoTheme.build(Brightness.dark);
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
@@ -789,7 +789,7 @@ void main() {
       );
       final preview = ValueNotifier<Duration?>(const Duration(seconds: focus));
       addTearDown(preview.dispose);
-      final theme = MornyeTheme.build(Brightness.dark);
+      final theme = MornyeNeoTheme.build(Brightness.dark);
       var width = 420.0;
       Future<void> pumpView() => tester.pumpWidget(
         ProviderScope(
@@ -987,9 +987,11 @@ void main() {
         expect(_segmentBoxes(tester), isNot(same(boxes)));
         if (width == 180) {
           expect(
-            _segmentBoxes(
-              tester,
-            ).expand((boxes) => boxes).map((box) => box.top).toSet().length,
+            _segmentBoxes(tester)
+                .expand((boxes) => boxes)
+                .map((box) => box.top)
+                .toSet()
+                .length,
             greaterThan(1),
           );
         }
@@ -1045,7 +1047,7 @@ void main() {
       final preview = ValueNotifier<Duration?>(const Duration(seconds: 2));
       addTearDown(playback.close);
       addTearDown(preview.dispose);
-      final theme = MornyeTheme.build(Brightness.dark);
+      final theme = MornyeNeoTheme.build(Brightness.dark);
       await tester.pumpWidget(
         ProviderScope(
           overrides: [

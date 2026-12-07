@@ -1,5 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:mornye/models/track.dart';
+import 'package:mornye_neo/models/track.dart';
 
 part 'download_item.g.dart';
 
@@ -152,8 +152,7 @@ class DownloadItem {
       DownloadErrorType.network => 'Connection failed, check your internet',
       DownloadErrorType.permission =>
         'Cannot write to folder, check storage permission',
-      DownloadErrorType.verificationRequired =>
-        'Verification required. Open the extension and complete the security check.',
+      DownloadErrorType.verificationRequired => 'Verification required. Open the extension and complete the security check.',
       _ => error ?? 'An error occurred',
     };
   }

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/screens/track_metadata_screen.dart';
+import 'package:mornye_neo/screens/track_metadata_screen.dart';
 
 void main() {
   test('a song is offered its own format only when it can be lowered', () {

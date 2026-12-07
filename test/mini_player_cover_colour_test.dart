@@ -7,20 +7,20 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/mini_player.dart';
-import 'package:mornye/widgets/material_player_backdrop.dart';
-import 'package:mornye/widgets/mornye_player_background.dart';
-import 'package:mornye/widgets/player_artwork.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/cover_palette.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/player_artwork_theme.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/mini_player.dart';
+import 'package:mornye_neo/widgets/material_player_backdrop.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_background.dart';
+import 'package:mornye_neo/widgets/player_artwork.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -51,7 +51,7 @@ Widget _player(
     ),
   ],
   child: MaterialApp(
-    theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+    theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : AppTheme.light(),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(
@@ -171,7 +171,7 @@ void main() {
     });
   }
 
-  testWidgets('Mornye prepares the full player\'s cover before opening', (
+  testWidgets('Mornye Neo prepares the full player\'s cover before opening', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(720, 1600);
@@ -202,51 +202,59 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Mornye mini player resolves the cover colour on track change', (
-    tester,
-  ) async {
-    final teal = await _writeCover(tester, Colors.teal);
-    final orange = await _writeCover(tester, Colors.deepOrange);
-    final items = StreamController<MediaItem?>();
-    addTearDown(items.close);
-    await tester.pumpWidget(_player(items.stream));
-    for (final (index, cover) in [teal, orange].indexed) {
-      expect(CoverPalette.peekSourceColor(cover.path), isNull);
-      items.add(
-        MediaItem(
-          id: 'track $index',
-          title: 'Track $index',
-          artUri: Uri.file(cover.path),
+  testWidgets(
+    'Mornye Neo mini player resolves the cover colour on track change',
+    (tester) async {
+      final teal = await _writeCover(tester, Colors.teal);
+      final orange = await _writeCover(tester, Colors.deepOrange);
+      final items = StreamController<MediaItem?>();
+      addTearDown(items.close);
+      await tester.pumpWidget(_player(items.stream));
+      for (final (index, cover) in [teal, orange].indexed) {
+        expect(CoverPalette.peekSourceColor(cover.path), isNull);
+        items.add(
+          MediaItem(
+            id: 'track $index',
+            title: 'Track $index',
+            artUri: Uri.file(cover.path),
+          ),
+        );
+        await tester.pump();
+        expect(await _settledColor(tester, cover), isNotNull);
+      }
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+
+  testWidgets(
+    'Mornye Neo mini player resolves the cover colour of the track it '
+    'mounts with',
+    (tester) async {
+      final cover = await _writeCover(tester, Colors.teal);
+      final shown = ValueNotifier(false);
+      addTearDown(shown.dispose);
+      await tester.pumpWidget(
+        _player(
+          Stream.value(
+            MediaItem(
+              id: 'track',
+              title: 'Track',
+              artUri: Uri.file(cover.path),
+            ),
+          ),
+          shown: shown,
         ),
       );
       await tester.pump();
+      expect(await _settledColor(tester, cover), isNull);
+
+      shown.value = true;
+      await tester.pump();
+      expect(find.text('Track'), findsOneWidget);
       expect(await _settledColor(tester, cover), isNotNull);
-    }
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
-
-  testWidgets('Mornye mini player resolves the cover colour of the track it '
-      'mounts with', (tester) async {
-    final cover = await _writeCover(tester, Colors.teal);
-    final shown = ValueNotifier(false);
-    addTearDown(shown.dispose);
-    await tester.pumpWidget(
-      _player(
-        Stream.value(
-          MediaItem(id: 'track', title: 'Track', artUri: Uri.file(cover.path)),
-        ),
-        shown: shown,
-      ),
-    );
-    await tester.pump();
-    expect(await _settledColor(tester, cover), isNull);
-
-    shown.value = true;
-    await tester.pump();
-    expect(find.text('Track'), findsOneWidget);
-    expect(await _settledColor(tester, cover), isNotNull);
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
 
   testWidgets('the full player then opens on the cover colour', (tester) async {
     final cover = await _writeCover(tester, Colors.teal);
@@ -261,8 +269,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: MornyeTheme.build(Brightness.dark),
-        home: MornyePlayerBackground(artUri: artUri),
+        theme: MornyeNeoTheme.build(Brightness.dark),
+        home: MornyeNeoPlayerBackground(artUri: artUri),
       ),
     );
     final decoration =
@@ -270,7 +278,7 @@ void main() {
                 .widget<DecoratedBox>(
                   find
                       .descendant(
-                        of: find.byType(MornyePlayerBackground),
+                        of: find.byType(MornyeNeoPlayerBackground),
                         matching: find.byType(DecoratedBox),
                       )
                       .first,

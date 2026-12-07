@@ -4,10 +4,10 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/services/download_file_recovery.dart';
-import 'package:mornye/services/history_database.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/services/download_file_recovery.dart';
+import 'package:mornye_neo/services/history_database.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -180,7 +180,7 @@ void main() {
   });
 
   group('downloads in a picked folder', () {
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.mornye.neo/backend');
     const oldTree = 'content://example.documents/tree/card%3AMusic';
     const newTree = 'content://example.documents/tree/phone%3AMusic';
     String oldUri(String name) => '$oldTree/document/card%3AMusic%2F$name';
@@ -218,9 +218,9 @@ void main() {
           return copied.map(newUri).contains(arguments!['uri']);
         }
         if (call.method != 'inspectSafFiles') return null;
-        final requests =
-            (jsonDecode(arguments!['requests_json'] as String) as List)
-                .cast<Map<String, dynamic>>();
+        final requests = (jsonDecode(
+          arguments!['requests_json'] as String,
+        ) as List).cast<Map<String, dynamic>>();
         String name(Map<String, dynamic> request) =>
             (request['file_names'] as List).first as String;
         return jsonEncode({

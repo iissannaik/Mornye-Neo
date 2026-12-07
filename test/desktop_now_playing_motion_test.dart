@@ -8,23 +8,23 @@ import 'package:flutter/rendering.dart' show RenderOpacity;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/desktop/desktop_now_playing.dart';
-import 'package:mornye/widgets/mornye_player_queue.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/player_lyrics_section.dart';
-import 'package:mornye/widgets/player_playback_controls.dart';
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/system_volume_provider.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/player_artwork_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_inspector.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_now_playing.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_queue.dart';
+import 'package:mornye_neo/widgets/playback_seek_slider.dart';
+import 'package:mornye_neo/widgets/player_artwork.dart';
+import 'package:mornye_neo/widgets/player_lyrics_section.dart';
+import 'package:mornye_neo/widgets/player_playback_controls.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -96,7 +96,9 @@ void main() {
           systemVolumeProvider.overrideWith((ref) => Stream.value(0.5)),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.dark(),
+          theme: mornye
+              ? MornyeNeoTheme.build(Brightness.dark)
+              : AppTheme.dark(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
@@ -118,7 +120,7 @@ void main() {
   Widget controls(WidgetTester tester) =>
       tester.widget(find.byType(PlayerPlaybackControls));
 
-  testWidgets('the Mornye page drifts the cover colours once chosen', (
+  testWidgets('the Mornye Neo page drifts the cover colours once chosen', (
     tester,
   ) async {
     final drift = find.byKey(const ValueKey('desktop-now-playing-drift'));
@@ -137,7 +139,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Mornye steps the cover back while paused and springs it out '
+  testWidgets('Mornye Neo steps the cover back while paused and springs it out '
       'on play', (tester) async {
     final items = StreamController<MediaItem?>();
     addTearDown(items.close);
@@ -200,9 +202,9 @@ void main() {
     items.add(_track('a', _coverA));
     await pumpPage(tester, items.stream);
 
-    ColorScheme shown() => Theme.of(
-      tester.element(find.byType(PlayerPlaybackControls)),
-    ).colorScheme;
+    ColorScheme shown() =>
+        Theme.of(tester.element(find.byType(PlayerPlaybackControls)))
+            .colorScheme;
     Color background() => tester
         .widget<ColoredBox>(
           find
@@ -255,13 +257,13 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    testWidgets('${mornye ? 'Mornye' : 'Material'} page buttons name their '
+    testWidgets('${mornye ? 'Mornye Neo' : 'Material'} page buttons name their '
         'shortcuts', (tester) async {
       await pumpPage(tester, Stream.value(null), mornye: mornye);
       expect(findByTooltip('Close (Esc)'), findsOneWidget);
       expect(findByTooltip('Lyrics (Ctrl+Shift+L)'), findsOneWidget);
       expect(findByTooltip('Up next (Ctrl+Shift+U)'), findsOneWidget);
-      // Mornye draws the mini player glyph, as the icon sets lack it.
+      // Mornye Neo draws the mini player glyph, as the icon sets lack it.
       final glyph = find.byKey(
         const ValueKey('desktop-now-playing-mini-glyph'),
       );
@@ -280,7 +282,7 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     });
 
-    testWidgets('${mornye ? 'Mornye' : 'Material'} panel motion and window '
+    testWidgets('${mornye ? 'Mornye Neo' : 'Material'} panel motion and window '
         'resize keep the column, lyrics and queue built', (tester) async {
       palette.cached[_coverA] = ColorScheme.fromSeed(
         seedColor: Colors.red,
@@ -291,7 +293,7 @@ void main() {
         Stream.value(_track('a', _coverA)),
         mornye: mornye,
       );
-      final queueType = mornye ? MornyePlayerQueue : DesktopMaterialQueue;
+      final queueType = mornye ? MornyeNeoPlayerQueue : DesktopMaterialQueue;
       final column = controls(tester);
       final cover = find.byWidgetPredicate(
         (widget) => widget is PlayerArtwork && widget.iconSize == 96,

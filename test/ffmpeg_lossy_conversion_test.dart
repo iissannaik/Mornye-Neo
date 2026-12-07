@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/ffmpeg_desktop.dart';
-import 'package:mornye/services/ffmpeg_conversion.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/services/ffmpeg_desktop.dart';
+import 'package:mornye_neo/services/ffmpeg_conversion.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 Map<String, Uint8List> _itunesAtoms(Uint8List file) {
   var start = 0;

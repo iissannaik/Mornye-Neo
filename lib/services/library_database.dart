@@ -1,28 +1,28 @@
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/services/album_completeness.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_queue_store.dart';
-import 'package:mornye/services/library_file_sizes.dart';
-import 'package:mornye/services/library_cleanup.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/services/library_lyrics_search.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/library_duplicates.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/library_ingestion_store.dart';
-import 'package:mornye/services/library_native_adapter.dart';
-import 'package:mornye/services/library_row_mapper.dart';
-import 'package:mornye/services/library_schema.dart';
-import 'package:mornye/services/library_android_covers.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/audio_format_utils.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/services/album_completeness.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/library_queue_store.dart';
+import 'package:mornye_neo/services/library_file_sizes.dart';
+import 'package:mornye_neo/services/library_cleanup.dart';
+import 'package:mornye_neo/services/library_search.dart';
+import 'package:mornye_neo/services/library_lyrics_search.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/services/library_duplicates.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/services/library_ingestion_store.dart';
+import 'package:mornye_neo/services/library_native_adapter.dart';
+import 'package:mornye_neo/services/library_row_mapper.dart';
+import 'package:mornye_neo/services/library_schema.dart';
+import 'package:mornye_neo/services/library_android_covers.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/sqlite_helpers.dart' as sqlite;
 
-export 'package:mornye/models/library_database_models.dart';
+export 'package:mornye_neo/models/library_database_models.dart';
 
 export 'library_queue_store.dart'
     show confirmedMissingLyricsSqlPredicate, missingReplayGainSqlPredicate;
@@ -455,16 +455,11 @@ class LibraryDatabase {
 
   String _orderByForSort(LocalLibrarySortMode sortMode) {
     return switch (sortMode) {
-      LocalLibrarySortMode.title =>
-        'track_name_norm, artist_name_norm, album_name_norm, disc_number, track_number',
-      LocalLibrarySortMode.artist =>
-        'artist_name_norm, album_name_norm, disc_number, track_number, track_name_norm',
-      LocalLibrarySortMode.latest =>
-        'scanned_at DESC, album_artist_norm, album_name_norm, disc_number, track_number',
-      LocalLibrarySortMode.quality =>
-        'COALESCE(bit_depth, 0) DESC, COALESCE(sample_rate, 0) DESC, COALESCE(bitrate, 0) DESC, album_artist_norm, album_name_norm, disc_number, track_number',
-      LocalLibrarySortMode.album =>
-        'album_artist_norm, album_name_norm, COALESCE(disc_number, 0), COALESCE(track_number, 0), track_name_norm',
+      LocalLibrarySortMode.title => 'track_name_norm, artist_name_norm, album_name_norm, disc_number, track_number',
+      LocalLibrarySortMode.artist => 'artist_name_norm, album_name_norm, disc_number, track_number, track_name_norm',
+      LocalLibrarySortMode.latest => 'scanned_at DESC, album_artist_norm, album_name_norm, disc_number, track_number',
+      LocalLibrarySortMode.quality => 'COALESCE(bit_depth, 0) DESC, COALESCE(sample_rate, 0) DESC, COALESCE(bitrate, 0) DESC, album_artist_norm, album_name_norm, disc_number, track_number',
+      LocalLibrarySortMode.album => 'album_artist_norm, album_name_norm, COALESCE(disc_number, 0), COALESCE(track_number, 0), track_name_norm',
     };
   }
 
@@ -615,8 +610,7 @@ class LibraryDatabase {
     final db = await database;
     final rows = await db.query(
       visibleLibraryView,
-      where:
-          "LOWER(album_name) = ? AND LOWER(COALESCE(NULLIF(album_artist, ''), artist_name)) = ?",
+      where: "LOWER(album_name) = ? AND LOWER(COALESCE(NULLIF(album_artist, ''), artist_name)) = ?",
       whereArgs: [albumName.toLowerCase(), artistName.toLowerCase()],
       orderBy:
           'COALESCE(disc_number, 0), COALESCE(track_number, 0), track_name',

@@ -1,4 +1,4 @@
-/// Mornye Link profile sync: the name and the picture a user gave their
+/// Mornye Neo Link profile sync: the name and the picture a user gave their
 /// profile travel between the phone and the paired computer while the
 /// phone's "Sync profile" switch is on.
 ///
@@ -24,12 +24,12 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_handlers.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_protocol.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_runner.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_store.dart';
+import 'package:mornye_neo/providers/user_profile_provider.dart';
+import 'package:mornye_neo/services/link/link_host_router.dart';
+import 'package:mornye_neo/services/link/sync/link_sound_sync_handlers.dart';
+import 'package:mornye_neo/services/link/sync/link_sound_sync_protocol.dart';
+import 'package:mornye_neo/services/link/sync/link_sound_sync_runner.dart';
+import 'package:mornye_neo/services/link/sync/link_sound_sync_store.dart';
 
 const _photoId = (LinkSoundKinds.profile, LinkProfileKeys.photo);
 const _nameId = (LinkSoundKinds.profile, LinkProfileKeys.name);

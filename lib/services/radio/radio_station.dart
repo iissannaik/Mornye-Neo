@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/playable_media.dart';
+import 'package:mornye_neo/services/media_kind.dart';
+import 'package:mornye_neo/services/playable_media.dart';
 
 /// One live station: from the open station directory, or added by the
 /// listener from its own stream link.

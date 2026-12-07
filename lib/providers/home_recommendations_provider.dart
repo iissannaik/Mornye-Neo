@@ -2,25 +2,25 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart'
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/library_mixes_provider.dart'
     show libraryMixesProvider, libraryMixesStartupProvider;
-import 'package:mornye/providers/library_song_reads.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/collection_suggestions.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/home_recommendations.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_mixes.dart' show LibraryMixKind;
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/providers/library_song_reads.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/collection_suggestions.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/home_recommendations.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/library_mixes.dart' show LibraryMixKind;
+import 'package:mornye_neo/services/listening_statistics.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final _log = AppLogger('HomeRecommendations');
@@ -85,14 +85,12 @@ Track? _libraryTrack(Map<String, dynamic> row) {
   final json = Map<String, dynamic>.from(row['item'] as Map);
   return switch (row['source']) {
     'local' => _seed(
-      UnifiedLibraryItem.fromLocalLibrary(
-        LocalLibraryItem.fromJson(json),
-      ).toTrack(),
+      UnifiedLibraryItem.fromLocalLibrary(LocalLibraryItem.fromJson(json))
+          .toTrack(),
     ),
     'downloaded' => _seed(
-      UnifiedLibraryItem.fromDownloadHistory(
-        DownloadHistoryItem.fromJson(json),
-      ).toTrack(),
+      UnifiedLibraryItem.fromDownloadHistory(DownloadHistoryItem.fromJson(json))
+          .toTrack(),
     ),
     _ => null,
   };

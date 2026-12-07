@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 
 const _rounded = [FontVariation('ROND', AppTheme.brandRoundness)];
 
@@ -108,10 +108,10 @@ void main() {
     });
   });
 
-  test('Mornye type does not change', () {
+  test('Mornye Neo type does not change', () {
     for (final brightness in Brightness.values) {
       for (final style in _roles(
-        MornyeTheme.build(brightness).textTheme,
+        MornyeNeoTheme.build(brightness).textTheme,
       ).values) {
         expect(style!.fontVariations, isNull);
         expect(style.fontFamily, isNot(AppTheme.bundledFontFamily));

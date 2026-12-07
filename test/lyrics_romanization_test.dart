@@ -2,12 +2,12 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/lyrics_romanization.dart';
-import 'package:mornye/services/romanization/cyrillic.dart';
-import 'package:mornye/services/romanization/pinyin.dart';
-import 'package:mornye/services/romanization/text_romanizer.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/services/lyrics_romanization.dart';
+import 'package:mornye_neo/services/romanization/cyrillic.dart';
+import 'package:mornye_neo/services/romanization/pinyin.dart';
+import 'package:mornye_neo/services/romanization/text_romanizer.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
 
 // Every sample line below was written for these tests.
 
@@ -343,9 +343,8 @@ void main() {
         ['君の名前'],
       );
       expect(
-        linesNeedingAiRomanization(
-          _lyrics([_line(1, 'สวัสดี')]),
-        ).map((line) => line.text),
+        linesNeedingAiRomanization(_lyrics([_line(1, 'สวัสดี')]))
+            .map((line) => line.text),
         ['สวัสดี'],
       );
       expect(lyricsNeedPinyin(_lyrics([_line(1, '我爱你')])), isTrue);

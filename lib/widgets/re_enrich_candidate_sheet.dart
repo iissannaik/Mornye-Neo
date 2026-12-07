@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/services/batch_metadata_re_enrich.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/services/batch_metadata_re_enrich.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart'
     show DesktopHairline, DesktopTextAction;
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/metadata_candidate_tile.dart';
-import 'package:mornye/widgets/metadata_editor_fields.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:mornye_neo/widgets/metadata_candidate_tile.dart';
+import 'package:mornye_neo/widgets/metadata_editor_fields.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 /// Lets a person pick the online result a song is updated from. Results that
 /// fit come first; the rest stay folded under Other results, since a search
@@ -100,15 +100,14 @@ class _CandidateListState extends State<_CandidateList> {
     final mornye = context.isMornye;
     return [
       for (var index = 0; index < candidates.length; index++) ...[
-        // Material groups set rows apart with gaps, Mornye with hairlines.
+        // Material groups set rows apart with gaps, Mornye Neo with hairlines.
         if (mornye && index > 0)
           Divider(
             height: 1,
             indent: 88,
             endIndent: 16,
-            color: Theme.of(
-              context,
-            ).colorScheme.outlineVariant.withValues(alpha: 0.3),
+            color: Theme.of(context).colorScheme.outlineVariant
+                .withValues(alpha: 0.3),
           ),
         MetadataCandidateTile(
           candidate: candidates[index],

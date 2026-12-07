@@ -2,17 +2,18 @@ import 'dart:math';
 
 import 'package:flutter/gestures.dart' show kPrimaryButton;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart' show MornyeSettingsTheme;
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart'
+    show MornyeNeoSettingsTheme;
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
 
-/// Sets the desktop Settings pane in the Mornye style. Inside it the shared
+/// Sets the desktop Settings pane in the Mornye Neo style. Inside it the shared
 /// settings rows draw themselves as the reference app's Settings window form:
 /// one centered column, checkboxes and push buttons in 13pt, notes in 11pt,
 /// and a thin line closing each group. Text and row spacing shrink to match.
-class MornyeSettingsForm extends StatelessWidget {
-  const MornyeSettingsForm({super.key, required this.child});
+class MornyeNeoSettingsForm extends StatelessWidget {
+  const MornyeNeoSettingsForm({super.key, required this.child});
 
   final Widget child;
 
@@ -125,9 +126,9 @@ abstract final class SettingsFormMetrics {
 EdgeInsetsGeometry settingsRowPadding(
   BuildContext context,
   EdgeInsetsGeometry elsewhere,
-) => MornyeSettingsForm.of(context)
+) => MornyeNeoSettingsForm.of(context)
     ? const EdgeInsets.symmetric(vertical: 5)
-    : MornyeSettingsTheme.desktopList(context)
+    : MornyeNeoSettingsTheme.desktopList(context)
     ? EdgeInsets.symmetric(horizontal: context.tokens.rowPaddingH, vertical: 8)
     : elsewhere;
 
@@ -337,7 +338,7 @@ class SettingsFormPushButton extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final enabled = onPressed != null;
     // Outside the form, a computer's panels use the window's capsule.
-    if (!MornyeSettingsForm.of(context)) {
+    if (!MornyeNeoSettingsForm.of(context)) {
       final tinted = titleColor != null && titleColor != colors.error;
       return DesktopPushButton(
         label: tinted ? null : title,
@@ -428,9 +429,8 @@ class SettingsFormGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final line = Theme.of(
-      context,
-    ).colorScheme.onSurface.withValues(alpha: 0.12);
+    final line = Theme.of(context).colorScheme.onSurface
+        .withValues(alpha: 0.12);
     return LayoutBuilder(
       builder: (context, constraints) {
         final column = settingsFormColumn(constraints.maxWidth);

@@ -1,12 +1,12 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/extension_link_resolver.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/services/extension_link_resolver.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 void main() {
   final messenger =
       TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
 
   setUp(() async {
     messenger.setMockMethodCallHandler(channel, (_) async => null);

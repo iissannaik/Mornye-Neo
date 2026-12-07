@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/models/download_item.dart';
+import 'package:mornye_neo/models/download_item.dart';
 
 typedef DownloadQueueSavedItem = ({DownloadItem? item, String? payload});
 

@@ -5,24 +5,24 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/services/autoplay_personalization.dart';
-import 'package:mornye/services/autoplay_ranker.dart';
-import 'package:mornye/services/library_mixes.dart' show LibraryMixKind;
-import 'package:mornye/services/music_player_runtime.dart';
-import 'package:mornye/services/song_analysis.dart';
-import 'package:mornye/services/song_analysis_store.dart';
-import 'package:mornye/services/song_features.dart';
-import 'package:mornye/services/suggestion_outcomes.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/theme_settings.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/settings/playback_settings_page.dart';
+import 'package:mornye_neo/services/autoplay_personalization.dart';
+import 'package:mornye_neo/services/autoplay_ranker.dart';
+import 'package:mornye_neo/services/library_mixes.dart' show LibraryMixKind;
+import 'package:mornye_neo/services/music_player_runtime.dart';
+import 'package:mornye_neo/services/song_analysis.dart';
+import 'package:mornye_neo/services/song_analysis_store.dart';
+import 'package:mornye_neo/services/song_features.dart';
+import 'package:mornye_neo/services/suggestion_outcomes.dart';
+import 'package:mornye_neo/utils/settings_search_catalog.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {
@@ -45,7 +45,10 @@ void main() {
           container: container,
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+                ? MornyeNeoTheme.build(
+                    Brightness.dark,
+                    accent: MornyeNeoAccent.blue,
+                  )
                 : AppTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -153,7 +156,10 @@ void main() {
           container: container,
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+                ? MornyeNeoTheme.build(
+                    Brightness.dark,
+                    accent: MornyeNeoAccent.blue,
+                  )
                 : AppTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -231,7 +237,10 @@ void main() {
           container: container,
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+                ? MornyeNeoTheme.build(
+                    Brightness.dark,
+                    accent: MornyeNeoAccent.blue,
+                  )
                 : AppTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -350,7 +359,10 @@ void main() {
           container: container,
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+                ? MornyeNeoTheme.build(
+                    Brightness.dark,
+                    accent: MornyeNeoAccent.blue,
+                  )
                 : AppTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -414,9 +426,8 @@ void main() {
         tester.element(find.text('Song analysis')),
       );
       expect(
-        SettingsSearchCatalog(
-          l10n,
-        ).playback.any((entry) => entry.matches(SettingsSearchQuery('bpm'))),
+        SettingsSearchCatalog(l10n).playback
+            .any((entry) => entry.matches(SettingsSearchQuery('bpm'))),
         isTrue,
       );
       expect(tester.takeException(), isNull);

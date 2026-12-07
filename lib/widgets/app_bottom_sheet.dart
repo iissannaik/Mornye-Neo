@@ -5,20 +5,20 @@ import 'package:flutter/rendering.dart'
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoButton, CupertinoDynamicColor, kCupertinoModalBarrierColor;
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart'
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_plain_row.dart'
     show desktopPlainRule;
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_page_sheet.dart';
-import 'package:mornye/widgets/output_waves_glyph.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/theme/mornye_icons.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/mornye_neo_page_sheet.dart';
+import 'package:mornye_neo/widgets/output_waves_glyph.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
 
 /// The drag handle shown at the top of every modal sheet.
 ///
@@ -47,9 +47,8 @@ class AppSheetHandle extends StatelessWidget {
               margin ??
               EdgeInsets.only(top: tokens.gapMd, bottom: tokens.gapSm),
           decoration: BoxDecoration(
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
+            color: Theme.of(context).colorScheme.onSurfaceVariant
+                .withValues(alpha: 0.4),
             borderRadius: BorderRadius.circular(_height / 2),
           ),
         ),
@@ -118,7 +117,7 @@ class AppBottomSheet extends StatelessWidget {
                 Expanded(
                   child: Text(
                     title!,
-                    // A Mornye computer panel's title is 15 pt bold.
+                    // A Mornye Neo computer panel's title is 15 pt bold.
                     style: isDesktopPlatform && context.isMornye
                         ? theme.textTheme.titleMedium?.copyWith(
                             fontSize: 15,
@@ -148,7 +147,7 @@ class AppBottomSheet extends StatelessWidget {
               subtitle!,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
-              // A Mornye computer panel's note is 12 pt.
+              // A Mornye Neo computer panel's note is 12 pt.
               style: theme.textTheme.bodyMedium?.copyWith(
                 fontSize: isDesktopPlatform && context.isMornye ? 12 : null,
                 color: theme.colorScheme.onSurfaceVariant,
@@ -492,7 +491,7 @@ Future<void> showAppChoiceSheet<T>({
 ///
 /// Desktop windows present the sheet as a centered dialog instead
 /// ([showAppSheetDialog]) of [dialogSize]; there is no edge to slide from or
-/// drag to. Mornye draws the sheet on overlay glass unless [mornyeGlass] is
+/// drag to. Mornye Neo draws the sheet on overlay glass unless [mornyeGlass] is
 /// false for content that brings its own.
 Future<T?> showAppModalBottomSheet<T>({
   required BuildContext context,
@@ -529,7 +528,7 @@ Future<T?> showAppModalBottomSheet<T>({
     enableDrag: enableDrag,
     // From a page sheet, a sheet covers the whole screen, not the page sheet.
     useRootNavigator:
-        useRootNavigator || MornyePageSheetScope.maybeOf(context) != null,
+        useRootNavigator || MornyeNeoPageSheetScope.maybeOf(context) != null,
     useSafeArea: useSafeArea,
     showDragHandle: showDragHandle,
     constraints: constraints,
@@ -540,7 +539,7 @@ Future<T?> showAppModalBottomSheet<T>({
     elevation: mornye ? 0 : null,
     // A sheet can cover the screen, so its glass is the blur, not the lens.
     builder: (context) => mornye && mornyeGlass
-        ? MornyeGlassPanel.overlay(
+        ? MornyeNeoGlassPanel.overlay(
             refracts: false,
             child: Builder(builder: builder),
           )
@@ -575,7 +574,7 @@ enum AppDialogSize {
 /// [DraggableScrollableSheet], lays out unchanged: its header stays put and
 /// its body scrolls.
 ///
-/// Mornye draws the dialog on overlay glass unless [mornyeGlass] is false
+/// Mornye Neo draws the dialog on overlay glass unless [mornyeGlass] is false
 /// for content that brings its own; Material uses `surfaceContainerHigh`.
 /// [topInset] replaces the space of a drag handle the sheet would show.
 Future<T?> showAppSheetDialog<T>({
@@ -588,7 +587,7 @@ Future<T?> showAppSheetDialog<T>({
   Color? backgroundColor,
   AppDialogSize dialogSize = AppDialogSize.medium,
 }) {
-  // Presented like [showAppDialog], so Mornye glass is frosted from the
+  // Presented like [showAppDialog], so Mornye Neo glass is frosted from the
   // first frame (no opacity layer over its backdrop) and Material shares
   // the expressive dialog motion.
   return showAppDialog<T>(
@@ -626,7 +625,7 @@ class AppSheetDialog extends StatelessWidget {
   final Color? backgroundColor;
   final AppDialogSize dialogSize;
 
-  /// Mornye's sheet token is the 32pt iOS sheet corner; its dialogs keep
+  /// Mornye Neo's sheet token is the 32pt iOS sheet corner; its dialogs keep
   /// the corner they have always had.
   static const double _mornyeRadius = 28;
   static const double _margin = 24;
@@ -650,15 +649,14 @@ class AppSheetDialog extends StatelessWidget {
     );
     if (mornye && mornyeGlass) {
       content = isDesktopPlatform
-          ? MornyeGlassPanel.desktopPanel(radius: radius, child: content)
-          : MornyeGlassPanel.overlay(radius: radius, child: content);
+          ? MornyeNeoGlassPanel.desktopPanel(radius: radius, child: content)
+          : MornyeNeoGlassPanel.overlay(radius: radius, child: content);
     } else if (!mornye) {
       // Desktop scrollbars normally fade out when idle. In a dialog the
       // body's bar stays visible, so a cut-off list reads as scrollable.
       content = ScrollbarTheme(
-        data: ScrollbarTheme.of(
-          context,
-        ).copyWith(thumbVisibility: const WidgetStatePropertyAll(true)),
+        data: ScrollbarTheme.of(context)
+            .copyWith(thumbVisibility: const WidgetStatePropertyAll(true)),
         child: content,
       );
     }
@@ -687,7 +685,7 @@ class AppSheetDialog extends StatelessWidget {
 }
 
 /// The options of a sheet as one group: Material joins them as connected
-/// rows, Mornye lists them on the sheet's glass.
+/// rows, Mornye Neo lists them on the sheet's glass.
 class AppSheetOptions extends StatelessWidget {
   const AppSheetOptions({super.key, required this.children});
 

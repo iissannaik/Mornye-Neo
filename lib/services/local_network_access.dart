@@ -13,9 +13,7 @@ class LocalNetworkPermissionException implements Exception {
 class LocalNetworkAccess {
   LocalNetworkAccess({
     bool? isAndroid,
-    MethodChannel channel = const MethodChannel(
-      'com.zarz.mornye/local_network',
-    ),
+    MethodChannel channel = const MethodChannel('com.mornye.neo/local_network'),
     Future<List<InternetAddress>> Function(String)? lookup,
   }) : _isAndroid = isAndroid ?? Platform.isAndroid,
        _channel = channel,
@@ -72,9 +70,8 @@ class LocalNetworkAccess {
       return true;
     }
     // A public DNS name can still point at a NAS on the local network.
-    return (await _lookup(
-      host,
-    ).timeout(const Duration(seconds: 5))).any(_isLocalAddress);
+    return (await _lookup(host).timeout(const Duration(seconds: 5)))
+        .any(_isLocalAddress);
   }
 
   static bool _isLocalAddress(InternetAddress address) {

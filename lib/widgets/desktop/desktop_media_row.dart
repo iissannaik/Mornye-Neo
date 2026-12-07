@@ -1,13 +1,13 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/gestures.dart' show kPrimaryButton;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_download_row.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/mornye_squircle_border.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_download_row.dart';
+import 'package:mornye_neo/widgets/desktop/track_table.dart';
+import 'package:mornye_neo/widgets/mornye_neo_squircle_border.dart';
 
-/// Measures of the Mornye desktop episode and chapter lists, after an
+/// Measures of the Mornye Neo desktop episode and chapter lists, after an
 /// album page's rows and Up Next's.
 abstract final class DesktopMediaRowLayout {
   /// An album page row; a row with a cover is Up Next's 48.
@@ -39,7 +39,7 @@ double desktopMediaListInset(BuildContext context, {required bool detail}) =>
     wideListInset(context) +
     (detail ? TrackTableLayout.albumListInset : DesktopDownloadLayout.gutter);
 
-/// A row of an episode or chapter list for Mornye on a computer: a mark
+/// A row of an episode or chapter list for Mornye Neo on a computer: a mark
 /// column (or a gutter and a 34 pt cover), a 13 pt title over an 11 pt gray
 /// line, a gray figure and glyph buttons at the end, More dots that take
 /// the accent under the pointer, and a hairline under the text. No hover
@@ -129,7 +129,9 @@ class _DesktopMediaRowState extends State<DesktopMediaRow> {
           ),
           ExcludeSemantics(
             child: ClipPath(
-              clipper: const ShapeBorderClipper(shape: MornyeSquircleBorder(4)),
+              clipper: const ShapeBorderClipper(
+                shape: MornyeNeoSquircleBorder(4),
+              ),
               child: SizedBox.square(
                 dimension: DesktopMediaRowLayout.cover,
                 child: widget.cover,

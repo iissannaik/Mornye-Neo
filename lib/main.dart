@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'package:mornye/services/audio_file_open_service.dart';
+
+import 'package:mornye_neo/services/audio_file_open_service.dart';
 import 'package:audio_service/audio_service.dart' show AudioService;
 import 'package:crypto/crypto.dart';
 import 'package:device_info_plus/device_info_plus.dart';
@@ -12,61 +13,61 @@ import 'package:flutter/services.dart'
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/app.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/controllers/extension_auth_launcher.dart';
-import 'package:mornye/l10n/supported_locales.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/media_kinds_wiring.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/share_intent_service.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/services/track_artwork_folder.dart';
-import 'package:mornye/services/app_state_database.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/services/app_orientation.dart';
-import 'package:mornye/services/activity_attachment.dart';
-import 'package:mornye/services/app_crash_service.dart';
-import 'package:mornye/services/background_favorites.dart';
-import 'package:mornye/services/desktop_deep_links.dart';
-import 'package:mornye/services/desktop_diagnostics.dart';
-import 'package:mornye/services/desktop_library_watcher.dart';
-import 'package:mornye/services/media_kit_playback_deck.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/desktop/link_phone_playback.dart';
-import 'package:mornye/services/link/features/link_phone_features.dart';
-import 'package:mornye/services/link/features/link_remote_playback.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_source_presence.dart';
-import 'package:mornye/services/link/together/link_together_controller.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/playback_notification.dart';
-import 'package:mornye/services/player_widget_service.dart';
-import 'package:mornye/screens/now_playing_screen.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/utils/local_library_scan_prefs.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/utils/view_display.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart'
+import 'package:mornye_neo/app.dart';
+import 'package:mornye_neo/constants/app_info.dart';
+import 'package:mornye_neo/controllers/extension_auth_launcher.dart';
+import 'package:mornye_neo/l10n/supported_locales.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/theme_settings.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/media_kinds_wiring.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/theme_provider.dart';
+import 'package:mornye_neo/services/notification_service.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/share_intent_service.dart';
+import 'package:mornye_neo/services/cover_cache_manager.dart';
+import 'package:mornye_neo/services/track_artwork_folder.dart';
+import 'package:mornye_neo/services/app_state_database.dart';
+import 'package:mornye_neo/services/app_navigation_service.dart';
+import 'package:mornye_neo/services/app_orientation.dart';
+import 'package:mornye_neo/services/activity_attachment.dart';
+import 'package:mornye_neo/services/app_crash_service.dart';
+import 'package:mornye_neo/services/background_favorites.dart';
+import 'package:mornye_neo/services/desktop_deep_links.dart';
+import 'package:mornye_neo/services/desktop_diagnostics.dart';
+import 'package:mornye_neo/services/desktop_library_watcher.dart';
+import 'package:mornye_neo/services/media_kit_playback_deck.dart';
+import 'package:mornye_neo/services/link/desktop/link_desktop_host.dart';
+import 'package:mornye_neo/services/link/desktop/link_phone_playback.dart';
+import 'package:mornye_neo/services/link/features/link_phone_features.dart';
+import 'package:mornye_neo/services/link/features/link_remote_playback.dart';
+import 'package:mornye_neo/services/link/link_client_api.dart';
+import 'package:mornye_neo/services/link/link_source_presence.dart';
+import 'package:mornye_neo/services/link/together/link_together_controller.dart';
+import 'package:mornye_neo/services/music_player_service.dart';
+import 'package:mornye_neo/services/playback_notification.dart';
+import 'package:mornye_neo/services/player_widget_service.dart';
+import 'package:mornye_neo/screens/now_playing_screen.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/android_tv.dart';
+import 'package:mornye_neo/utils/local_library_scan_prefs.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/raster_snapshots.dart';
+import 'package:mornye_neo/utils/view_display.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_commands.dart'
     show restoreDesktopSidebar;
-import 'package:mornye/widgets/desktop/desktop_inspector.dart'
+import 'package:mornye_neo/widgets/desktop/desktop_inspector.dart'
     show bindDesktopFullScreenLyrics;
-import 'package:mornye/widgets/desktop/desktop_table_columns.dart'
+import 'package:mornye_neo/widgets/desktop/desktop_table_columns.dart'
     show restoreDesktopSongsColumns;
-import 'package:mornye/widgets/desktop/desktop_wheel_smoother.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:mornye_neo/widgets/desktop/desktop_wheel_smoother.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_window.dart'
     show listenDesktopWindowFullScreen;
 
 final _log = AppLogger('Main');
@@ -300,7 +301,7 @@ void main() {
             ),
           ],
           child: EagerInitialization(
-            child: MornyeApp(
+            child: MornyeNeoApp(
               disableOverscrollEffects: runtimeProfile.disableOverscrollEffects,
             ),
           ),
@@ -407,9 +408,8 @@ class _StartupBenchmark {
 
   Future<void> _write(Map<String, Object?> result) async {
     final support = await getApplicationSupportDirectory();
-    await File(
-      '${support.path}/core-backend-probe-result.json',
-    ).writeAsString(jsonEncode({'pid': pid, ...result}), flush: true);
+    await File('${support.path}/core-backend-probe-result.json')
+        .writeAsString(jsonEncode({'pid': pid, ...result}), flush: true);
   }
 }
 
@@ -684,7 +684,7 @@ class _EagerInitializationState extends ConsumerState<EagerInitialization>
         _desktopDeepLinks = DesktopDeepLinks()..start();
         listenDesktopWindowFullScreen();
         bindDesktopFullScreenLyrics();
-        // Starts the Mornye Link server when the owner turned it on.
+        // Starts the Mornye Neo Link server when the owner turned it on.
         ref.read(linkDesktopHostProvider);
         // Hides a phone's songs while it is not connected.
         ref.read(linkSourcePresenceProvider);

@@ -3,21 +3,21 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/link/features/link_metadata_update.dart';
-import 'package:mornye/services/link/features/link_phone_features.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/services/link/features/link_track_refs.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/metadata_persistence_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/error_card.dart' show EmptyState;
-import 'package:mornye/widgets/link/link_metadata_update_page.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/download_history.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/services/link/features/link_metadata_update.dart';
+import 'package:mornye_neo/services/link/features/link_phone_features.dart';
+import 'package:mornye_neo/services/link/features/link_save_offline.dart';
+import 'package:mornye_neo/services/link/features/link_track_refs.dart';
+import 'package:mornye_neo/services/link/link_client_api.dart';
+import 'package:mornye_neo/services/metadata_persistence_service.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_switch.dart';
+import 'package:mornye_neo/widgets/error_card.dart' show EmptyState;
+import 'package:mornye_neo/widgets/link/link_metadata_update_page.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
 
 import 'support/page_back.dart';
 
@@ -109,7 +109,9 @@ Future<void> _pump(
     ProviderScope(
       overrides: [linkMetadataUpdaterProvider.overrideWithValue(host.updater)],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.light)
+            : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
@@ -145,7 +147,7 @@ Finder get _select => find.byKey(const ValueKey('link-metadata-select'));
 
 void main() {
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     testWidgets('$style: reviews each difference before updating', (
       tester,
@@ -248,7 +250,7 @@ void main() {
       expect(result, findsOneWidget);
       // The message wears the style's own chrome.
       expect(
-        find.ancestor(of: result, matching: find.byType(MornyeGlassPanel)),
+        find.ancestor(of: result, matching: find.byType(MornyeNeoGlassPanel)),
         mornye ? findsOneWidget : findsNothing,
       );
       // The song that failed stays listed to try again.

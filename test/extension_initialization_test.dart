@@ -7,12 +7,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/repo_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/extension_storage_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/repo_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/extension_storage_service.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 class _DelayedSettingsNotifier extends SettingsNotifier {
   final _ready = Completer<void>();
@@ -89,7 +89,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const paths = MethodChannel('plugins.flutter.io/path_provider');
   const secure = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.mornye.neo/backend');
   late Directory root;
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -164,70 +164,63 @@ void main() {
     },
   );
 
-  test(
-    'delayed settings load gates startup, install, upgrade, and repository init',
-    () async {
-      SharedPreferences.setMockInitialValues({});
-      final settings = _DelayedSettingsNotifier();
-      final notifier = _DelayedExtensionNotifier();
-      final container = ProviderContainer(
-        overrides: [
-          extensionProvider.overrideWith(() => notifier),
-          settingsProvider.overrideWith(() => settings),
-        ],
-      );
-      addTearDown(container.dispose);
-      container.read(extensionProvider);
-      final calls = <String>[];
-      messenger.setMockMethodCallHandler(backend, (call) async {
-        calls.add(call.method);
-        return {
-          'name': 'example-extension',
-          'display_name': 'Example',
-          'version': '1.0.0',
-        };
-      });
+  test('delayed settings load gates startup, install, upgrade, and repository init', () async {
+    SharedPreferences.setMockInitialValues({});
+    final settings = _DelayedSettingsNotifier();
+    final notifier = _DelayedExtensionNotifier();
+    final container = ProviderContainer(
+      overrides: [
+        extensionProvider.overrideWith(() => notifier),
+        settingsProvider.overrideWith(() => settings),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.read(extensionProvider);
+    final calls = <String>[];
+    messenger.setMockMethodCallHandler(backend, (call) async {
+      calls.add(call.method);
+      return {
+        'name': 'example-extension',
+        'display_name': 'Example',
+        'version': '1.0.0',
+      };
+    });
 
-      final startup = notifier.ensureInitialized();
-      final install = notifier.installExtension(
-        '/cache/example-extension.sflx',
-      );
-      final upgrade = notifier.upgradeExtension(
-        '/cache/example-extension.sflx',
-      );
-      final repository = container
-          .read(repoProvider.notifier)
-          .initialize('/cache/store');
-      await Future<void>.delayed(Duration.zero);
+    final startup = notifier.ensureInitialized();
+    final install = notifier.installExtension('/cache/example-extension.sflx');
+    final upgrade = notifier.upgradeExtension('/cache/example-extension.sflx');
+    final repository = container
+        .read(repoProvider.notifier)
+        .initialize('/cache/store');
+    await Future<void>.delayed(Duration.zero);
 
-      expect(settings._loads, 1);
-      expect(notifier._initializations, 0);
-      expect(notifier._started.isCompleted, isFalse);
-      expect(calls, isEmpty);
+    expect(settings._loads, 1);
+    expect(notifier._initializations, 0);
+    expect(notifier._started.isCompleted, isFalse);
+    expect(calls, isEmpty);
 
-      settings.complete();
-      await notifier._started.future;
-      expect(notifier._initializations, 1);
-      expect(calls, isEmpty);
+    settings.complete();
+    await notifier._started.future;
+    expect(notifier._initializations, 1);
+    expect(calls, isEmpty);
 
-      notifier._ready.complete();
-      await startup;
-      expect(await install, isTrue);
-      expect(await upgrade, isTrue);
-      await repository;
-      expect(container.read(repoProvider).isInitialized, isTrue);
-      expect(settings._loads, 1);
-      expect(notifier._initializations, 1);
-      expect(
-        calls,
-        containsAll([
-          'loadExtensionFromPath',
-          'upgradeExtension',
-          'initExtensionRepo',
-        ]),
-      );
-    },
-  );
+    notifier._ready.complete();
+    await startup;
+    expect(await install, isTrue);
+    expect(await upgrade, isTrue);
+    await repository;
+    expect(container.read(repoProvider).isInitialized, isTrue);
+    expect(settings._loads, 1);
+    expect(notifier._initializations, 1);
+    expect(
+      calls,
+      containsAll([
+        'loadExtensionFromPath',
+        'upgradeExtension',
+        'initExtensionRepo',
+      ]),
+    );
+  });
 
   test('startup, install and upgrade wait for one initialization', () async {
     SharedPreferences.setMockInitialValues({});

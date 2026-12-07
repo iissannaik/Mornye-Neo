@@ -52,7 +52,7 @@ extension _ArtistScreenDiscography on _ArtistScreenState {
                   ],
                 ),
               ),
-            // Material sheets separate the header by space; dividers are Mornye's.
+            // Material sheets separate the header by space; dividers are Mornye Neo's.
             if (context.isMornye && !desktopPanel) const Divider(height: 1),
             ..._discographyOptions(context, [
               if (albums.isNotEmpty)
@@ -120,11 +120,11 @@ extension _ArtistScreenDiscography on _ArtistScreenState {
       mornyeGlass: desktopPanel,
       builder: (sheetContext) => sheetContext.isMornye && !desktopPanel
           ? Theme(
-              data: MornyeTheme.fromContext(
+              data: MornyeNeoTheme.fromContext(
                 sheetContext,
                 brightness: Brightness.dark,
               ),
-              child: MornyeGlassPanel(
+              child: MornyeNeoGlassPanel(
                 tintOpacity: 0.78,
                 refracts: false,
                 child: Builder(builder: buildSheet),
@@ -405,7 +405,7 @@ String discographyFetchMessage(
       : outcome;
 }
 
-/// The options as Mornye's plain list, a computer's ruled panel rows, or as
+/// The options as Mornye Neo's plain list, a computer's ruled panel rows, or as
 /// one Material connected group.
 List<Widget> _discographyOptions(BuildContext context, List<Widget> rows) =>
     context.isMornye
@@ -594,16 +594,14 @@ class _FetchingProgressDialogState extends State<DiscographyFetchingDialog> {
           const SizedBox(height: 20),
           Text(
             context.l10n.discographyFetchingTracks,
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
           Text(
             context.l10n.discographyFetchingAlbum(_current, _total),
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 8),
           ClipRRect(

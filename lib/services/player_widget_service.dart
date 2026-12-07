@@ -7,9 +7,9 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/services/cover_cache_manager.dart';
-import 'package:mornye/services/lock_screen_lyrics.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/cover_cache_manager.dart';
+import 'package:mornye_neo/services/lock_screen_lyrics.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 class PlayerWidgetArtwork {
   const PlayerWidgetArtwork(this.png, this.background);
@@ -22,9 +22,7 @@ class PlayerWidgetArtwork {
 /// the existing audio handler, including when a widget sends a command.
 class PlayerWidgetService {
   PlayerWidgetService({
-    MethodChannel channel = const MethodChannel(
-      'com.zarz.mornye/player_widget',
-    ),
+    MethodChannel channel = const MethodChannel('com.mornye.neo/player_widget'),
     Future<PlayerWidgetArtwork?> Function(Uri?)? loadArtwork,
     ValueListenable<PlacedLyricLine?>? lyricLine,
     void Function(bool present)? onWidgetPresent,

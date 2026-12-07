@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/podcasts/podcast_feed_parser.dart';
-import 'package:mornye/services/podcasts/podcast_models.dart';
+import 'package:mornye_neo/services/podcasts/podcast_feed_parser.dart';
+import 'package:mornye_neo/services/podcasts/podcast_models.dart';
 import 'package:xml/xml.dart';
 
 /// One show listed in an OPML file.

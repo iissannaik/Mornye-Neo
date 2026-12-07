@@ -174,9 +174,8 @@ extension _QueueTabItemWidgets on _QueueTabState {
                       artistId: item.track.artistId,
                       coverUrl: item.track.coverUrl,
                       extensionId: item.track.source,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: colorScheme.onSurfaceVariant),
                     ),
                     if (item.status == DownloadStatus.downloading) ...[
                       const SizedBox(height: 5),
@@ -216,9 +215,8 @@ extension _QueueTabItemWidgets on _QueueTabState {
                         '${context.l10n.networkUploading}${item.bytesTotal > 0 ? ' • ${(100 * item.bytesReceived / item.bytesTotal).round()}%' : ''}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: colorScheme.primary,
-                        ),
+                        style: Theme.of(context).textTheme.labelSmall
+                            ?.copyWith(color: colorScheme.primary),
                       ),
                     ],
                     if (item.status == DownloadStatus.failed) ...[
@@ -236,7 +234,7 @@ extension _QueueTabItemWidgets on _QueueTabState {
     );
   }
 
-  /// A download as a Mornye desktop list row: the status in its own quiet
+  /// A download as a Mornye Neo desktop list row: the status in its own quiet
   /// column and small gray glyphs in place of tonal circles.
   Widget _buildDesktopQueueRow(
     BuildContext context,
@@ -550,9 +548,8 @@ extension _QueueTabItemWidgets on _QueueTabState {
         _localizedDownloadError(context, _downloadErrorForDisplay(item)),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: Theme.of(
-          context,
-        ).textTheme.labelSmall?.copyWith(color: colorScheme.error),
+        style: Theme.of(context).textTheme.labelSmall
+            ?.copyWith(color: colorScheme.error),
       );
     }
 
@@ -1579,9 +1576,8 @@ extension _QueueTabItemWidgets on _QueueTabState {
             ClickableArtistName(
               artistName: item.artistName,
               coverUrl: item.coverUrl,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: textColor),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: textColor),
             ),
             const SizedBox(height: 2),
             Row(
@@ -1607,9 +1603,8 @@ extension _QueueTabItemWidgets on _QueueTabState {
                     dateStr,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.labelSmall?.copyWith(color: textColor),
+                    style: Theme.of(context).textTheme.labelSmall
+                        ?.copyWith(color: textColor),
                   ),
                 ),
                 if (quality != null && quality.isNotEmpty) ...[
@@ -1879,9 +1874,8 @@ extension _QueueTabItemWidgets on _QueueTabState {
       subtitle: ClickableArtistName(
         artistName: item.artistName,
         coverUrl: item.coverUrl,
-        style: Theme.of(
-          context,
-        ).textTheme.labelSmall?.copyWith(color: colorScheme.onSurfaceVariant),
+        style: Theme.of(context).textTheme.labelSmall
+            ?.copyWith(color: colorScheme.onSurfaceVariant),
       ),
     );
   }

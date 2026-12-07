@@ -5,13 +5,13 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/link/features/link_phone_files.dart';
-import 'package:mornye/services/link/features/link_phone_library.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_cover_shrink.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/playback_metadata.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/link/features/link_phone_files.dart';
+import 'package:mornye_neo/services/link/features/link_phone_library.dart';
+import 'package:mornye_neo/services/link/link_client_api.dart';
+import 'package:mornye_neo/services/link/link_cover_shrink.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/playback_metadata.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('LinkPhoneLibrary');
 
@@ -25,8 +25,9 @@ class _Stale implements Exception {
 
 /// Encodes covers for one `POST phone/covers`; the default is
 /// [encodeLinkPhoneCoversShrinking].
-typedef LinkPhoneCoverEncoder =
-    Future<List<Map<String, dynamic>>> Function(List<LinkPhoneCover> covers);
+typedef LinkPhoneCoverEncoder = Future<List<Map<String, dynamic>>> Function(
+  List<LinkPhoneCover> covers,
+);
 
 /// Reads [covers] and encodes them as `phone/covers` entries
 /// (`{"id","ext","data"}`), leaving out any that changed since the list was

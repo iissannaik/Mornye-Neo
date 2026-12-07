@@ -2,19 +2,16 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/collection_restore_codec.dart';
+import 'package:mornye_neo/services/collection_restore_codec.dart';
 
 void main() {
   test(
     'worker and streamed commands preserve the existing collection codec',
     () async {
-      final fixture =
-          jsonDecode(
-                File(
-                  'test/fixtures/collection_restore_contract.json',
-                ).readAsStringSync(),
-              )
-              as Map<String, dynamic>;
+      final fixture = jsonDecode(
+        File('test/fixtures/collection_restore_contract.json')
+            .readAsStringSync(),
+      ) as Map<String, dynamic>;
       final input = fixture['input'] as Map<String, dynamic>;
       final now = fixture['now'] as String;
       expect(

@@ -1,17 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/link_library_jobs.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/desktop/network_desktop_list.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/services/link/desktop/link_desktop_host.dart';
+import 'package:mornye_neo/services/link/link_library_jobs.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/desktop/network_desktop_list.dart'
     show NetworkDesktopNote;
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/link/link_library_actions.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/link/link_library_actions.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 Future<void> showDesktopLinkLibraryJobs(BuildContext context) =>
     showAppScrollableBottomSheet<void>(
@@ -40,7 +40,7 @@ class DesktopLinkLibraryJobsView extends ConsumerWidget {
         )
         .toList();
     final tokens = context.tokens;
-    // Mornye on a computer: plain rows with hairlines, and a gray line
+    // Mornye Neo on a computer: plain rows with hairlines, and a gray line
     // while there are none.
     if (context.isMornye && isDesktopPlatform) {
       return ListView(

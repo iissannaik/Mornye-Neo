@@ -1,24 +1,24 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/cast_output.dart';
-import 'package:mornye/services/local_network_access.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/cast_device_picker.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/output_waves_glyph.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/services/cast_output.dart';
+import 'package:mornye_neo/services/local_network_access.dart';
+import 'package:mornye_neo/services/music_player_service.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/cast_device_picker.dart';
+import 'package:mornye_neo/widgets/expressive_icon_button.dart';
+import 'package:mornye_neo/widgets/output_waves_glyph.dart';
 
 enum _OutputChoice { system, cast, otherCast, disconnect }
 
 /// The glyph for this device's own outputs: the pointer under rings on iOS
-/// and in the Mornye style, the speaker group in Material on Android.
+/// and in the Mornye Neo style, the speaker group in Material on Android.
 Widget systemOutputGlyph(BuildContext context, {double? size, Color? color}) =>
     defaultTargetPlatform == TargetPlatform.iOS || context.isMornye
     ? OutputWavesGlyph(size: size, color: color)
@@ -54,7 +54,7 @@ class AudioOutputButton extends StatefulWidget {
 }
 
 class _AudioOutputButtonState extends State<AudioOutputButton> {
-  static const _systemChannel = MethodChannel('com.zarz.mornye/audio_output');
+  static const _systemChannel = MethodChannel('com.mornye.neo/audio_output');
   bool _opening = false;
 
   CastOutput get _output => widget.output ?? CastOutput.instance;

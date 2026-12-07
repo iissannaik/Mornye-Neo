@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/expressive_seek_track.dart';
-import 'package:mornye/widgets/mornye_player_slider.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/playback_seek_preview.dart';
+import 'package:mornye_neo/widgets/expressive_seek_track.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_slider.dart';
 
 /// Previews scrubbing locally and seeks once when the gesture ends.
 class PlaybackSeekSlider extends StatefulWidget {
@@ -12,7 +12,7 @@ class PlaybackSeekSlider extends StatefulWidget {
   final PlaybackSeekPreview? preview;
   final bool playing;
 
-  /// Mornye only: a hairline track with no side inset, for the desktop
+  /// Mornye Neo only: a hairline track with no side inset, for the desktop
   /// player capsule.
   final bool hairline;
 
@@ -115,7 +115,7 @@ class _PlaybackSeekSliderState extends State<PlaybackSeekSlider> {
             : null,
         child: IgnorePointer(
           ignoring: !enabled,
-          child: MornyePlayerSlider(
+          child: MornyeNeoPlayerSlider(
             activeColor:
                 SliderTheme.of(context).activeTrackColor ?? Colors.white,
             inactiveColor:
@@ -126,7 +126,7 @@ class _PlaybackSeekSliderState extends State<PlaybackSeekSlider> {
             height: widget.hairline ? 10 : 44,
             inset: widget.hairline || widget.edgeAligned
                 ? 0
-                : MornyePlayerSlider.horizontalInset,
+                : MornyeNeoPlayerSlider.horizontalInset,
             onChangeStart: _start,
             onChanged: _preview,
             onChangeEnd: _commit,

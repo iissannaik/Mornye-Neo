@@ -10,29 +10,29 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/screens/settings/settings_tab.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_downloads_button.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart';
-import 'package:mornye/widgets/desktop/desktop_now_playing.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/desktop/desktop_shortcuts.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/system_volume_provider.dart';
+import 'package:mornye_neo/screens/settings/settings_tab.dart';
+import 'package:mornye_neo/services/app_remote_config_service.dart';
+import 'package:mornye_neo/services/shell_navigation_service.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_commands.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_downloads_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_inspector.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_navigation.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_now_playing.dart';
+import 'package:mornye_neo/widgets/playback_seek_slider.dart';
+import 'package:mornye_neo/widgets/player_artwork.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_shortcuts.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_window.dart'
     show desktopWindowFullScreen;
 
 import 'support/tooltip_finder.dart';
@@ -80,7 +80,7 @@ DownloadItem _download(
 const _track = MediaItem(id: 'track', title: 'A song', artist: 'An artist');
 
 ThemeData _theme(bool mornye) =>
-    mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light();
+    mornye ? MornyeNeoTheme.build(Brightness.light) : AppTheme.light();
 
 void main() {
   setUp(() {
@@ -159,7 +159,7 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     group('$style settings', () {
       testWidgets('shows categories beside the selected page', (tester) async {
@@ -423,7 +423,7 @@ void main() {
           ),
         );
         expect(content.right, tester.getRect(lyrics).left);
-        // Mornye's side panel runs the window's height.
+        // Mornye Neo's side panel runs the window's height.
         if (mornye) expect(tester.getRect(lyrics).height, 800);
 
         await pressShortcut(tester, LogicalKeyboardKey.keyU);
@@ -640,7 +640,7 @@ void main() {
       ShellNavigationService.registerTabSelectionHandler(
         owner: owner,
         handler: requested.add,
-        // Like the shell: only the Mornye sidebar has Library links.
+        // Like the shell: only the Mornye Neo sidebar has Library links.
         libraryLinkHandler: (id) {
           if (!mornye) return false;
           links.add(id);
@@ -679,7 +679,7 @@ void main() {
         find.byKey(const ValueKey('desktop-downloads-show-all')),
       );
       await tester.pumpAndSettle();
-      // Mornye opens its Downloads page, not whichever Library page was
+      // Mornye Neo opens its Downloads page, not whichever Library page was
       // open last.
       expect(requested, mornye ? isEmpty : [ShellTab.library]);
       expect(links, mornye ? ['downloads'] : isEmpty);

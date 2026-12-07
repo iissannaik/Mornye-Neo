@@ -5,7 +5,7 @@ import 'dart:isolate';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 class _EncodingLocationMap extends MapBase<String, dynamic> {
   _EncodingLocationMap(this._values);
@@ -32,7 +32,7 @@ class _EncodingLocationMap extends MapBase<String, dynamic> {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   late List<String> calls;
@@ -89,9 +89,9 @@ void main() {
     test('encodes ${scenario.name} on the expected isolate', () async {
       late Map<String, dynamic> encoded;
       messenger.setMockMethodCallHandler(channel, (call) async {
-        encoded =
-            jsonDecode((call.arguments as Map)['request_json'] as String)
-                as Map<String, dynamic>;
+        encoded = jsonDecode(
+          (call.arguments as Map)['request_json'] as String,
+        ) as Map<String, dynamic>;
         return '{}';
       });
       await PlatformBridge.runNativeDataJob(

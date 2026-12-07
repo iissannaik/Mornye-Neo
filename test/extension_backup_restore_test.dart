@@ -5,12 +5,12 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/backend/native_backend_transport.dart';
-import 'package:mornye/services/backend/rust_ffi_backend.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/backend/native_backend_transport.dart';
+import 'package:mornye_neo/services/backend/rust_ffi_backend.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _registry = 'https://example.test/extensions/registry.json';
@@ -306,13 +306,11 @@ void main() {
       // first repository that lists it.
       'example-three': '',
     });
-    final pins =
-        jsonDecode(
-              (await SharedPreferences.getInstance()).getString(
-                'store_extension_sources',
-              )!,
-            )
-            as Map<String, dynamic>;
+    final pins = jsonDecode(
+      (await SharedPreferences.getInstance()).getString(
+        'store_extension_sources',
+      )!,
+    ) as Map<String, dynamic>;
     expect(pins['example-one'], _second);
     expect(pins['example-two'], _second);
     expect(pins.containsKey('example-three'), isFalse);

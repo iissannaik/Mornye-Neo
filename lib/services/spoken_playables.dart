@@ -1,7 +1,7 @@
-import 'package:mornye/services/audiobooks/audiobook_models.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/services/podcasts/podcast_models.dart';
+import 'package:mornye_neo/services/audiobooks/audiobook_models.dart';
+import 'package:mornye_neo/services/media_kind.dart';
+import 'package:mornye_neo/services/playable_media.dart';
+import 'package:mornye_neo/services/podcasts/podcast_models.dart';
 
 /// [episode] of [show] as a queue item: its downloaded file when there is
 /// one, else its audio link.

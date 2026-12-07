@@ -5,14 +5,14 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/link/desktop/link_catalog_index.dart';
-import 'package:mornye/services/link/desktop/link_web_covers.dart';
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/sqlite_helpers.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/isrc_utils.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/link/desktop/link_catalog_index.dart';
+import 'package:mornye_neo/services/link/desktop/link_web_covers.dart';
+import 'package:mornye_neo/services/link/link_host_router.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/sqlite_helpers.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/isrc_utils.dart';
 import 'package:path_provider/path_provider.dart';
 
 /// The catalog format the exporter writes (contract section 5).
@@ -24,18 +24,18 @@ const linkCatalogVersion = 1;
 const _headerWidth = 96;
 
 /// One page of Library Songs rows, as `LibraryDatabase` pages them.
-typedef LinkCatalogPageLoader =
-    Future<QueueLibraryDbPage> Function(QueueLibraryDbQuery query);
+typedef LinkCatalogPageLoader = Future<QueueLibraryDbPage> Function(
+  QueueLibraryDbQuery query,
+);
 
 /// Maps one page of rows to NDJSON lines with the web covers held
 /// ([LinkWebCovers.held]) and the files known to embed a picture
 /// ([LinkWebCovers.pictures]); the default runs in an isolate.
-typedef LinkCatalogPageMapper =
-    Future<LinkCatalogPage> Function(
-      List<Map<String, dynamic>> rows,
-      Map<String, String> webCovers,
-      Map<String, bool> pictures,
-    );
+typedef LinkCatalogPageMapper = Future<LinkCatalogPage> Function(
+  List<Map<String, dynamic>> rows,
+  Map<String, String> webCovers,
+  Map<String, bool> pictures,
+);
 
 /// One page of exported songs.
 class LinkCatalogPage {

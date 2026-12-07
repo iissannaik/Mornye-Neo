@@ -2,29 +2,29 @@ import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/home_top_picks_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_mixes_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/recent_access_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/weekly_releases_provider.dart';
-import 'package:mornye/screens/home_tab.dart';
-import 'package:mornye/services/library_mixes.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/mornye_album_pick.dart';
-import 'package:mornye/widgets/mornye_mix_banner.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/explore_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/home_top_picks_provider.dart';
+import 'package:mornye_neo/providers/library_browse_provider.dart';
+import 'package:mornye_neo/providers/library_mixes_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/recent_access_provider.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/weekly_releases_provider.dart';
+import 'package:mornye_neo/screens/home_tab.dart';
+import 'package:mornye_neo/services/library_mixes.dart';
+import 'package:mornye_neo/services/weekly_releases.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/decorative_phase.dart';
+import 'package:mornye_neo/widgets/mornye_neo_album_pick.dart';
+import 'package:mornye_neo/widgets/mornye_neo_mix_banner.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -72,7 +72,7 @@ LibraryBrowseEntry _album(int index) => LibraryBrowseEntry(
   trackCount: 2,
 );
 
-/// Mornye's Home with every kind of Top Pick to offer.
+/// Mornye Neo's Home with every kind of Top Pick to offer.
 Widget _home({
   bool lowEnd = false,
   bool reducedMotion = false,
@@ -129,7 +129,7 @@ Widget _home({
     homeTopPicksExtensionProvider.overrideWithValue('example'),
   ],
   child: MaterialApp(
-    theme: MornyeTheme.build(Brightness.dark),
+    theme: MornyeNeoTheme.build(Brightness.dark),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     builder: (context, child) => MediaQuery(
@@ -159,7 +159,7 @@ Future<void> _open(
 Finder _shelf() {
   final list = find
       .ancestor(
-        of: find.byType(MornyeMixBanner).first,
+        of: find.byType(MornyeNeoMixBanner).first,
         matching: find.byType(Scrollable),
       )
       .evaluate()
@@ -292,13 +292,13 @@ void main() {
           );
     }
 
-    expect(eyebrowOf(MornyeMixBanner, 'Rock Mix'), 'Made for You');
-    expect(eyebrowOf(MornyeAlbumPick, 'Fresh'), 'New release');
+    expect(eyebrowOf(MornyeNeoMixBanner, 'Rock Mix'), 'Made for You');
+    expect(eyebrowOf(MornyeNeoAlbumPick, 'Fresh'), 'New release');
     final shelf = _shelf();
     for (final (card, title, eyebrow) in [
-      (MornyeMixBanner, 'Feed p', 'Playlist'),
-      (MornyeAlbumPick, 'Owned 0', 'From your Library'),
-      (MornyeAlbumPick, 'Feed a', 'Album'),
+      (MornyeNeoMixBanner, 'Feed p', 'Playlist'),
+      (MornyeNeoAlbumPick, 'Owned 0', 'From your Library'),
+      (MornyeNeoAlbumPick, 'Feed a', 'Album'),
     ]) {
       await tester.scrollUntilVisible(
         find.descendant(of: shelf, matching: find.text(title)),
@@ -378,7 +378,7 @@ void main() {
 
       expect(DecorativePhase.debugClockRunning, isTrue);
       final drift = tester
-          .widget<MornyeMixBanner>(find.byType(MornyeMixBanner).first)
+          .widget<MornyeNeoMixBanner>(find.byType(MornyeNeoMixBanner).first)
           .drift!;
       final before = drift.value;
       await tester.pump(const Duration(seconds: 1));
@@ -388,7 +388,7 @@ void main() {
     testWidgets('stand still under reduced motion', (tester) async {
       await _open(tester, _home(reducedMotion: true));
 
-      expect(find.byType(MornyeMixBanner), findsWidgets);
+      expect(find.byType(MornyeNeoMixBanner), findsWidgets);
       expect(DecorativePhase.debugClockRunning, isFalse);
     });
 
@@ -399,11 +399,11 @@ void main() {
       final shelf = _shelf();
       final position = tester.state<ScrollableState>(shelf).position;
       final drift = tester
-          .widget<MornyeMixBanner>(find.byType(MornyeMixBanner).first)
+          .widget<MornyeNeoMixBanner>(find.byType(MornyeNeoMixBanner).first)
           .drift!;
       final banner = find.ancestor(
         of: find.text('Feed q'),
-        matching: find.byType(MornyeMixBanner),
+        matching: find.byType(MornyeNeoMixBanner),
       );
       await tester.scrollUntilVisible(banner, 120, scrollable: shelf);
       await tester.pump();
@@ -432,7 +432,7 @@ void main() {
       expect(DecorativePhase.debugClockRunning, isFalse);
       expect(
         tester
-            .widget<MornyeMixBanner>(find.byType(MornyeMixBanner).first)
+            .widget<MornyeNeoMixBanner>(find.byType(MornyeNeoMixBanner).first)
             .drift,
         isNull,
       );
@@ -452,8 +452,8 @@ void main() {
     ) async {
       await _open(tester, _home(banners: false));
 
-      expect(find.byType(MornyeAlbumPick), findsWidgets);
-      expect(find.byType(MornyeMixBanner), findsNothing);
+      expect(find.byType(MornyeNeoAlbumPick), findsWidgets);
+      expect(find.byType(MornyeNeoMixBanner), findsNothing);
       expect(DecorativePhase.debugClockRunning, isFalse);
     });
   });

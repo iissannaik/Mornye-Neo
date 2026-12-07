@@ -3,7 +3,7 @@ import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 import 'package:path_provider/path_provider.dart';
 
 /// Copies imported fonts into app storage; never persists a picker/container path.
@@ -21,9 +21,9 @@ class CustomFontService {
   final Map<String, Future<String>> _loads = {};
   static final _idPattern = RegExp(r'^[a-f0-9]{64}$');
 
-  static Future<Directory> _fontDirectory() async => Directory(
-    '${(await getApplicationSupportDirectory()).path}/custom_fonts',
-  ).create(recursive: true);
+  static Future<Directory> _fontDirectory() async =>
+      Directory('${(await getApplicationSupportDirectory()).path}/custom_fonts')
+          .create(recursive: true);
 
   static Future<void> _register(String family, Uint8List bytes) async {
     final loader = FontLoader(family)
@@ -128,9 +128,8 @@ class CustomFontService {
     if (!await destination.exists()) {
       final staging = await directory.createTemp('.install-');
       try {
-        final staged = await File(
-          '${staging.path}/font',
-        ).writeAsBytes(bytes, flush: true);
+        final staged = await File('${staging.path}/font')
+            .writeAsBytes(bytes, flush: true);
         try {
           await staged.rename(destination.path);
         } on FileSystemException {

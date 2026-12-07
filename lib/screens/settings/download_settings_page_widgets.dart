@@ -67,9 +67,8 @@ class _RegionPickerSheetState extends State<_RegionPickerSheet> {
                       padding: const EdgeInsets.all(24),
                       child: Text(
                         context.l10n.searchEmptyResultSubtitle,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
+                        style: Theme.of(context).textTheme.bodyMedium
+                            ?.copyWith(color: colorScheme.onSurfaceVariant),
                       ),
                     ),
                   ],
@@ -156,7 +155,7 @@ class _ServiceSelector extends ConsumerWidget {
 
     // The desktop form: a note on its column, or a pop-up of the services
     // that reads Not set until one is chosen.
-    if (MornyeSettingsForm.of(context)) {
+    if (MornyeNeoSettingsForm.of(context)) {
       if (extensionProviders.isEmpty) {
         return SettingsInfoCard(
           icon: Icons.info_outline,
@@ -198,9 +197,8 @@ class _ServiceSelector extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     context.l10n.extensionsNoDownloadProvider,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: colorScheme.onSurfaceVariant),
                   ),
                 ),
               ],
@@ -208,7 +206,7 @@ class _ServiceSelector extends ConsumerWidget {
           : LayoutBuilder(
               builder: (context, constraints) {
                 const spacing = 8.0;
-                if (MornyeSettingsTheme.desktopList(context)) {
+                if (MornyeNeoSettingsTheme.desktopList(context)) {
                   // A computer's capsules wrap from the row's leading edge.
                   return SizedBox(
                     width: constraints.maxWidth,
@@ -300,7 +298,7 @@ class _MetadataSourceSelector extends ConsumerWidget {
       ].join('\n\n');
     }
 
-    if (MornyeSettingsForm.of(context)) {
+    if (MornyeNeoSettingsForm.of(context)) {
       final choices = {
         '': defaultProviderLabel,
         for (final ext in extState.extensions.where(
@@ -330,9 +328,8 @@ class _MetadataSourceSelector extends ConsumerWidget {
         children: [
           Text(
             context.l10n.optionsPrimaryProvider,
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w500),
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w500),
           ),
           const SizedBox(height: 4),
           Text(
@@ -395,7 +392,7 @@ class _DefaultSearchTabSelector extends ConsumerWidget {
     final current = settings.defaultSearchTab;
     const tabs = ['all', 'track', 'artist', 'album', 'playlist'];
 
-    if (MornyeSettingsForm.of(context)) {
+    if (MornyeNeoSettingsForm.of(context)) {
       return SettingsSearchTarget(
         label: context.l10n.optionsDefaultSearchTab,
         child: SettingsFormChoiceRow(
@@ -421,9 +418,8 @@ class _DefaultSearchTabSelector extends ConsumerWidget {
         children: [
           Text(
             context.l10n.optionsDefaultSearchTab,
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w500),
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w500),
           ),
           const SizedBox(height: 4),
           Text(

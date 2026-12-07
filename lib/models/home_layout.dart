@@ -6,10 +6,10 @@ enum HomeSection {
   /// The download queue at a glance, while another app is the player.
   downloads,
 
-  /// Mornye's banner shelf of the day's mixes and playlists.
+  /// Mornye Neo's banner shelf of the day's mixes and playlists.
   topPicks,
 
-  /// Mornye's shelf of albums played lately.
+  /// Mornye Neo's shelf of albums played lately.
   recentlyPlayed,
   continueListening,
 
@@ -29,7 +29,7 @@ enum HomeSection {
   /// The person's Hi-Res albums, while a DAC or exclusive output plays.
   hiRes,
 
-  /// The Material mixes shelf; Mornye shows the mixes in [topPicks].
+  /// The Material mixes shelf; Mornye Neo shows the mixes in [topPicks].
   mixes,
   recentlyAdded,
 

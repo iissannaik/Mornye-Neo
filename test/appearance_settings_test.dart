@@ -3,19 +3,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/screens/settings/appearance_settings_page.dart';
-import 'package:mornye/theme/dynamic_color_wrapper.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/theme_settings.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/providers/theme_provider.dart';
+import 'package:mornye_neo/screens/settings/appearance_settings_page.dart';
+import 'package:mornye_neo/theme/dynamic_color_wrapper.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_slider.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_navigation.dart'
     show DesktopSidebar;
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 import 'support/app_icon_finder.dart';
 import 'support/tooltip_finder.dart';
@@ -63,8 +63,8 @@ void main() {
       final cell = brightness == Brightness.dark
           ? const Color(0xff1c1c1e)
           : Colors.white;
-      for (final accent in MornyeAccent.values) {
-        final scheme = MornyeTheme.build(
+      for (final accent in MornyeNeoAccent.values) {
+        final scheme = MornyeNeoTheme.build(
           brightness,
           accent: accent,
         ).colorScheme;
@@ -111,7 +111,7 @@ void main() {
             themeMode: mode,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: const MornyeSettingsTheme(child: AppearanceSettingsPage()),
+            home: const MornyeNeoSettingsTheme(child: AppearanceSettingsPage()),
           ),
         ),
       ),
@@ -119,7 +119,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('a Mornye computer can go pure black in the dark', (
+  testWidgets('a Mornye Neo computer can go pure black in the dark', (
     tester,
   ) async {
     debugDesktopPlatformOverride = true;
@@ -135,7 +135,7 @@ void main() {
     await tester.pumpAndSettle();
     var context = tester.element(toggle);
     expect(
-      MornyeTheme.fromContext(context).colorScheme.surface,
+      MornyeNeoTheme.fromContext(context).colorScheme.surface,
       const Color(0xff232323),
     );
     expect(DesktopSidebar.panelColor(context, null), const Color(0xff282828));
@@ -144,14 +144,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(prefs.getBool(kUseAmoledKey), isTrue);
     context = tester.element(toggle);
-    expect(MornyeTheme.pureBlackOf(context), isTrue);
-    final local = MornyeTheme.fromContext(context).colorScheme;
+    expect(MornyeNeoTheme.pureBlackOf(context), isTrue);
+    final local = MornyeNeoTheme.fromContext(context).colorScheme;
     expect(local.surface, Colors.black);
     expect(local.onSurface, Colors.white);
     expect(DesktopSidebar.panelColor(context, null), const Color(0xff1e1e20));
   });
 
-  testWidgets('a Mornye phone has no AMOLED switch: it is black already', (
+  testWidgets('a Mornye Neo phone has no AMOLED switch: it is black already', (
     tester,
   ) async {
     debugDesktopPlatformOverride = false;
@@ -199,26 +199,26 @@ void main() {
     expect(tester.state(find.byKey(const ValueKey('app-state'))), before);
   });
 
-  testWidgets('the Mornye style preview titles its page as a real page does', (
-    tester,
-  ) async {
-    SharedPreferences.setMockInitialValues({kThemeStyleKey: 'mornye'});
-    final prefs = await SharedPreferences.getInstance();
-    await openSettings(tester, prefs);
-    TextStyle resolved(Finder text) {
-      final widget = tester.widget<Text>(text);
-      return DefaultTextStyle.of(
-        tester.element(text),
-      ).style.merge(widget.style);
-    }
+  testWidgets(
+    'the Mornye Neo style preview titles its page as a real page does',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({kThemeStyleKey: 'mornye'});
+      final prefs = await SharedPreferences.getInstance();
+      await openSettings(tester, prefs);
+      TextStyle resolved(Finder text) {
+        final widget = tester.widget<Text>(text);
+        return DefaultTextStyle.of(tester.element(text)).style
+            .merge(widget.style);
+      }
 
-    // The page's own large title, and the preview's above its tab bar.
-    final page = resolved(find.text('Appearance').first);
-    final preview = resolved(find.text('Library').first);
-    expect(preview.fontSize, page.fontSize);
-    expect(preview.fontWeight, page.fontWeight);
-    expect(preview.letterSpacing, page.letterSpacing);
-  });
+      // The page's own large title, and the preview's above its tab bar.
+      final page = resolved(find.text('Appearance').first);
+      final preview = resolved(find.text('Library').first);
+      expect(preview.fontSize, page.fontSize);
+      expect(preview.fontWeight, page.fontWeight);
+      expect(preview.letterSpacing, page.letterSpacing);
+    },
+  );
 
   for (final mode in [ThemeMode.light, ThemeMode.dark]) {
     testWidgets(
@@ -237,25 +237,25 @@ void main() {
         await tester.pumpAndSettle();
         expect(prefs.getBool(kMornyeGlassOutlinesKey), isFalse);
         final context = tester.element(toggle);
-        expect(MornyeTheme.glassOutlinesOf(context), isFalse);
-        final local = MornyeTheme.fromContext(
+        expect(MornyeNeoTheme.glassOutlinesOf(context), isFalse);
+        final local = MornyeNeoTheme.fromContext(
           context,
           brightness: Brightness.dark,
         );
-        expect(local.extension<MornyeTheme>()!.glassOutlines, isFalse);
+        expect(local.extension<MornyeNeoTheme>()!.glassOutlines, isFalse);
         expect(
-          local.extension<MornyeTheme>()!.glassClarity,
+          local.extension<MornyeNeoTheme>()!.glassClarity,
           kDefaultMornyeGlassClarity,
         );
         await tester.pumpWidget(const SizedBox());
         await openSettings(tester, prefs);
-        expect(MornyeTheme.glassOutlinesOf(tester.element(toggle)), isFalse);
+        expect(MornyeNeoTheme.glassOutlinesOf(tester.element(toggle)), isFalse);
         await tester.ensureVisible(toggle);
         await tester.pumpAndSettle();
         await tester.tap(find.text('Glass outlines'));
         await tester.pumpAndSettle();
         expect(prefs.getBool(kMornyeGlassOutlinesKey), isTrue);
-        final picker = find.byType(MornyeSegmentedControl);
+        final picker = find.byType(MornyeNeoSegmentedControl);
         await tester.scrollUntilVisible(
           picker,
           200,
@@ -287,16 +287,16 @@ void main() {
       expect(tester.widget<AppSlider>(slider).value, 1);
       expect(prefs.getDouble(kMornyeGlassClarityKey), 1);
       final context = tester.element(slider);
-      expect(MornyeTheme.glassClarityOf(context), 1);
+      expect(MornyeNeoTheme.glassClarityOf(context), 1);
       expect(
         find.byKey(const ValueKey('mornye-glass-clear-performance')),
         findsOneWidget,
       );
       expect(
-        MornyeTheme.fromContext(
+        MornyeNeoTheme.fromContext(
           context,
           brightness: Brightness.dark,
-        ).extension<MornyeTheme>()!.glassClarity,
+        ).extension<MornyeNeoTheme>()!.glassClarity,
         1,
       );
       await tester.pumpWidget(const SizedBox());
@@ -435,7 +435,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Mornye accent updates live and survives restart ($mode)', (
+    testWidgets('Mornye Neo accent updates live and survives restart ($mode)', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({
@@ -451,7 +451,7 @@ void main() {
       final initial = Theme.of(tester.element(page));
       expect(
         initial.colorScheme.primary,
-        MornyeTheme.accentColor(MornyeAccent.red, initial.brightness),
+        MornyeNeoTheme.accentColor(MornyeNeoAccent.red, initial.brightness),
       );
 
       final blue = findByTooltip('Blue');
@@ -461,18 +461,18 @@ void main() {
       final theme = Theme.of(tester.element(page));
       expect(
         theme.colorScheme.primary,
-        MornyeTheme.accentColor(MornyeAccent.blue, theme.brightness),
+        MornyeNeoTheme.accentColor(MornyeNeoAccent.blue, theme.brightness),
       );
       expect(prefs.getString(kMornyeAccentKey), 'blue');
       expect(prefs.getInt(kSeedColorKey), 0xff123456);
-      final overlay = MornyeTheme.fromContext(
+      final overlay = MornyeNeoTheme.fromContext(
         tester.element(page),
         brightness: Brightness.dark,
       );
-      expect(overlay.extension<MornyeTheme>()!.accent, MornyeAccent.blue);
+      expect(overlay.extension<MornyeNeoTheme>()!.accent, MornyeNeoAccent.blue);
       expect(
         overlay.colorScheme.primary,
-        MornyeTheme.accentColor(MornyeAccent.blue, Brightness.dark),
+        MornyeNeoTheme.accentColor(MornyeNeoAccent.blue, Brightness.dark),
       );
 
       await tester.pumpWidget(const SizedBox());
@@ -492,13 +492,13 @@ void main() {
     });
   }
 
-  testWidgets('the Mornye preview shows the tabs the Mornye bar has', (
+  testWidgets('the Mornye Neo preview shows the tabs the Mornye Neo bar has', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({kThemeStyleKey: 'mornye'});
     final prefs = await SharedPreferences.getInstance();
     await openSettings(tester, prefs);
-    final bar = find.byType(MornyeTabBar);
+    final bar = find.byType(MornyeNeoTabBar);
     expect(bar, findsOneWidget);
     Finder inBar(String label) =>
         find.descendant(of: bar, matching: find.text(label));
@@ -509,7 +509,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Mornye accent swatches share one row on a phone', (
+  testWidgets('Mornye Neo accent swatches share one row on a phone', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({kThemeStyleKey: 'mornye'});
@@ -522,7 +522,7 @@ void main() {
       of: find.ancestor(of: first, matching: find.byType(Row)).first,
       matching: find.byType(IconButton),
     );
-    expect(swatches, findsNWidgets(MornyeAccent.values.length));
+    expect(swatches, findsNWidgets(MornyeNeoAccent.values.length));
     final top = tester.getTopLeft(first).dy;
     for (final swatch in swatches.evaluate()) {
       final box = swatch.renderObject! as RenderBox;
@@ -552,7 +552,7 @@ void main() {
 
       final styleRow = await left('Material');
       // A style is chosen in place: one check, and no arrow on the other.
-      for (final name in ['Material', 'Mornye']) {
+      for (final name in ['Material', 'Mornye Neo']) {
         final row = find.ancestor(
           of: find.text(name),
           matching: find.byType(SettingsItem),
@@ -582,7 +582,7 @@ void main() {
         expect(
           find.descendant(
             of: block,
-            matching: find.byType(MornyeSegmentedControl),
+            matching: find.byType(MornyeNeoSegmentedControl),
           ),
           findsOneWidget,
         );
@@ -606,9 +606,10 @@ void main() {
         final prefs = await SharedPreferences.getInstance();
         await openSettings(tester, prefs);
         final page = find.byType(AppearanceSettingsPage);
-        final original = Theme.of(
-          tester.element(page),
-        ).textTheme.bodyLarge!.fontFamily;
+        final original = Theme.of(tester.element(page))
+            .textTheme
+            .bodyLarge!
+            .fontFamily;
         final setting = find.text('Use system font');
         await tester.scrollUntilVisible(
           setting,
@@ -624,12 +625,15 @@ void main() {
         expect(systemFamily, isNot('Google Sans Flex'));
         expect(prefs.getBool(kUseSystemFontKey), isTrue);
         if (style == AppThemeStyle.mornye) {
-          final overlay = MornyeTheme.fromContext(
+          final overlay = MornyeNeoTheme.fromContext(
             tester.element(page),
             brightness: Brightness.dark,
           );
-          expect(overlay.extension<MornyeTheme>()!.useSystemFont, isTrue);
-          expect(overlay.extension<MornyeTheme>()!.accent, MornyeAccent.blue);
+          expect(overlay.extension<MornyeNeoTheme>()!.useSystemFont, isTrue);
+          expect(
+            overlay.extension<MornyeNeoTheme>()!.accent,
+            MornyeNeoAccent.blue,
+          );
           expect(overlay.textTheme.bodyLarge!.fontFamily, systemFamily);
         }
         await tester.pumpWidget(const SizedBox());

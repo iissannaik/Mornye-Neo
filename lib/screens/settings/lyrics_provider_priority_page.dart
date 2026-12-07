@@ -1,19 +1,20 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/app_switch.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/app_switch.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart' show MornyeSettingsTheme;
-import 'package:mornye/widgets/discard_changes_dialog.dart';
-import 'package:mornye/widgets/priority_settings_scaffold.dart';
-import 'package:mornye/widgets/reorderable_priority_item.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/constants/music_services.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart'
+    show MornyeNeoSettingsTheme;
+import 'package:mornye_neo/widgets/discard_changes_dialog.dart';
+import 'package:mornye_neo/widgets/priority_settings_scaffold.dart';
+import 'package:mornye_neo/widgets/reorderable_priority_item.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/constants/music_services.dart';
 
 class LyricsProviderPriorityPage extends ConsumerStatefulWidget {
   const LyricsProviderPriorityPage({super.key});
@@ -80,7 +81,7 @@ class _LyricsProviderPriorityPageState
     final disabled = allProviderIds
         .where((id) => !_enabledProviders.contains(id))
         .toList();
-    final form = MornyeSettingsForm.of(context);
+    final form = MornyeNeoSettingsForm.of(context);
 
     return PrioritySettingsScaffold(
       hasChanges: _hasChanges,
@@ -332,7 +333,7 @@ class _DisabledProviderItem extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    if (MornyeSettingsTheme.desktopList(context)) {
+    if (MornyeNeoSettingsTheme.desktopList(context)) {
       // A computer's plain row: gray text under the active rows' column.
       final tokens = context.tokens;
       final textTheme = Theme.of(context).textTheme;

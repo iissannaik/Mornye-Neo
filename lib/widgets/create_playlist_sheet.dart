@@ -3,25 +3,25 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/playlist_sources.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/playlist_sources.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_folders.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_plain_row.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/playlist_picker_sheet.dart';
 
 final _log = AppLogger('CreatePlaylist');
 
@@ -212,7 +212,7 @@ Future<void> _importFile(BuildContext context, WidgetRef ref) async {
   );
 }
 
-/// The ways to start a playlist for Mornye on a computer: plain rows with
+/// The ways to start a playlist for Mornye Neo on a computer: plain rows with
 /// hairlines under the sheet's title, then Cancel at the bottom end.
 class _DesktopSourceList extends StatelessWidget {
   const _DesktopSourceList({required this.controller, required this.sources});
@@ -430,7 +430,7 @@ class _FolderListState extends State<_FolderList> {
     );
   }
 
-  /// Mornye on a computer: Browse and the Library's folders as plain rows,
+  /// Mornye Neo on a computer: Browse and the Library's folders as plain rows,
   /// a small spinner while they load and a gray line when there are none.
   Widget _buildDesktop(BuildContext context, List<LibraryFolder>? folders) {
     final l10n = context.l10n;

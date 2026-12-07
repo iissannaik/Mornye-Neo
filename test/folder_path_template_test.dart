@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/backend/rust_ffi_backend.dart';
-import 'package:mornye/services/folder_path_template.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/services/backend/rust_ffi_backend.dart';
+import 'package:mornye_neo/services/folder_path_template.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

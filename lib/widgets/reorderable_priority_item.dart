@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/scaled_drag_proxy.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/scaled_drag_proxy.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 /// Room before a form priority row's title for its number.
 const double _formNumberSlot = 28;
@@ -24,8 +24,9 @@ Widget formDragProxy(Widget child, int index, Animation<double> animation) =>
 /// How a priority list's dragged row looks: scaled on a phone, lifted in
 /// the desktop form.
 ReorderItemProxyDecorator priorityDragProxy(BuildContext context) {
-  if (MornyeSettingsForm.of(context)) return formDragProxy;
-  if (!MornyeSettingsTheme.desktopList(context)) return ScaledDragProxy.plain;
+  if (MornyeNeoSettingsForm.of(context)) return formDragProxy;
+  if (!MornyeNeoSettingsTheme.desktopList(context))
+    return ScaledDragProxy.plain;
   // The dragged row builds outside the page, so it takes the page's themes.
   final themes = InheritedTheme.capture(from: context, to: null);
   return (child, index, animation) =>
@@ -41,15 +42,15 @@ class SliverPriorityPadding extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (MornyeSettingsTheme.desktopList(context)) {
+    if (MornyeNeoSettingsTheme.desktopList(context)) {
       return SliverPadding(
         padding: const EdgeInsets.symmetric(
-          horizontal: MornyeSettingsTheme.desktopColumnEdge,
+          horizontal: MornyeNeoSettingsTheme.desktopColumnEdge,
         ),
         sliver: sliver,
       );
     }
-    if (!MornyeSettingsForm.of(context)) {
+    if (!MornyeNeoSettingsForm.of(context)) {
       return SliverPadding(
         padding: EdgeInsets.symmetric(horizontal: 16 + wideListInset(context)),
         sliver: sliver,
@@ -97,7 +98,7 @@ class FormPriorityOffRow extends StatelessWidget {
 }
 
 /// Corners of row [first] to [last] of a priority list: Material joins the
-/// rows into one connected list, Mornye keeps separate rounded rows.
+/// rows into one connected list, Mornye Neo keeps separate rounded rows.
 BorderRadius priorityRowRadius(
   BuildContext context, {
   required bool first,
@@ -107,7 +108,7 @@ BorderRadius priorityRowRadius(
     : connectedRowRadius(context, first: first, last: last);
 
 /// Space under a priority list row: the connected gap between Material rows,
-/// the list's own spacing after its last row and between Mornye rows.
+/// the list's own spacing after its last row and between Mornye Neo rows.
 double priorityRowGap(BuildContext context, {required bool last}) =>
     context.isMornye || last ? 8 : 2;
 
@@ -215,13 +216,13 @@ class ReorderablePriorityItem extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final tokens = context.tokens;
     final trailing = this.trailing;
-    const end = Radius.circular(MornyeSettingsTheme.desktopGroupRadius);
+    const end = Radius.circular(MornyeNeoSettingsTheme.desktopGroupRadius);
     return ReorderableDragStartListener(
       index: index,
       child: MouseRegion(
         cursor: SystemMouseCursors.grab,
         child: Material(
-          color: MornyeSettingsTheme.desktopGroupColor(context),
+          color: MornyeNeoSettingsTheme.desktopGroupColor(context),
           borderRadius: BorderRadius.vertical(
             top: isFirst ? end : Radius.zero,
             bottom: isLast ? end : Radius.zero,
@@ -288,7 +289,8 @@ class ReorderablePriorityItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (form) return _formRow(context);
-    if (MornyeSettingsTheme.desktopList(context)) return _desktopRow(context);
+    if (MornyeNeoSettingsTheme.desktopList(context))
+      return _desktopRow(context);
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
@@ -340,15 +342,13 @@ class ReorderablePriorityItem extends StatelessWidget {
                     children: [
                       Text(
                         name,
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style: Theme.of(context).textTheme.bodyLarge
+                            ?.copyWith(fontWeight: FontWeight.w500),
                       ),
                       Text(
                         subtitle,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: colorScheme.onSurfaceVariant),
                       ),
                     ],
                   ),

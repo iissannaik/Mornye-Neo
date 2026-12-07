@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:isolate';
 
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/library_collections.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:mornye_neo/models/library_collections.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
 
 class WeeklyRelease {
   static final _isoDatePrefix = RegExp(r'^\d{4}-\d{2}-\d{2}(?:$|T)');
@@ -163,9 +163,8 @@ class WeeklyReleaseService {
         final age = checkedAt == null ? null : date.difference(checkedAt);
         if (refresh || age == null || age.isNegative || age.inHours >= 24) {
           try {
-            final result = await loadArtist(
-              artist,
-            ).timeout(const Duration(seconds: 25));
+            final result = await loadArtist(artist)
+                .timeout(const Duration(seconds: 25));
             if (isCancelled?.call() == true) return;
             final metadata = result.metadata;
             // Missing catalogs mean unsupported, rather than an empty result

@@ -1,37 +1,38 @@
 import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/extension_row.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/app_switch.dart';
+import 'package:mornye_neo/widgets/extension_row.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/explore_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/download_fallback_extensions_page.dart';
-import 'package:mornye/screens/settings/extension_detail_page.dart';
-import 'package:mornye/screens/settings/metadata_provider_priority_page.dart';
-import 'package:mornye/screens/settings/provider_priority_page.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/home_feed_region_setting.dart';
-import 'package:mornye/widgets/extension_storage_setting.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/extension_health.dart';
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/explore_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/settings/download_fallback_extensions_page.dart';
+import 'package:mornye_neo/screens/settings/extension_detail_page.dart';
+import 'package:mornye_neo/screens/settings/metadata_provider_priority_page.dart';
+import 'package:mornye_neo/screens/settings/provider_priority_page.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/home_feed_region_setting.dart';
+import 'package:mornye_neo/widgets/extension_storage_setting.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/extension_health.dart';
 
 part 'extensions_page_widgets.dart';
 
@@ -77,7 +78,7 @@ class _ExtensionsPageState extends ConsumerState<ExtensionsPage> {
       ),
     );
 
-    return MornyeSettingsTheme(
+    return MornyeNeoSettingsTheme(
       child: PopScope(
         canPop: true,
         child: Scaffold(
@@ -97,7 +98,7 @@ class _ExtensionsPageState extends ConsumerState<ExtensionsPage> {
                 ),
 
               // The form shows the failure as an error note on its column.
-              if (extState.error != null && MornyeSettingsForm.of(context))
+              if (extState.error != null && MornyeNeoSettingsForm.of(context))
                 SliverToBoxAdapter(
                   child: SettingsInfoCard(
                     message: context.friendlyError(extState.error),
@@ -199,7 +200,7 @@ class _ExtensionsPageState extends ConsumerState<ExtensionsPage> {
                 ),
 
               // The form's push button carries the warning as its note.
-              if (MornyeSettingsForm.of(context))
+              if (MornyeNeoSettingsForm.of(context))
                 SliverToBoxAdapter(
                   child: SettingsSearchTarget(
                     label: context.l10n.extensionsInstallButton,
@@ -226,7 +227,7 @@ class _ExtensionsPageState extends ConsumerState<ExtensionsPage> {
                           context,
                           constraints.maxWidth,
                         );
-                        if (MornyeSettingsTheme.desktopList(context)) {
+                        if (MornyeNeoSettingsTheme.desktopList(context)) {
                           // A computer's push button, under the list.
                           final edge = inset + context.tokens.rowPaddingH;
                           return Padding(
@@ -240,7 +241,7 @@ class _ExtensionsPageState extends ConsumerState<ExtensionsPage> {
                         return Padding(
                           padding: EdgeInsets.fromLTRB(inset, 16, inset, 16),
                           child: context.isMornye
-                              ? MornyeGlassPanel.overlay(
+                              ? MornyeNeoGlassPanel.overlay(
                                   radius: 28,
                                   samplesBackdrop: false,
                                   child: SizedBox(

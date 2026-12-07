@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/nav_destination_icons.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/nav_destination_icons.dart';
 
 void main() {
   Future<void> pumpIcon(
@@ -11,7 +11,7 @@ void main() {
     bool reduced = false,
   }) => tester.pumpWidget(
     MaterialApp(
-      theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+      theme: mornye ? MornyeNeoTheme.build(Brightness.light) : AppTheme.light(),
       home: MediaQuery(
         data: MediaQueryData(disableAnimations: reduced),
         child: const Center(child: BouncingIcon(child: Icon(Icons.home))),
@@ -47,7 +47,7 @@ void main() {
 
   for (final mornye in [true, false]) {
     testWidgets(
-      '${mornye ? 'Mornye' : 'Reduced motion'} shows the selected icon at '
+      '${mornye ? 'Mornye Neo' : 'Reduced motion'} shows the selected icon at '
       'rest',
       (tester) async {
         await pumpIcon(tester, mornye: mornye, reduced: !mornye);

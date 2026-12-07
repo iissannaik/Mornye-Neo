@@ -4,20 +4,20 @@ import 'dart:math';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/history_row_mapper.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_media_identity.dart';
-import 'package:mornye/services/library_mixes.dart' show LibraryMixKind;
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/remote_playback.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/history_row_mapper.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/library_media_identity.dart';
+import 'package:mornye_neo/services/library_mixes.dart' show LibraryMixKind;
+import 'package:mornye_neo/services/music_player_service.dart';
+import 'package:mornye_neo/services/remote_playback.dart';
+import 'package:mornye_neo/utils/artist_utils.dart';
 
-export 'package:mornye/services/playable_media.dart'
+export 'package:mornye_neo/services/playable_media.dart'
     show playableFromHistory, playableFromLocal;
 
 final musicPlayerRuntimeProvider = Provider<MusicPlayerRuntime>(
@@ -25,15 +25,15 @@ final musicPlayerRuntimeProvider = Provider<MusicPlayerRuntime>(
 );
 
 /// The device that plays in this one's place, or null while this one plays.
-/// The app root overrides it with Mornye Link's paired desktop.
+/// The app root overrides it with Mornye Neo Link's paired desktop.
 final activeRemotePlaybackProvider = Provider<RemotePlayback?>((ref) => null);
 
 /// Whether this device sounds too while [activeRemotePlaybackProvider]
 /// plays, so its volume controls set its own volume. The app root overrides
-/// it with Mornye Link's Play together.
+/// it with Mornye Neo Link's Play together.
 final soundsBesideRemoteProvider = Provider<bool>((ref) => false);
 
-/// External apps own playback on this device. A remote Mornye player keeps
+/// External apps own playback on this device. A remote Mornye Neo player keeps
 /// its controls while this device is only controlling it.
 final playerUiEnabledProvider = Provider<bool>(
   (ref) =>
@@ -523,9 +523,8 @@ class MusicPlayerController {
       final name = artist.trim().toLowerCase();
       media = [
         for (final song in media)
-          if (splitArtistNames(
-            song.artist,
-          ).any((credited) => credited.toLowerCase() == name))
+          if (splitArtistNames(song.artist)
+              .any((credited) => credited.toLowerCase() == name))
             song,
       ];
     }

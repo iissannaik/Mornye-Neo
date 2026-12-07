@@ -1,6 +1,6 @@
 part of 'home_tab.dart';
 
-/// Opens the download queue: Mornye's desktop sidebar page, otherwise the
+/// Opens the download queue: Mornye Neo's desktop sidebar page, otherwise the
 /// Library's Downloads page.
 void _openHomeDownloads(BuildContext context) {
   if (ShellNavigationService.requestLibraryLink('downloads')) return;

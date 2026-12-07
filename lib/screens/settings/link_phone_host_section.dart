@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/settings/link_desktop_settings_page.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/app_action_button.dart';
-import 'package:mornye/widgets/beta_badge.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/screens/settings/link_desktop_settings_page.dart';
+import 'package:mornye_neo/services/link/client/link_client_controller.dart';
+import 'package:mornye_neo/services/link/desktop/link_desktop_host.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/widgets/app_action_button.dart';
+import 'package:mornye_neo/widgets/beta_badge.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 /// Grows and shrinks around [child]. With reduced motion the size changes at
 /// once: a size animation of no length would finish inside its own layout,
@@ -43,7 +43,7 @@ class LinkPhoneHostSection extends ConsumerWidget {
     final notifier = ref.read(linkDesktopHostProvider.notifier);
     final reduced = MediaQuery.disableAnimationsOf(context);
     // Reduced motion takes this instead of the springs, which are
-    // Material's or Mornye's by style.
+    // Material's or Mornye Neo's by style.
     final fallback = AppMotionSpec(
       reduced ? Duration.zero : const Duration(milliseconds: 250),
       Curves.easeOut,

@@ -2,13 +2,14 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart' show CompactMenuPress;
-import 'package:mornye/widgets/mornye_context_menu.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/desktop/compact_menu.dart'
+    show CompactMenuPress;
+import 'package:mornye_neo/widgets/mornye_neo_context_menu.dart';
 
 /// One row of an [AppMenuButton].
 class AppMenuItem<T extends Object> {
@@ -30,7 +31,7 @@ class AppMenuItem<T extends Object> {
 }
 
 /// Overflow and picker menus. Expressive builds open the M3E menu from an
-/// icon button; Mornye and reduced motion keep the popup menu.
+/// icon button; Mornye Neo and reduced motion keep the popup menu.
 class AppMenuButton<T extends Object> extends StatelessWidget {
   const AppMenuButton({
     super.key,
@@ -66,12 +67,12 @@ class AppMenuButton<T extends Object> extends StatelessWidget {
               : () async {
                   final picked = await showMornyeContextMenu<T>(
                     context: buttonContext,
-                    builder: (menuContext) => MornyeContextMenu(
+                    builder: (menuContext) => MornyeNeoContextMenu(
                       dense: true,
                       groups: [
                         [
                           for (final item in items)
-                            MornyeMenuAction(
+                            MornyeNeoMenuAction(
                               icon: switch (item.leading) {
                                 Icon(:final icon?) => icon,
                                 AppIcon(:final icon?) => icon,
@@ -236,9 +237,8 @@ class _ExpressiveMenuAnchorState<T extends Object>
           // The popup draws its own scrollbar; the app's desktop scroll
           // behavior would stack a second one beside it.
           child: ScrollConfiguration(
-            behavior: ScrollConfiguration.of(
-              context,
-            ).copyWith(scrollbars: false),
+            behavior: ScrollConfiguration.of(context)
+                .copyWith(scrollbars: false),
             child: popup,
           ),
         ),

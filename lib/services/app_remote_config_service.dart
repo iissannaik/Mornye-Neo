@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/constants/app_info.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('AppRemoteConfig');
 
@@ -179,40 +179,14 @@ class DonateConfig {
 
   factory DonateConfig.fallback() {
     return const DonateConfig(
-      enabled: true,
+      enabled: false,
       title: 'Support ${AppInfo.appName}',
-      methods: [
-        DonateMethod(
-          id: 'kofi',
-          title: 'Ko-fi',
-          subtitle: 'ko-fi.com/zarzet',
-          url: AppInfo.kofiUrl,
-          icon: 'kofi',
-          color: 0xFFFF5E5B,
-        ),
-        DonateMethod(
-          id: 'github-sponsors',
-          title: 'GitHub Sponsors',
-          subtitle: 'github.com/sponsors/zarzet',
-          url: AppInfo.githubSponsorsUrl,
-          icon: 'github',
-          color: 0xFF2D333B,
-        ),
-        DonateMethod(
-          id: 'usdt-trc20',
-          title: 'USDT (TRC20)',
-          subtitle: 'TL7iAqjq9M8BwVMi9AtHvuAGHtdwEvsDta',
-          walletAddress: 'TL7iAqjq9M8BwVMi9AtHvuAGHtdwEvsDta',
-          icon: 'crypto',
-          color: 0xFF26A17B,
-        ),
-      ],
+      methods: [],
       supporters: [],
       notices: [
         'Not selling early access, premium features, or paywalls',
         'Funds go to dev tools and testing devices',
         'Your support helps keep this project active',
-        'Supporter list can be updated from the app API',
       ],
     );
   }

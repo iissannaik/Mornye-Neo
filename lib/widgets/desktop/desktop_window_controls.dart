@@ -1,19 +1,19 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/app_navigation_service.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/settings_choice_item.dart';
-import 'package:mornye/widgets/settings_form.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/services/app_navigation_service.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_commands.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_window.dart';
+import 'package:mornye_neo/widgets/settings_choice_item.dart';
+import 'package:mornye_neo/widgets/settings_form.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 String desktopWindowModeLabel(BuildContext context, DesktopWindowMode mode) =>
     switch (mode) {
@@ -63,7 +63,7 @@ class DesktopWindowModeSetting extends StatelessWidget {
       ValueListenableBuilder<DesktopWindowMode>(
         valueListenable: desktopWindowMode,
         // The desktop Settings form picks the mode from a pop-up.
-        builder: (context, mode, _) => MornyeSettingsForm.of(context)
+        builder: (context, mode, _) => MornyeNeoSettingsForm.of(context)
             ? SettingsChoiceItem<DesktopWindowMode>(
                 icon: Icons.desktop_windows_outlined,
                 title: context.l10n.desktopWindowMode,

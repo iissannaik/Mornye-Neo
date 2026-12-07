@@ -1,15 +1,14 @@
-import 'package:mornye/utils/library_artist_name.dart';
-import 'package:mornye/utils/string_utils.dart';
+import 'package:mornye_neo/utils/library_artist_name.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
 
 /// One extension a name can be searched in, with its artist filter if it
 /// names one.
 typedef ArtistPictureSource = ({String id, String? filter});
 
-typedef ArtistPictureSearch =
-    Future<List<Map<String, dynamic>>> Function(
-      ArtistPictureSource source,
-      String query,
-    );
+typedef ArtistPictureSearch = Future<List<Map<String, dynamic>>> Function(
+  ArtistPictureSource source,
+  String query,
+);
 
 /// Finds a Library artist's picture by name. Only a result with exactly the
 /// same name counts, so a namesake's spelling variant or a tribute act never

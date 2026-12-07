@@ -3,17 +3,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/mornye_metadata_row.dart';
-import 'package:mornye/widgets/mornye_player_details_sheet.dart';
-import 'package:mornye/widgets/player_details_sheet.dart';
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_info_section.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_metadata_row.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_details_sheet.dart';
+import 'package:mornye_neo/widgets/player_details_sheet.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -42,7 +42,7 @@ void main() {
       ProviderScope(
         child: MaterialApp(
           theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+              ? MornyeNeoTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -100,11 +100,11 @@ void main() {
 
   for (final desktop in [false, true]) {
     testWidgets(
-      'Mornye keeps its glass details on ${desktop ? 'desktop' : 'phones'}',
+      'Mornye Neo keeps its glass details on ${desktop ? 'desktop' : 'phones'}',
       (tester) async {
         debugDesktopPlatformOverride = desktop;
         await open(tester, mornye: true);
-        expect(find.byType(MornyePlayerDetailsSheet), findsOneWidget);
+        expect(find.byType(MornyeNeoPlayerDetailsSheet), findsOneWidget);
         expect(find.byType(AppBottomSheet), findsNothing);
         // A computer's panel has no handle: gray labels in a column before
         // the values and a Done capsule.
@@ -117,7 +117,7 @@ void main() {
           desktop ? findsWidgets : findsNothing,
         );
         expect(
-          find.byType(MornyeMetadataRow),
+          find.byType(MornyeNeoMetadataRow),
           desktop ? findsNothing : findsWidgets,
         );
         expect(
@@ -152,12 +152,12 @@ void main() {
   });
 
   for (final desktop in [false, true]) {
-    testWidgets('the Mornye ${desktop ? 'dialog' : 'sheet'} ends at its '
+    testWidgets('the Mornye Neo ${desktop ? 'dialog' : 'sheet'} ends at its '
         'last row', (tester) async {
       debugDesktopPlatformOverride = desktop;
       await open(tester, mornye: true);
       final list = find.byType(CustomScrollView);
-      final rows = find.byType(desktop ? DesktopInfoRow : MornyeMetadataRow);
+      final rows = find.byType(desktop ? DesktopInfoRow : MornyeNeoMetadataRow);
       // Only the list's own padding follows the last row.
       expect(
         tester.getBottomLeft(list).dy - tester.getBottomLeft(rows.last).dy,
@@ -167,7 +167,9 @@ void main() {
     });
   }
 
-  testWidgets('Mornye decodes the cover at its thumbnail size', (tester) async {
+  testWidgets('Mornye Neo decodes the cover at its thumbnail size', (
+    tester,
+  ) async {
     await open(
       tester,
       mornye: true,
@@ -175,7 +177,7 @@ void main() {
     );
     final image = tester.widget<Image>(
       find.descendant(
-        of: find.byType(MornyePlayerDetailsSheet),
+        of: find.byType(MornyeNeoPlayerDetailsSheet),
         matching: find.byType(Image),
       ),
     );

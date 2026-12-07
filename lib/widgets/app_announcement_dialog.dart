@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_alert_panel.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/services/app_remote_config_service.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_alert_panel.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
 
 class AppAnnouncementDialog extends StatelessWidget {
   final RemoteAnnouncement announcement;
@@ -75,7 +75,7 @@ class AppAnnouncementDialog extends StatelessWidget {
     // so the user can never get permanently trapped.
     final showCloseButton = announcement.dismissible || !announcement.hasCta;
 
-    // A Mornye computer shows an alert panel: Close and the link as push
+    // A Mornye Neo computer shows an alert panel: Close and the link as push
     // buttons at the bottom right instead of an X in the corner.
     if (isDesktopPlatform && context.isMornye) {
       return PopScope(
@@ -158,9 +158,8 @@ class AppAnnouncementDialog extends StatelessWidget {
           child: SingleChildScrollView(
             child: Text(
               announcement.message,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(height: 1.45),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(height: 1.45),
             ),
           ),
         ),

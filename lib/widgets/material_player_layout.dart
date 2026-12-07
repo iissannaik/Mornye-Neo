@@ -3,27 +3,27 @@ import 'dart:math' as math;
 import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/routes/now_playing_route.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/player_compact_bar.dart';
-import 'package:mornye/widgets/player_fitted_pane.dart';
-import 'package:mornye/widgets/player_gesture_regions.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_widgets.dart';
-import 'package:mornye/widgets/player_lyric_preview.dart';
-import 'package:mornye/widgets/player_lyrics_controls.dart';
-import 'package:mornye/widgets/player_metadata_title.dart';
-import 'package:mornye/widgets/playback_source_label.dart';
-import 'package:mornye/widgets/player_playback_controls.dart';
-import 'package:mornye/widgets/player_track_crossfade.dart';
-import 'package:mornye/widgets/player_volume_control.dart';
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/routes/now_playing_route.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/playback_seek_preview.dart';
+import 'package:mornye_neo/widgets/player_artwork.dart';
+import 'package:mornye_neo/widgets/player_compact_bar.dart';
+import 'package:mornye_neo/widgets/player_fitted_pane.dart';
+import 'package:mornye_neo/widgets/player_gesture_regions.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_kind_state.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_kind_widgets.dart';
+import 'package:mornye_neo/widgets/player_lyric_preview.dart';
+import 'package:mornye_neo/widgets/player_lyrics_controls.dart';
+import 'package:mornye_neo/widgets/player_metadata_title.dart';
+import 'package:mornye_neo/widgets/playback_source_label.dart';
+import 'package:mornye_neo/widgets/player_playback_controls.dart';
+import 'package:mornye_neo/widgets/player_track_crossfade.dart';
+import 'package:mornye_neo/widgets/player_volume_control.dart';
 
 class MaterialPlayerLayout extends StatelessWidget {
   const MaterialPlayerLayout({
@@ -448,12 +448,12 @@ class MaterialPlayerLayout extends StatelessWidget {
                               metadata: metadata,
                               style:
                                   (compact
-                                          ? Theme.of(
-                                              context,
-                                            ).textTheme.titleLarge
-                                          : Theme.of(
-                                              context,
-                                            ).textTheme.headlineSmall)
+                                          ? Theme.of(context)
+                                                .textTheme
+                                                .titleLarge
+                                          : Theme.of(context)
+                                                .textTheme
+                                                .headlineSmall)
                                       ?.copyWith(
                                         fontWeight: FontWeight.bold,
                                         color: colorScheme.onSurface,

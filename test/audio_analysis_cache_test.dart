@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/audio_analysis_cache.dart';
+import 'package:mornye_neo/services/audio_analysis_cache.dart';
 
 void main() {
   final binding = TestWidgetsFlutterBinding.ensureInitialized();
@@ -45,16 +45,14 @@ void main() {
       final directory = await AudioAnalysisDiskCache.cacheDir();
       final key = AudioAnalysisDiskCache.cacheKey(source);
       final recorder = ui.PictureRecorder();
-      ui.Canvas(
-        recorder,
-      ).drawPaint(ui.Paint()..color = const ui.Color(0xff123456));
+      ui.Canvas(recorder)
+          .drawPaint(ui.Paint()..color = const ui.Color(0xff123456));
       final picture = recorder.endRecording();
       final original = await picture.toImage(2, 1);
       try {
         final bytes = await original.toByteData(format: ui.ImageByteFormat.png);
-        await File(
-          '${directory.path}/$key.png',
-        ).writeAsBytes(bytes!.buffer.asUint8List());
+        await File('${directory.path}/$key.png')
+            .writeAsBytes(bytes!.buffer.asUint8List());
       } finally {
         original.dispose();
         picture.dispose();
@@ -75,9 +73,8 @@ void main() {
     final directory = await Directory.systemTemp.createTemp('analysis-budget-');
     addTearDown(() => directory.delete(recursive: true));
     Future<File> write(String name, int size, int age) async {
-      final file = await File(
-        '${directory.path}/$name',
-      ).writeAsBytes(List.filled(size, 0));
+      final file = await File('${directory.path}/$name')
+          .writeAsBytes(List.filled(size, 0));
       await file.setLastModified(DateTime(2026, 1, age));
       return file;
     }

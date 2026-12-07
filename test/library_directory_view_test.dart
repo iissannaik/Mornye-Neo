@@ -6,27 +6,27 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/library_directory_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_directory_screen.dart';
-import 'package:mornye/services/library_directory_index.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/desktop/hover_play_button.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/library_directory_view.dart';
-import 'package:mornye/widgets/library_track_selection_bar.dart';
-import 'package:mornye/widgets/track_card.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/download_history.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/library_directory_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/playback_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/library_directory_screen.dart';
+import 'package:mornye_neo/services/library_directory_index.dart';
+import 'package:mornye_neo/services/playable_media.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/desktop/hover_play_button.dart';
+import 'package:mornye_neo/widgets/desktop/track_table.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/library_directory_view.dart';
+import 'package:mornye_neo/widgets/library_track_selection_bar.dart';
+import 'package:mornye_neo/widgets/track_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -111,7 +111,9 @@ Future<_Playback> _pump(
         playbackProvider.overrideWith(() => playback),
       ],
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.light)
+            : AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: home ?? const LibraryDirectoryScreen(),
@@ -244,9 +246,9 @@ void main() {
     await gesture.moveTo(tester.getCenter(rows.at(1)));
     await tester.pump();
     expect(
-      [
-        for (var i = 0; i < 3; i++) tester.widget<TrackCard>(rows.at(i)),
-      ].where((row) => row.isSelected).length,
+      [for (var i = 0; i < 3; i++) tester.widget<TrackCard>(rows.at(i))]
+          .where((row) => row.isSelected)
+          .length,
       2,
     );
     await gesture.up();
@@ -286,7 +288,7 @@ void main() {
   });
 
   for (final mornye in [false, true]) {
-    testWidgets('songs that fail to load say so (Mornye: $mornye)', (
+    testWidgets('songs that fail to load say so (Mornye Neo: $mornye)', (
       tester,
     ) async {
       var fail = true;
@@ -306,7 +308,9 @@ void main() {
     });
   }
 
-  testWidgets('Mornye lists folders and songs as flat rows', (tester) async {
+  testWidgets('Mornye Neo lists folders and songs as flat rows', (
+    tester,
+  ) async {
     await _pump(tester, mornye: true);
 
     final rows = tester.widgetList<TrackCard>(find.byType(TrackCard));
@@ -452,7 +456,7 @@ void main() {
     expect(playback.starts.single, 0);
   });
 
-  testWidgets('Mornye on a computer lists folders as a compact file list', (
+  testWidgets('Mornye Neo on a computer lists folders as a compact file list', (
     tester,
   ) async {
     final playback = await _pump(tester, mornye: true, desktop: true);
@@ -528,32 +532,35 @@ void main() {
     expect(playback.queues.single, [_paths['a1'], _paths['a2'], _paths['cue']]);
   });
 
-  testWidgets('Mornye on a computer shows no back button on a sidebar root', (
-    tester,
-  ) async {
-    await _pump(tester, mornye: true, desktop: true, home: const SizedBox());
-    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
-    unawaited(
-      navigator.push(
-        MaterialPageRoute<void>(
-          builder: (_) =>
-              const SidebarRootPage(child: LibraryDirectoryScreen()),
+  testWidgets(
+    'Mornye Neo on a computer shows no back button on a sidebar root',
+    (tester) async {
+      await _pump(tester, mornye: true, desktop: true, home: const SizedBox());
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      unawaited(
+        navigator.push(
+          MaterialPageRoute<void>(
+            builder: (_) =>
+                const SidebarRootPage(child: LibraryDirectoryScreen()),
+          ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(findByTooltip('Back'), findsNothing);
+      );
+      await tester.pumpAndSettle();
+      expect(findByTooltip('Back'), findsNothing);
 
-    unawaited(
-      navigator.push(
-        MaterialPageRoute<void>(builder: (_) => const LibraryDirectoryScreen()),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(findByTooltip('Back'), findsOneWidget);
-  });
+      unawaited(
+        navigator.push(
+          MaterialPageRoute<void>(
+            builder: (_) => const LibraryDirectoryScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(findByTooltip('Back'), findsOneWidget);
+    },
+  );
 
-  testWidgets('Mornye on a computer says an empty Library in a gray line', (
+  testWidgets('Mornye Neo on a computer says an empty Library in a gray line', (
     tester,
   ) async {
     await _pump(tester, mornye: true, desktop: true, index: _index(const {}));

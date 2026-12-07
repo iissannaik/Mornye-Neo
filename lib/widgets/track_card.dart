@@ -1,17 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/player_artwork_theme.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/now_playing_indicator.dart';
+import 'package:mornye_neo/widgets/queue_swipe.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 /// How a [TrackCard] paints its container.
 enum TrackCardStyle {
@@ -19,18 +19,18 @@ enum TrackCardStyle {
   /// Material every song list (see [collectionTrackCardStyle]).
   filled,
 
-  /// Transparent container: Mornye song lists, and rows inside a surface
+  /// Transparent container: Mornye Neo song lists, and rows inside a surface
   /// that is already filled.
   flat,
 }
 
 /// The style of a song row under a collection's header (album, playlist,
 /// mix): filled in Material, where a [TrackCardSegment] joins the rows as in
-/// the Library, and flat in Mornye.
+/// the Library, and flat in Mornye Neo.
 TrackCardStyle collectionTrackCardStyle(BuildContext context) =>
     context.isMornye ? TrackCardStyle.flat : TrackCardStyle.filled;
 
-/// Whether an album's song row leaves [artist] out: Mornye names the
+/// Whether an album's song row leaves [artist] out: Mornye Neo names the
 /// album's own artist once, in the header, and keeps such rows to one line.
 bool albumRowOmitsArtist(
   BuildContext context,
@@ -191,7 +191,7 @@ class TrackCard extends StatelessWidget {
   /// The row is the player's current track. The Material style fills it with
   /// `primaryContainer` of the track's artwork scheme ([PlayerArtworkTheme]),
   /// rounds its ends into a pill and shows a [NowPlayingIndicator] before
-  /// [trailing]. Mornye keeps the row plain and shows the title in its
+  /// [trailing]. Mornye Neo keeps the row plain and shows the title in its
   /// accent.
   final bool isCurrent;
 
@@ -203,7 +203,7 @@ class TrackCard extends StatelessWidget {
   final bool leadingArtwork;
 
   /// The width of a [leading] that is not a list cover, such as a track
-  /// number. The Mornye separator then starts under the title.
+  /// number. The Mornye Neo separator then starts under the title.
   final double? leadingWidth;
 
   /// A sideways swipe that plays the song next or adds it to the queue
@@ -245,7 +245,7 @@ class TrackCard extends StatelessWidget {
                 horizontal: tokens.gapLg,
                 vertical: tokens.gapXs,
               ));
-    // A Mornye row of one line is as tall as its trailing control.
+    // A Mornye Neo row of one line is as tall as its trailing control.
     final singleLine = !material && subtitle == null;
     final flatInset = singleLine ? 0.0 : tokens.gapMd;
     final contentPadding = style == TrackCardStyle.flat
@@ -393,7 +393,7 @@ class TrackCard extends StatelessWidget {
                                 fontWeight: current
                                     ? FontWeight.w700
                                     : FontWeight.w500,
-                                // The accent as status: Mornye's only sign
+                                // The accent as status: Mornye Neo's only sign
                                 // of the current track.
                                 color: isCurrent && !material
                                     ? colorScheme.primary
@@ -435,7 +435,7 @@ class TrackCard extends StatelessWidget {
                 ],
                 if (trailing != null && !isSelectionMode) ...[
                   SizedBox(width: tokens.gapSm),
-                  // Mornye rows never fill with a content colour and keep
+                  // Mornye Neo rows never fill with a content colour and keep
                   // their ambient theme.
                   if (material)
                     Theme(data: trailingTheme, child: trailing!)
@@ -688,7 +688,7 @@ class TrackGridCard extends StatelessWidget {
               title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              // Mornye's small body text is the secondary colour.
+              // Mornye Neo's small body text is the secondary colour.
               style: theme.textTheme.bodySmall?.copyWith(
                 fontWeight: FontWeight.w500,
                 color: colorScheme.onSurface,

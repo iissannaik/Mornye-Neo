@@ -1,16 +1,16 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/settings_form.dart'
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
+import 'package:mornye_neo/widgets/app_switch.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_info_section.dart';
+import 'package:mornye_neo/widgets/settings_form.dart'
     show SettingsFormPushButton, settingsFormButtonFace;
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/metadata_text_field.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/metadata_text_field.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 /// Grouped option list used by the metadata editor pickers.
 class MetadataEditorOptions extends StatelessWidget {
@@ -27,7 +27,7 @@ class MetadataEditorOptions extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Material(
-        color: MornyeTheme.controlFill(context),
+        color: MornyeNeoTheme.controlFill(context),
         borderRadius: BorderRadius.circular(28),
         clipBehavior: Clip.antiAlias,
         child: Column(mainAxisSize: MainAxisSize.min, children: children),
@@ -64,9 +64,8 @@ class MetadataEditorQuickSelectButton extends StatelessWidget {
         onPressed: fetching ? null : onTap,
         child: Text(
           label,
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall?.copyWith(color: cs.primary),
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: cs.primary),
         ),
       );
     }
@@ -132,9 +131,8 @@ class MetadataEditorSwitchField extends StatelessWidget {
                       Text(label, style: desktopInfoValueStyle(context)),
                       Text(
                         subtitle,
-                        style: desktopInfoNoteStyle(
-                          context,
-                        ).copyWith(fontSize: 11),
+                        style: desktopInfoNoteStyle(context)
+                            .copyWith(fontSize: 11),
                       ),
                     ],
                   ),
@@ -163,9 +161,8 @@ class MetadataEditorSwitchField extends StatelessWidget {
               title: Text(label, style: Theme.of(context).textTheme.bodyLarge),
               subtitle: Text(
                 subtitle,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: cs.onSurfaceVariant),
               ),
             ),
           ),
@@ -263,9 +260,8 @@ class MetadataEditorSelectionField extends StatelessWidget {
               padding: const EdgeInsetsDirectional.only(start: 4, bottom: 6),
               child: Text(
                 label,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: cs.onSurfaceVariant),
               ),
             ),
             CupertinoButton(
@@ -393,7 +389,7 @@ class MetadataEditorSectionCard extends StatelessWidget {
     final turn = AppMotion.spatialFast(
       context,
       still,
-      mornye: MornyeMotion.fast,
+      mornye: MornyeNeoMotion.fast,
     );
     final unfold = AppMotion.surface(context);
 
@@ -428,10 +424,8 @@ class MetadataEditorSectionCard extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-              color: cs.onSurface,
-            ),
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w600, color: cs.onSurface),
           ),
         ),
         if (collapsible)
@@ -490,13 +484,13 @@ class MetadataEditorSectionCard extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 12),
       child: context.isMornye
           ? Material(
-              color: MornyeTheme.controlFill(context),
+              color: MornyeNeoTheme.controlFill(context),
               borderRadius: BorderRadius.circular(28),
               clipBehavior: Clip.antiAlias,
               child: DividerTheme(
                 data: DividerTheme.of(
                   context,
-                ).copyWith(color: MornyeTheme.metadataDividerColor(context)),
+                ).copyWith(color: MornyeNeoTheme.metadataDividerColor(context)),
                 child: content,
               ),
             )

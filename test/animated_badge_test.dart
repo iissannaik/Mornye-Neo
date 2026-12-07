@@ -2,9 +2,9 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/animation_utils.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
 
 void main() {
   Future<void> pumpBadge(
@@ -14,7 +14,7 @@ void main() {
     bool reducedMotion = false,
   }) => tester.pumpWidget(
     MaterialApp(
-      theme: mornye ? MornyeTheme.build(Brightness.light) : ThemeData(),
+      theme: mornye ? MornyeNeoTheme.build(Brightness.light) : ThemeData(),
       home: MediaQuery(
         data: MediaQueryData(disableAnimations: reducedMotion),
         child: Center(
@@ -101,7 +101,7 @@ void main() {
     expect(scale(tester), 1);
   });
 
-  testWidgets('Mornye pushes on its fast spring without a bounce', (
+  testWidgets('Mornye Neo pushes on its fast spring without a bounce', (
     tester,
   ) async {
     await pumpBadge(tester, count: 1, mornye: true);

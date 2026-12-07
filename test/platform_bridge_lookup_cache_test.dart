@@ -5,11 +5,11 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
@@ -128,9 +128,9 @@ void main() {
       }
       await Future<void>.delayed(debounce + const Duration(milliseconds: 250));
       final prefs = await SharedPreferences.getInstance();
-      final stored =
-          jsonDecode(prefs.getString('bridge_metadata_lookup_cache_v1')!)
-              as Map;
+      final stored = jsonDecode(
+        prefs.getString('bridge_metadata_lookup_cache_v1')!,
+      ) as Map;
       expect(stored.keys, ['example:album:small']);
     },
   );

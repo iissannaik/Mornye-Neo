@@ -11,8 +11,7 @@ bool get isAndroidTv => debugAndroidTvOverride ?? _isAndroidTv;
 Future<void> initializeAndroidTv() async {
   if (!Platform.isAndroid) return;
   _isAndroidTv =
-      await const MethodChannel(
-        'com.zarz.mornye/backend',
-      ).invokeMethod<bool>('isAndroidTv') ??
+      await const MethodChannel('com.mornye.neo/backend')
+          .invokeMethod<bool>('isAndroidTv') ??
       false;
 }

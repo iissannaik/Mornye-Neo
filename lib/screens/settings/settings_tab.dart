@@ -5,55 +5,55 @@ import 'dart:math' show min;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/profile_overview_provider.dart'
+import 'package:mornye_neo/constants/app_info.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/profile_overview_provider.dart'
     show profileTraitsProvider;
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/screens/settings/profile_settings_page.dart';
-import 'package:mornye/screens/settings/profile_share_screen.dart'
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/user_profile_provider.dart';
+import 'package:mornye_neo/screens/settings/profile_settings_page.dart';
+import 'package:mornye_neo/screens/settings/profile_share_screen.dart'
     show profileTraitLine;
-import 'package:mornye/screens/settings/about_page.dart';
-import 'package:mornye/screens/settings/app_settings_page.dart';
-import 'package:mornye/screens/settings/appearance_settings_page.dart';
-import 'package:mornye/screens/settings/backup_restore_page.dart';
-import 'package:mornye/screens/settings/cache_management_page.dart';
-import 'package:mornye/screens/settings/donate_page.dart';
-import 'package:mornye/screens/settings/download_settings_page.dart';
-import 'package:mornye/screens/settings/extensions_page.dart';
-import 'package:mornye/screens/settings/files_settings_page.dart';
-import 'package:mornye/screens/settings/keyboard_shortcuts_page.dart';
-import 'package:mornye/screens/settings/library_settings_page.dart';
-import 'package:mornye/screens/settings/link_desktop_settings_page.dart';
-import 'package:mornye/screens/settings/link_settings_page.dart';
-import 'package:mornye/screens/network_storage_screen.dart';
-import 'package:mornye/screens/settings/log_screen.dart';
-import 'package:mornye/screens/settings/lyrics_settings_page.dart';
-import 'package:mornye/screens/settings/podcasts_settings_page.dart';
-import 'package:mornye/screens/settings/metadata_settings_page.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/services/app_remote_config_service.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/beta_badge.dart';
-import 'package:mornye/widgets/mornye_page_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/profile_avatar.dart';
+import 'package:mornye_neo/screens/settings/about_page.dart';
+import 'package:mornye_neo/screens/settings/app_settings_page.dart';
+import 'package:mornye_neo/screens/settings/appearance_settings_page.dart';
+import 'package:mornye_neo/screens/settings/backup_restore_page.dart';
+import 'package:mornye_neo/screens/settings/cache_management_page.dart';
+import 'package:mornye_neo/screens/settings/donate_page.dart';
+import 'package:mornye_neo/screens/settings/download_settings_page.dart';
+import 'package:mornye_neo/screens/settings/extensions_page.dart';
+import 'package:mornye_neo/screens/settings/files_settings_page.dart';
+import 'package:mornye_neo/screens/settings/keyboard_shortcuts_page.dart';
+import 'package:mornye_neo/screens/settings/library_settings_page.dart';
+import 'package:mornye_neo/screens/settings/link_desktop_settings_page.dart';
+import 'package:mornye_neo/screens/settings/link_settings_page.dart';
+import 'package:mornye_neo/screens/network_storage_screen.dart';
+import 'package:mornye_neo/screens/settings/log_screen.dart';
+import 'package:mornye_neo/screens/settings/lyrics_settings_page.dart';
+import 'package:mornye_neo/screens/settings/podcasts_settings_page.dart';
+import 'package:mornye_neo/screens/settings/metadata_settings_page.dart';
+import 'package:mornye_neo/screens/settings/playback_settings_page.dart';
+import 'package:mornye_neo/utils/settings_search_catalog.dart';
+import 'package:mornye_neo/services/app_remote_config_service.dart';
+import 'package:mornye_neo/services/link/client/link_client_controller.dart';
+import 'package:mornye_neo/services/link/desktop/link_desktop_host.dart';
+import 'package:mornye_neo/services/shell_navigation_service.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/app_search_field.dart';
+import 'package:mornye_neo/widgets/app_sliver_header.dart';
+import 'package:mornye_neo/widgets/beta_badge.dart';
+import 'package:mornye_neo/widgets/mornye_neo_page_sheet.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/profile_avatar.dart';
 
 /// Whether Link is set up on this device: a device is paired, or this one
 /// is shared. With an external player the Link page is listed only then.
@@ -142,7 +142,7 @@ class _Group {
   final List<_Destination> destinations;
 }
 
-/// Opens Settings as a page sheet, as Mornye phones and tablets show it.
+/// Opens Settings as a page sheet, as Mornye Neo phones and tablets show it.
 Future<void> showSettingsSheet(
   BuildContext context, {
   AppRemoteConfigService? remoteConfigService,
@@ -533,12 +533,10 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
     if (previous != null && _selected != _profileSelection) {
       final open = _selected == _unlistedSelection
           ? _unlisted
-          : [
-              for (final group in previous) ...group.destinations,
-            ].elementAtOrNull(_selected);
-      final index = [
-        for (final group in groups) ...group.destinations,
-      ].indexWhere((destination) => destination.id == open?.id);
+          : [for (final group in previous) ...group.destinations]
+                .elementAtOrNull(_selected);
+      final index = [for (final group in groups) ...group.destinations]
+          .indexWhere((destination) => destination.id == open?.id);
       if (index >= 0) {
         _selected = index;
         _unlisted = null;
@@ -598,9 +596,9 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
     final destination = targetLabel == null
         ? page
         : SettingsSearchHighlightScope(targetLabel: targetLabel, child: page);
-    await Navigator.of(
-      context,
-    ).push(slidePageRoute<void>(page: MornyeSettingsTheme(child: destination)));
+    await Navigator.of(context).push(
+      slidePageRoute<void>(page: MornyeNeoSettingsTheme(child: destination)),
+    );
     if (!mounted) return;
 
     if (page is DonatePage) {
@@ -750,7 +748,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
               .pageBuilder();
     }
     final target = _selectedTarget;
-    return MornyeSettingsTheme(
+    return MornyeNeoSettingsTheme(
       child: target == null
           ? page
           : SettingsSearchHighlightScope(targetLabel: target, child: page),
@@ -760,7 +758,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
   /// Material fades a new category's page in on the fast effects spring.
   /// Keyed by the navigator key, so each category mounts one fresh navigator
   /// and the previous one leaves at once; the two never share the pane.
-  /// Mornye keeps the source-list cut, and reduced motion cuts too.
+  /// Mornye Neo keeps the source-list cut, and reduced motion cuts too.
   Widget _detailFade(BuildContext context, Widget navigator) {
     final fade = AppMotion.effectsFast(
       context,
@@ -785,11 +783,11 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
 
   /// Desktop Settings: categories on the leading side and the selected page
   /// beside them, whose own links open inside the detail pane. Material
-  /// follows the M3 list-detail layout; Mornye follows the System Settings
+  /// follows the M3 list-detail layout; Mornye Neo follows the System Settings
   /// sidebar.
   Widget _buildListDetail(BuildContext context) {
     final mornye = context.isMornye;
-    return MornyeSettingsTheme(
+    return MornyeNeoSettingsTheme(
       child: Builder(
         builder: (context) {
           final theme = Theme.of(context);
@@ -810,7 +808,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                 VerticalDivider(
                   width: 1,
                   thickness: 1,
-                  color: MornyeTheme.metadataDividerColor(context),
+                  color: MornyeNeoTheme.metadataDividerColor(context),
                 ),
               Expanded(
                 child: ClipRect(
@@ -839,10 +837,11 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                           final mediaQuery = MediaQuery.of(context);
                           // A computer's page fills the pane up to a column
                           // width, centered beyond it.
-                          final width = MornyeSettingsTheme.desktopList(context)
+                          final width =
+                              MornyeNeoSettingsTheme.desktopList(context)
                               ? min(
                                   constraints.maxWidth,
-                                  MornyeSettingsTheme.desktopColumnWidth,
+                                  MornyeNeoSettingsTheme.desktopColumnWidth,
                                 )
                               : constraints.maxWidth;
                           // Pages measure the detail pane, not the window.
@@ -925,7 +924,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
           hintText: context.l10n.settingsSearchHint,
           clearTooltip: context.l10n.dialogClear,
           samplesBackdrop: false,
-          compact: MornyeSettingsTheme.desktopList(context),
+          compact: MornyeNeoSettingsTheme.desktopList(context),
           onChanged: (value) => setState(() => _query = value),
           onClear: () => setState(() => _query = ''),
         ),
@@ -943,7 +942,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
             leading: ProfileAvatar(
               name: profile?.name ?? '',
               photoPath: profile?.photoPath,
-              size: MornyeSettingsTheme.desktopList(context)
+              size: MornyeNeoSettingsTheme.desktopList(context)
                   ? 28
                   : mornye
                   ? 36
@@ -962,7 +961,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
       for (final group in groups) {
         children.add(
           SizedBox(
-            height: MornyeSettingsTheme.desktopList(context)
+            height: MornyeNeoSettingsTheme.desktopList(context)
                 ? 10
                 : mornye
                 ? 16
@@ -1102,7 +1101,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
             ];
     }
 
-    return MornyeSettingsTheme(
+    return MornyeNeoSettingsTheme(
       child: CustomScrollView(
         slivers: [
           if (widget.asPage)
@@ -1235,7 +1234,7 @@ class _DonationGoalProgress extends StatelessWidget {
 /// A category in the desktop settings list. Material lays each group out as
 /// an expressive connected list, like the settings pages beside it, and
 /// marks the selected row with a fully rounded `secondaryContainer` tile;
-/// Mornye fills it with a quiet gray like the System Settings sidebar.
+/// Mornye Neo fills it with a quiet gray like the System Settings sidebar.
 class _CategoryRow extends StatelessWidget {
   const _CategoryRow({
     super.key,
@@ -1266,7 +1265,7 @@ class _CategoryRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final mornye = context.isMornye;
     // A computer's row is the app sidebar's: 13 pt in a 30 pt row.
-    final desktop = MornyeSettingsTheme.desktopList(context);
+    final desktop = MornyeNeoSettingsTheme.desktopList(context);
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final radius = mornye
@@ -1274,7 +1273,7 @@ class _CategoryRow extends StatelessWidget {
         : selected
         ? BorderRadius.circular(context.tokens.radiusCard)
         : connectedRowRadius(context, first: first, last: last);
-    // Mornye selects with the app sidebar's quiet gray fill, so the colored
+    // Mornye Neo selects with the app sidebar's quiet gray fill, so the colored
     // category tiles keep their own color.
     final dark = colorScheme.brightness == Brightness.dark;
     final mornyeFill = colorScheme.onSurface.withValues(
@@ -1383,7 +1382,7 @@ class _CategoryRow extends StatelessWidget {
   }
 }
 
-/// A category glyph: Material's plain icon, or Mornye's white symbol on a
+/// A category glyph: Material's plain icon, or Mornye Neo's white symbol on a
 /// tile in the category's color, as in System Settings.
 class _CategoryIcon extends StatelessWidget {
   const _CategoryIcon({
@@ -1408,7 +1407,7 @@ class _CategoryIcon extends StatelessWidget {
             : colorScheme.onSurfaceVariant,
       );
     }
-    final desktop = MornyeSettingsTheme.desktopList(context);
+    final desktop = MornyeNeoSettingsTheme.desktopList(context);
     return Container(
       width: desktop ? 20 : 24,
       height: desktop ? 20 : 24,

@@ -278,9 +278,8 @@ extension _HomeTabSearchWideUI on _HomeTabState {
 
   Widget _buildSearchTopResults(List<Widget> cards) {
     final edge = searchCoverEdge(context);
-    final height = MediaQuery.textScalerOf(
-      context,
-    ).scale(searchTopResultHeight);
+    final height = MediaQuery.textScalerOf(context)
+        .scale(searchTopResultHeight);
     return SliverPadding(
       padding: EdgeInsetsDirectional.fromSTEB(edge, 0, edge, 8),
       sliver: SliverLayoutInfoBuilder<double>(
@@ -774,7 +773,7 @@ class _SearchSongCoverCell extends ConsumerWidget {
             isInLocalLibrary: isInLocalLibrary,
             onDownload: onDownload,
           ),
-          // A Mornye computer keeps shelf tiles still, menus on a right click.
+          // A Mornye Neo computer keeps shelf tiles still, menus on a right click.
           onLongPress: desktopMornye ? null : () => showOptions(held: true),
           borderRadius: radius,
           // The M3 hover state layer; a pointer press shows as a state
@@ -938,7 +937,7 @@ class _SearchCoverCell extends StatelessWidget {
 
     final textAlign = isArtist ? TextAlign.center : TextAlign.start;
     final desktopMaterial = isDesktopPlatform && !mornye;
-    return MornyeZoomSource(
+    return MornyeNeoZoomSource(
       radius: radius.topLeft.x,
       child: DesktopContextMenuRegion(
         onContextMenu: (position) => showContextMenu(
@@ -966,7 +965,7 @@ class _SearchCoverCell extends StatelessWidget {
             onTap: onTap,
             borderRadius: radius,
             // The M3 hover state layer; a pointer press shows as a state
-            // layer rather than a ripple. A Mornye computer keeps tiles still.
+            // layer rather than a ripple. A Mornye Neo computer keeps tiles still.
             hoverColor: desktopMornye
                 ? Colors.transparent
                 : mornye

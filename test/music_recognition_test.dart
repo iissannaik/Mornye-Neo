@@ -4,16 +4,16 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/recognized_song.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/music_recognition_provider.dart';
-import 'package:mornye/screens/music_recognition_screen.dart';
-import 'package:mornye/services/music_recognition.dart';
-import 'package:mornye/services/music_recognition_library.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/recognized_song.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/music_recognition_provider.dart';
+import 'package:mornye_neo/screens/music_recognition_screen.dart';
+import 'package:mornye_neo/services/music_recognition.dart';
+import 'package:mornye_neo/services/music_recognition_library.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/tooltip_finder.dart';
@@ -592,7 +592,7 @@ void main() {
             ],
             child: MaterialApp(
               theme: style == 'mornye'
-                  ? MornyeTheme.build(Brightness.light)
+                  ? MornyeNeoTheme.build(Brightness.light)
                   : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -656,7 +656,7 @@ void main() {
         expect(find.text('Recently Identified'), findsOneWidget);
         expect(mic.stops, 1);
 
-        await tester.tap(find.text('Search in Mornye'));
+        await tester.tap(find.text('Search in Mornye Neo'));
         await settle(tester);
         expect(popped, ['Found Song Found Artist']);
         expect(tester.takeException(), isNull);
@@ -675,8 +675,8 @@ void main() {
         await settle(tester);
         recognizer.reply(RecognitionMatched(song(isrc: 'USX1')));
         await settle(tester);
-        expect(find.text('Play in Mornye'), findsOneWidget);
-        expect(find.text('Search in Mornye'), findsNothing);
+        expect(find.text('Play in Mornye Neo'), findsOneWidget);
+        expect(find.text('Search in Mornye Neo'), findsNothing);
       });
 
       testWidgets('with another player the button only says Play ($name)', (
@@ -694,7 +694,7 @@ void main() {
         recognizer.reply(RecognitionMatched(song(isrc: 'USX1')));
         await settle(tester);
         expect(find.text('Play'), findsOneWidget);
-        expect(find.text('Play in Mornye'), findsNothing);
+        expect(find.text('Play in Mornye Neo'), findsNothing);
       });
 
       testWidgets('shows no match, then cancel returns to idle ($name)', (
@@ -762,90 +762,90 @@ void main() {
       });
     }
 
-    testWidgets('a Mornye computer sets a calm centered state in small type', (
-      tester,
-    ) async {
-      SharedPreferences.setMockInitialValues({});
-      debugDesktopPlatformOverride = true;
-      addTearDown(() => debugDesktopPlatformOverride = null);
-      tester.view.physicalSize = const Size(1200, 900);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      final mic = FakeMicrophone();
-      final recognizer = FakeRecognizer();
-      final theme = MornyeTheme.build(Brightness.dark);
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            recognitionMicrophoneProvider.overrideWithValue(mic),
-            musicRecognizerProvider.overrideWithValue(recognizer),
-            recognitionLibraryProvider.overrideWithValue(FakeLibrary()),
-            playbackPlayingProvider.overrideWith((ref) => false),
-          ],
-          child: MaterialApp(
-            theme: theme,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: const MusicRecognitionScreen(listenOnOpen: false),
+    testWidgets(
+      'a Mornye Neo computer sets a calm centered state in small type',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({});
+        debugDesktopPlatformOverride = true;
+        addTearDown(() => debugDesktopPlatformOverride = null);
+        tester.view.physicalSize = const Size(1200, 900);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final mic = FakeMicrophone();
+        final recognizer = FakeRecognizer();
+        final theme = MornyeNeoTheme.build(Brightness.dark);
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              recognitionMicrophoneProvider.overrideWithValue(mic),
+              musicRecognizerProvider.overrideWithValue(recognizer),
+              recognitionLibraryProvider.overrideWithValue(FakeLibrary()),
+              playbackPlayingProvider.overrideWith((ref) => false),
+            ],
+            child: MaterialApp(
+              theme: theme,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const MusicRecognitionScreen(listenOnOpen: false),
+            ),
           ),
-        ),
-      );
-      await settle(tester);
-      // The window keeps its own gray instead of the black settings page.
-      expect(
-        tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor ??
-            Theme.of(
-              tester.element(find.byType(Scaffold)),
-            ).scaffoldBackgroundColor,
-        theme.scaffoldBackgroundColor,
-      );
-      final title = tester.widget<Text>(find.text("What's playing?"));
-      expect(title.style?.fontSize, 15);
-      expect(
-        tester.getSize(find.bySemanticsLabel('Start listening')).width,
-        96,
-      );
+        );
+        await settle(tester);
+        // The window keeps its own gray instead of the black settings page.
+        expect(
+          tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor ??
+              Theme.of(tester.element(find.byType(Scaffold)))
+                  .scaffoldBackgroundColor,
+          theme.scaffoldBackgroundColor,
+        );
+        final title = tester.widget<Text>(find.text("What's playing?"));
+        expect(title.style?.fontSize, 15);
+        expect(
+          tester.getSize(find.bySemanticsLabel('Start listening')).width,
+          96,
+        );
 
-      await tester.tap(find.bySemanticsLabel('Start listening'));
-      await settle(tester);
-      mic.feed(4);
-      await settle(tester);
-      recognizer.reply(
-        RecognitionMatched(
-          RecognizedSong(
-            key: '9',
-            title: 'Found Song',
-            artist: 'Found Artist',
-            album: 'Found Album',
-            recognizedAt: DateTime.utc(2026),
+        await tester.tap(find.bySemanticsLabel('Start listening'));
+        await settle(tester);
+        mic.feed(4);
+        await settle(tester);
+        recognizer.reply(
+          RecognitionMatched(
+            RecognizedSong(
+              key: '9',
+              title: 'Found Song',
+              artist: 'Found Artist',
+              album: 'Found Album',
+              recognizedAt: DateTime.utc(2026),
+            ),
           ),
-        ),
-      );
-      await settle(tester);
-      expect(find.text('Search in Mornye'), findsOneWidget);
-      // One line as an album page's actions: the capsule, then round
-      // buttons named by their help tags.
-      final shazam = findByTooltip('Open in Shazam');
-      final again = findByTooltip('Listen Again');
-      expect(shazam, findsOneWidget);
-      expect(again, findsOneWidget);
-      expect(find.text('Open in Shazam'), findsNothing);
-      final line = tester.getCenter(find.text('Search in Mornye')).dy;
-      expect(tester.getCenter(shazam).dy, moreOrLessEquals(line, epsilon: 1));
-      expect(tester.getCenter(again).dy, moreOrLessEquals(line, epsilon: 1));
-      expect(
-        tester.getCenter(find.text('Search in Mornye')).dx,
-        lessThan(tester.getCenter(shazam).dx),
-      );
-      expect(find.text('Found Album'), findsOneWidget);
-      // Details and history sit on hairlines, not in filled groups.
-      expect(find.byType(SettingsGroup), findsNothing);
-      expect(find.byType(ListTile), findsNothing);
-      expect(find.text('Recently Identified'), findsOneWidget);
-      final history = tester.widget<Text>(find.text('Found Song').last);
-      expect(history.style?.fontSize, 13);
-      expect(tester.takeException(), isNull);
-    });
+        );
+        await settle(tester);
+        expect(find.text('Search in Mornye Neo'), findsOneWidget);
+        // One line as an album page's actions: the capsule, then round
+        // buttons named by their help tags.
+        final shazam = findByTooltip('Open in Shazam');
+        final again = findByTooltip('Listen Again');
+        expect(shazam, findsOneWidget);
+        expect(again, findsOneWidget);
+        expect(find.text('Open in Shazam'), findsNothing);
+        final line = tester.getCenter(find.text('Search in Mornye Neo')).dy;
+        expect(tester.getCenter(shazam).dy, moreOrLessEquals(line, epsilon: 1));
+        expect(tester.getCenter(again).dy, moreOrLessEquals(line, epsilon: 1));
+        expect(
+          tester.getCenter(find.text('Search in Mornye Neo')).dx,
+          lessThan(tester.getCenter(shazam).dx),
+        );
+        expect(find.text('Found Album'), findsOneWidget);
+        // Details and history sit on hairlines, not in filled groups.
+        expect(find.byType(SettingsGroup), findsNothing);
+        expect(find.byType(ListTile), findsNothing);
+        expect(find.text('Recently Identified'), findsOneWidget);
+        final history = tester.widget<Text>(find.text('Found Song').last);
+        expect(history.style?.fontSize, 13);
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 }
 

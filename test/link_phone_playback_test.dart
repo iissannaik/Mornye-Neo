@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/services/link/desktop/link_phone_playback.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/services/playable_media.dart';
+import 'package:mornye_neo/services/cover_store.dart';
+import 'package:mornye_neo/services/link/desktop/link_phone_playback.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/playable_media.dart';
 
 void main() {
   // Phone songs bring their covers as files; none is a network cover.

@@ -109,9 +109,8 @@ extension _QueueTabSections on _QueueTabState {
     if (date.length >= 7 && date[4] == '-') {
       final month = int.tryParse(date.substring(5, 7));
       if (month != null && month >= 1 && month <= 12) {
-        return _monthYearFormat(
-          context,
-        ).format(DateTime(int.parse(year), month));
+        return _monthYearFormat(context)
+            .format(DateTime(int.parse(year), month));
       }
     }
     return year;
@@ -258,7 +257,7 @@ extension _QueueTabSections on _QueueTabState {
   /// Sort, filter and, given a [viewMode], the list/grid switch of a Library
   /// page, led by Shuffle where [onShuffle] is given. Material 3 Expressive
   /// joins them in one connected button group with the labels and tooltips
-  /// of the separate buttons, which Mornye and reduced motion keep.
+  /// of the separate buttons, which Mornye Neo and reduced motion keep.
   List<Widget> _buildLibraryTools(
     BuildContext context, {
     String? viewMode,
@@ -319,7 +318,7 @@ extension _QueueTabSections on _QueueTabState {
 
   /// Shuffle on the Songs page. Material shows it as one of the page's
   /// tools: the first segment of their group ([_buildLibraryTools]), or
-  /// this plain icon button where the tools are separate buttons. Mornye
+  /// this plain icon button where the tools are separate buttons. Mornye Neo
   /// uses the gray Shuffle capsule of its collection headers, across the
   /// page on phones.
   Widget _buildLibraryShuffleButton(
@@ -493,9 +492,8 @@ extension _QueueTabSections on _QueueTabState {
                     child: Text(
                       context.l10n.libraryArtistsEmpty,
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
+                      style: Theme.of(context).textTheme.bodyLarge
+                          ?.copyWith(color: colorScheme.onSurfaceVariant),
                     ),
                   ),
                 ),
@@ -601,9 +599,8 @@ extension _QueueTabSections on _QueueTabState {
                     child: Text(
                       context.l10n.libraryGenresEmpty,
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
+                      style: Theme.of(context).textTheme.bodyLarge
+                          ?.copyWith(color: colorScheme.onSurfaceVariant),
                     ),
                   ),
                 ),
@@ -846,15 +843,13 @@ class _BrowseRow extends StatelessWidget {
                         entry.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: Theme.of(context).textTheme.bodyLarge
+                            ?.copyWith(fontWeight: FontWeight.w600),
                       ),
                       Text(
                         context.l10n.tracksCount(entry.trackCount),
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: colors.onSurfaceVariant,
-                        ),
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: colors.onSurfaceVariant),
                       ),
                     ],
                   ),

@@ -8,59 +8,61 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/clickable_metadata.dart'
+import 'package:mornye_neo/controllers/clickable_metadata.dart'
     show pushViaPreferredNavigator;
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/controllers/player_track_navigation.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart'
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/controllers/player_track_navigation.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/lyrics_translation_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart'
     show lowEndDeviceProvider;
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/screens/equalizer_screen.dart';
-import 'package:mornye/screens/lyrics_share_screen.dart';
-import 'package:mornye/services/playback_deck.dart' show playbackTempoSupport;
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/cover_palette.dart' show CoverSourceColorBuilder;
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart'
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/song_lyrics_offset_provider.dart';
+import 'package:mornye_neo/screens/equalizer_screen.dart';
+import 'package:mornye_neo/screens/lyrics_share_screen.dart';
+import 'package:mornye_neo/services/playback_deck.dart'
+    show playbackTempoSupport;
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/cover_palette.dart'
+    show CoverSourceColorBuilder;
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/player_artwork_theme.dart';
+import 'package:mornye_neo/utils/playback_seek_preview.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_commands.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_inspector.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_player_bar.dart'
     show toggleDesktopMiniPlayer;
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/desktop/playing_song_file_actions.dart';
-import 'package:mornye/widgets/lyrics_options_button.dart';
-import 'package:mornye/widgets/material_player_backdrop.dart';
-import 'package:mornye/widgets/mini_player_glyph.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/mornye_moving_backdrop.dart';
-import 'package:mornye/widgets/mornye_playback_button.dart';
-import 'package:mornye/widgets/mornye_player_background.dart';
-import 'package:mornye/widgets/mornye_player_queue.dart';
-import 'package:mornye/widgets/no_scrollbars.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/player_details_sheet.dart';
-import 'package:mornye/widgets/player_kinds/player_chapters_sheet.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_actions.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_widgets.dart';
-import 'package:mornye/widgets/player_kinds/player_sleep_timer.dart';
-import 'package:mornye/widgets/player_lyrics_section.dart';
-import 'package:mornye/widgets/player_metadata_title.dart';
-import 'package:mornye/widgets/playback_source_label.dart';
-import 'package:mornye/widgets/playback_tempo_sheet.dart';
-import 'package:mornye/widgets/player_playback_controls.dart';
-import 'package:mornye/widgets/player_track_crossfade.dart';
-import 'package:mornye/widgets/player_volume_control.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
-import 'package:mornye/widgets/song_share_sheet.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_window.dart';
+import 'package:mornye_neo/widgets/desktop/playing_song_file_actions.dart';
+import 'package:mornye_neo/widgets/lyrics_options_button.dart';
+import 'package:mornye_neo/widgets/material_player_backdrop.dart';
+import 'package:mornye_neo/widgets/mini_player_glyph.dart';
+import 'package:mornye_neo/widgets/mornye_neo_context_menu.dart';
+import 'package:mornye_neo/widgets/mornye_neo_moving_backdrop.dart';
+import 'package:mornye_neo/widgets/mornye_neo_playback_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_background.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_queue.dart';
+import 'package:mornye_neo/widgets/no_scrollbars.dart';
+import 'package:mornye_neo/widgets/player_artwork.dart';
+import 'package:mornye_neo/widgets/player_details_sheet.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_chapters_sheet.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_kind_actions.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_kind_state.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_kind_widgets.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_sleep_timer.dart';
+import 'package:mornye_neo/widgets/player_lyrics_section.dart';
+import 'package:mornye_neo/widgets/player_metadata_title.dart';
+import 'package:mornye_neo/widgets/playback_source_label.dart';
+import 'package:mornye_neo/widgets/playback_tempo_sheet.dart';
+import 'package:mornye_neo/widgets/player_playback_controls.dart';
+import 'package:mornye_neo/widgets/player_track_crossfade.dart';
+import 'package:mornye_neo/widgets/player_volume_control.dart';
+import 'package:mornye_neo/widgets/playlist_picker_sheet.dart';
+import 'package:mornye_neo/widgets/song_share_sheet.dart';
 
 /// Now Playing covers the desktop window: cover, title and transport on the
 /// leading side, lyrics or Up Next ([desktopInspectorPanel]) on the trailing
@@ -176,7 +178,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
   Widget _buildPlayer(BuildContext context, MediaItem? mediaItem) {
     final mornye = context.isMornye;
     final theme = mornye
-        ? MornyeTheme.fromContext(context, brightness: Brightness.dark)
+        ? MornyeNeoTheme.fromContext(context, brightness: Brightness.dark)
         : Theme.of(context);
     final colorScheme = theme.colorScheme;
     return Theme(
@@ -187,7 +189,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
           fit: StackFit.expand,
           children: [
             if (mornye) ...[
-              MornyePlayerBackground(artUri: mediaItem?.artUri),
+              MornyeNeoPlayerBackground(artUri: mediaItem?.artUri),
               // Opt-in, as on the phone; the reference app's page always
               // drifts. Watched here, so play and pause do not rebuild it.
               Consumer(
@@ -196,7 +198,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
                       settingsProvider.select((s) => s.playerMovingBackground),
                     )
                     ? const SizedBox.shrink()
-                    : MornyeMovingBackdrop(
+                    : MornyeNeoMovingBackdrop(
                         key: const ValueKey('desktop-now-playing-drift'),
                         artUri: mediaItem?.artUri?.toString(),
                         visible: true,
@@ -299,7 +301,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
                       return Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          // Mornye reaches Speed and pitch from its More
+                          // Mornye Neo reaches Speed and pitch from its More
                           // menu; the Material player has no More menu. A
                           // station has no speed to set.
                           if (!mornye && !kind.isLive) ...[
@@ -380,7 +382,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
     if (panel != null) _lastPanel = panel;
     final reduce = MediaQuery.disableAnimationsOf(context);
     // Opening follows the inspector's motion; closing matches its exit
-    // (the same timed curve in Mornye, M3 accelerate in Material).
+    // (the same timed curve in Mornye Neo, M3 accelerate in Material).
     final motion = panel != null || context.isMornye
         ? desktopInspectorMotion(context)
         : AppMotionSpec(
@@ -462,7 +464,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
     final width = constraints.maxWidth;
     final size = progress.clamp(0.0, 1.0);
     final mornye = context.isMornye;
-    // Mornye keeps the reference app's column: 28% of the window, at least
+    // Mornye Neo keeps the reference app's column: 28% of the window, at least
     // 360, beside a panel that takes the trailing half.
     final columnWidth = mornye
         ? math.max(360.0, width * 0.28)
@@ -531,7 +533,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
         : AppMotion.effects(
             context,
             const AppMotionSpec(Duration.zero, Curves.linear),
-            mornye: MornyeMotion.effects,
+            mornye: MornyeNeoMotion.effects,
           );
     final switchDuration = crossFade.duration;
     return Padding(
@@ -596,7 +598,7 @@ class _DesktopNowPlayingState extends ConsumerState<DesktopNowPlaying> {
                                   top: 17.5,
                                   end: 12,
                                 ),
-                                child: MornyePlayerQueue(
+                                child: MornyeNeoPlayerQueue(
                                   colorScheme: colorScheme,
                                   panel: true,
                                   modeLabels: true,
@@ -691,7 +693,7 @@ class _PlayerColumn extends StatelessWidget {
       mediaItem.artist,
       mediaItem.album,
     ].whereType<String>().where((part) => part.trim().isNotEmpty).join(' · ');
-    // Mornye's title is fully white and its subtitle white at 56%, as the
+    // Mornye Neo's title is fully white and its subtitle white at 56%, as the
     // reference app's measure over the artwork.
     final subtitleStyle = mornye
         ? textTheme.bodyMedium?.copyWith(
@@ -793,7 +795,7 @@ class _PlayerColumn extends StatelessWidget {
 const _actionIconSize = 14.0;
 const _actionPadding = EdgeInsets.all(6);
 
-/// Mornye's cover steps back while paused, as the reference app's does,
+/// Mornye Neo's cover steps back while paused, as the reference app's does,
 /// and springs on from where it is when playback flips.
 class _MornyeCoverScale extends ConsumerStatefulWidget {
   const _MornyeCoverScale({required this.child});
@@ -829,7 +831,7 @@ class _MornyeCoverScaleState extends ConsumerState<_MornyeCoverScale>
       }
       _scale.animateWith(
         SpringSimulation(
-          MornyeMotion.slowSpring,
+          MornyeNeoMotion.slowSpring,
           _scale.value,
           target,
           _scale.velocity,
@@ -928,7 +930,7 @@ Future<void> showDesktopPlayerMoreMenu(
   final loved =
       track != null && ref.read(libraryCollectionsProvider).isLoved(track);
   BuildContext? menu;
-  MornyeMenuAction row(
+  MornyeNeoMenuAction row(
     BuildContext menuContext,
     String value,
     String label, {
@@ -939,7 +941,7 @@ Future<void> showDesktopPlayerMoreMenu(
     bool destructive = false,
   }) {
     menu = menuContext;
-    return MornyeMenuAction(
+    return MornyeNeoMenuAction(
       icon: icon,
       label: label,
       subtitle: subtitle,
@@ -972,19 +974,19 @@ Future<void> showDesktopPlayerMoreMenu(
       );
   final player = ref.read(musicPlayerControllerProvider);
   // The sleep timer, with when it stops playback while one runs.
-  MornyeMenuAction sleepRow(BuildContext menuContext) => row(
+  MornyeNeoMenuAction sleepRow(BuildContext menuContext) => row(
     menuContext,
     'sleep',
     l10n.nowPlayingSleepTimer,
     subtitle: playerSleepTimerSubtitle(context, player, kind: kind),
   );
-  List<MornyeMenuAction> extraGroup(BuildContext menuContext) => [
+  List<MornyeNeoMenuAction> extraGroup(BuildContext menuContext) => [
     for (final (index, extra) in extras.indexed)
       row(menuContext, 'extra:$index', extra.label),
   ];
   // A station, episode or book file: its own actions and the playback
   // ones that apply, none of a song's.
-  List<List<MornyeMenuAction>> kindGroups(BuildContext menuContext) => [
+  List<List<MornyeNeoMenuAction>> kindGroups(BuildContext menuContext) => [
     [
       if (kind.isLive)
         row(
@@ -1023,7 +1025,7 @@ Future<void> showDesktopPlayerMoreMenu(
     anchor: menuAnchor,
     preferAbove: true,
     maxWidth: 240,
-    builder: (menuContext) => MornyeContextMenu(
+    builder: (menuContext) => MornyeNeoContextMenu(
       dense: true,
       groups: !kind.isSong
           ? kindGroups(menuContext)
@@ -1208,7 +1210,7 @@ class _PlayerMoreButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Builder(
-    builder: (buttonContext) => MornyePlaybackButton(
+    builder: (buttonContext) => MornyeNeoPlaybackButton(
       icon: CupertinoIcons.ellipsis,
       tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
       color: colorScheme.onSurface,
@@ -1237,7 +1239,7 @@ class _Capsule extends StatelessWidget {
     final fill = mornye
         ? Colors.white.withValues(alpha: 0.14)
         : scheme.surfaceContainerHigh.withValues(alpha: 0.72);
-    // Mornye's capsule is 36 pt tall with a glass rim, its buttons plain
+    // Mornye Neo's capsule is 36 pt tall with a glass rim, its buttons plain
     // glyphs 35 pt apart.
     final capsule = DecoratedBox(
       decoration: ShapeDecoration(color: fill, shape: const StadiumBorder()),
@@ -1327,7 +1329,7 @@ class _RoundButton extends StatelessWidget {
   final VoidCallback onPressed;
   final bool selected;
 
-  /// Mornye only: a drawn glyph in place of [icon].
+  /// Mornye Neo only: a drawn glyph in place of [icon].
   final Widget? glyph;
 
   @override

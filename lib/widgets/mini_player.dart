@@ -10,44 +10,45 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_3_expressive/components/progress_indicators/components/m3e_linear_progress_painter.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/providers/player_artwork_video_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/screens/now_playing_screen.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
-import 'package:mornye/widgets/expressive_playback_transport.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/link/link_devices_sheet.dart';
-import 'package:mornye/widgets/overflow_marquee.dart';
-import 'package:mornye/widgets/player_artwork.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_widgets.dart';
-import 'package:mornye/widgets/player_track_crossfade.dart';
-import 'package:mornye/widgets/player_track_swipe.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/swipe_commit_haptic.dart';
-import 'package:mornye/widgets/mini_player_hold_menu.dart';
-import 'package:mornye/widgets/motion_header_banner.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart' show mornyeMenuAnchor;
-import 'package:mornye/widgets/mornye_glass_press.dart';
-import 'package:mornye/widgets/mornye_player_background.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/player_motion_artwork_provider.dart';
+import 'package:mornye_neo/providers/player_artwork_video_provider.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/cover_palette.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/player_artwork_theme.dart';
+import 'package:mornye_neo/screens/now_playing_screen.dart';
+import 'package:mornye_neo/services/link/features/link_phone_client.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
+import 'package:mornye_neo/widgets/audio_quality_badges.dart';
+import 'package:mornye_neo/widgets/expressive_playback_transport.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/decorative_phase.dart';
+import 'package:mornye_neo/widgets/link/link_devices_sheet.dart';
+import 'package:mornye_neo/widgets/overflow_marquee.dart';
+import 'package:mornye_neo/widgets/player_artwork.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_kind_state.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_kind_widgets.dart';
+import 'package:mornye_neo/widgets/player_track_crossfade.dart';
+import 'package:mornye_neo/widgets/player_track_swipe.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/swipe_commit_haptic.dart';
+import 'package:mornye_neo/widgets/mini_player_hold_menu.dart';
+import 'package:mornye_neo/widgets/motion_header_banner.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/mornye_neo_context_menu.dart'
+    show mornyeMenuAnchor;
+import 'package:mornye_neo/widgets/mornye_neo_glass_press.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_background.dart'
     show mornyePlayerGradient;
 
 class MiniPlayer extends ConsumerStatefulWidget {
@@ -102,7 +103,7 @@ class _MiniPlayerState extends ConsumerState<MiniPlayer> {
   }
 
   void _warmFullScreenArtwork(Uri? artUri) {
-    // Both Mornye cover styles open at this width, Material only its
+    // Both Mornye Neo cover styles open at this width, Material only its
     // full-screen one.
     if (isDesktopPlatform ||
         artUri == null ||
@@ -123,7 +124,7 @@ class _MiniPlayerState extends ConsumerState<MiniPlayer> {
     unawaited(precacheImage(provider, context, onError: (_, _) {}));
   }
 
-  // The Mornye full player shades itself from the cover's source colour;
+  // The Mornye Neo full player shades itself from the cover's source colour;
   // resolving it with the track lets the player open on its final colour.
   void _warmCoverColour(Uri? artUri) {
     if (!context.isMornye || artUri == _warmedArtUri) return;
@@ -170,7 +171,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
   final _surfaceKey = GlobalKey();
   final _artworkKey = GlobalKey();
 
-  /// The Mornye bar's glass, which its hold menu's card lifts out of.
+  /// The Mornye Neo bar's glass, which its hold menu's card lifts out of.
   final _barKey = GlobalKey();
 
   Rect? _bounds(GlobalKey key) {
@@ -237,7 +238,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     }
   }
 
-  /// Whether the Mornye player opens with its cover across the page, by the
+  /// Whether the Mornye Neo player opens with its cover across the page, by the
   /// cover style or around the song's animated cover. No square cover rises
   /// out of the bar onto such a page.
   bool _opensFullBleed(MediaItem mediaItem) {
@@ -305,7 +306,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
           : AppMotion.spatial(
               context,
               const AppMotionSpec(Duration.zero, Curves.linear),
-              mornye: MornyeMotion.standard,
+              mornye: MornyeNeoMotion.standard,
             ),
     );
   }
@@ -427,7 +428,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
         mornye && miniArtwork != null && !_opensFullBleed(mediaItem)
         ? NowPlayingRoute.restingCoverFor(screenSize)
         : null;
-    // The Material bar hides under its preview; Mornye's lends it its cover.
+    // The Material bar hides under its preview; Mornye Neo's lends it its cover.
     if (miniBounds != null &&
         !miniBounds.isEmpty &&
         (!mornye || restingCover != null)) {
@@ -509,7 +510,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                   ],
                 );
               }
-              // Mornye grows out of its capsule as the player then does.
+              // Mornye Neo grows out of its capsule as the player then does.
               final grows = miniBounds != null && !miniBounds.isEmpty;
               if (grows && restingCover != null) {
                 // The cover takes the path the player's own then takes on,
@@ -707,7 +708,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     }
     final gen = ++_dragSettleGen;
     final spring = context.isMornye
-        ? MornyeMotion.standardSpring
+        ? MornyeNeoMotion.standardSpring
         : MotionPace.spring(M3EMotion.spatialDefault.toDescription());
     controller
         .animateWith(
@@ -831,9 +832,8 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
           child: ExplicitTrackTitle(
             title: mediaItem.title,
             explicit: parseExplicitFlag(mediaItem.extras?['explicit']) == true,
-            style: Theme.of(
-              context,
-            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+            style: Theme.of(context).textTheme.titleSmall
+                ?.copyWith(fontWeight: FontWeight.w600),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -897,7 +897,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
         ? controller.skipBack
         : controller.next;
     final compact = mornye && widget.compact;
-    // Every marquee frame re-filters the glass chrome around it, so Mornye
+    // Every marquee frame re-filters the glass chrome around it, so Mornye Neo
     // stops the title after a few passes on every glass level.
     final marqueeCycles = mornye ? 2 : null;
     final surface = KeyedSubtree(
@@ -906,7 +906,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
         color: Colors.transparent,
         child: InkWell(
           onTap: _openNowPlaying,
-          // Mornye on touch: a hold shows what is playing over its menu.
+          // Mornye Neo on touch: a hold shows what is playing over its menu.
           onLongPress: mornye && !isDesktopPlatform
               ? () {
                   final surface = _barKey.currentContext;
@@ -970,7 +970,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                         child: SizedBox(
                           width: context.tokens.coverMini,
                           height: context.tokens.coverMini,
-                          // A closing Mornye player lands its own cover here,
+                          // A closing Mornye Neo player lands its own cover here,
                           // and a drag up lifts one off; two would show.
                           child: ListenableBuilder(
                             listenable: _coverAway,
@@ -1149,11 +1149,11 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                     valueListenable: _lifted,
                     builder: (context, lifted, child) =>
                         Opacity(opacity: lifted ? 0 : 1, child: child),
-                    child: MornyeGlassPress(
+                    child: MornyeNeoGlassPress(
                       key: _barKey,
                       radius: 32,
-                      child: MornyeGlass.navigation(
-                        tintOpacity: MornyeTheme.chromeOpacity(context),
+                      child: MornyeNeoGlass.navigation(
+                        tintOpacity: MornyeNeoTheme.chromeOpacity(context),
                         blurEnabled: ref.watch(mornyeBlurEnabledProvider),
                         child: swipeable,
                       ),
@@ -1188,7 +1188,7 @@ PlayerArtworkSong _motionSong(MediaItem mediaItem) => (
   source: mediaItem.extras?['source']?.toString() ?? '',
 );
 
-/// The bar's cover. Mornye plays a song's animated cover in it as the player
+/// The bar's cover. Mornye Neo plays a song's animated cover in it as the player
 /// does, on the decoder the player then borrows: a closing player lands the
 /// picture the bar goes on showing. A leaf of its own, so looking the clip
 /// up does not rebuild the bar.

@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:mornye/services/cover_download_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/file_access.dart';
+import 'package:mornye_neo/services/cover_download_service.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/file_access.dart';
 import 'package:path/path.dart' as p;
 
 /// Files episode downloads in a folder the listener chose: a folder path, or

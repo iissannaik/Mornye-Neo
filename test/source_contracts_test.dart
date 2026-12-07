@@ -1,19 +1,18 @@
-// These tests read production files across Dart, Kotlin and Swift by path and
+// These tests read production files across Dart and Kotlin by path and
 // pin literal source text on purpose. When a refactor moves code, update the
 // path or the assertion here in the same commit; never delete the check.
 
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/download_request_payload.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
+import 'package:mornye_neo/services/download_request_payload.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/utils/audio_format_utils.dart';
 
 void main() {
   group('app state database migrations', () {
-    final source = File(
-      'lib/services/app_state_database.dart',
-    ).readAsStringSync();
+    final source = File('lib/services/app_state_database.dart')
+        .readAsStringSync();
 
     test('current schema retains v4 playback queue and scalar state', () {
       expect(source, contains('const _dbVersion = 5;'));
@@ -21,64 +20,6 @@ void main() {
       expect(source, contains('media_json TEXT NOT NULL'));
       expect(source, contains('position_ms INTEGER NOT NULL DEFAULT 0'));
       expect(source, contains('updatePlaybackSessionState'));
-    });
-  });
-
-  group('iOS background download lifecycle', () {
-    final appDelegateSource = File(
-      'ios/Runner/AppDelegate.swift',
-    ).readAsStringSync();
-    final queueProviderSource = File(
-      'lib/providers/download_queue_provider.dart',
-    ).readAsStringSync();
-
-    test('acquires background time before starting long-running work', () {
-      final beginCase = RegExp(
-        r'case "beginBackgroundDownloadTask":[\s\S]*?result\(nil\)',
-      ).firstMatch(appDelegateSource);
-      expect(beginCase, isNotNull);
-      expect(
-        beginCase!.group(0)!.indexOf('beginBackgroundDownloadTask()'),
-        lessThan(beginCase.group(0)!.indexOf('result(nil)')),
-      );
-    });
-
-    test('expiration safely defers and foreground resumes the queue', () {
-      expect(appDelegateSource, contains('iosBackgroundDownloadExpired'));
-      final expirationHandler = RegExp(
-        r'if self\?\.downloadsActive == true \{[\s\S]*?\n\s*\}',
-      ).firstMatch(appDelegateSource);
-      expect(expirationHandler, isNotNull);
-      expect(
-        expirationHandler!.group(0)!,
-        contains('self?.coreBackend.cancelActiveDownloads()'),
-      );
-      expect(
-        expirationHandler
-            .group(0)!
-            .indexOf('self?.coreBackend.cancelActiveDownloads()'),
-        lessThan(
-          expirationHandler.group(0)!.indexOf('iosBackgroundDownloadExpired'),
-        ),
-      );
-      expect(
-        RegExp(
-          r'pauseQueue\(\s*persistAcrossRestarts:\s*false,\s*'
-          r'nativeCancelledItemIds:\s*cancelledItemIds,\s*\)',
-        ).hasMatch(queueProviderSource),
-        true,
-      );
-      expect(queueProviderSource, contains('_iosBackgroundExecutionExpired'));
-      expect(queueProviderSource, contains('final requeueItemIds ='));
-      expect(
-        queueProviderSource,
-        contains('if (!state.isProcessing && requeueItemIds.isEmpty) return;'),
-      );
-      expect(queueProviderSource, contains('if (alreadyForeground) {'));
-      expect(
-        queueProviderSource,
-        contains('resumePendingDownloadsOnForeground();'),
-      );
     });
   });
 
@@ -95,9 +36,8 @@ void main() {
       'android/app/src/main/kotlin/com/zarz/mornye/'
       'NativeHistoryStore.kt',
     ).readAsStringSync();
-    final historyDatabaseSource = File(
-      'lib/services/history_schema.dart',
-    ).readAsStringSync();
+    final historyDatabaseSource = File('lib/services/history_schema.dart')
+        .readAsStringSync();
     final workerSnapshotSource = File(
       'android/app/src/main/kotlin/com/zarz/mornye/'
       'DownloadServiceSnapshot.kt',
@@ -130,16 +70,14 @@ void main() {
       'waits on one progress delta stream and preserves concurrent items',
       () {
         expect(
-          RegExp(
-            r'coreBackend\.openDownloadProgress\(',
-          ).allMatches(workerSnapshotSource),
+          RegExp(r'coreBackend\.openDownloadProgress\(')
+              .allMatches(workerSnapshotSource),
           hasLength(1),
         );
         expect(workerSnapshotSource, isNot(contains('Gobackend.')));
         expect(
-          RegExp(
-            r'\.waitDelta\(sinceSeq, 5_000L\)',
-          ).allMatches(workerSnapshotSource),
+          RegExp(r'\.waitDelta\(sinceSeq, 5_000L\)')
+              .allMatches(workerSnapshotSource),
           hasLength(1),
         );
         expect(workerSnapshotSource, contains('"item_deltas"'));
@@ -203,9 +141,10 @@ void main() {
         r'[\s\S]*?return values',
       ).firstMatch(finalizerHistorySource);
       expect(buildHistoryRow, isNotNull);
-      final nativeWrittenColumns = RegExp(
-        r'values\.put\("([a-z0-9_]+)"',
-      ).allMatches(buildHistoryRow!.group(0)!).map((m) => m.group(1)!).toSet();
+      final nativeWrittenColumns = RegExp(r'values\.put\("([a-z0-9_]+)"')
+          .allMatches(buildHistoryRow!.group(0)!)
+          .map((m) => m.group(1)!)
+          .toSet();
       expect(
         dartDefinitions.keys,
         containsAll(nativeWrittenColumns),

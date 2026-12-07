@@ -4,8 +4,8 @@ import 'dart:io';
 
 import 'package:ffmpeg_kit_flutter_new_audio/media_information.dart';
 import 'package:flutter/foundation.dart';
-import 'package:mornye/models/ffmpeg_models.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/models/ffmpeg_models.dart';
+import 'package:mornye_neo/utils/logger.dart';
 import 'package:path/path.dart' as p;
 
 final _log = AppLogger('FFmpeg');
@@ -19,7 +19,7 @@ class FFmpegUnavailableException implements Exception {
   final String tool;
 
   String get message =>
-      '$tool is not available. Reinstall Mornye, or set '
+      '$tool is not available. Reinstall Mornye Neo, or set '
       '${DesktopFFmpegTools.directoryVariable} to a folder that contains '
       'ffmpeg and ffprobe.';
 
@@ -122,8 +122,10 @@ class DesktopFFmpegTools {
 }
 
 /// Starts a tool process; injected by tests.
-typedef FFmpegProcessStarter =
-    Future<Process> Function(String executable, List<String> arguments);
+typedef FFmpegProcessStarter = Future<Process> Function(
+  String executable,
+  List<String> arguments,
+);
 
 /// Builds the probe model FFprobeKit returns from `ffprobe -print_format
 /// json` output. Returns null when ffprobe recognized nothing.

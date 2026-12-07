@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:mornye/services/lyrics_ai_client.dart';
+import 'package:mornye_neo/services/lyrics_ai_client.dart';
 
 Map<String, dynamic> _line(
   int id,
@@ -36,19 +36,15 @@ List<Map<String, dynamic>> _dto(Map<int, LyricsAiLine> lines) => [
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   tearDown(() => messenger.setMockMethodCallHandler(channel, null));
 
-  final fixtures =
-      (jsonDecode(
-                File(
-                  'test/fixtures/native_lyrics_translation_replies.json',
-                ).readAsStringSync(),
-              )
-              as List)
-          .cast<Map<String, dynamic>>();
+  final fixtures = (jsonDecode(
+    File('test/fixtures/native_lyrics_translation_replies.json')
+        .readAsStringSync(),
+  ) as List).cast<Map<String, dynamic>>();
   for (final fixture in fixtures) {
     test('shared parser contract: ${fixture['name']}', () async {
       final request = fixture['request'] as Map;

@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('LinkArrivingFiles');
 
@@ -13,12 +13,11 @@ final _log = AppLogger('LinkArrivingFiles');
 typedef LinkArrival = ({String path, String url, Future<void> done});
 
 /// Lets the player stream [path] from [url] until [done] completes.
-typedef LinkArrivalRegistrar =
-    void Function(
-      String path, {
-      required String url,
-      required Future<void> done,
-    });
+typedef LinkArrivalRegistrar = void Function(
+  String path, {
+  required String url,
+  required Future<void> done,
+});
 
 /// Serves song files a phone is still sending over loopback HTTP, so the
 /// desktop starts a song before its upload ends. A read waits for the bytes
@@ -45,9 +44,9 @@ class LinkArrivingFiles {
   static const _chunk = 256 * 1024;
   static const _kept = 32;
 
-  final _token = [
-    for (var i = 0; i < 16; i++) Random.secure().nextInt(256),
-  ].map((byte) => byte.toRadixString(16).padLeft(2, '0')).join();
+  final _token = [for (var i = 0; i < 16; i++) Random.secure().nextInt(256)]
+      .map((byte) => byte.toRadixString(16).padLeft(2, '0'))
+      .join();
   final _arrivals = <String, _Arrival>{};
   Future<HttpServer>? _server;
   bool _closed = false;
@@ -134,9 +133,8 @@ class LinkArrivingFiles {
     final size = arrival.size;
     var start = 0;
     var end = size - 1;
-    final range = RegExp(
-      r'^bytes=(\d*)-(\d*)$',
-    ).firstMatch(request.headers.value(HttpHeaders.rangeHeader) ?? '');
+    final range = RegExp(r'^bytes=(\d*)-(\d*)$')
+        .firstMatch(request.headers.value(HttpHeaders.rangeHeader) ?? '');
     if (range != null) {
       final first = int.tryParse(range[1]!);
       final last = int.tryParse(range[2]!);
@@ -338,7 +336,7 @@ class _Arrival {
   }
 
   void close() {
-    if (!_done.isCompleted) _fail('Mornye Link stopped');
+    if (!_done.isCompleted) _fail('Mornye Neo Link stopped');
     _timer.cancel();
   }
 }

@@ -2,19 +2,19 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/models/library_collections.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/music_player_provider.dart'
+import 'package:mornye_neo/models/library_collections.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart'
     show musicPlayerRuntimeProvider;
-import 'package:mornye/services/autoplay_personalization.dart'
+import 'package:mornye_neo/services/autoplay_personalization.dart'
     show AutoplayFeedbackKind, AutoplayLearningTrack;
-import 'package:mornye/services/library_collections_database.dart';
-import 'package:mornye/services/library_collections_hydration.dart';
-import 'package:mornye/services/collection_track_batch.dart';
-import 'package:mornye/services/playlist_cover_store.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/library_collections_database.dart';
+import 'package:mornye_neo/services/library_collections_hydration.dart';
+import 'package:mornye_neo/services/collection_track_batch.dart';
+import 'package:mornye_neo/services/playlist_cover_store.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
-export 'package:mornye/models/library_collections.dart';
+export 'package:mornye_neo/models/library_collections.dart';
 
 final _log = AppLogger('LibraryCollections');
 
@@ -184,9 +184,9 @@ class LibraryCollectionsNotifier extends Notifier<LibraryCollectionsState> {
       await dbDelete(key);
       if (!ref.mounted) return false;
       state = withList(
-        select(
-          state,
-        ).where((entry) => entry.key != key).toList(growable: false),
+        select(state)
+            .where((entry) => entry.key != key)
+            .toList(growable: false),
       );
       return false;
     }
@@ -367,9 +367,9 @@ class LibraryCollectionsNotifier extends Notifier<LibraryCollectionsState> {
     await dbDelete(key);
     if (!ref.mounted) return;
     state = withList(
-      select(
-        state,
-      ).where((entry) => keyOf(entry) != key).toList(growable: false),
+      select(state)
+          .where((entry) => keyOf(entry) != key)
+          .toList(growable: false),
     );
   });
 
@@ -930,7 +930,7 @@ class LibraryCollectionsNotifier extends Notifier<LibraryCollectionsState> {
     _invalidatePlaylistPickerSummaries();
   });
 
-  /// Reloads every collection after another writer (Mornye Link sync)
+  /// Reloads every collection after another writer (Mornye Neo Link sync)
   /// changed the database. Queued behind pending mutations.
   Future<void> reloadFromDatabase() => _mutate(() async {
     await _load();

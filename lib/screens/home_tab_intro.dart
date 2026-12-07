@@ -16,7 +16,7 @@ const _homeMornyeDesktopShelfGap = 20.0;
 const _homeDesktopColumnsMinWidth = 720.0;
 
 /// Whether Home lays out for a pointer and a wide pane rather than a phone:
-/// the Material desktop app. The Mornye style keeps its own Home.
+/// the Material desktop app. The Mornye Neo style keeps its own Home.
 bool _homeDesktop(BuildContext context) =>
     isDesktopPlatform && !context.isMornye;
 
@@ -381,10 +381,8 @@ Future<List<HomeRepeatTrack>> _homeRepeatTracks(
   };
   return [
     for (final total in totals)
-      if (matches[total.track.key]! case (
-        :final item,
-        :final hidden,
-      ) when !hidden && (item != null || exists[total.track.key]!))
+      if (matches[total.track.key]! case (:final item, :final hidden)
+          when !hidden && (item != null || exists[total.track.key]!))
         (track: total.track, item: item),
   ];
 }
@@ -440,7 +438,7 @@ class _HomeSections extends ConsumerWidget {
   /// Horizontal page margin, wider on tablets.
   final double inset;
 
-  /// On a Mornye phone each section resizes inside the page's lazy list.
+  /// On a Mornye Neo phone each section resizes inside the page's lazy list.
   final AppMotionSpec? sliverMotion;
 
   @override
@@ -461,7 +459,7 @@ class _HomeSections extends ConsumerWidget {
         ref.watch(playbackResumeProvider.select((s) => s.value != null));
     final mornye = context.isMornye;
     // Without a listening record the day's albums take On repeat's place.
-    // Mornye's Top Picks offer the first of them either way.
+    // Mornye Neo's Top Picks offer the first of them either way.
     final recordsListening =
         showPlayer &&
         ref.watch(settingsProvider.select((s) => s.listeningStatisticsEnabled));
@@ -634,7 +632,7 @@ class _HomeSections extends ConsumerWidget {
               inset: inset,
               child: const _HomeContinueListeningCard(),
             ),
-          // Mornye exposes these tools in the player and Settings.
+          // Mornye Neo exposes these tools in the player and Settings.
           if (hasShortcuts)
             HomeSection.shortcuts: _HomeSection(
               title: l10n.homeShortcuts,
@@ -798,7 +796,7 @@ class _HomeSections extends ConsumerWidget {
           minHeight: MediaQuery.sizeOf(context).height * (mornye ? 0.5 : 0.3),
         ),
         // With another app playing, nothing played is recorded here. A
-        // Mornye computer draws it as every page's gray notice.
+        // Mornye Neo computer draws it as every page's gray notice.
         child: EmptyState(
           icon: Icons.music_note,
           title: l10n.homeNothingYetTitle,
@@ -884,7 +882,7 @@ class _HomeSections extends ConsumerWidget {
       );
     }
 
-    // Mornye desktop spaces its sections as the reference app does.
+    // Mornye Neo desktop spaces its sections as the reference app does.
     final desktopMornye = mornye && isDesktopPlatform;
     return notice ??
         Padding(
@@ -1089,7 +1087,7 @@ class _HomeSection extends StatelessWidget {
         else
           Padding(
             padding: EdgeInsets.symmetric(
-              // A Mornye phone's cards start under the heading.
+              // A Mornye Neo phone's cards start under the heading.
               horizontal: context.isMornye && !isDesktopPlatform
                   ? inset + 8
                   : inset,
@@ -1186,7 +1184,7 @@ class _HomeContinueListeningCardState
     final album = mediaItem.album ?? '';
     final hero = widget.hero;
     final devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
-    // Mornye uses a neutral surface for the resume card.
+    // Mornye Neo uses a neutral surface for the resume card.
     final neutral = context.isMornye;
     final onContainer = neutral
         ? colorScheme.onSurface
@@ -1530,7 +1528,7 @@ class _HomeShelf extends StatelessWidget {
   /// Null for the platform's shelf cover size.
   final double? coverSize;
 
-  /// Sets every tile in rows on a Mornye computer, as a page that shows a
+  /// Sets every tile in rows on a Mornye Neo computer, as a page that shows a
   /// shelf in full.
   final bool wrap;
 
@@ -1588,7 +1586,7 @@ class _HomeShelfRows extends StatelessWidget {
 }
 
 /// Hands [builder] the shelf cover size, fitting about six covers across a
-/// Mornye desktop pane.
+/// Mornye Neo desktop pane.
 class _HomeShelfSize extends StatelessWidget {
   const _HomeShelfSize({required this.inset, required this.builder});
 
@@ -1625,7 +1623,7 @@ class _HomeShelfTile extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback? onLongPress;
 
-  /// Ends the title with the explicit mark on a Mornye computer, as the
+  /// Ends the title with the explicit mark on a Mornye Neo computer, as the
   /// reference app marks its shelves.
   final bool explicit;
 
@@ -1642,11 +1640,11 @@ class _HomeShelfTile extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final size = this.size ?? _homeShelfCoverSizeOf(context);
     final radius = _homeShelfRadiusOf(context);
-    // Mornye captions a cover in small regular type on every device; only
+    // Mornye Neo captions a cover in small regular type on every device; only
     // its desktop also sets the shelf's heading smaller.
     final compactText = context.isMornye;
     final marked = explicit && _homeCompactText(context);
-    final tile = MornyeZoomSource(
+    final tile = MornyeNeoZoomSource(
       radius: radius,
       child: Semantics(
         button: true,
@@ -2304,7 +2302,7 @@ class _HomeMixesShelf extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // A Mornye computer's shelves are as large as the reference app's.
+    // A Mornye Neo computer's shelves are as large as the reference app's.
     final coverSize = _homeCompactText(context)
         ? _homeMornyeDesktopCoverSize
         : _homeMixCoverSizeOf(context);
@@ -2336,7 +2334,7 @@ class _HomeMixesShelf extends StatelessWidget {
   }
 }
 
-/// The most Library albums and new releases Mornye's Top Picks offer.
+/// The most Library albums and new releases Mornye Neo's Top Picks offer.
 const _homeTopPickLibraryAlbums = 3;
 const _homeTopPickReleases = 2;
 
@@ -2431,7 +2429,7 @@ List<_TopPick> _homeTopPicksOrder({
   ]),
 ]);
 
-/// Mornye's first shelf: tall cards, a little over three to the pane on
+/// Mornye Neo's first shelf: tall cards, a little over three to the pane on
 /// desktop and one with its neighbor peeking on phones. Mixes and playlists
 /// are banners drawn here, whose color fields move; albums show their cover.
 class _HomeTopPicksShelf extends StatefulWidget {
@@ -2514,7 +2512,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
     required Widget child,
     required VoidCallback onTap,
   }) {
-    return MornyeZoomSource(
+    return MornyeNeoZoomSource(
       radius: 12,
       child: Semantics(
         button: true,
@@ -2538,7 +2536,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
     );
   }
 
-  /// Mixes and playlists share the banner, so they read as Mornye's own
+  /// Mixes and playlists share the banner, so they read as Mornye Neo's own
   /// whichever service a playlist came from.
   Widget _banner({
     required int seed,
@@ -2550,7 +2548,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
   }) => _card(
     label: subtitle.isEmpty ? title : '$title, $subtitle',
     onTap: onTap,
-    child: MornyeMixBanner(
+    child: MornyeNeoMixBanner(
       seed: seed,
       title: title,
       eyebrow: eyebrow,
@@ -2572,7 +2570,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
           label: '$title, $subtitle',
           onTap: () =>
               pushCardPage<void>(context, (_) => LibraryMixScreen(view: view)),
-          child: MornyeRadioPick(
+          child: MornyeNeoRadioPick(
             seed: seed!,
             title: title,
             subtitle: subtitle,
@@ -2617,7 +2615,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
           onTap: () => _openHomeLibraryAlbum(context, album),
           child: _LibraryAlbumArt(
             album: album,
-            builder: (context, artUri) => MornyeAlbumPick(
+            builder: (context, artUri) => MornyeNeoAlbumPick(
               artUri: artUri,
               title: album.name,
               eyebrow: l10n.homeFromYourLibrary,
@@ -2637,7 +2635,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
             coverUrl: release.coverUrl,
             extensionId: release.providerId,
           ),
-          child: MornyeAlbumPick(
+          child: MornyeNeoAlbumPick(
             artUri: release.coverUrl,
             title: release.name,
             eyebrow: l10n.homeNewRelease,
@@ -2657,7 +2655,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
               coverUrl: item.coverUrl,
             ),
           ),
-          child: MornyeAlbumPick(
+          child: MornyeNeoAlbumPick(
             artUri: item.coverUrl,
             title: item.name,
             eyebrow: l10n.recentTypeAlbum,
@@ -2758,7 +2756,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
 
         updateBanners(_shelfOffset);
         return SizedBox(
-          height: width / MornyeMixBanner.aspectRatio,
+          height: width / MornyeNeoMixBanner.aspectRatio,
           child: NotificationListener<Notification>(
             onNotification: (notification) {
               switch (notification) {
@@ -2786,7 +2784,7 @@ class _HomeTopPicksShelfState extends State<_HomeTopPicksShelf> {
   }
 }
 
-/// Mornye's first section: the day's mixes, with albums and the extension's
+/// Mornye Neo's first section: the day's mixes, with albums and the extension's
 /// playlists between them.
 class _HomeTopPicksSection extends ConsumerWidget {
   const _HomeTopPicksSection({
@@ -2879,7 +2877,7 @@ class _HomeShortcuts extends ConsumerWidget {
 
     // The first shortcut is the one emphasized action; the others share a
     // neutral tile so color marks importance rather than varying per tile.
-    // Mornye keeps all shortcut tiles neutral.
+    // Mornye Neo keeps all shortcut tiles neutral.
     final emphasized = context.isMornye ? -1 : 0;
     final tiles = [
       for (final (index, shortcut) in shortcuts.indexed)
@@ -3193,9 +3191,8 @@ class _HomeShortcutTile extends StatelessWidget {
       label,
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
-      style: Theme.of(
-        context,
-      ).textTheme.titleSmall?.copyWith(color: onContainer),
+      style: Theme.of(context).textTheme.titleSmall
+          ?.copyWith(color: onContainer),
     );
     final BorderRadius radius;
     final Widget content;

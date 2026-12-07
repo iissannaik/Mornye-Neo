@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/ffmpeg_conversion.dart';
-import 'package:mornye/services/ffmpeg_models.dart';
+import 'package:mornye_neo/services/ffmpeg_conversion.dart';
+import 'package:mornye_neo/services/ffmpeg_models.dart';
 
 void main() {
   late Directory directory;
@@ -24,9 +24,8 @@ void main() {
     'conversion preserves existing sibling and handles quoted paths',
     () async {
       final source = await input('Song "live".m4a');
-      final sibling = await File(
-        '${directory.path}/Song "live".flac',
-      ).writeAsString('existing');
+      final sibling = await File('${directory.path}/Song "live".flac')
+          .writeAsString('existing');
       final result = await FFmpegConversion.convertM4aToFlac(
         source.path,
         sourceCodec: 'alac',
@@ -204,9 +203,8 @@ void main() {
     'native FLAC rename preserves sibling files and adds missing suffix',
     () async {
       final source = await input('Song.m4a');
-      final sibling = await File(
-        '${directory.path}/Song.flac',
-      ).writeAsString('existing');
+      final sibling = await File('${directory.path}/Song.flac')
+          .writeAsString('existing');
       final result = await FFmpegConversion.ensureNativeFlacExtension(
         source.path,
       );
@@ -278,9 +276,8 @@ void main() {
         final siblingBytes = await sibling.readAsBytes();
         final paths = await splitCue(source.path, (arguments) async {
           if (failure != 'empty') {
-            await File(
-              arguments[arguments.length - 2],
-            ).writeAsString('partial');
+            await File(arguments[arguments.length - 2])
+                .writeAsString('partial');
           }
           if (failure == 'throw') throw StateError('Fixture failure');
           return FFmpegResult(

@@ -5,8 +5,8 @@ import 'dart:typed_data';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mornye/services/download_request_payload.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/services/download_request_payload.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 import '../test/support/library_collections_benchmark.dart';
 
@@ -42,8 +42,7 @@ void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   final report = <String, dynamic>{
     'platform': Platform.operatingSystem,
-    'note':
-        'Real native cancellation bridge, five alternating old/new pairs per size. Bounded cancellation seeding and a 50ms settle are excluded. Measures reset dispatch latency and caller heartbeat, not download speed or FPS. iOS debug is correctness only.',
+    'note': 'Real native cancellation bridge, five alternating old/new pairs per size. Bounded cancellation seeding and a 50ms settle are excluded. Measures reset dispatch latency and caller heartbeat, not download speed or FPS. iOS debug is correctness only.',
   };
   var completed = 0;
   late Directory root;
@@ -140,7 +139,7 @@ registerExtension({
   testWidgets('malformed native batch does not reset any flags', (
     tester,
   ) async {
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.mornye.neo/backend');
     await PlatformBridge.cancelDownload('invalid-batch');
     await expectLater(
       channel.invokeMethod<void>('resetDownloadCancels', {

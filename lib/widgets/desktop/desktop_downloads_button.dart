@@ -1,18 +1,18 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/connected_icon_buttons.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/player_artwork.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/services/shell_navigation_service.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/connected_icon_buttons.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/player_artwork.dart';
 
 /// How many of [items] are active and their overall progress: waiting items
 /// count as not started. One pass, so a progress sample allocates nothing.
@@ -65,7 +65,7 @@ import 'package:mornye/widgets/player_artwork.dart';
 
 /// Opens the full download queue.
 void showDesktopDownloads() {
-  // Mornye lists downloads on their own sidebar page; Library would reopen
+  // Mornye Neo lists downloads on their own sidebar page; Library would reopen
   // whichever page it showed last, such as Songs.
   if (!ShellNavigationService.requestLibraryLink('downloads')) {
     ShellNavigationService.requestTab(ShellTab.library);
@@ -125,7 +125,7 @@ class _DesktopDownloadsButtonState
       ),
       menuChildren: [
         if (mornye)
-          MornyeGlassPanel.overlay(radius: 14, child: _popover)
+          MornyeNeoGlassPanel.overlay(radius: 14, child: _popover)
         else
           _popover,
       ],
@@ -144,7 +144,7 @@ class _DesktopDownloadsButtonState
               tooltip: label,
               color: mornye ? colorScheme.onSurface : null,
               onPressed: _toggle,
-              // Mornye sizes it with the other glyphs in the player capsule.
+              // Mornye Neo sizes it with the other glyphs in the player capsule.
               icon: SizedBox.square(
                 dimension: mornye ? 20 : 24,
                 child: Stack(

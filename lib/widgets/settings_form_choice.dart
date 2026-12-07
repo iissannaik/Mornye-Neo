@@ -1,11 +1,11 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/rendering.dart' show OverflowBoxFit;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart'
-    show MornyeContextMenu, MornyeMenuAction, showMornyeContextMenu;
-import 'package:mornye/widgets/settings_form.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/widgets/desktop/compact_menu.dart';
+import 'package:mornye_neo/widgets/mornye_neo_context_menu.dart'
+    show MornyeNeoContextMenu, MornyeNeoMenuAction, showMornyeContextMenu;
+import 'package:mornye_neo/widgets/settings_form.dart';
 
 /// A setting with a few choices in the Settings form, as the reference
 /// app's "Streaming:" row: the title right-aligned in the label column, a
@@ -201,12 +201,12 @@ class _SettingsFormPopUpState extends State<SettingsFormPopUp> {
     final chosen = await showMornyeContextMenu<int>(
       context: button,
       anchor: anchor,
-      builder: (menuContext) => MornyeContextMenu(
+      builder: (menuContext) => MornyeNeoContextMenu(
         dense: true,
         groups: [
           [
             for (final (index, label) in widget.labels.indexed)
-              MornyeMenuAction(
+              MornyeNeoMenuAction(
                 icon: null,
                 label: label,
                 selected: index == widget.selectedIndex,

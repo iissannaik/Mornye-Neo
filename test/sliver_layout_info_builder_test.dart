@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/mornye_artist_header.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/mornye_neo_artist_header.dart';
+import 'package:mornye_neo/widgets/sliver_layout_info_builder.dart';
 
 /// A short header, then [sliver], in a scroll view taller than the content
 /// above it so dragging changes the sliver's scroll offset every frame.
@@ -169,7 +169,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            theme: MornyeTheme.build(Brightness.dark),
+            theme: MornyeNeoTheme.build(Brightness.dark),
             home: Scaffold(
               body: CustomScrollView(
                 controller: controller,
@@ -226,12 +226,12 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           home: Scaffold(
             body: CustomScrollView(
               controller: controller,
               slivers: [
-                MornyeArtistHeader(
+                MornyeNeoArtistHeader(
                   name: 'Artist',
                   artwork: const ColoredBox(color: Colors.orange),
                   actions: const [],
@@ -273,12 +273,12 @@ void main() {
     const action = Text('Artist action');
     await tester.pumpWidget(
       MaterialApp(
-        theme: MornyeTheme.build(Brightness.light),
+        theme: MornyeNeoTheme.build(Brightness.light),
         home: StatefulBuilder(
           builder: (context, setState) {
             rebuild = setState;
             // A new surface widget, as a page rebuild creates.
-            return MornyeArtistSurface(imageSource: null, child: action);
+            return MornyeNeoArtistSurface(imageSource: null, child: action);
           },
         ),
       ),

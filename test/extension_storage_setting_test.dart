@@ -7,18 +7,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/extensions_page.dart';
-import 'package:mornye/screens/setup_screen.dart';
-import 'package:mornye/services/extension_storage_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/widgets/app_switch.dart';
-import 'package:mornye/widgets/extension_storage_setting.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/settings/extensions_page.dart';
+import 'package:mornye_neo/screens/setup_screen.dart';
+import 'package:mornye_neo/services/extension_storage_service.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/desktop_folders.dart';
+import 'package:mornye_neo/widgets/app_switch.dart';
+import 'package:mornye_neo/widgets/extension_storage_setting.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -94,7 +94,7 @@ void main() {
   Widget app(Widget child, bool mornye) => UncontrolledProviderScope(
     container: container,
     child: MaterialApp(
-      theme: mornye ? MornyeTheme.build(Brightness.light) : ThemeData(),
+      theme: mornye ? MornyeNeoTheme.build(Brightness.light) : ThemeData(),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: child,
@@ -106,7 +106,7 @@ void main() {
       of: find.byType(ExtensionStorageSetting),
       matching: find.byType(SettingsSwitchItem),
     );
-    // The Mornye computer setup panel draws a checkbox row instead.
+    // The Mornye Neo computer setup panel draws a checkbox row instead.
     final panelRow = find.descendant(
       of: find.byWidgetPredicate(
         (widget) => widget is ExtensionStorageSetting && widget.panel,

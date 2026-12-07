@@ -1,8 +1,8 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart';
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
+import 'package:mornye_neo/widgets/audio_quality_badges.dart';
 
 /// File metadata can arrive after playback starts without rebuilding the layout.
 class PlayerMetadataTitle extends StatelessWidget {

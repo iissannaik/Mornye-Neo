@@ -4,7 +4,7 @@ import 'package:crypto/crypto.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/screens/home_tab.dart';
+import 'package:mornye_neo/screens/home_tab.dart';
 
 import 'support/search_results_fixture.dart';
 
@@ -53,25 +53,26 @@ String _paintFingerprint(WidgetTester tester) {
 /// before search results gained cover grids and shelves on wide screens, with
 /// the Material values re-recorded when sort and view became a grouped
 /// toolbar, the Material desktop value when Home took M3's 24dp window
-/// margin, the Mornye values when blue became the default accent, and all
-/// values after Search became its own tab and Mornye search rows and filter
+/// margin, the Mornye Neo values when blue became the default accent, and all
+/// values after Search became its own tab and Mornye Neo search rows and filter
 /// chips dropped content-layer Liquid Glass. Re-recorded when a short window
-/// kept its title in the toolbar (landscape phones), Mornye tab titles moved
+/// kept its title in the toolbar (landscape phones), Mornye Neo tab titles moved
 /// under the status bar and the desktop search bar cleared the title bar.
-/// The Mornye phone and tablet values were re-recorded for the reference
+/// The Mornye Neo phone and tablet values were re-recorded for the reference
 /// phone's 20pt margin, 44pt search field and higher tab title.
 /// A narrow layout must paint exactly these.
 /// A deliberate change to
 /// the phone rows records new values; the failure prints the fingerprint.
 const _baseFingerprints = {
   'phone Material': '204a86619c8ca221608ac2b91683b7c6058df265',
-  'phone Mornye': '369a1e52dab54be7c111c77ca4a8492835e977df',
+  'phone Mornye Neo': '369a1e52dab54be7c111c77ca4a8492835e977df',
   'landscape phone Material': '48da310e2d21f007e96f312b2f8086afc93a7a37',
-  'landscape phone Mornye': '4de032059aa7e963f099582911381f895a73f210',
+  'landscape phone Mornye Neo': '4de032059aa7e963f099582911381f895a73f210',
   'portrait tablet Material': '748e753957c7b4d253afdd6e2ba6e97310b05640',
-  'portrait tablet Mornye': '527db0c4d98ad9d1f0ab3aa0b72916f44ee5714e',
+  'portrait tablet Mornye Neo': '527db0c4d98ad9d1f0ab3aa0b72916f44ee5714e',
   'narrow desktop window Material': 'c8382dbf1a9de137e68eb17799561f71ddcb3045',
-  'narrow desktop window Mornye': 'e851920fd474f7aedab6ef95098845b178f96dd6',
+  'narrow desktop window Mornye Neo':
+      'e851920fd474f7aedab6ef95098845b178f96dd6',
 };
 
 void main() {
@@ -82,7 +83,7 @@ void main() {
     ('narrow desktop window', const Size(820, 1400), true),
   ]) {
     for (final mornye in [false, true]) {
-      final key = '$name ${mornye ? 'Mornye' : 'Material'}';
+      final key = '$name ${mornye ? 'Mornye Neo' : 'Material'}';
       testWidgets('Search results on a $key paint the base layout', (
         tester,
       ) async {
@@ -93,7 +94,7 @@ void main() {
           desktop: desktop,
         );
         expect(find.text('Found artist 0'), findsOneWidget);
-        // A Mornye computer sets collections as flat rows in columns.
+        // A Mornye Neo computer sets collections as flat rows in columns.
         expect(
           find.byType(SliverGrid),
           desktop && mornye ? findsWidgets : findsNothing,

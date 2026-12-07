@@ -4,15 +4,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/theme_settings.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/settings/playback_settings_page.dart';
+import 'package:mornye_neo/utils/settings_search_catalog.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 void main() {
   for (final mornye in [false, true]) {
@@ -36,7 +36,10 @@ void main() {
           container: container,
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+                ? MornyeNeoTheme.build(
+                    Brightness.dark,
+                    accent: MornyeNeoAccent.blue,
+                  )
                 : AppTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -151,7 +154,10 @@ void main() {
         ProviderScope(
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+                ? MornyeNeoTheme.build(
+                    Brightness.dark,
+                    accent: MornyeNeoAccent.blue,
+                  )
                 : AppTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -173,9 +179,8 @@ void main() {
         tester.element(find.byType(PlaybackSettingsPage)),
       );
       expect(
-        SettingsSearchCatalog(l10n).playback.any(
-          (entry) => entry.matches(SettingsSearchQuery('recents')),
-        ),
+        SettingsSearchCatalog(l10n).playback
+            .any((entry) => entry.matches(SettingsSearchQuery('recents'))),
         isFalse,
       );
       expect(tester.takeException(), isNull);
@@ -197,7 +202,10 @@ void main() {
           container: container,
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+                ? MornyeNeoTheme.build(
+                    Brightness.dark,
+                    accent: MornyeNeoAccent.blue,
+                  )
                 : AppTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -261,7 +269,10 @@ void main() {
           container: container,
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark, accent: MornyeAccent.blue)
+                ? MornyeNeoTheme.build(
+                    Brightness.dark,
+                    accent: MornyeNeoAccent.blue,
+                  )
                 : AppTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -290,9 +301,8 @@ void main() {
         await tester.pumpAndSettle();
         expect(container.read(settingsProvider).compactPlayer, isTrue);
         expect(
-          AppSettings.fromJson(
-            container.read(settingsProvider).toJson(),
-          ).compactPlayer,
+          AppSettings.fromJson(container.read(settingsProvider).toJson())
+              .compactPlayer,
           isTrue,
         );
       }

@@ -1,140 +1,144 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/services/batch_metadata_re_enrich.dart';
-import 'package:mornye/widgets/re_enrich_candidate_sheet.dart';
-import 'package:mornye/widgets/re_enrich_review_sheet.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/services/batch_metadata_re_enrich.dart';
+import 'package:mornye_neo/widgets/re_enrich_candidate_sheet.dart';
+import 'package:mornye_neo/widgets/re_enrich_review_sheet.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:mornye/services/file_access_check.dart';
-import 'package:mornye/services/network_file_editor.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/network_library_scanner.dart';
-import 'package:mornye/services/metadata_cover_resources.dart';
-import 'package:mornye/services/metadata_persistence_service.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/lyrics_sidecar.dart';
-import 'package:mornye/services/cue_split_library_service.dart';
-import 'package:mornye/services/link/features/link_save_offline.dart';
-import 'package:mornye/widgets/network_offline_actions.dart';
-import 'package:mornye/widgets/network_upload_actions.dart';
-import 'package:mornye/providers/network_upload_provider.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/re_enrich_result.dart';
-import 'package:mornye/utils/service_track_link.dart';
+import 'package:mornye_neo/services/file_access_check.dart';
+import 'package:mornye_neo/services/network_file_editor.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/services/network_library_scanner.dart';
+import 'package:mornye_neo/services/metadata_cover_resources.dart';
+import 'package:mornye_neo/services/metadata_persistence_service.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/lyrics_sidecar.dart';
+import 'package:mornye_neo/services/cue_split_library_service.dart';
+import 'package:mornye_neo/services/link/features/link_save_offline.dart';
+import 'package:mornye_neo/widgets/network_offline_actions.dart';
+import 'package:mornye_neo/widgets/network_upload_actions.dart';
+import 'package:mornye_neo/providers/network_upload_provider.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/re_enrich_result.dart';
+import 'package:mornye_neo/utils/service_track_link.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:mornye/providers/deleted_library_files.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/player_motion_artwork_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/song_leftovers_provider.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/music_player_service.dart'
+import 'package:mornye_neo/providers/deleted_library_files.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/playback_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/player_motion_artwork_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/song_leftovers_provider.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/music_player_service.dart'
     show readPlaybackFileMetadataWithRetry;
-import 'package:mornye/services/downloaded_embedded_cover_resolver.dart';
-import 'package:mornye/services/ffmpeg_conversion.dart';
-import 'package:mornye/services/ffmpeg_metadata.dart';
-import 'package:mornye/services/ffmpeg_models.dart';
-import 'package:mornye/services/ffmpeg_probe.dart';
-import 'package:mornye/services/replaygain_service.dart';
-import 'package:mornye/services/source_deletion_events.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/artist_utils.dart';
-import 'package:mornye/utils/cover_art_utils.dart';
-import 'package:mornye/utils/desktop_folders.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/lyrics_metadata_helper.dart';
-import 'package:mornye/utils/mime_utils.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
+import 'package:mornye_neo/services/downloaded_embedded_cover_resolver.dart';
+import 'package:mornye_neo/services/ffmpeg_conversion.dart';
+import 'package:mornye_neo/services/ffmpeg_metadata.dart';
+import 'package:mornye_neo/services/ffmpeg_models.dart';
+import 'package:mornye_neo/services/ffmpeg_probe.dart';
+import 'package:mornye_neo/services/replaygain_service.dart';
+import 'package:mornye_neo/services/source_deletion_events.dart';
+import 'package:mornye_neo/services/source_metadata_events.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/audio_conversion_utils.dart';
+import 'package:mornye_neo/utils/audio_format_utils.dart';
+import 'package:mornye_neo/utils/artist_utils.dart';
+import 'package:mornye_neo/utils/cover_art_utils.dart';
+import 'package:mornye_neo/utils/desktop_folders.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/lyrics_metadata_helper.dart';
+import 'package:mornye_neo/utils/mime_utils.dart';
+import 'package:mornye_neo/utils/image_cache_utils.dart';
 
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/utils/user_facing_error.dart';
-import 'package:mornye/utils/int_utils.dart';
-import 'package:mornye/utils/isrc_utils.dart';
-import 'package:mornye/utils/nav_bar_inset.dart';
-import 'package:mornye/utils/re_enrich_release_policy.dart';
-import 'package:mornye/utils/saf_display_path.dart';
-import 'package:mornye/theme/cover_palette.dart' show HeaderPalette;
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/widgets/album_detail_header.dart'
+import 'package:mornye_neo/utils/string_utils.dart';
+import 'package:mornye_neo/utils/user_facing_error.dart';
+import 'package:mornye_neo/utils/int_utils.dart';
+import 'package:mornye_neo/utils/isrc_utils.dart';
+import 'package:mornye_neo/utils/nav_bar_inset.dart';
+import 'package:mornye_neo/utils/re_enrich_release_policy.dart';
+import 'package:mornye_neo/utils/saf_display_path.dart';
+import 'package:mornye_neo/theme/cover_palette.dart' show HeaderPalette;
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/page_transitions.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart'
     show
         AlbumDetailHeader,
         HeaderMetaRow,
         HeaderMetaItem,
         HeaderCircleButton,
         HeaderFilledButton;
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart'
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_info_section.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart'
     show DesktopHairline;
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart'
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart'
     show DesktopSheetButtons;
-import 'package:mornye/widgets/desktop/track_table.dart' show TrackTableLayout;
-import 'package:mornye/widgets/settings_form.dart' show SettingsFormPushButton;
-import 'package:mornye/utils/reveal_in_file_manager.dart';
-import 'package:mornye/widgets/desktop/reveal_action.dart';
-import 'package:mornye/widgets/desktop/detail_header.dart'
+import 'package:mornye_neo/widgets/desktop/track_table.dart'
+    show TrackTableLayout;
+import 'package:mornye_neo/widgets/settings_form.dart'
+    show SettingsFormPushButton;
+import 'package:mornye_neo/utils/reveal_in_file_manager.dart';
+import 'package:mornye_neo/widgets/desktop/reveal_action.dart';
+import 'package:mornye_neo/widgets/desktop/detail_header.dart'
     show desktopDetailBottomInset, desktopDetailSubtitleStyle;
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/expressive_button_group.dart';
-import 'package:mornye/widgets/link/link_actions.dart';
-import 'package:mornye/widgets/link/link_library_actions.dart';
-import 'package:mornye/services/link/features/link_track_refs.dart';
-import 'package:mornye/services/link/link_library_jobs.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/mornye_metadata_row.dart';
-import 'package:mornye/widgets/audio_analysis_widget.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart' show ExplicitBadge;
-import 'package:mornye/widgets/hires_check_card.dart';
-import 'package:mornye/widgets/batch_convert_sheet.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/open_on_platform_sheet.dart';
-import 'package:mornye/widgets/metadata_barcode.dart';
-import 'package:mornye/widgets/scroll_edge_fade.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/track_card.dart' show connectedRunTitleInset;
-import 'package:mornye/constants/music_services.dart';
-import 'package:mornye/controllers/batch_track_actions.dart'
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/expressive_button_group.dart';
+import 'package:mornye_neo/widgets/link/link_actions.dart';
+import 'package:mornye_neo/widgets/link/link_library_actions.dart';
+import 'package:mornye_neo/services/link/features/link_track_refs.dart';
+import 'package:mornye_neo/services/link/link_library_jobs.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/widgets/mornye_neo_context_menu.dart';
+import 'package:mornye_neo/widgets/mornye_neo_metadata_row.dart';
+import 'package:mornye_neo/widgets/audio_analysis_widget.dart';
+import 'package:mornye_neo/widgets/audio_quality_badges.dart'
+    show ExplicitBadge;
+import 'package:mornye_neo/widgets/hires_check_card.dart';
+import 'package:mornye_neo/widgets/batch_convert_sheet.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/open_on_platform_sheet.dart';
+import 'package:mornye_neo/widgets/metadata_barcode.dart';
+import 'package:mornye_neo/widgets/scroll_edge_fade.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/track_card.dart' show connectedRunTitleInset;
+import 'package:mornye_neo/constants/music_services.dart';
+import 'package:mornye_neo/controllers/batch_track_actions.dart'
     show convertLibraryTrack;
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/controllers/local_track_batch_actions.dart'
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/controllers/local_track_batch_actions.dart'
     show BatchReEnrichRunner;
-import 'package:mornye/controllers/track_redownload.dart';
-import 'package:mornye/services/local_track_redownload_service.dart';
-import 'package:mornye/services/re_enrich_undo.dart'
+import 'package:mornye_neo/controllers/track_redownload.dart';
+import 'package:mornye_neo/services/local_track_redownload_service.dart';
+import 'package:mornye_neo/services/re_enrich_undo.dart'
     show ReEnrichUndo, ReEnrichUndoOutcome;
-import 'package:mornye/controllers/collapsing_header_scroll_mixin.dart';
-import 'package:mornye/screens/track_metadata_edit_sheet.dart';
+import 'package:mornye_neo/controllers/collapsing_header_scroll_mixin.dart';
+import 'package:mornye_neo/screens/track_metadata_edit_sheet.dart';
 
 part 'track_metadata_screen_cover.dart';
 part 'track_metadata_screen_display.dart';

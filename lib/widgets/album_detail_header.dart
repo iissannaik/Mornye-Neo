@@ -7,36 +7,37 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart'
     show PipelineOwner, RenderProxySliver, RenderTransform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
-import 'package:mornye/widgets/mornye_glass_press.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/expressive_button_group.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart' show CompactMenuPress;
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/detail_header.dart';
-import 'package:mornye/widgets/mornye_bar_anchor.dart';
-import 'package:mornye/widgets/separated_wrap.dart';
-import 'package:mornye/widgets/settled_blur.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/cover_palette.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/mornye_neo_context_menu.dart';
+import 'package:mornye_neo/widgets/mornye_neo_glass_press.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/expressive_button_group.dart';
+import 'package:mornye_neo/widgets/expressive_icon_button.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/desktop/compact_menu.dart'
+    show CompactMenuPress;
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/desktop/detail_header.dart';
+import 'package:mornye_neo/widgets/mornye_neo_bar_anchor.dart';
+import 'package:mornye_neo/widgets/separated_wrap.dart';
+import 'package:mornye_neo/widgets/settled_blur.dart';
+import 'package:mornye_neo/widgets/sliver_layout_info_builder.dart';
 
 /// Corner of the sheet the list under a Material header rises as.
 const materialHeaderSheetEdge = 28.0;
 
-/// The side of a Mornye phone album's centered cover, 253 pt on a 390 pt
+/// The side of a Mornye Neo phone album's centered cover, 253 pt on a 390 pt
 /// screen as on the reference phone.
 double mornyeCenteredCoverSize(double width) => math.min(width * 0.65, 280);
 
@@ -81,10 +82,10 @@ class AlbumDetailHeader extends StatelessWidget {
     this.desktopDescription,
   });
 
-  /// Mornye on a computer: a smaller header with the cover at this side.
+  /// Mornye Neo on a computer: a smaller header with the cover at this side.
   final double? desktopCompactArtworkSize;
 
-  /// Mornye on a computer: notes over the actions, as an album's.
+  /// Mornye Neo on a computer: notes over the actions, as an album's.
   final Widget? desktopDescription;
 
   /// Desktop only: page actions behind a "More" button in the toolbar.
@@ -193,7 +194,7 @@ class AlbumDetailHeader extends StatelessWidget {
     // Built once, so toolbar rebuilds keep the same glass button element.
     final back = Padding(
       padding: EdgeInsetsDirectional.only(start: edgeInset),
-      child: MornyeBarAnchor(
+      child: MornyeNeoBarAnchor(
         child:
             leading ??
             HeaderCircleButton(
@@ -368,10 +369,8 @@ class AlbumDetailHeader extends StatelessWidget {
         Text(
           title,
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-          ),
+          style: Theme.of(context).textTheme.headlineMedium
+              ?.copyWith(fontSize: 22, fontWeight: FontWeight.w700),
         ),
         if (subtitle != null) ...[
           SizedBox(height: immersive ? 5 : 1),
@@ -389,9 +388,8 @@ class AlbumDetailHeader extends StatelessWidget {
           const SizedBox(height: 23),
           Divider(
             height: 1,
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurface.withValues(alpha: 0.16),
+            color: Theme.of(context).colorScheme.onSurface
+                .withValues(alpha: 0.16),
           ),
         ],
       ],
@@ -769,9 +767,9 @@ class HeaderActionGroup extends InheritedWidget {
       extent != oldWidget.extent;
 }
 
-/// Mornye page actions grouped in one glass capsule.
-class MornyeActionCapsule extends ConsumerWidget {
-  const MornyeActionCapsule({
+/// Mornye Neo page actions grouped in one glass capsule.
+class MornyeNeoActionCapsule extends ConsumerWidget {
+  const MornyeNeoActionCapsule({
     super.key,
     this.extent,
     this.inset = 2,
@@ -793,12 +791,12 @@ class MornyeActionCapsule extends ConsumerWidget {
     return Center(
       widthFactor: 1,
       // Stays put while its page slides, as the system's bar does.
-      child: MornyeBarAnchor(
+      child: MornyeNeoBarAnchor(
         // On a computer only the button under the pointer lights, at once.
-        child: MornyeGlassPress(
+        child: MornyeNeoGlassPress(
           radius: radius,
           enabled: !isDesktopPlatform,
-          child: MornyeGlass.navigation(
+          child: MornyeNeoGlass.navigation(
             radius: radius,
             tintColor: dark ? Colors.black : Colors.white,
             tintOpacity: dark ? 0.45 : 0.55,
@@ -813,7 +811,7 @@ class MornyeActionCapsule extends ConsumerWidget {
                     // The capsule is not round, so a button's menu has no
                     // round drop: it presses the glyph back instead.
                     for (final child in children)
-                      MornyeMenuReturn(child: child),
+                      MornyeNeoMenuReturn(child: child),
                   ],
                 ),
               ),
@@ -960,7 +958,7 @@ class AlbumPlayActions extends StatelessWidget {
   final bool showShuffle;
   final bool isPlaying;
 
-  /// Mornye and desktop: a round "+" after Play that adds the songs to a
+  /// Mornye Neo and desktop: a round "+" after Play that adds the songs to a
   /// playlist.
   final VoidCallback? onAddToPlaylist;
   final VoidCallback? onDownload;
@@ -1052,7 +1050,7 @@ class AlbumPlayActions extends StatelessWidget {
 
   /// Shuffle, Play and "+" at their own widths along the artwork's bottom
   /// edge: shuffle, the high-contrast Play capsule, then download and "+" as
-  /// round buttons in Mornye; a filled Play button with tonal icon buttons
+  /// round buttons in Mornye Neo; a filled Play button with tonal icon buttons
   /// in Material.
   Widget _buildDesktop(BuildContext context, ColorScheme scheme) {
     final addLabel = context.l10n.collectionAddToPlaylist;
@@ -1250,7 +1248,7 @@ class HeaderCircleButton extends ConsumerWidget {
 
   /// Makes the Material button a toggle: it morphs its shape on the
   /// expressive toggle springs and crossfades a changed [icon]. Null keeps
-  /// a plain action. Mornye ignores it.
+  /// a plain action. Mornye Neo ignores it.
   final bool? selected;
 
   /// Uses the same translucent fill as the local album's Play/Shuffle pills.
@@ -1336,7 +1334,7 @@ class HeaderCircleButton extends ConsumerWidget {
           child: SizedBox.square(
             dimension: buttonSize ?? 44,
             // The reference app's circle does not change under the pointer.
-            child: MornyeGlassPress(
+            child: MornyeNeoGlassPress(
               radius: (buttonSize ?? 44) / 2,
               enabled: onPressed != null && !desktop,
               child: desktop
@@ -1375,10 +1373,10 @@ class HeaderCircleButton extends ConsumerWidget {
       );
       return Center(
         widthFactor: 1,
-        child: MornyeGlassPress(
+        child: MornyeNeoGlassPress(
           radius: (buttonSize ?? 48) / 2,
           enabled: onPressed != null && !desktop,
-          child: MornyeGlass.navigation(
+          child: MornyeNeoGlass.navigation(
             radius: (buttonSize ?? 48) / 2,
             tintColor:
                 glassTintColor ??
@@ -1490,7 +1488,7 @@ class _MornyeHeaderButton extends StatelessWidget {
           : const BoxConstraints(minHeight: 50),
       // The reference app's desktop pill neither dims nor swells under a
       // press.
-      child: MornyeGlassPress(
+      child: MornyeNeoGlassPress(
         radius: desktop ? 18 : 28,
         enabled: onPressed != null && !desktop,
         child: CupertinoButton(
@@ -1552,7 +1550,7 @@ class HeaderMetaRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = HeaderPalette.of(context);
-    // Mornye desktop joins its details with a middle dot.
+    // Mornye Neo desktop joins its details with a middle dot.
     final dot = isDesktopPlatform && context.isMornye;
     // No dot is left hanging where the details break onto a second line.
     return SeparatedWrap(
@@ -1574,7 +1572,7 @@ class HeaderMetaRow extends StatelessWidget {
   }
 }
 
-/// The details of a Library album on a Mornye desktop header: genre, release
+/// The details of a Library album on a Mornye Neo desktop header: genre, release
 /// year and quality, whichever are known.
 HeaderMetaRow libraryAlbumDetailsMeta({
   String? genre,
@@ -1604,7 +1602,7 @@ class HeaderMetaItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = HeaderPalette.of(context);
     final desktop = isDesktopPlatform;
-    // A Mornye computer sets the details in 12pt, as the reference.
+    // A Mornye Neo computer sets the details in 12pt, as the reference.
     final textStyle = TextStyle(
       color: context.isMornye || desktop
           ? scheme.onSurfaceVariant

@@ -4,17 +4,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/settings/playback_settings_page.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/settings_search_catalog.dart';
-import 'package:mornye/widgets/app_slider.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/player_volume_control.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/settings/playback_settings_page.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/settings_search_catalog.dart';
+import 'package:mornye_neo/widgets/app_slider.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/player_volume_control.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -53,7 +53,9 @@ class _Bar {
           ),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: mornye
+              ? MornyeNeoTheme.build(Brightness.dark)
+              : AppTheme.light(),
           localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(body: Center(child: PlayerVolumeControl())),
@@ -106,7 +108,7 @@ class _Bar {
 
 void main() {
   for (final mornye in [false, true]) {
-    final style = mornye ? 'Mornye' : 'Material';
+    final style = mornye ? 'Mornye Neo' : 'Material';
 
     testWidgets('$style: a long drag past the level asks once', (tester) async {
       final bar = _Bar(tester, mornye: mornye);
@@ -304,7 +306,7 @@ void main() {
           container: container,
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -326,7 +328,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(container.read(settingsProvider).confirmLoudVolume, isTrue);
       final choice = mornye
-          ? find.byType(MornyeSegmentedControl)
+          ? find.byType(MornyeNeoSegmentedControl)
           : find.byType(SettingsSegmentedChoice<int>);
       await tester.ensureVisible(choice);
       await tester.pumpAndSettle();
@@ -353,9 +355,8 @@ void main() {
       ),
     );
     final l10n = AppLocalizations.of(tester.element(find.byType(Scaffold)));
-    final entry = SettingsSearchCatalog(
-      l10n,
-    ).playback.singleWhere((entry) => entry.title == l10n.confirmLoudVolume);
+    final entry = SettingsSearchCatalog(l10n).playback
+        .singleWhere((entry) => entry.title == l10n.confirmLoudVolume);
     expect(entry.title, 'Konfirmasi volume keras');
     expect(entry.matches(SettingsSearchQuery('limiter')), isTrue);
     expect(entry.matches(SettingsSearchQuery('volume keras')), isTrue);

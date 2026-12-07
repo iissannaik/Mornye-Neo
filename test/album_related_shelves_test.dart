@@ -2,19 +2,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/album_related_provider.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_genres_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/extension_collection_screens.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_related_shelves.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/album_related_provider.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/providers/library_browse_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/library_genres_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/extension_collection_screens.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/album_related_shelves.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fixed_settings.dart';
@@ -86,7 +86,9 @@ void main() {
           ...overrides,
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : AppTheme.light(),
+          theme: mornye
+              ? MornyeNeoTheme.build(Brightness.dark)
+              : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           navigatorObservers: [pushes],
@@ -118,7 +120,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('catalog More by lists the other albums, '
-        '${mornye ? 'Mornye' : 'Material'}', (tester) async {
+        '${mornye ? 'Mornye Neo' : 'Material'}', (tester) async {
       await pump(
         tester,
         catalog,
@@ -149,7 +151,9 @@ void main() {
     });
   }
 
-  testWidgets('a Mornye computer sets the shelf as Home\'s', (tester) async {
+  testWidgets('a Mornye Neo computer sets the shelf as Home\'s', (
+    tester,
+  ) async {
     debugDesktopPlatformOverride = true;
     addTearDown(() => debugDesktopPlatformOverride = null);
     await pump(
@@ -278,7 +282,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('Library album shows its three shelves in order, '
-        '${mornye ? 'Mornye' : 'Material'}', (tester) async {
+        '${mornye ? 'Mornye Neo' : 'Material'}', (tester) async {
       await pump(
         tester,
         const LibraryAlbumRelatedShelves(

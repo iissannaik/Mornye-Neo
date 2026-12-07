@@ -7,22 +7,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/system_volume_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart';
-import 'package:mornye/widgets/desktop/desktop_player_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_shortcuts.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart';
-import 'package:mornye/widgets/desktop/desktop_window_controls.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/system_volume_provider.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_commands.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_player_bar.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_shortcuts.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_window.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_window_controls.dart';
 
 import 'support/app_icon_finder.dart';
 import 'support/tooltip_finder.dart';
 
-const _channel = MethodChannel('com.zarz.mornye/window');
+const _channel = MethodChannel('com.mornye.neo/window');
 
 class _Player implements MusicPlayerController {
   @override
@@ -244,7 +244,7 @@ void main() {
         child: MaterialApp(
           navigatorKey: navigatorKey,
           theme: mornye
-              ? MornyeTheme.build(Brightness.light)
+              ? MornyeNeoTheme.build(Brightness.light)
               : AppTheme.light(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -260,7 +260,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets(
-      'window mode changes preserve mounted content and text (Mornye: $mornye)',
+      'window mode changes preserve mounted content and text (Mornye Neo: $mornye)',
       (tester) async {
         var mounts = 0;
         await pumpApp(
@@ -284,7 +284,7 @@ void main() {
     );
 
     testWidgets(
-      'borderless controls invoke native window actions (Mornye: $mornye)',
+      'borderless controls invoke native window actions (Mornye Neo: $mornye)',
       (tester) async {
         await emitMode(DesktopWindowMode.borderless);
         await pumpApp(
@@ -319,7 +319,7 @@ void main() {
     );
 
     testWidgets(
-      'the window mode sheet marks the current mode (Mornye: $mornye)',
+      'the window mode sheet marks the current mode (Mornye Neo: $mornye)',
       (tester) async {
         await pumpApp(
           tester,
@@ -343,7 +343,7 @@ void main() {
     );
 
     testWidgets(
-      'fullscreen fills the window and exits with F11 or Escape (Mornye: $mornye)',
+      'fullscreen fills the window and exits with F11 or Escape (Mornye Neo: $mornye)',
       (tester) async {
         await pumpApp(
           tester,

@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/album_gap_fill.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/services/album_gap_fill.dart';
 
 Track _song(int number, {int? disc, String? name}) => Track(
   id: 'song-${disc ?? 1}-$number',

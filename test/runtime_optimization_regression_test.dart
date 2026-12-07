@@ -3,15 +3,15 @@ import 'package:audio_service/audio_service.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/services/lastfm/lastfm_service.dart';
-import 'package:mornye/services/lyrics_translation.dart';
-import 'package:mornye/services/lyrics_translation_alignment.dart';
-import 'package:mornye/services/lyrics_translation_sharing.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/romanization/text_romanizer.dart';
-import 'package:mornye/services/weekly_releases.dart';
-import 'package:mornye/widgets/mornye_squircle_border.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/services/lastfm/lastfm_service.dart';
+import 'package:mornye_neo/services/lyrics_translation.dart';
+import 'package:mornye_neo/services/lyrics_translation_alignment.dart';
+import 'package:mornye_neo/services/lyrics_translation_sharing.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/romanization/text_romanizer.dart';
+import 'package:mornye_neo/services/weekly_releases.dart';
+import 'package:mornye_neo/widgets/mornye_neo_squircle_border.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/lastfm_fakes.dart';
@@ -21,68 +21,68 @@ void main() {
 
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  test('MornyeSquircleBorder path cache returns independent mutable paths', () {
-    const border = MornyeSquircleBorder(18);
-    const originRect = Rect.fromLTWH(0, 0, 120, 48);
-    final first = border.getOuterPath(originRect);
-    expect(first.getBounds().width, closeTo(120, 0.5));
-    expect(first.getBounds().height, closeTo(48, 0.5));
-
-    // Mutating a returned Path must never corrupt subsequent cached lookups.
-    first.reset();
-    expect(first.getBounds(), Rect.zero);
-
-    final second = border.getOuterPath(originRect);
-    expect(second.getBounds().width, closeTo(120, 0.5));
-    expect(second.getBounds().height, closeTo(48, 0.5));
-
-    const shiftedRect = Rect.fromLTWH(16, 24, 120, 48);
-    final shifted = border.getOuterPath(shiftedRect);
-    expect(shifted.getBounds().left, closeTo(16, 0.5));
-    expect(shifted.getBounds().top, closeTo(24, 0.5));
-  });
-
   test(
-    'WeeklyReleaseService.savedAsync matches saved across isolate decode',
-    () async {
-      final prefs = await SharedPreferences.getInstance();
-      final artists = [
-        for (var i = 0; i < 8; i++)
-          CollectionArtistEntry(
-            key: 'provider-a:artist-$i',
-            artistId: 'artist-$i',
-            providerId: 'provider-a',
-            name: 'Artist $i',
-            addedAt: DateTime(2026),
-          ),
-      ];
-      final service = WeeklyReleaseService(
-        preferences: Future.value(prefs),
-        loadArtist: (artist) async => (
-          providerId: 'provider-a',
-          metadata: <String, dynamic>{
-            'albums': [
-              {
-                'id': 'rel-${artist.artistId}',
-                'name': 'Release ${artist.name}',
-                'release_date':
-                    '2026-10-${(10 + int.parse(artist.artistId.split('-').last)).toString().padLeft(2, '0')}',
-              },
-            ],
-          },
-        ),
-      );
-      await service.load(artists, now: DateTime(2026, 10, 20));
+    'MornyeNeoSquircleBorder path cache returns independent mutable paths',
+    () {
+      const border = MornyeNeoSquircleBorder(18);
+      const originRect = Rect.fromLTWH(0, 0, 120, 48);
+      final first = border.getOuterPath(originRect);
+      expect(first.getBounds().width, closeTo(120, 0.5));
+      expect(first.getBounds().height, closeTo(48, 0.5));
 
-      final syncFeed = WeeklyReleaseService.saved(prefs, artists);
-      final asyncFeed = await WeeklyReleaseService.savedAsync(prefs, artists);
-      expect(asyncFeed.releases.length, 8);
-      expect(
-        [for (final r in asyncFeed.releases) (r.id, r.name, r.date)],
-        [for (final r in syncFeed.releases) (r.id, r.name, r.date)],
-      );
+      // Mutating a returned Path must never corrupt subsequent cached lookups.
+      first.reset();
+      expect(first.getBounds(), Rect.zero);
+
+      final second = border.getOuterPath(originRect);
+      expect(second.getBounds().width, closeTo(120, 0.5));
+      expect(second.getBounds().height, closeTo(48, 0.5));
+
+      const shiftedRect = Rect.fromLTWH(16, 24, 120, 48);
+      final shifted = border.getOuterPath(shiftedRect);
+      expect(shifted.getBounds().left, closeTo(16, 0.5));
+      expect(shifted.getBounds().top, closeTo(24, 0.5));
     },
   );
+
+  test('WeeklyReleaseService.savedAsync matches saved across isolate decode', () async {
+    final prefs = await SharedPreferences.getInstance();
+    final artists = [
+      for (var i = 0; i < 8; i++)
+        CollectionArtistEntry(
+          key: 'provider-a:artist-$i',
+          artistId: 'artist-$i',
+          providerId: 'provider-a',
+          name: 'Artist $i',
+          addedAt: DateTime(2026),
+        ),
+    ];
+    final service = WeeklyReleaseService(
+      preferences: Future.value(prefs),
+      loadArtist: (artist) async => (
+        providerId: 'provider-a',
+        metadata: <String, dynamic>{
+          'albums': [
+            {
+              'id': 'rel-${artist.artistId}',
+              'name': 'Release ${artist.name}',
+              'release_date':
+                  '2026-10-${(10 + int.parse(artist.artistId.split('-').last)).toString().padLeft(2, '0')}',
+            },
+          ],
+        },
+      ),
+    );
+    await service.load(artists, now: DateTime(2026, 10, 20));
+
+    final syncFeed = WeeklyReleaseService.saved(prefs, artists);
+    final asyncFeed = await WeeklyReleaseService.savedAsync(prefs, artists);
+    expect(asyncFeed.releases.length, 8);
+    expect(
+      [for (final r in asyncFeed.releases) (r.id, r.name, r.date)],
+      [for (final r in syncFeed.releases) (r.id, r.name, r.date)],
+    );
+  });
 
   test('Scrobbler ignores steady 2 Hz position-only PlaybackState ticks', () {
     fakeAsync((async) {
@@ -201,7 +201,7 @@ void main() {
   test(
     'PlatformBridge.runNativeDataJob forwards operation hint cleanly',
     () async {
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.mornye.neo/backend');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       Map<Object?, Object?>? seenArgs;

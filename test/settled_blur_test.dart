@@ -5,8 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart' show MethodCall, MethodChannel;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/utils/raster_snapshots.dart';
-import 'package:mornye/widgets/settled_blur.dart';
+import 'package:mornye_neo/utils/raster_snapshots.dart';
+import 'package:mornye_neo/widgets/settled_blur.dart';
 
 const _capture = ValueKey('capture');
 
@@ -209,9 +209,9 @@ Future<Uint8List> _pixels(WidgetTester tester, double pixelRatio) async =>
       );
       final image = await boundary.toImage(pixelRatio: pixelRatio);
       try {
-        return (await image.toByteData(
-          format: ui.ImageByteFormat.rawRgba,
-        ))!.buffer.asUint8List();
+        return (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!
+            .buffer
+            .asUint8List();
       } finally {
         image.dispose();
       }
@@ -288,7 +288,7 @@ void main() {
   });
 
   testWidgets('blurs live until a frame shows on the surface', (tester) async {
-    const surface = MethodChannel('com.zarz.mornye/surface');
+    const surface = MethodChannel('com.mornye.neo/surface');
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(surface, (_) async => false);
     addTearDown(() {

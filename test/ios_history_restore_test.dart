@@ -4,17 +4,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/providers/download_history_provider.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/history_maintenance.dart';
-import 'package:mornye/services/history_row_mapper.dart';
-import 'package:mornye/services/history_schema.dart';
-import 'package:mornye/services/library_queue_store.dart';
-import 'package:mornye/services/library_row_mapper.dart';
-import 'package:mornye/services/library_schema.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
-import 'package:mornye/utils/path_match_keys.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/providers/download_history_provider.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/history_maintenance.dart';
+import 'package:mornye_neo/services/history_row_mapper.dart';
+import 'package:mornye_neo/services/history_schema.dart';
+import 'package:mornye_neo/services/library_queue_store.dart';
+import 'package:mornye_neo/services/library_row_mapper.dart';
+import 'package:mornye_neo/services/library_schema.dart';
+import 'package:mornye_neo/services/sqlite_helpers.dart' as sqlite;
+import 'package:mornye_neo/utils/path_match_keys.dart';
 
 import 'support/sqlite_process_database.dart';
 
@@ -178,14 +178,13 @@ void main() {
       expect((rows.single['item'] as Map)['filePath'], _currentPath);
       expect((await store.counts(request)).allTrackCount, 1);
       expect(
-        (await store.trackPage(
-          const QueueLibraryDbQuery(source: 'local'),
-        )).rows,
+        (await store.trackPage(const QueueLibraryDbQuery(source: 'local')))
+            .rows,
         isEmpty,
       );
-      final keys = (await history.query(
-        'history_path_keys',
-      )).map((row) => row['path_key']).toSet();
+      final keys = (await history.query('history_path_keys'))
+          .map((row) => row['path_key'])
+          .toSet();
       expect(keys, buildPathMatchKeys(_currentPath));
       expect(keys.intersection(buildPathMatchKeys(_oldPath)), isEmpty);
       expect(
@@ -328,30 +327,33 @@ void main() {
     },
   );
 
-  test('external, network, SAF, and traversal paths remain unchanged', () async {
-    const paths = [
-      '/private/var/mobile/Library/Mobile Documents/com~apple~CloudDocs/Song.flac',
-      'network://connection/Music/Song.flac',
-      'content://example.documents/tree/root/document/song.flac',
-      '$_oldContainer/Documents/../tmp/Song.flac',
-    ];
-    await _replaceHistory(history, [
-      for (var i = 0; i < paths.length; i++) _download('$i', paths[i]),
-    ]);
-    expect(
-      await migrateIosHistoryPaths(
-        history,
-        prefs,
-        containerPath: _currentContainer,
-      ),
-      0,
-    );
-    expect(
-      (await history.query(
-        'history',
-        orderBy: 'id',
-      )).map((row) => row['file_path']),
-      paths,
-    );
-  });
+  test(
+    'external, network, SAF, and traversal paths remain unchanged',
+    () async {
+      const paths = [
+        '/private/var/mobile/Library/Mobile Documents/com~apple~CloudDocs/Song.flac',
+        'network://connection/Music/Song.flac',
+        'content://example.documents/tree/root/document/song.flac',
+        '$_oldContainer/Documents/../tmp/Song.flac',
+      ];
+      await _replaceHistory(history, [
+        for (var i = 0; i < paths.length; i++) _download('$i', paths[i]),
+      ]);
+      expect(
+        await migrateIosHistoryPaths(
+          history,
+          prefs,
+          containerPath: _currentContainer,
+        ),
+        0,
+      );
+      expect(
+        (await history.query(
+          'history',
+          orderBy: 'id',
+        )).map((row) => row['file_path']),
+        paths,
+      );
+    },
+  );
 }

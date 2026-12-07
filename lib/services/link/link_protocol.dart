@@ -3,12 +3,12 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart' show immutable;
-import 'package:mornye/services/media_kind.dart';
+import 'package:mornye_neo/services/media_kind.dart';
 
-/// Mornye Link: the phone app talking to the desktop app over the local
+/// Mornye Neo Link: the phone app talking to the desktop app over the local
 /// network. Wire constants and models shared by the desktop host and the
 /// phone client. The desktop serves HTTPS (OpenSubsonic under `/rest`,
-/// Mornye endpoints under [linkApiPath], a WebSocket at [linkSocketPath]).
+/// Mornye Neo endpoints under [linkApiPath], a WebSocket at [linkSocketPath]).
 const linkProtocolVersion = 1;
 
 /// The mDNS service type the desktop advertises.

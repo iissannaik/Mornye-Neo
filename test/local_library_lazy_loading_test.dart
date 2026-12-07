@@ -4,23 +4,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_search_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/library_browse_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/library_search_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/queue_tab.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/library_search.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 
 class _Settings extends SettingsNotifier {
   @override
@@ -220,7 +220,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets(
-      'playlist download confirms one grouped enqueue (Mornye: $mornye)',
+      'playlist download confirms one grouped enqueue (Mornye Neo: $mornye)',
       (tester) async {
         tester.view.physicalSize = const Size(800, 1200);
         tester.view.devicePixelRatio = 1;
@@ -247,7 +247,7 @@ void main() {
             ],
             child: MaterialApp(
               theme: mornye
-                  ? MornyeTheme.build(Brightness.dark)
+                  ? MornyeNeoTheme.build(Brightness.dark)
                   : AppTheme.light(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
@@ -298,7 +298,7 @@ void main() {
     );
 
     testWidgets('playlist download without a download extension adds nothing '
-        '(Mornye: $mornye)', (tester) async {
+        '(Mornye Neo: $mornye)', (tester) async {
       tester.view.physicalSize = const Size(800, 1200);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -321,7 +321,7 @@ void main() {
           ],
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
+                ? MornyeNeoTheme.build(Brightness.dark)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -346,66 +346,67 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('playlist selection confirms one deletion (Mornye: $mornye)', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(800, 1200);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      final calls = <List<String>>[];
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            settingsProvider.overrideWith(_Settings.new),
-            downloadHistoryProvider.overrideWith(() => history),
-            localLibraryProvider.overrideWith(() => local),
-            libraryCollectionsProvider.overrideWith(
-              () => _SelectionCollections(calls.add),
+    testWidgets(
+      'playlist selection confirms one deletion (Mornye Neo: $mornye)',
+      (tester) async {
+        tester.view.physicalSize = const Size(800, 1200);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final calls = <List<String>>[];
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              settingsProvider.overrideWith(_Settings.new),
+              downloadHistoryProvider.overrideWith(() => history),
+              localLibraryProvider.overrideWith(() => local),
+              libraryCollectionsProvider.overrideWith(
+                () => _SelectionCollections(calls.add),
+              ),
+              downloadQueueProvider.overrideWith(_Queue.new),
+            ],
+            child: MaterialApp(
+              theme: mornye
+                  ? MornyeNeoTheme.build(Brightness.dark)
+                  : AppTheme.light(),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const Scaffold(body: QueueTab(librarySection: 'playlists')),
             ),
-            downloadQueueProvider.overrideWith(_Queue.new),
-          ],
-          child: MaterialApp(
-            theme: mornye
-                ? MornyeTheme.build(Brightness.dark)
-                : AppTheme.light(),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: const Scaffold(body: QueueTab(librarySection: 'playlists')),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      final l10n = AppLocalizations.of(tester.element(find.byType(QueueTab)));
-      await tester.ensureVisible(find.text('First'));
-      await tester.longPress(find.text('First'));
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Second'));
-      await tester.tap(find.text('Second'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(l10n.selectionDeletePlaylistsCount(2)));
-      await tester.pumpAndSettle();
-      expect(
-        find.text(l10n.collectionDeletePlaylistsMessage(2)),
-        findsOneWidget,
-      );
-      await tester.tap(find.text(l10n.dialogCancel));
-      await tester.pumpAndSettle();
-      expect(calls, isEmpty);
-      expect(find.text('First'), findsOneWidget);
-      await tester.tap(find.text(l10n.selectionDeletePlaylistsCount(2)));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(l10n.dialogDelete));
-      await tester.pumpAndSettle();
-      expect(calls, [
-        ['First', 'Second'],
-      ]);
-      expect(find.text('First'), findsNothing);
-      expect(find.text('Second'), findsNothing);
-      expect(find.text('Keep'), findsOneWidget);
-      expect(find.text(l10n.selectionDeletePlaylistsCount(2)), findsNothing);
-      expect(find.text(l10n.collectionPlaylistsDeleted(2)), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
+        );
+        await tester.pumpAndSettle();
+        final l10n = AppLocalizations.of(tester.element(find.byType(QueueTab)));
+        await tester.ensureVisible(find.text('First'));
+        await tester.longPress(find.text('First'));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Second'));
+        await tester.tap(find.text('Second'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(l10n.selectionDeletePlaylistsCount(2)));
+        await tester.pumpAndSettle();
+        expect(
+          find.text(l10n.collectionDeletePlaylistsMessage(2)),
+          findsOneWidget,
+        );
+        await tester.tap(find.text(l10n.dialogCancel));
+        await tester.pumpAndSettle();
+        expect(calls, isEmpty);
+        expect(find.text('First'), findsOneWidget);
+        await tester.tap(find.text(l10n.selectionDeletePlaylistsCount(2)));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(l10n.dialogDelete));
+        await tester.pumpAndSettle();
+        expect(calls, [
+          ['First', 'Second'],
+        ]);
+        expect(find.text('First'), findsNothing);
+        expect(find.text('Second'), findsNothing);
+        expect(find.text('Keep'), findsOneWidget);
+        expect(find.text(l10n.selectionDeletePlaylistsCount(2)), findsNothing);
+        expect(find.text(l10n.collectionPlaylistsDeleted(2)), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
   }
 
   test(

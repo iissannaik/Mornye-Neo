@@ -7,12 +7,12 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/desktop/hover_play_button.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/desktop/hover_play_button.dart';
 
 const _url = 'https://covers.example.com/cover.jpg';
 const _placeholderKey = ValueKey('placeholder');
@@ -20,7 +20,7 @@ const _artKey = ValueKey('art');
 
 Widget _app(Widget child, {bool mornye = false, bool reduced = false}) =>
     MaterialApp(
-      theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+      theme: mornye ? MornyeNeoTheme.build(Brightness.light) : AppTheme.light(),
       home: Builder(
         builder: (context) => MediaQuery(
           data: MediaQuery.of(context).copyWith(disableAnimations: reduced),
@@ -149,11 +149,11 @@ void main() {
       expect(widget.fadeInDuration, Duration.zero);
 
       await tester.pumpWidget(_app(_cover(), mornye: true));
-      // Let the app's theme animation reach the Mornye theme.
+      // Let the app's theme animation reach the Mornye Neo theme.
       await tester.pump(const Duration(seconds: 1));
       widget = tester.widget(find.byType(CachedNetworkImage));
-      expect(widget.fadeOutDuration, MornyeMotion.effectsFast.duration);
-      expect(widget.fadeOutCurve, MornyeMotion.effectsFast.curve);
+      expect(widget.fadeOutDuration, MornyeNeoMotion.effectsFast.duration);
+      expect(widget.fadeOutCurve, MornyeNeoMotion.effectsFast.curve);
     });
 
     testWidgets('reduced motion and an explicit zero cut the cover in', (
@@ -232,7 +232,7 @@ void main() {
       });
     }
 
-    testWidgets('Mornye dims the cover and darkens it while pressed', (
+    testWidgets('Mornye Neo dims the cover and darkens it while pressed', (
       tester,
     ) async {
       debugDesktopPlatformOverride = true;

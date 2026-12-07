@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/library_database_models.dart';
-import 'package:mornye/services/library_duplicates.dart';
-import 'package:mornye/services/library_schema.dart';
-import 'package:mornye/services/network_storage_service.dart';
+import 'package:mornye_neo/models/library_database_models.dart';
+import 'package:mornye_neo/services/library_duplicates.dart';
+import 'package:mornye_neo/services/library_schema.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
 
 import 'support/sqlite_process_database.dart';
 
@@ -44,59 +44,52 @@ void main() {
       })
       .then((_) {});
 
-  test(
-    'disabled NAS history does not pair with the replacement RSAF library',
-    () async {
-      await db.insert('library_sources', {
-        'id': 'nas',
-        'path': 'network://nas/',
-        'display_name': 'SMB',
-        'enabled': 0,
-        'available': 1,
-      });
-      await add(
-        'old-download',
-        'network://nas/Album/Track.flac',
-        history: true,
-      );
-      await add(
-        'new-scan',
-        'content://rsaf/document/remote%3AAlbum%2FTrack.flac',
-      );
-      await add(
-        'disabled-scan',
-        'network://nas/Album/Track.flac',
-        sourceId: 'nas',
-      );
-      expect(await readIsrcDuplicateGroups(db), isEmpty);
-      // The historical record is retained, not purged while storage is disabled.
-      expect(await db.query('history_db.history'), hasLength(1));
-      await db.update(
-        'library_sources',
-        {'enabled': 1},
-        where: 'id = ?',
-        whereArgs: ['nas'],
-      );
-      expect(
-        (await readIsrcDuplicateGroups(
-          db,
-          supportsDocuments: true,
-        )).single.entries,
-        hasLength(2),
-      );
-      expect(
-        await readIsrcDuplicateGroups(db, supportsDocuments: false),
-        isEmpty,
-      );
-      await db.update(
-        'library_sources',
-        {'available': 0},
-        where: 'id = ?',
-        whereArgs: ['nas'],
-      );
-      expect(await readIsrcDuplicateGroups(db), isEmpty);
-    },
-  );
+  test('disabled NAS history does not pair with the replacement RSAF library', () async {
+    await db.insert('library_sources', {
+      'id': 'nas',
+      'path': 'network://nas/',
+      'display_name': 'SMB',
+      'enabled': 0,
+      'available': 1,
+    });
+    await add('old-download', 'network://nas/Album/Track.flac', history: true);
+    await add(
+      'new-scan',
+      'content://rsaf/document/remote%3AAlbum%2FTrack.flac',
+    );
+    await add(
+      'disabled-scan',
+      'network://nas/Album/Track.flac',
+      sourceId: 'nas',
+    );
+    expect(await readIsrcDuplicateGroups(db), isEmpty);
+    // The historical record is retained, not purged while storage is disabled.
+    expect(await db.query('history_db.history'), hasLength(1));
+    await db.update(
+      'library_sources',
+      {'enabled': 1},
+      where: 'id = ?',
+      whereArgs: ['nas'],
+    );
+    expect(
+      (await readIsrcDuplicateGroups(
+        db,
+        supportsDocuments: true,
+      )).single.entries,
+      hasLength(2),
+    );
+    expect(
+      await readIsrcDuplicateGroups(db, supportsDocuments: false),
+      isEmpty,
+    );
+    await db.update(
+      'library_sources',
+      {'available': 0},
+      where: 'id = ?',
+      whereArgs: ['nas'],
+    );
+    expect(await readIsrcDuplicateGroups(db), isEmpty);
+  });
 
   test(
     'rescans and alternate SAF tree URIs do not duplicate one physical file',

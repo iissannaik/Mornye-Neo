@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/metadata_separators.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/services/audio_metadata_mapper.dart';
-import 'package:mornye/services/download_request_payload.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:mornye_neo/models/metadata_separators.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/services/audio_metadata_mapper.dart';
+import 'package:mornye_neo/services/download_request_payload.dart';
+import 'package:mornye_neo/utils/artist_utils.dart';
 
 void main() {
   test(
@@ -57,35 +57,29 @@ void main() {
     },
   );
 
-  test(
-    'separator preferences survive native download fallback without renaming tracks',
-    () {
-      const payload = DownloadRequestPayload(
+  test('separator preferences survive native download fallback without renaming tracks', () {
+    const payload = DownloadRequestPayload(
+      trackName: 'Track',
+      artistName: 'A, B',
+      albumName: 'Album',
+      outputDir: '/music',
+      filenameFormat: '{artist}',
+      metadataSeparators: MetadataSeparators(artist: ' / ', genre: '; '),
+    );
+    final request = payload.withStrategy(useFallback: true).toJson();
+    expect(request['artist_name'], 'A, B');
+    expect(request['metadata_separators'], payload.metadataSeparators.toJson());
+    expect(
+      const DownloadRequestPayload(
         trackName: 'Track',
-        artistName: 'A, B',
+        artistName: 'Artist',
         albumName: 'Album',
         outputDir: '/music',
-        filenameFormat: '{artist}',
-        metadataSeparators: MetadataSeparators(artist: ' / ', genre: '; '),
-      );
-      final request = payload.withStrategy(useFallback: true).toJson();
-      expect(request['artist_name'], 'A, B');
-      expect(
-        request['metadata_separators'],
-        payload.metadataSeparators.toJson(),
-      );
-      expect(
-        const DownloadRequestPayload(
-          trackName: 'Track',
-          artistName: 'Artist',
-          albumName: 'Album',
-          outputDir: '/music',
-          filenameFormat: '{title}',
-        ).toJson(),
-        isNot(contains('metadata_separators')),
-      );
-    },
-  );
+        filenameFormat: '{title}',
+      ).toJson(),
+      isNot(contains('metadata_separators')),
+    );
+  });
 
   test(
     'custom joined artist tags override Vorbis splitting per field only',

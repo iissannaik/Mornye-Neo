@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:mornye/services/download_scheduler.dart';
+import 'package:mornye_neo/services/download_scheduler.dart';
 
 /// Original scheduler for paired device timing. Keep its scheduling/draining
 /// behavior intact so both variants include the same futures and timer costs.
@@ -39,17 +39,17 @@ class LegacyDownloadScheduler<T> extends DownloadScheduler<T> {
     void launch(T item, String id) {
       active.add(id);
       unawaited(
-        Future.sync(
-          () => start(item),
-        ).then<void>((_) {}, onError: failed).whenComplete(() {
-          active.remove(id);
-          try {
-            onFinished?.call(id);
-          } catch (error, stack) {
-            failed(error, stack);
-          }
-          wake();
-        }),
+        Future.sync(() => start(item))
+            .then<void>((_) {}, onError: failed)
+            .whenComplete(() {
+              active.remove(id);
+              try {
+                onFinished?.call(id);
+              } catch (error, stack) {
+                failed(error, stack);
+              }
+              wake();
+            }),
       );
     }
 

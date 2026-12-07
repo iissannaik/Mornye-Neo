@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 
-/// The line the times and the pills between them stand on under the Mornye
+/// The line the times and the pills between them stand on under the Mornye Neo
 /// player's timeline: the height of the audio format plate at the default
 /// text size.
 const double mornyeTimelineLineHeight = 23;
@@ -10,11 +10,11 @@ const double mornyeTimelineLineHeight = 23;
 /// close under the track.
 const double mornyeTimelineLineLift = 12;
 
-/// A line of text on the Mornye timeline line, such as a time. It is drawn
+/// A line of text on the Mornye Neo timeline line, such as a time. It is drawn
 /// down by the plate's own padding, so both texts share a line, and keeps
 /// its height: a row of times alone is as tall as it was.
-class MornyeTimelineText extends StatelessWidget {
-  const MornyeTimelineText({super.key, required this.child});
+class MornyeNeoTimelineText extends StatelessWidget {
+  const MornyeNeoTimelineText({super.key, required this.child});
 
   /// The audio format plate's padding above its text.
   static const double inset = 3;
@@ -26,9 +26,9 @@ class MornyeTimelineText extends StatelessWidget {
       Transform.translate(offset: const Offset(0, inset), child: child);
 }
 
-/// Centers [child] on the Mornye timeline line.
-class MornyeTimelineLine extends StatelessWidget {
-  const MornyeTimelineLine({super.key, required this.child});
+/// Centers [child] on the Mornye Neo timeline line.
+class MornyeNeoTimelineLine extends StatelessWidget {
+  const MornyeNeoTimelineLine({super.key, required this.child});
 
   final Widget child;
 
@@ -40,7 +40,7 @@ class MornyeTimelineLine extends StatelessWidget {
 }
 
 /// The touch target of a pill under the player's timeline. Material centers
-/// the pill in it. Mornye sets the pill at its top, on the timeline line:
+/// the pill in it. Mornye Neo sets the pill at its top, on the timeline line:
 /// the target then reaches down from the pill and never up over the track.
 class PlayerTimelinePillBox extends StatelessWidget {
   const PlayerTimelinePillBox({super.key, required this.child});
@@ -57,7 +57,7 @@ class PlayerTimelinePillBox extends StatelessWidget {
           ? Align(
               alignment: Alignment.topCenter,
               widthFactor: 1,
-              child: MornyeTimelineLine(child: child),
+              child: MornyeNeoTimelineLine(child: child),
             )
           : Center(widthFactor: 1, child: child),
     );

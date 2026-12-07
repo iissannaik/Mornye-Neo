@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 const String kThemeModeKey = 'theme_mode';
 const String kUseDynamicColorKey = 'use_dynamic_color';
@@ -18,7 +18,7 @@ double normalizeLyricsTextScale(num? value) =>
     value != null && value.isFinite ? value.toDouble().clamp(0.8, 1.4) : 1.0;
 const String kLyricsBlurKey = 'lyrics_blur';
 
-/// How strongly Mornye blurs the lyric lines around the current one: 0 turns
+/// How strongly Mornye Neo blurs the lyric lines around the current one: 0 turns
 /// it off, 1 is the default.
 double normalizeLyricsBlur(num? value) =>
     value != null && value.isFinite ? value.toDouble().clamp(0.0, 1.5) : 1.0;
@@ -42,15 +42,15 @@ double normalizeMornyeGlassClarity(num? value) =>
 
 enum AppThemeStyle { material, mornye }
 
-enum MornyeAccent { red, orange, green, teal, blue, purple, pink }
+enum MornyeNeoAccent { red, orange, green, teal, blue, purple, pink }
 
-MornyeAccent mornyeAccentFromString(String? value) =>
-    MornyeAccent.values.firstWhere(
+MornyeNeoAccent mornyeAccentFromString(String? value) =>
+    MornyeNeoAccent.values.firstWhere(
       (accent) => accent.name == value,
-      orElse: () => MornyeAccent.blue,
+      orElse: () => MornyeNeoAccent.blue,
     );
 
-/// Style used until the person picks one: Mornye on macOS, Material on
+/// Style used until the person picks one: Mornye Neo on macOS, Material on
 /// Windows, Linux and mobile.
 AppThemeStyle defaultAppThemeStyle() =>
     isDesktopPlatform && defaultTargetPlatform == TargetPlatform.macOS
@@ -69,7 +69,7 @@ class ThemeSettings {
   final int seedColorValue;
   final bool useAmoled;
   final AppThemeStyle style;
-  final MornyeAccent mornyeAccent;
+  final MornyeNeoAccent mornyeAccent;
   final bool useSystemFont;
   final String customFontId;
   final String customFontName;
@@ -85,7 +85,7 @@ class ThemeSettings {
     this.seedColorValue = kDefaultSeedColor,
     this.useAmoled = false,
     this.style = AppThemeStyle.material,
-    this.mornyeAccent = MornyeAccent.blue,
+    this.mornyeAccent = MornyeNeoAccent.blue,
     this.useSystemFont = false,
     this.customFontId = '',
     this.customFontName = '',
@@ -104,7 +104,7 @@ class ThemeSettings {
     int? seedColorValue,
     bool? useAmoled,
     AppThemeStyle? style,
-    MornyeAccent? mornyeAccent,
+    MornyeNeoAccent? mornyeAccent,
     bool? useSystemFont,
     String? customFontId,
     String? customFontName,

@@ -3,37 +3,37 @@ import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_3_expressive/material_3_expressive.dart' show M3ETheme;
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/link/link_source_names.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/audio_quality_badge_policy.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/audio_info_sheet.dart';
-import 'package:mornye/widgets/automix_status_badge.dart';
-import 'package:mornye/widgets/expressive_button_group.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
-import 'package:mornye/widgets/expressive_playback_transport.dart';
-import 'package:mornye/widgets/lossless_mark.dart';
-import 'package:mornye/widgets/mornye_playback_button.dart';
-import 'package:mornye/widgets/mornye_playback_time.dart';
-import 'package:mornye/widgets/mornye_player_slider.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
-import 'package:mornye/widgets/playback_tempo_sheet.dart';
-import 'package:mornye/widgets/playback_time_builder.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
-import 'package:mornye/widgets/player_kinds/player_kind_widgets.dart';
-import 'package:mornye/widgets/player_timeline_pill.dart';
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/link/link_source_names.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/audio_quality_badge_policy.dart';
+import 'package:mornye_neo/utils/playback_seek_preview.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/audio_info_sheet.dart';
+import 'package:mornye_neo/widgets/automix_status_badge.dart';
+import 'package:mornye_neo/widgets/expressive_button_group.dart';
+import 'package:mornye_neo/widgets/expressive_icon_button.dart';
+import 'package:mornye_neo/widgets/expressive_playback_transport.dart';
+import 'package:mornye_neo/widgets/lossless_mark.dart';
+import 'package:mornye_neo/widgets/mornye_neo_playback_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_playback_time.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_slider.dart';
+import 'package:mornye_neo/widgets/playback_seek_slider.dart';
+import 'package:mornye_neo/widgets/playback_tempo_sheet.dart';
+import 'package:mornye_neo/widgets/playback_time_builder.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_kind_state.dart';
+import 'package:mornye_neo/widgets/player_kinds/player_kind_widgets.dart';
+import 'package:mornye_neo/widgets/player_timeline_pill.dart';
 
 const _mornyeTimelinePadding = 28.0;
 
@@ -41,10 +41,10 @@ const _mornyeTimelinePadding = 28.0;
 /// reference app's.
 const _desktopModeIconSize = 24.0;
 
-/// Mornye's times drop to the plate's text line, except beside the
+/// Mornye Neo's times drop to the plate's text line, except beside the
 /// desktop's plain label.
 Widget _mornyeClock(Widget time, {required bool plain}) =>
-    plain ? time : MornyeTimelineText(child: time);
+    plain ? time : MornyeNeoTimelineText(child: time);
 
 class PlayerPlaybackControls extends ConsumerWidget {
   final String mediaId;
@@ -99,7 +99,7 @@ class PlayerPlaybackControls extends ConsumerWidget {
       chapters: chapters,
     );
     final nextTooltip = playerNextTooltip(l10n, kind, chapters: chapters);
-    // Mornye's desktop player keeps a compact transport, with shuffle
+    // Mornye Neo's desktop player keeps a compact transport, with shuffle
     // and repeat at the timeline's ends; its phone player has them in the queue.
     final desktopMornye = mornye && edgeAligned;
     final showModes =
@@ -193,7 +193,7 @@ class PlayerPlaybackControls extends ConsumerWidget {
                             ),
                           ),
                           if (!mornye) const SizedBox(height: 8),
-                          // Mornye sets the times and the pill between them
+                          // Mornye Neo sets the times and the pill between them
                           // close under the track, inside its touch band.
                           Transform.translate(
                             offset: Offset(
@@ -205,7 +205,7 @@ class PlayerPlaybackControls extends ConsumerWidget {
                                 horizontal: edgeAligned
                                     ? 0
                                     : mornye
-                                    ? MornyePlayerSlider.horizontalInset
+                                    ? MornyeNeoPlayerSlider.horizontalInset
                                     : 12,
                               ),
                               child: PlaybackTimeBuilder(
@@ -222,7 +222,7 @@ class PlayerPlaybackControls extends ConsumerWidget {
                                     if (mornye)
                                       _mornyeClock(
                                         plain: desktopMornye,
-                                        MornyePlaybackTime(
+                                        MornyeNeoPlaybackTime(
                                           key: ValueKey('elapsed:$mediaId'),
                                           seconds: elapsedSeconds,
                                           style: timeStyle,
@@ -240,7 +240,7 @@ class PlayerPlaybackControls extends ConsumerWidget {
                                     if (mornye)
                                       _mornyeClock(
                                         plain: desktopMornye,
-                                        MornyePlaybackTime(
+                                        MornyeNeoPlaybackTime(
                                           key: ValueKey('remaining:$mediaId'),
                                           // Subtract whole seconds so both labels roll together,
                                           // even when the track duration includes milliseconds.
@@ -291,7 +291,7 @@ class PlayerPlaybackControls extends ConsumerWidget {
                                 PlaybackTempoBadge(colorScheme: colorScheme),
                               ],
                             ),
-                            // Mornye's pills sit at the top of their touch
+                            // Mornye Neo's pills sit at the top of their touch
                             // target: the status goes right under them.
                             Transform.translate(
                               offset: Offset(
@@ -352,7 +352,7 @@ class PlayerPlaybackControls extends ConsumerWidget {
                     ),
                     Transform.translate(
                       offset: const Offset(-87, 0),
-                      child: MornyePlaybackButton(
+                      child: MornyeNeoPlaybackButton(
                         icon: CupertinoIcons.backward_fill,
                         color: colorScheme.onSurface,
                         iconSize: skipSize,
@@ -360,7 +360,7 @@ class PlayerPlaybackControls extends ConsumerWidget {
                         onPressed: controller.previous,
                       ),
                     ),
-                    MornyePlaybackButton(
+                    MornyeNeoPlaybackButton(
                       icon: isPlaying
                           ? CupertinoIcons.pause_fill
                           : CupertinoIcons.play_fill,
@@ -375,7 +375,7 @@ class PlayerPlaybackControls extends ConsumerWidget {
                     ),
                     Transform.translate(
                       offset: const Offset(87, 0),
-                      child: MornyePlaybackButton(
+                      child: MornyeNeoPlaybackButton(
                         icon: CupertinoIcons.forward_fill,
                         color: colorScheme.onSurface,
                         iconSize: skipSize,
@@ -466,7 +466,7 @@ class PlayerPlaybackControls extends ConsumerWidget {
                   // Previous and next stay at the row's ends, smaller, and
                   // move by chapter when the item has chapters.
                   if (spoken && mornye)
-                    MornyePlaybackButton(
+                    MornyeNeoPlaybackButton(
                       icon: CupertinoIcons.backward_fill,
                       color: colorScheme.onSurfaceVariant,
                       iconSize: skipSize * 0.6,
@@ -481,7 +481,7 @@ class PlayerPlaybackControls extends ConsumerWidget {
                       onPressed: controller.previous,
                     ),
                   if (skip != null && mornye)
-                    MornyePlaybackButton(
+                    MornyeNeoPlaybackButton(
                       icon: SkipSecondsIcon.cupertinoGlyph(
                         skip.back,
                         forward: false,
@@ -500,7 +500,7 @@ class PlayerPlaybackControls extends ConsumerWidget {
                       onPressed: controller.skipBack,
                     )
                   else if (mornye)
-                    MornyePlaybackButton(
+                    MornyeNeoPlaybackButton(
                       icon: CupertinoIcons.backward_fill,
                       color: colorScheme.onSurface,
                       iconSize: skipSize,
@@ -516,7 +516,7 @@ class PlayerPlaybackControls extends ConsumerWidget {
                       onPressed: controller.previous,
                     ),
                   if (mornye)
-                    MornyePlaybackButton(
+                    MornyeNeoPlaybackButton(
                       icon: isPlaying
                           ? CupertinoIcons.pause_fill
                           : CupertinoIcons.play_fill,
@@ -551,7 +551,7 @@ class PlayerPlaybackControls extends ConsumerWidget {
                           : () => controller.togglePlayPause(isPlaying),
                     ),
                   if (skip != null && mornye)
-                    MornyePlaybackButton(
+                    MornyeNeoPlaybackButton(
                       icon: SkipSecondsIcon.cupertinoGlyph(
                         skip.forward,
                         forward: true,
@@ -573,7 +573,7 @@ class PlayerPlaybackControls extends ConsumerWidget {
                       onPressed: controller.skipForward,
                     )
                   else if (mornye)
-                    MornyePlaybackButton(
+                    MornyeNeoPlaybackButton(
                       icon: CupertinoIcons.forward_fill,
                       color: colorScheme.onSurface,
                       iconSize: skipSize,
@@ -589,7 +589,7 @@ class PlayerPlaybackControls extends ConsumerWidget {
                       onPressed: controller.next,
                     ),
                   if (spoken && mornye)
-                    MornyePlaybackButton(
+                    MornyeNeoPlaybackButton(
                       icon: CupertinoIcons.forward_fill,
                       color: colorScheme.onSurfaceVariant,
                       iconSize: skipSize * 0.6,
@@ -702,10 +702,10 @@ class PlayerPlaybackModeButton extends ConsumerWidget {
   final double size;
   final double iconSize;
 
-  /// The glyph's size in Mornye, which keeps the plain icon button.
+  /// The glyph's size in Mornye Neo, which keeps the plain icon button.
   final double mornyeIconSize;
 
-  /// Mornye only: an off mode draws at 55%, as the reference app's desktop
+  /// Mornye Neo only: an off mode draws at 55%, as the reference app's desktop
   /// player draws it.
   final bool dimWhenOff;
   final bool enabled;
@@ -936,7 +936,7 @@ class _QualityBadge extends ConsumerWidget {
 
   Widget _buildBadge(BuildContext context, {required bool simple}) {
     final mornye = context.isMornye;
-    // Mornye names a lossless tier in a small plate (Lossless, Hi-Res
+    // Mornye Neo names a lossless tier in a small plate (Lossless, Hi-Res
     // Lossless); its bit depth and sample rate are one tap away in the Audio
     // info sheet. Any other format keeps its figures.
     final word = metadata.simpleQualityLabel;

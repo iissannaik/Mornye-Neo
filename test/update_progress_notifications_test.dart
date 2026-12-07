@@ -1,39 +1,36 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/update_progress_notifications.dart';
+import 'package:mornye_neo/services/update_progress_notifications.dart';
 
 void main() {
-  test(
-    'slow notifications retain only the latest progress and finish before the result',
-    () async {
-      final writes = <int>[];
-      final completions = <Completer<void>>[];
-      final notifications = UpdateProgressNotifications((received, total) {
-        writes.add(received);
-        final completion = Completer<void>();
-        completions.add(completion);
-        return completion.future;
-      });
-      notifications.update(0, 1000);
-      for (var received = 1; received <= 1000; received++) {
-        notifications.update(received, 1000);
-      }
-      expect(writes, [0]);
-      var finished = false;
-      final finish = notifications.finish().then((_) => finished = true);
-      notifications.update(2000, 2000);
-      completions.first.complete();
-      await Future<void>.delayed(Duration.zero);
-      expect(writes, [0, 1000]);
-      expect(finished, isFalse);
-      completions.last.complete();
-      await finish;
-      expect(finished, isTrue);
-      notifications.update(3000, 3000);
-      expect(writes, [0, 1000]);
-    },
-  );
+  test('slow notifications retain only the latest progress and finish before the result', () async {
+    final writes = <int>[];
+    final completions = <Completer<void>>[];
+    final notifications = UpdateProgressNotifications((received, total) {
+      writes.add(received);
+      final completion = Completer<void>();
+      completions.add(completion);
+      return completion.future;
+    });
+    notifications.update(0, 1000);
+    for (var received = 1; received <= 1000; received++) {
+      notifications.update(received, 1000);
+    }
+    expect(writes, [0]);
+    var finished = false;
+    final finish = notifications.finish().then((_) => finished = true);
+    notifications.update(2000, 2000);
+    completions.first.complete();
+    await Future<void>.delayed(Duration.zero);
+    expect(writes, [0, 1000]);
+    expect(finished, isFalse);
+    completions.last.complete();
+    await finish;
+    expect(finished, isTrue);
+    notifications.update(3000, 3000);
+    expect(writes, [0, 1000]);
+  });
 
   test(
     'a failed progress write cannot drop the latest value or prevent cleanup',

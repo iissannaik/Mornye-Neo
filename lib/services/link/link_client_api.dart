@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
 
 /// A paired desktop as the phone remembers it.
 class LinkServerRecord {

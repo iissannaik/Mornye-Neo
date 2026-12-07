@@ -6,17 +6,17 @@ import 'package:flutter/foundation.dart'
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/audio_quality_badge_policy.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_row_ink.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/audio_quality_badge_policy.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_row_ink.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_selection.dart';
+import 'package:mornye_neo/widgets/now_playing_indicator.dart';
 
 /// A column of a [SliverTrackTable], in display order. Genre and favorite
 /// belong to the library layout.
@@ -748,7 +748,7 @@ class TrackTableLayout {
   static const double libraryDurationEnd = 6;
   static const double libraryMore = 24;
 
-  // Pointer rows: 40pt for Mornye, and the M3 compact list density for Material
+  // Pointer rows: 40pt for Mornye Neo, and the M3 compact list density for Material
   // instead of the 48dp touch row.
   static double rowMinHeightFor(BuildContext context) =>
       context.isMornye ? 40 : 44;
@@ -933,7 +933,7 @@ class _TrackTableHeader extends StatelessWidget {
       TrackTableColumn.favorite =>
         context.isMornye ? l10n.mornyeFavorite : l10n.collectionLoved,
       TrackTableColumn.quality => l10n.audioInfoQuality,
-      // Mornye names the length column as the reference app does.
+      // Mornye Neo names the length column as the reference app does.
       TrackTableColumn.duration =>
         context.isMornye ? l10n.trackTableTime : l10n.trackDuration,
     };

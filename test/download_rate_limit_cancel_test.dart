@@ -8,12 +8,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
 
 class _Settings extends SettingsNotifier {
   _Settings(this.directory);
@@ -74,7 +74,7 @@ class _Queue extends DownloadQueueNotifier {
 void main() {
   final messenger =
       TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
-  const backend = MethodChannel('com.zarz.mornye/backend');
+  const backend = MethodChannel('com.mornye.neo/backend');
   const sqlite = MethodChannel('com.tekartik.sqflite');
   const paths = MethodChannel('plugins.flutter.io/path_provider');
   const notifications = MethodChannel(
@@ -83,7 +83,7 @@ void main() {
   const connectivity = MethodChannel(
     'dev.fluttercommunity.plus/connectivity_status',
   );
-  const progress = MethodChannel('com.zarz.mornye/download_progress_stream');
+  const progress = MethodChannel('com.mornye.neo/download_progress_stream');
   final previousFactory = databaseFactoryOrNull;
   setUpAll(() {
     databaseFactory = databaseFactorySqflitePlugin;

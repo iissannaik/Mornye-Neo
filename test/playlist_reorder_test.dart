@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/services/library_collections_database.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/services/library_collections_database.dart';
 
 import 'support/link_sync_support.dart';
 
@@ -52,9 +52,8 @@ void main() {
         entry.key,
     ];
     final syncedBefore =
-        (await db.rawQuery(
-              'SELECT MAX(seq) AS seq FROM link_sync_changes',
-            )).first['seq']!
+        (await db.rawQuery('SELECT MAX(seq) AS seq FROM link_sync_changes'))
+                .first['seq']!
             as int;
 
     expect(
@@ -150,9 +149,8 @@ void main() {
           for (final entry in entries(container)) entry.track.id: entry,
         };
         final before =
-            (await db.rawQuery(
-                  'SELECT MAX(seq) AS seq FROM link_sync_changes',
-                )).first['seq']!
+            (await db.rawQuery('SELECT MAX(seq) AS seq FROM link_sync_changes'))
+                    .first['seq']!
                 as int;
         expect(
           await notifier.reorderSavedTracks(mode, [

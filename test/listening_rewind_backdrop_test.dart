@@ -8,15 +8,15 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/listening_rewind_screen.dart';
-import 'package:mornye/services/listening_rewind.dart';
-import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_shape.dart';
-import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/decorative_phase.dart';
-import 'package:mornye/widgets/settled_blur.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/screens/listening_rewind_screen.dart';
+import 'package:mornye_neo/services/listening_rewind.dart';
+import 'package:mornye_neo/services/listening_statistics.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_shape.dart';
+import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/decorative_phase.dart';
+import 'package:mornye_neo/widgets/settled_blur.dart';
 
 const _size = Size(1080, 2400);
 const _pixelRatio = 2.5;
@@ -163,7 +163,7 @@ void main() {
           listeningRewindProvider.overrideWith((ref, period) async => rewind),
         ],
         child: MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
+          theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => ListenableBuilder(
@@ -171,9 +171,8 @@ void main() {
             builder: (context, _) => TickerMode(
               enabled: tickers.value,
               child: MediaQuery(
-                data: MediaQuery.of(
-                  context,
-                ).copyWith(disableAnimations: reduced.value),
+                data: MediaQuery.of(context)
+                    .copyWith(disableAnimations: reduced.value),
                 child: child!,
               ),
             ),
@@ -199,63 +198,65 @@ void main() {
       .firstWhere((widget) => widget.heightFactor == 1)
       .widthFactor!;
 
-  testWidgets('Mornye blurs each slide cover once while it zooms and swipes', (
-    tester,
-  ) async {
-    await open(tester, mornye: true);
-    var frames = 0;
-    var liveFrames = 0;
-    final images = Set<ui.Image>.identity();
-    Future<void> frame([
-      Duration duration = const Duration(milliseconds: 16),
-    ]) async {
-      await tester.pump(duration);
-      frames++;
-      if (tester.layers.whereType<ImageFilterLayer>().isNotEmpty) liveFrames++;
-      for (final blur in blurs(tester)) {
-        if (blur.debugImage case final image?) images.add(image);
+  testWidgets(
+    'Mornye Neo blurs each slide cover once while it zooms and swipes',
+    (tester) async {
+      await open(tester, mornye: true);
+      var frames = 0;
+      var liveFrames = 0;
+      final images = Set<ui.Image>.identity();
+      Future<void> frame([
+        Duration duration = const Duration(milliseconds: 16),
+      ]) async {
+        await tester.pump(duration);
+        frames++;
+        if (tester.layers.whereType<ImageFilterLayer>().isNotEmpty)
+          liveFrames++;
+        for (final blur in blurs(tester)) {
+          if (blur.debugImage case final image?) images.add(image);
+        }
       }
-    }
 
-    final story = tester.getRect(find.byType(PageView));
-    // Two seconds on the first slide, then tap to the next slide (same
-    // cover) and to the top artist (another cover), with the zoom running.
-    for (var i = 0; i < 120; i++) {
-      await frame();
-    }
-    expect(images, hasLength(1));
-    expect(blurs(tester).single.debugImage, same(images.single));
-    for (var slide = 0; slide < 2; slide++) {
-      await tester.tapAt(Offset(story.right - 40, story.center.dy));
+      final story = tester.getRect(find.byType(PageView));
+      // Two seconds on the first slide, then tap to the next slide (same
+      // cover) and to the top artist (another cover), with the zoom running.
+      for (var i = 0; i < 120; i++) {
+        await frame();
+      }
+      expect(images, hasLength(1));
+      expect(blurs(tester).single.debugImage, same(images.single));
+      for (var slide = 0; slide < 2; slide++) {
+        await tester.tapAt(Offset(story.right - 40, story.center.dy));
+        for (var i = 0; i < 40; i++) {
+          await frame();
+        }
+      }
+      expect(find.text('Your top artist'), findsOneWidget);
+      // A slow manual swipe toward the next slide holds both covers' images.
+      final gesture = await tester.startGesture(story.center);
+      for (var i = 0; i < 30; i++) {
+        await gesture.moveBy(const Offset(-8, 0));
+        await frame();
+      }
+      await gesture.up();
       for (var i = 0; i < 40; i++) {
         await frame();
       }
-    }
-    expect(find.text('Your top artist'), findsOneWidget);
-    // A slow manual swipe toward the next slide holds both covers' images.
-    final gesture = await tester.startGesture(story.center);
-    for (var i = 0; i < 30; i++) {
-      await gesture.moveBy(const Offset(-8, 0));
-      await frame();
-    }
-    await gesture.up();
-    for (var i = 0; i < 40; i++) {
-      await frame();
-    }
 
-    // The old backdrop blurred live on every frame (270 of 270).
-    expect(frames, 270);
-    expect(liveFrames, lessThanOrEqualTo(6));
-    expect(images, hasLength(2));
-    expect(tester.takeException(), isNull);
-  });
+      // The old backdrop blurred live on every frame (270 of 270).
+      expect(frames, 270);
+      expect(liveFrames, lessThanOrEqualTo(6));
+      expect(images, hasLength(2));
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   for (final mornye in [false, true]) {
     testWidgets(
       'the backdrop drift moves at 30 Hz on the same clock ($mornye)',
       (tester) async {
         await open(tester, mornye: mornye);
-        // The Ken Burns zoom (Mornye) or the largest shape's pulse (Material).
+        // The Ken Burns zoom (Mornye Neo) or the largest shape's pulse (Material).
         final transform = mornye
             ? find
                   .ancestor(
@@ -625,50 +626,54 @@ void main() {
   });
 
   for (final mornye in [true, false]) {
-    testWidgets('the summary card holds five long names (Mornye: $mornye)', (
-      tester,
-    ) async {
-      final long = 'A very long name that cannot fit on one line ' * 3;
-      final rows = [
-        for (var i = 0; i < 6; i++)
-          _row(
-            '2026-10-0${i + 1}',
-            '$long$i',
-            artist: '$long$i',
-            minutes: 400000 - i,
+    testWidgets(
+      'the summary card holds five long names (Mornye Neo: $mornye)',
+      (tester) async {
+        final long = 'A very long name that cannot fit on one line ' * 3;
+        final rows = [
+          for (var i = 0; i < 6; i++)
+            _row(
+              '2026-10-0${i + 1}',
+              '$long$i',
+              artist: '$long$i',
+              minutes: 400000 - i,
+            ),
+        ];
+        final rewind = ListeningRewind.compute(
+          range: ListeningRewindRange.of(
+            ListeningRewindPeriod.year,
+            DateTime(2026, 10, 14, 21),
           ),
-      ];
-      final rewind = ListeningRewind.compute(
-        range: ListeningRewindRange.of(
-          ListeningRewindPeriod.year,
-          DateTime(2026, 10, 14, 21),
-        ),
-        summary: ListeningSummary.fromRows(rows),
-        previousMilliseconds: 0,
-      );
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: mornye ? MornyeTheme.build(Brightness.dark) : ThemeData(),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Center(
-            child: FittedBox(
-              child: MediaQuery(
-                data: const MediaQueryData(textScaler: TextScaler.linear(2)),
-                child: RewindShareCard(
-                  rewind: rewind,
-                  period: ListeningRewindPeriod.year,
+          summary: ListeningSummary.fromRows(rows),
+          previousMilliseconds: 0,
+        );
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : ThemeData(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Center(
+              child: FittedBox(
+                child: MediaQuery(
+                  data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+                  child: RewindShareCard(
+                    rewind: rewind,
+                    period: ListeningRewindPeriod.year,
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      );
-      await tester.pump();
-      expect(tester.getSize(find.byType(RewindShareCard)), rewindShareCardSize);
-      expect(find.text('5'), findsNWidgets(2));
-      expect(find.text('6'), findsNothing);
-      expect(tester.takeException(), isNull);
-    });
+        );
+        await tester.pump();
+        expect(
+          tester.getSize(find.byType(RewindShareCard)),
+          rewindShareCardSize,
+        );
+        expect(find.text('5'), findsNWidgets(2));
+        expect(find.text('6'), findsNothing);
+        expect(tester.takeException(), isNull);
+      },
+    );
   }
 }

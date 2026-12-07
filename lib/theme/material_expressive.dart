@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/skip_autofocus.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/skip_autofocus.dart';
 
 /// Motion-heavy expressive controls use their static Material counterpart when
-/// the OS requests reduced motion. Mornye owns its own component system.
+/// the OS requests reduced motion. Mornye Neo owns its own component system.
 bool materialExpressiveEnabled(BuildContext context) =>
     !context.isMornye && !MediaQuery.disableAnimationsOf(context);
 

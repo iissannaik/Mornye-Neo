@@ -183,7 +183,7 @@ extension _HomeTabExploreUI on _HomeTabState {
           width: cardSize,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 6),
-            child: MornyeZoomSource(
+            child: MornyeNeoZoomSource(
               radius: 10,
               child: Column(
                 crossAxisAlignment: isArtist
@@ -411,10 +411,10 @@ extension _HomeTabExploreUI on _HomeTabState {
         context: itemContext,
         // Featured cards can exceed the menu helper's page-size heuristic.
         anchor: anchor,
-        builder: (menuContext) => MornyeContextMenu(
+        builder: (menuContext) => MornyeNeoContextMenu(
           groups: [
             [
-              MornyeMenuAction(
+              MornyeNeoMenuAction(
                 icon: mornyeIconFor(Icons.download),
                 label: menuContext.l10n.downloadTitle,
                 onPressed: () {
@@ -422,7 +422,7 @@ extension _HomeTabExploreUI on _HomeTabState {
                   _handleExploreTrackPrimaryAction(item);
                 },
               ),
-              MornyeMenuAction(
+              MornyeNeoMenuAction(
                 icon: mornyeIconFor(Icons.album),
                 label: menuContext.l10n.homeGoToAlbum,
                 onPressed: () {
@@ -1073,9 +1073,8 @@ class _ExploreSectionPage extends StatelessWidget {
                       ),
                       Builder(
                         builder: (buttonContext) => AppIconButton(
-                          tooltip: MaterialLocalizations.of(
-                            context,
-                          ).moreButtonTooltip,
+                          tooltip: MaterialLocalizations.of(context)
+                              .moreButtonTooltip,
                           icon: Icon(
                             Icons.more_horiz,
                             color: colorScheme.onSurfaceVariant,

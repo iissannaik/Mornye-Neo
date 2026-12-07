@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/track.dart';
+import 'package:mornye_neo/models/track.dart';
 
 void main() {
   group('Track', () {

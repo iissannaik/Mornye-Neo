@@ -1,22 +1,23 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/services.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/controllers/local_track_batch_actions.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/batch_metadata_re_enrich.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/local_track_redownload_service.dart';
-import 'package:mornye/services/metadata_persistence_service.dart';
-import 'package:mornye/services/re_enrich_undo.dart';
-import 'package:mornye/services/re_enrich_undo_store.dart';
+import 'package:mornye_neo/controllers/local_track_batch_actions.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/services/batch_metadata_re_enrich.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/local_track_redownload_service.dart';
+import 'package:mornye_neo/services/metadata_persistence_service.dart';
+import 'package:mornye_neo/services/re_enrich_undo.dart';
+import 'package:mornye_neo/services/re_enrich_undo_store.dart';
 
 LocalLibraryItem item(String id) => LocalLibraryItem(
   id: id,
@@ -77,8 +78,10 @@ void main() {
                 : 'ffmpeg',
           };
         },
-        writeSidecar:
-            ({required audioFilePath, required reEnrichResult}) async {},
+        writeSidecar: ({
+          required audioFilePath,
+          required reEnrichResult,
+        }) async {},
         applyFfmpeg:
             ({required item, required result, required artistTagMode}) async {
               events.add('ffmpeg:${item.id}');
@@ -138,8 +141,10 @@ void main() {
                 }
               : {'method': 'native', 'lyrics_status': 'updated'};
         },
-        writeSidecar:
-            ({required audioFilePath, required reEnrichResult}) async {},
+        writeSidecar: ({
+          required audioFilePath,
+          required reEnrichResult,
+        }) async {},
       );
       final previews = await runner.preview(
         [item('1')],
@@ -171,90 +176,86 @@ void main() {
     },
   );
 
-  test(
-    'lookup/apply each capture settings once, dispatch native/ffmpeg, and retain partial success',
-    () async {
-      var phaseCount = 0;
-      var currentSettings = const AppSettings(lyricsMode: 'preview');
-      final requests = <Map<String, dynamic>>[];
-      final sidecars = <String>[];
-      final ffmpegModes = <String>[];
-      final reported = <String>[];
-      final written = <String>[];
-      final runner = BatchReEnrichRunner(
-        beginPhase: () async {
-          phaseCount++;
-          return currentSettings;
-        },
-        reEnrich: (request) async {
-          requests.add(request);
-          if (request['preview_only'] == true) {
-            return {
-              'method': 'preview',
-              'enriched_metadata': {'isrc': 'USABC2600001'},
-            };
-          }
-          // A mid-phase change must not alter the captured apply settings.
-          currentSettings = currentSettings.copyWith(
-            artistTagMode: 'later',
-            lyricsMode: 'later',
-          );
-          return switch (request['file_path']) {
-            '/music/1.flac' => {'method': 'native'},
-            '/music/2.flac' => {'method': 'ffmpeg'},
-            '/music/3.flac' => throw StateError('write failed'),
-            _ => {'method': 'unsupported'},
+  test('lookup/apply each capture settings once, dispatch native/ffmpeg, and retain partial success', () async {
+    var phaseCount = 0;
+    var currentSettings = const AppSettings(lyricsMode: 'preview');
+    final requests = <Map<String, dynamic>>[];
+    final sidecars = <String>[];
+    final ffmpegModes = <String>[];
+    final reported = <String>[];
+    final written = <String>[];
+    final runner = BatchReEnrichRunner(
+      beginPhase: () async {
+        phaseCount++;
+        return currentSettings;
+      },
+      reEnrich: (request) async {
+        requests.add(request);
+        if (request['preview_only'] == true) {
+          return {
+            'method': 'preview',
+            'enriched_metadata': {'isrc': 'USABC2600001'},
           };
-        },
-        writeSidecar:
-            ({required audioFilePath, required reEnrichResult}) async {
-              sidecars.add(audioFilePath);
-            },
-        applyFfmpeg:
-            ({required item, required result, required artistTagMode}) async {
-              ffmpegModes.add(artistTagMode);
-              return true;
-            },
-      );
-      final previews = await runner.preview(
-        [item('1'), item('2'), item('3'), item('4')],
-        const ReEnrichFieldSelection(mode: ReEnrichBatchMode.isrcOnly),
-        shouldStop: running,
-        onProgress: progress,
-      );
-      expect(previews.length, 4);
-      expect(phaseCount, 1);
-      currentSettings = const AppSettings(
-        lyricsMode: 'apply',
-        artistTagMode: 'split_vorbis',
-      );
-      final successes = await runner.apply(
-        previews,
-        shouldStop: running,
-        onProgress: progress,
-        onResult: (result) => reported.add(result['method'] as String),
-        onWritten: (item) => written.add(item.id),
-      );
-      expect(successes, 2);
-      expect(reported, ['native', 'ffmpeg']);
-      expect(written, ['1', '2']);
-      expect(phaseCount, 2);
-      expect(sidecars, ['/music/1.flac']);
-      expect(ffmpegModes, ['split_vorbis']);
-      expect(
-        requests.take(4).map((request) => request['lyrics_mode']),
-        everyElement('preview'),
-      );
-      expect(
-        requests.skip(4).map((request) => request['lyrics_mode']),
-        everyElement('apply'),
-      );
-      expect(
-        requests.skip(4).map((request) => request['search_online']),
-        everyElement(false),
-      );
-    },
-  );
+        }
+        // A mid-phase change must not alter the captured apply settings.
+        currentSettings = currentSettings.copyWith(
+          artistTagMode: 'later',
+          lyricsMode: 'later',
+        );
+        return switch (request['file_path']) {
+          '/music/1.flac' => {'method': 'native'},
+          '/music/2.flac' => {'method': 'ffmpeg'},
+          '/music/3.flac' => throw StateError('write failed'),
+          _ => {'method': 'unsupported'},
+        };
+      },
+      writeSidecar: ({required audioFilePath, required reEnrichResult}) async {
+        sidecars.add(audioFilePath);
+      },
+      applyFfmpeg:
+          ({required item, required result, required artistTagMode}) async {
+            ffmpegModes.add(artistTagMode);
+            return true;
+          },
+    );
+    final previews = await runner.preview(
+      [item('1'), item('2'), item('3'), item('4')],
+      const ReEnrichFieldSelection(mode: ReEnrichBatchMode.isrcOnly),
+      shouldStop: running,
+      onProgress: progress,
+    );
+    expect(previews.length, 4);
+    expect(phaseCount, 1);
+    currentSettings = const AppSettings(
+      lyricsMode: 'apply',
+      artistTagMode: 'split_vorbis',
+    );
+    final successes = await runner.apply(
+      previews,
+      shouldStop: running,
+      onProgress: progress,
+      onResult: (result) => reported.add(result['method'] as String),
+      onWritten: (item) => written.add(item.id),
+    );
+    expect(successes, 2);
+    expect(reported, ['native', 'ffmpeg']);
+    expect(written, ['1', '2']);
+    expect(phaseCount, 2);
+    expect(sidecars, ['/music/1.flac']);
+    expect(ffmpegModes, ['split_vorbis']);
+    expect(
+      requests.take(4).map((request) => request['lyrics_mode']),
+      everyElement('preview'),
+    );
+    expect(
+      requests.skip(4).map((request) => request['lyrics_mode']),
+      everyElement('apply'),
+    );
+    expect(
+      requests.skip(4).map((request) => request['search_online']),
+      everyElement(false),
+    );
+  });
 
   test('cancelling during a write reports only the completed track', () async {
     var cancelled = false;
@@ -267,8 +268,10 @@ void main() {
         cancelled = true;
         return {'method': 'native'};
       },
-      writeSidecar:
-          ({required audioFilePath, required reEnrichResult}) async {},
+      writeSidecar: ({
+        required audioFilePath,
+        required reEnrichResult,
+      }) async {},
     );
     final previews = await runner.preview(
       [item('1'), item('2')],
@@ -292,44 +295,41 @@ void main() {
     expect(written, ['1']);
   });
 
-  test(
-    'manual previews avoid lookups; cancellation before apply performs no writes or phase sync',
-    () async {
-      var phases = 0;
-      var calls = 0;
-      final runner = BatchReEnrichRunner(
-        beginPhase: () async {
-          phases++;
-          return const AppSettings();
-        },
-        reEnrich: (_) async {
-          calls++;
-          return {};
-        },
-      );
-      final previews = await runner.preview(
-        [item('1'), item('2')],
-        const ReEnrichFieldSelection(
-          mode: ReEnrichBatchMode.manualValues,
-          manualValues: {'genre': 'Jazz'},
-        ),
-        shouldStop: running,
+  test('manual previews avoid lookups; cancellation before apply performs no writes or phase sync', () async {
+    var phases = 0;
+    var calls = 0;
+    final runner = BatchReEnrichRunner(
+      beginPhase: () async {
+        phases++;
+        return const AppSettings();
+      },
+      reEnrich: (_) async {
+        calls++;
+        return {};
+      },
+    );
+    final previews = await runner.preview(
+      [item('1'), item('2')],
+      const ReEnrichFieldSelection(
+        mode: ReEnrichBatchMode.manualValues,
+        manualValues: {'genre': 'Jazz'},
+      ),
+      shouldStop: running,
+      onProgress: progress,
+    );
+    expect(previews.length, 2);
+    expect(calls, 0);
+    expect(
+      await runner.apply(
+        previews,
+        shouldStop: () => true,
         onProgress: progress,
-      );
-      expect(previews.length, 2);
-      expect(calls, 0);
-      expect(
-        await runner.apply(
-          previews,
-          shouldStop: () => true,
-          onProgress: progress,
-        ),
-        0,
-      );
-      expect(calls, 0);
-      expect(phases, 1);
-    },
-  );
+      ),
+      0,
+    );
+    expect(calls, 0);
+    expect(phases, 1);
+  });
 
   ReEnrichUndo offlineUndo() => ReEnrichUndo(
     store: ReEnrichUndoStore(
@@ -339,68 +339,65 @@ void main() {
     extractCover: (_, _) async => false,
   );
 
-  test(
-    'a picked cover is saved with the typed values in one editor write per song, past a failing one',
-    () async {
-      final saves = <MetadataSaveRequest>[];
-      final failed = <String>[];
-      final written = <String>[];
-      var reEnrichCalls = 0;
-      final runner = BatchReEnrichRunner(
-        beginPhase: () async => const AppSettings(artistTagMode: 'split'),
-        undo: offlineUndo(),
-        reEnrich: (_) async {
-          reEnrichCalls++;
-          return {'method': 'native'};
-        },
-        saveMetadata: (request) async {
-          saves.add(request);
-          return request.filePath == '/music/2.flac'
-              ? const MetadataSaveResult.failed(
-                  MetadataSaveFailure.backend,
-                  'format cannot hold a cover',
-                )
-              : const MetadataSaveResult.saved();
-        },
-      );
-      final previews = await runner.preview(
-        [item('1'), item('2'), item('3')],
-        const ReEnrichFieldSelection(
-          mode: ReEnrichBatchMode.manualValues,
-          manualValues: {'genre': 'Jazz', 'album_name': 'Live'},
-          manualCoverPath: '/picked/cover.png',
-        ),
-        shouldStop: running,
-        onProgress: progress,
-      );
-      expect(previews, hasLength(3));
-      final successes = await runner.apply(
-        previews,
-        shouldStop: running,
-        onProgress: progress,
-        onWritten: (item) => written.add(item.id),
-        onFailed: (item, error) {
-          failed.add(item.id);
-          expect(error, 'format cannot hold a cover');
-        },
-      );
-      expect(successes, 2);
-      expect(written, ['1', '3']);
-      expect(failed, ['2']);
-      expect(reEnrichCalls, 0);
-      expect(saves.map((request) => request.filePath), [
-        '/music/1.flac',
-        '/music/2.flac',
-        '/music/3.flac',
-      ]);
-      for (final request in saves) {
-        expect(request.selectedCoverPath, '/picked/cover.png');
-        expect(request.metadata, {'genre': 'Jazz', 'album': 'Live'});
-        expect(request.preserveUnspecifiedTags, isTrue);
-        expect(request.coverMaxDimension, isNull);
-      }
-    },
-  );
+  test('a picked cover is saved with the typed values in one editor write per song, past a failing one', () async {
+    final saves = <MetadataSaveRequest>[];
+    final failed = <String>[];
+    final written = <String>[];
+    var reEnrichCalls = 0;
+    final runner = BatchReEnrichRunner(
+      beginPhase: () async => const AppSettings(artistTagMode: 'split'),
+      undo: offlineUndo(),
+      reEnrich: (_) async {
+        reEnrichCalls++;
+        return {'method': 'native'};
+      },
+      saveMetadata: (request) async {
+        saves.add(request);
+        return request.filePath == '/music/2.flac'
+            ? const MetadataSaveResult.failed(
+                MetadataSaveFailure.backend,
+                'format cannot hold a cover',
+              )
+            : const MetadataSaveResult.saved();
+      },
+    );
+    final previews = await runner.preview(
+      [item('1'), item('2'), item('3')],
+      const ReEnrichFieldSelection(
+        mode: ReEnrichBatchMode.manualValues,
+        manualValues: {'genre': 'Jazz', 'album_name': 'Live'},
+        manualCoverPath: '/picked/cover.png',
+      ),
+      shouldStop: running,
+      onProgress: progress,
+    );
+    expect(previews, hasLength(3));
+    final successes = await runner.apply(
+      previews,
+      shouldStop: running,
+      onProgress: progress,
+      onWritten: (item) => written.add(item.id),
+      onFailed: (item, error) {
+        failed.add(item.id);
+        expect(error, 'format cannot hold a cover');
+      },
+    );
+    expect(successes, 2);
+    expect(written, ['1', '3']);
+    expect(failed, ['2']);
+    expect(reEnrichCalls, 0);
+    expect(saves.map((request) => request.filePath), [
+      '/music/1.flac',
+      '/music/2.flac',
+      '/music/3.flac',
+    ]);
+    for (final request in saves) {
+      expect(request.selectedCoverPath, '/picked/cover.png');
+      expect(request.metadata, {'genre': 'Jazz', 'album': 'Live'});
+      expect(request.preserveUnspecifiedTags, isTrue);
+      expect(request.coverMaxDimension, isNull);
+    }
+  });
 
   test('a cover alone is a valid manual apply', () async {
     final saves = <MetadataSaveRequest>[];
@@ -437,71 +434,65 @@ void main() {
     );
   });
 
-  test(
-    'lookup failures do not discard useful previews and cancellation stops subsequent tracks',
-    () async {
-      var cancelled = false;
-      var lookups = 0;
-      final runner = BatchReEnrichRunner(
-        beginPhase: () async => const AppSettings(),
-        reEnrich: (_) async {
-          lookups++;
-          if (lookups == 1) throw StateError('lookup failed');
-          cancelled = true;
-          return {
-            'method': 'preview',
-            'enriched_metadata': {'isrc': 'USABC2600001'},
-          };
-        },
-      );
-      final previews = await runner.preview(
-        [item('1'), item('2'), item('3')],
-        const ReEnrichFieldSelection(mode: ReEnrichBatchMode.isrcOnly),
-        shouldStop: () => cancelled,
-        onProgress: progress,
-      );
-      expect(lookups, 2);
-      expect(previews.single.item.id, '2');
-    },
-  );
+  test('lookup failures do not discard useful previews and cancellation stops subsequent tracks', () async {
+    var cancelled = false;
+    var lookups = 0;
+    final runner = BatchReEnrichRunner(
+      beginPhase: () async => const AppSettings(),
+      reEnrich: (_) async {
+        lookups++;
+        if (lookups == 1) throw StateError('lookup failed');
+        cancelled = true;
+        return {
+          'method': 'preview',
+          'enriched_metadata': {'isrc': 'USABC2600001'},
+        };
+      },
+    );
+    final previews = await runner.preview(
+      [item('1'), item('2'), item('3')],
+      const ReEnrichFieldSelection(mode: ReEnrichBatchMode.isrcOnly),
+      shouldStop: () => cancelled,
+      onProgress: progress,
+    );
+    expect(lookups, 2);
+    expect(previews.single.item.id, '2');
+  });
 
-  test(
-    'FLAC matching retains reliable partial results and counts failures when cancelled',
-    () async {
-      var cancelled = false;
-      var calls = 0;
-      final result = await matchLocalTracksForFlac(
-        [item('1'), item('2'), item('3'), item('4'), item('5')],
-        shouldStop: () => cancelled,
-        onProgress: progress,
-        resolve: (local) async {
-          calls++;
-          if (local.id == '2') throw StateError('lookup failed');
-          if (local.id == '4') cancelled = true;
-          return LocalTrackRedownloadResolution(
-            match: local.id == '3'
-                ? null
-                : Track(
-                    id: local.id,
-                    name: local.trackName,
-                    artistName: 'Artist',
-                    albumName: 'Album',
-                    duration: 1,
-                  ),
-          );
-        },
-      );
-      expect(calls, 4);
-      expect(result.tracks.map((track) => track.id), ['1', '4']);
-      expect(result.skipped, 2);
-    },
-  );
+  test('FLAC matching retains reliable partial results and counts failures when cancelled', () async {
+    var cancelled = false;
+    var calls = 0;
+    final result = await matchLocalTracksForFlac(
+      [item('1'), item('2'), item('3'), item('4'), item('5')],
+      shouldStop: () => cancelled,
+      onProgress: progress,
+      resolve: (local) async {
+        calls++;
+        if (local.id == '2') throw StateError('lookup failed');
+        if (local.id == '4') cancelled = true;
+        return LocalTrackRedownloadResolution(
+          match: local.id == '3'
+              ? null
+              : Track(
+                  id: local.id,
+                  name: local.trackName,
+                  artistName: 'Artist',
+                  albumName: 'Album',
+                  duration: 1,
+                ),
+        );
+      },
+    );
+    expect(calls, 4);
+    expect(result.tracks.map((track) => track.id), ['1', '4']);
+    expect(result.skipped, 2);
+  });
 
   for (final leaveDuringRefresh in [false, true]) {
     testWidgets(
       'batch completion respects owner lifecycle during refresh: $leaveDuringRefresh',
       (tester) async {
-        const channel = MethodChannel('com.zarz.mornye/backend');
+        const channel = MethodChannel('com.mornye.neo/backend');
         final settings = _BatchSettings();
         final library = _BatchLibrary();
         var active = true;
@@ -513,9 +504,9 @@ void main() {
             if (call.method != 'reEnrichFile') {
               throw StateError('unexpected call');
             }
-            final request =
-                jsonDecode((call.arguments as Map)['request_json'] as String)
-                    as Map;
+            final request = jsonDecode(
+              (call.arguments as Map)['request_json'] as String,
+            ) as Map;
             return request['preview_only'] == true
                 ? {
                     'method': 'preview',

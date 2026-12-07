@@ -4,13 +4,13 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/network_certificate.dart';
-import 'package:mornye/services/network_library_scanner.dart';
-import 'package:mornye/services/network_metadata_service.dart';
-import 'package:mornye/services/network_storage_error.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/playable_media.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
+import 'package:mornye_neo/services/network_certificate.dart';
+import 'package:mornye_neo/services/network_library_scanner.dart';
+import 'package:mornye_neo/services/network_metadata_service.dart';
+import 'package:mornye_neo/services/network_storage_error.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/services/playable_media.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
 
 import 'support/subsonic_fixture.dart';
 import 'support/network_scan_output.dart';
@@ -38,31 +38,24 @@ void main() {
     await directory.delete(recursive: true);
   });
 
-  test(
-    'forced artwork refresh changes the decoded image key and survives reconnect',
-    () async {
-      final client = storage.openSubsonic(server.connection());
-      final song = SubsonicSong(server.song);
-      final before = await client.cachedCover(song, directory);
-      server.cover = [4, 5, 6, 7];
-      final refreshed = await client.cachedCover(
-        song,
-        directory,
-        refresh: true,
-      );
-      expect(refreshed, isNot(before));
-      expect(await File(refreshed!).readAsBytes(), [4, 5, 6, 7]);
-      expect(await File(before!).exists(), isTrue);
-      expect(await File(refreshed).exists(), isTrue);
-      expect(await client.cachedCover(song, directory), refreshed);
-      client.close();
-      final next = storage.openSubsonic(server.connection());
-      addTearDown(next.close);
-      final requests = server.requests.length;
-      expect(await next.cachedCover(song, directory), refreshed);
-      expect(server.requests.length, requests);
-    },
-  );
+  test('forced artwork refresh changes the decoded image key and survives reconnect', () async {
+    final client = storage.openSubsonic(server.connection());
+    final song = SubsonicSong(server.song);
+    final before = await client.cachedCover(song, directory);
+    server.cover = [4, 5, 6, 7];
+    final refreshed = await client.cachedCover(song, directory, refresh: true);
+    expect(refreshed, isNot(before));
+    expect(await File(refreshed!).readAsBytes(), [4, 5, 6, 7]);
+    expect(await File(before!).exists(), isTrue);
+    expect(await File(refreshed).exists(), isTrue);
+    expect(await client.cachedCover(song, directory), refreshed);
+    client.close();
+    final next = storage.openSubsonic(server.connection());
+    addTearDown(next.close);
+    final requests = server.requests.length;
+    expect(await next.cachedCover(song, directory), refreshed);
+    expect(server.requests.length, requests);
+  });
 
   test('unchanged artwork keeps its path on a forced refresh', () async {
     final client = storage.openSubsonic(server.connection());
@@ -201,9 +194,8 @@ void main() {
     addTearDown(client.close);
     final song = SubsonicSong(server.song);
     final before = await client.cachedCover(song, directory);
-    await File(
-      before!,
-    ).setLastModified(DateTime.now().subtract(const Duration(days: 2)));
+    await File(before!)
+        .setLastModified(DateTime.now().subtract(const Duration(days: 2)));
     server.blockMethod = 'getCoverArt';
     final pending = client.cachedCover(song, directory);
     await server.held.future;
@@ -215,9 +207,8 @@ void main() {
 
   test('song metadata keeps 32 covers, each with its ETag', () async {
     server.coverEtag = '"v1"';
-    final cache = await Directory(
-      '${directory.path}/network_metadata',
-    ).create();
+    final cache = await Directory('${directory.path}/network_metadata')
+        .create();
     final old = DateTime.now().subtract(const Duration(hours: 1));
     for (var i = 0; i < 40; i++) {
       final cover = File('${cache.path}/cover_$i.image');
@@ -269,50 +260,47 @@ void main() {
   );
 
   for (final auth in SubsonicAuth.values) {
-    test(
-      'auth $auth preserves the base path and sends no Basic credentials',
-      () async {
-        final connection = server.connection(auth: auth, path: '/prefix/rest/');
-        await storage.list(connection);
-        await storage.list(connection);
-        final query = server.requests.first.queryParameters;
-        expect(
-          server.requests.map((uri) => uri.path),
-          everyElement('/prefix/rest/ping.view'),
-        );
-        expect(server.authorizations, everyElement(isNull));
-        expect(query['v'], '1.16.1');
-        switch (auth) {
-          case SubsonicAuth.saltedToken:
-            expect(
-              query['t'],
-              md5
-                  .convert(utf8.encode('${connection.password}${query['s']}'))
-                  .toString(),
-            );
-            expect(query['u'], connection.username);
-            expect(query.keys, isNot(contains('p')));
-            expect(query.keys, isNot(contains('apiKey')));
-            expect(server.salts.toSet(), hasLength(2));
-          case SubsonicAuth.password:
-            expect(
-              query['p'],
-              'enc:${utf8.encode(connection.password).map((b) => b.toRadixString(16).padLeft(2, '0')).join()}',
-            );
-            expect(query.keys, isNot(contains('apiKey')));
-            expect(query.keys, isNot(contains('t')));
-          case SubsonicAuth.apiKey:
-            expect(query['apiKey'], connection.apiKey);
-            expect(
-              query.keys.toSet().intersection({'u', 'p', 't', 's'}),
-              isEmpty,
-            );
-        }
-        final restored = NetworkConnection.fromJson(connection.toJson());
-        expect(restored.subsonicAuth, auth);
-        expect(restored.apiKey, connection.apiKey);
-      },
-    );
+    test('auth $auth preserves the base path and sends no Basic credentials', () async {
+      final connection = server.connection(auth: auth, path: '/prefix/rest/');
+      await storage.list(connection);
+      await storage.list(connection);
+      final query = server.requests.first.queryParameters;
+      expect(
+        server.requests.map((uri) => uri.path),
+        everyElement('/prefix/rest/ping.view'),
+      );
+      expect(server.authorizations, everyElement(isNull));
+      expect(query['v'], '1.16.1');
+      switch (auth) {
+        case SubsonicAuth.saltedToken:
+          expect(
+            query['t'],
+            md5
+                .convert(utf8.encode('${connection.password}${query['s']}'))
+                .toString(),
+          );
+          expect(query['u'], connection.username);
+          expect(query.keys, isNot(contains('p')));
+          expect(query.keys, isNot(contains('apiKey')));
+          expect(server.salts.toSet(), hasLength(2));
+        case SubsonicAuth.password:
+          expect(
+            query['p'],
+            'enc:${utf8.encode(connection.password).map((b) => b.toRadixString(16).padLeft(2, '0')).join()}',
+          );
+          expect(query.keys, isNot(contains('apiKey')));
+          expect(query.keys, isNot(contains('t')));
+        case SubsonicAuth.apiKey:
+          expect(query['apiKey'], connection.apiKey);
+          expect(
+            query.keys.toSet().intersection({'u', 'p', 't', 's'}),
+            isEmpty,
+          );
+      }
+      final restored = NetworkConnection.fromJson(connection.toJson());
+      expect(restored.subsonicAuth, auth);
+      expect(restored.apiKey, connection.apiKey);
+    });
   }
 
   test(
@@ -612,7 +600,7 @@ void main() {
   ];
 
   test(
-    'a Mornye desktop syncs through search3 pages with the same rows',
+    'a Mornye Neo desktop syncs through search3 pages with the same rows',
     () async {
       Future<List<String>> rows() async {
         final scan = await scanner().scan(
@@ -668,7 +656,7 @@ void main() {
     },
   );
 
-  test('a Mornye sync puts the desktop order first in latest', () async {
+  test('a Mornye Neo sync puts the desktop order first in latest', () async {
     Future<List<(String, int)>> scanned() async {
       final scan = await scanner().scan(
         'network://fixture/',
@@ -709,7 +697,7 @@ void main() {
     }
   });
 
-  test('a forced Mornye sync refreshes each cover once', () async {
+  test('a forced Mornye Neo sync refreshes each cover once', () async {
     server.type = 'mornye';
     server.library = library()..shuffle(Random(7));
     Future<void> scan({bool forceFullScan = false}) => scanner().scan(
@@ -724,52 +712,52 @@ void main() {
     expect(requested('getCoverArt'), hasLength(160));
   });
 
-  test('a Mornye desktop with smaller song pages syncs every song', () async {
-    server.type = 'mornye';
-    // The last page holds only the video.
-    server.library = library();
-    server.searchPage = 120;
-    final scan = await scanner().scan(
-      'network://fixture/',
-      checkpoint: () async {},
-      onProgress: (_, _, _) {},
-    );
-    expect(scan.expectedCount, 1200);
-    final paths = {
-      for (final row in await scan.rows().toList()) row['filePath'],
-    };
-    expect(paths, {
-      for (final song in library().take(1200))
-        NetworkStorageService.source('fixture', SubsonicSong(song).path),
-    });
-    expect(requested('search3').map((page) => page['songOffset']), [
-      for (var offset = 0; offset <= 1201; offset += 120) '$offset',
-      '1201',
-    ]);
-  });
-
   test(
-    'a Mornye desktop that repeats full song pages cannot publish a truncated catalogue',
+    'a Mornye Neo desktop with smaller song pages syncs every song',
     () async {
       server.type = 'mornye';
+      // The last page holds only the video.
       server.library = library();
-      server.repeatPage = true;
       server.searchPage = 120;
-      await expectLater(
-        scanner().scan(
-          'network://fixture/',
-          checkpoint: () async {},
-          onProgress: (_, _, _) {},
-        ),
-        throwsA(isA<HttpException>()),
+      final scan = await scanner().scan(
+        'network://fixture/',
+        checkpoint: () async {},
+        onProgress: (_, _, _) {},
       );
-      expect(requested('search3'), hasLength(2));
-      expect(
-        await Directory('${directory.path}/network_scans').list().toList(),
-        isEmpty,
-      );
+      expect(scan.expectedCount, 1200);
+      final paths = {
+        for (final row in await scan.rows().toList()) row['filePath'],
+      };
+      expect(paths, {
+        for (final song in library().take(1200))
+          NetworkStorageService.source('fixture', SubsonicSong(song).path),
+      });
+      expect(requested('search3').map((page) => page['songOffset']), [
+        for (var offset = 0; offset <= 1201; offset += 120) '$offset',
+        '1201',
+      ]);
     },
   );
+
+  test('a Mornye Neo desktop that repeats full song pages cannot publish a truncated catalogue', () async {
+    server.type = 'mornye';
+    server.library = library();
+    server.repeatPage = true;
+    server.searchPage = 120;
+    await expectLater(
+      scanner().scan(
+        'network://fixture/',
+        checkpoint: () async {},
+        onProgress: (_, _, _) {},
+      ),
+      throwsA(isA<HttpException>()),
+    );
+    expect(requested('search3'), hasLength(2));
+    expect(
+      await Directory('${directory.path}/network_scans').list().toList(),
+      isEmpty,
+    );
+  });
 
   test('lyrics come from the songLyrics extension', () async {
     final source = NetworkStorageService.source(

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/widgets/separated_wrap.dart';
+import 'package:mornye_neo/widgets/separated_wrap.dart';
 
 void main() {
   Widget host({

@@ -1,16 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/screens/audiobooks/audiobook_network_folder_screen.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/audiobooks/audiobook_add_folder.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/screens/audiobooks/audiobook_network_folder_screen.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/audiobooks/audiobook_add_folder.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_plain_row.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 class _Storage extends NetworkStorageService {
   _Storage({this.fail = false});
@@ -62,7 +62,7 @@ Future<void> _pump(
         ),
       ],
       child: MaterialApp(
-        theme: MornyeTheme.build(Brightness.dark),
+        theme: MornyeNeoTheme.build(Brightness.dark),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const AudiobookNetworkFolderScreen(),
@@ -73,7 +73,7 @@ Future<void> _pump(
 }
 
 void main() {
-  testWidgets('a Mornye computer lists servers and folders as plain rows', (
+  testWidgets('a Mornye Neo computer lists servers and folders as plain rows', (
     tester,
   ) async {
     await _pump(tester, desktop: true);
@@ -121,7 +121,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a Mornye phone keeps its grouped rows', (tester) async {
+  testWidgets('a Mornye Neo phone keeps its grouped rows', (tester) async {
     await _pump(tester, desktop: false);
 
     expect(find.byType(DesktopPlainRow), findsNothing);

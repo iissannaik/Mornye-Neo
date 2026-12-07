@@ -1,17 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/controllers/clickable_metadata.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_mix_screen.dart';
-import 'package:mornye/screens/mornye_library_screen.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/library_view_toggle.dart';
+import 'package:mornye_neo/controllers/clickable_metadata.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/library_mix_screen.dart';
+import 'package:mornye_neo/screens/mornye_neo_library_screen.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/library_view_toggle.dart';
 
 /// A Library artist: their albums, or every song of theirs, whichever view
 /// was chosen last on an artist.
@@ -42,7 +42,7 @@ class LibraryArtistScreen extends ConsumerWidget {
       context,
       const AppMotionSpec(Duration(milliseconds: 200), Curves.easeOut),
     );
-    // Beside the Mornye desktop artist list, the albums view lists each
+    // Beside the Mornye Neo desktop artist list, the albums view lists each
     // album with its songs; the switch and the link move to its More menu.
     final albumSections = embedded && isDesktopPlatform && context.isMornye;
     final l10n = context.l10n;
@@ -90,8 +90,8 @@ class LibraryArtistScreen extends ConsumerWidget {
             )
           : Scaffold(
               key: const ValueKey('library-artist-albums'),
-              body: MornyeLibraryScreen(
-                page: MornyeLibraryPage.albums,
+              body: MornyeNeoLibraryScreen(
+                page: MornyeNeoLibraryPage.albums,
                 artist: artist,
                 toolbar: toolbar,
                 embedded: embedded,

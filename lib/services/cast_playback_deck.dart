@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:audio_service/audio_service.dart';
-import 'package:mornye/services/cast_output.dart';
-import 'package:mornye/services/media_kind.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/cast_output.dart';
+import 'package:mornye_neo/services/media_kind.dart';
+import 'package:mornye_neo/services/playback_deck.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('CastPlaybackDeck');
 

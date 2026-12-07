@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/app_content_card.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
 
-/// Repo cards use tonal surfaces in Material and plain grouped fills in Mornye
+/// Repo cards use tonal surfaces in Material and plain grouped fills in Mornye Neo
 /// so content-layer cards never draw Liquid Glass.
 class ExtensionRepoCard extends StatelessWidget {
   const ExtensionRepoCard({

@@ -2,13 +2,13 @@ import 'package:desktop_drop/desktop_drop.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/library_drop_target.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/desktop/library_drop_target.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
 
 void main() {
   setUp(() => debugDesktopPlatformOverride = true);
@@ -16,12 +16,12 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('a drop with no music says so in the style '
-        '(Mornye: $mornye)', (tester) async {
+        '(Mornye Neo: $mornye)', (tester) async {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+                ? MornyeNeoTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -49,7 +49,7 @@ void main() {
       );
       expect(message, findsOneWidget);
       expect(
-        find.ancestor(of: message, matching: find.byType(MornyeGlassPanel)),
+        find.ancestor(of: message, matching: find.byType(MornyeNeoGlassPanel)),
         mornye ? findsOneWidget : findsNothing,
       );
     });

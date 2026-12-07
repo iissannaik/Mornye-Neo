@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/services/metadata_autofill_service.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/services/metadata_autofill_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -12,7 +12,7 @@ void main() {
   test(
     'album video is resolved even when the track has a still cover',
     () async {
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.mornye.neo/backend');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       final resources = <String>[];
@@ -136,31 +136,28 @@ void main() {
     );
   });
 
-  test(
-    'selected-provider enrichment filters unknown counts but keeps explicit zero',
-    () async {
-      final result = await service.enrich(
-        {
-          'title': 'Song',
-          'track_number': 0,
-          'explicit': 0,
-          'images': [
-            {'large': 'https://example.invalid/cover.jpg'},
-          ],
-        },
-        currentValues: const {},
-        fields: {'title', 'explicit', 'cover'},
-        providerId: 'example-provider',
-        sourceTrackId: null,
-        durationMs: 0,
-        syncLyricsSettings: () async {},
-        isCurrent: () => true,
-      );
-      expect(result!.values, {'title': 'Song', 'explicit': '0'});
-      expect(result.coverUrl, 'https://example.invalid/cover.jpg');
-      expect(result.sourceId, 'example-provider');
-    },
-  );
+  test('selected-provider enrichment filters unknown counts but keeps explicit zero', () async {
+    final result = await service.enrich(
+      {
+        'title': 'Song',
+        'track_number': 0,
+        'explicit': 0,
+        'images': [
+          {'large': 'https://example.invalid/cover.jpg'},
+        ],
+      },
+      currentValues: const {},
+      fields: {'title', 'explicit', 'cover'},
+      providerId: 'example-provider',
+      sourceTrackId: null,
+      durationMs: 0,
+      syncLyricsSettings: () async {},
+      isCurrent: () => true,
+    );
+    expect(result!.values, {'title': 'Song', 'explicit': '0'});
+    expect(result.coverUrl, 'https://example.invalid/cover.jpg');
+    expect(result.sourceId, 'example-provider');
+  });
 
   test('cancelled enrichment performs no lyrics work', () async {
     var synced = false;
@@ -182,7 +179,7 @@ void main() {
 
   for (final instrumental in [false, true]) {
     test('lyrics-only enrichment handles instrumental=$instrumental', () async {
-      const channel = MethodChannel('com.zarz.mornye/backend');
+      const channel = MethodChannel('com.mornye.neo/backend');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       var synced = false;
@@ -214,7 +211,7 @@ void main() {
   }
 
   test('a chosen lyrics extension is the only provider asked', () async {
-    const channel = MethodChannel('com.zarz.mornye/backend');
+    const channel = MethodChannel('com.mornye.neo/backend');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(channel, (call) async {

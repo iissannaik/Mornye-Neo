@@ -8,7 +8,7 @@ Future<void> main() async {
   final adb = Platform.environment['ADB_PATH'] ?? 'adb';
   final serial = Platform.environment['ANDROID_SERIAL'];
   final package =
-      Platform.environment['MORNYE_TEST_PACKAGE'] ?? 'com.zarz.mornye.debug';
+      Platform.environment['MORNYE_TEST_PACKAGE'] ?? 'com.mornye.neo.debug';
   Future<String> runAdb(List<String> args) async {
     final result = await Process.run(adb, [
       if (serial != null) ...['-s', serial],
@@ -51,14 +51,12 @@ Future<void> main() async {
 
     for (var cycle = 0; cycle < 4; cycle++) {
       if (cycle.isOdd) {
-        final open = (await waitForMarker(
-          'KEYBOARD_RESUME_OPEN_$cycle',
-        )).split(' ');
+        final open = (await waitForMarker('KEYBOARD_RESUME_OPEN_$cycle'))
+            .split(' ');
         await runAdb(['shell', 'input', 'tap', ...open]);
       }
-      final editor = (await waitForMarker(
-        'KEYBOARD_RESUME_EDIT_$cycle',
-      )).split(' ');
+      final editor = (await waitForMarker('KEYBOARD_RESUME_EDIT_$cycle'))
+          .split(' ');
       await runAdb(['shell', 'input', 'tap', ...editor]);
       await waitForMarker('KEYBOARD_RESUME_READY_$cycle');
       await runAdb(['shell', 'input', 'keyevent', 'KEYCODE_HOME']);
@@ -68,11 +66,10 @@ Future<void> main() async {
         'am',
         'start',
         '-n',
-        '$package/com.zarz.mornye.MainActivity',
+        '$package/com.mornye.neo.MainActivity',
       ]);
-      final coordinates = (await waitForMarker(
-        'KEYBOARD_RESUME_TAP_$cycle',
-      )).split(' ');
+      final coordinates = (await waitForMarker('KEYBOARD_RESUME_TAP_$cycle'))
+          .split(' ');
       await runAdb(['shell', 'input', 'tap', ...coordinates]);
       stdout.writeln('Cycle $cycle: resumed and tapped bottom control.');
     }

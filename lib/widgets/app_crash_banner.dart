@@ -2,20 +2,20 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoButton;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/app_crash_report.dart';
-import 'package:mornye/providers/app_crash_provider.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/app_crash_report.dart';
+import 'package:mornye_neo/providers/app_crash_provider.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart'
     show HeaderFilledButton;
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_content_card.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_content_card.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
 
 /// Home notice for a crash saved by the previous session. Styled like
 /// `ErrorCard`; the full report opens in a sheet instead of expanding inline,
@@ -96,9 +96,8 @@ class _AppCrashBannerState extends ConsumerState<AppCrashBanner> {
                     SizedBox(height: tokens.gapXs),
                     Text(
                       crash.isAnr ? l10n.appAnrMessage : l10n.appCrashMessage,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: colorScheme.onErrorContainer,
-                      ),
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(color: colorScheme.onErrorContainer),
                     ),
                     SizedBox(height: tokens.gapSm),
                     Text(
@@ -107,9 +106,8 @@ class _AppCrashBannerState extends ConsumerState<AppCrashBanner> {
                           : crash.description,
                       maxLines: 4,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onErrorContainer,
-                      ),
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: colorScheme.onErrorContainer),
                     ),
                     SizedBox(height: tokens.gapMd),
                     Wrap(
@@ -145,7 +143,7 @@ class _AppCrashBannerState extends ConsumerState<AppCrashBanner> {
     );
   }
 
-  /// The Mornye desktop notice: no red card, a red glyph beside the text on
+  /// The Mornye Neo desktop notice: no red card, a red glyph beside the text on
   /// the page, aligned with Home's headings, and compact buttons.
   Widget _buildDesktopNotice(BuildContext context, AppCrashReport crash) {
     final colorScheme = Theme.of(context).colorScheme;

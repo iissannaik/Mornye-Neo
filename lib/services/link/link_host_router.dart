@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/link/link_protocol.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
 
 /// A request the desktop server forwarded to the app (`linkRequest`).
 class LinkRequest {

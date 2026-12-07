@@ -1,18 +1,18 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/desktop/desktop_alert_panel.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/player_underlay.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_alert_panel.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/player_underlay.dart';
 
 /// Dialog presentation follows the selected design, including on Android.
 Future<T?> showAppDialog<T>({
@@ -131,7 +131,7 @@ class AppDialogSurface extends StatelessWidget {
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: maxWidth),
         child: mornye
-            ? MornyeGlassPanel.overlay(
+            ? MornyeNeoGlassPanel.overlay(
                 child: SingleChildScrollView(child: child),
               )
             : child,
@@ -156,9 +156,8 @@ class _MaterialDialogRoute<T> extends RawDialogRoute<T> {
          pageBuilder: (context, animation, secondaryAnimation) =>
              builder(context),
          barrierColor: DialogTheme.of(context).barrierColor ?? Colors.black54,
-         barrierLabel: MaterialLocalizations.of(
-           context,
-         ).modalBarrierDismissLabel,
+         barrierLabel: MaterialLocalizations.of(context)
+             .modalBarrierDismissLabel,
          transitionDuration: AppMotion.spatial(context, _fallback).duration,
        );
 
@@ -230,12 +229,11 @@ class _MornyeDialogRoute<T> extends RawDialogRoute<T>
            kCupertinoModalBarrierColor,
            context,
          ),
-         barrierLabel: CupertinoLocalizations.of(
-           context,
-         ).modalBarrierDismissLabel,
+         barrierLabel: CupertinoLocalizations.of(context)
+             .modalBarrierDismissLabel,
          transitionDuration: MediaQuery.disableAnimationsOf(context)
              ? Duration.zero
-             : MornyeMotion.fast.duration,
+             : MornyeNeoMotion.fast.duration,
        );
 
   // Use a short timed exit instead of the entrance's settling spring.
@@ -261,8 +259,8 @@ class _MornyeDialogRoute<T> extends RawDialogRoute<T>
     // spring's leaving curve.
     final scaleAnimation = _scaleAnimation ??= CurvedAnimation(
       parent: animation,
-      curve: MornyeMotion.fast.curve,
-      reverseCurve: MornyeMotion.fast.leaving,
+      curve: MornyeNeoMotion.fast.curve,
+      reverseCurve: MornyeNeoMotion.fast.leaving,
     );
     final scale = _mornyeScale ??= scaleAnimation.drive(
       Tween<double>(begin: 0.96, end: 1),
@@ -347,7 +345,7 @@ class AppAlertDialog extends StatelessWidget {
       insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 320),
-        child: MornyeGlassPanel.overlay(
+        child: MornyeNeoGlassPanel.overlay(
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -486,8 +484,10 @@ class AppDialogAction extends StatelessWidget {
           : scheme.onSurface;
       return CupertinoButton(
         onPressed: onPressed,
-        color: emphasized ? scheme.primary : MornyeTheme.controlFill(context),
-        disabledColor: MornyeTheme.controlFill(context, enabled: false),
+        color: emphasized
+            ? scheme.primary
+            : MornyeNeoTheme.controlFill(context),
+        disabledColor: MornyeNeoTheme.controlFill(context, enabled: false),
         borderRadius: BorderRadius.circular(28),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: DefaultTextStyle(

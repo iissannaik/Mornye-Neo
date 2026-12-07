@@ -1,26 +1,27 @@
 import 'dart:async';
 import 'dart:math';
 import 'dart:io';
+
 import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/download_history.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/download_file_recovery.dart';
-import 'package:mornye/services/history_maintenance.dart';
-import 'package:mornye/services/source_metadata_events.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/string_utils.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/int_utils.dart';
-import 'package:mornye/utils/lyrics_metadata_helper.dart';
-import 'package:mornye/utils/path_match_keys.dart';
+import 'package:mornye_neo/models/download_history.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/download_file_recovery.dart';
+import 'package:mornye_neo/services/history_maintenance.dart';
+import 'package:mornye_neo/services/source_metadata_events.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/string_utils.dart';
+import 'package:mornye_neo/utils/audio_format_utils.dart';
+import 'package:mornye_neo/utils/int_utils.dart';
+import 'package:mornye_neo/utils/lyrics_metadata_helper.dart';
+import 'package:mornye_neo/utils/path_match_keys.dart';
 
-export 'package:mornye/models/download_history.dart';
+export 'package:mornye_neo/models/download_history.dart';
 
 part 'download_history_provider_maintenance.dart';
 
@@ -93,9 +94,8 @@ bool historyItemsReferToSameStoredFile(
   if (first.id == second.id) return true;
   final firstKeys = buildPathMatchKeys(first.filePath);
   if (firstKeys.isEmpty) return false;
-  return buildPathMatchKeys(
-    second.filePath,
-  ).any((key) => firstKeys.contains(key));
+  return buildPathMatchKeys(second.filePath)
+      .any((key) => firstKeys.contains(key));
 }
 
 bool _differentAlbumEdition(
@@ -279,10 +279,11 @@ class DownloadHistoryNotifier extends Notifier<DownloadHistoryState> {
     }
   }
 
-  Future<void> reloadFromStorage() => _reloadFuture ??=
-      _enqueueHistoryWrite(_loadFromDatabase).whenComplete(() {
-        _reloadFuture = null;
-      });
+  Future<void> reloadFromStorage() =>
+      _reloadFuture ??= _enqueueHistoryWrite(_loadFromDatabase)
+          .whenComplete(() {
+            _reloadFuture = null;
+          });
 
   /// A read already in progress can hold a snapshot from before the native
   /// worker committed the completed download.
@@ -296,11 +297,10 @@ class DownloadHistoryNotifier extends Notifier<DownloadHistoryState> {
   Future<void> refreshFromStorage() =>
       _reloadFuture ??
       (_refreshFuture ??=
-          _enqueueHistoryWrite(
-            () => _loadFromDatabase(publishUnchanged: false),
-          ).whenComplete(() {
-            _refreshFuture = null;
-          }));
+          _enqueueHistoryWrite(() => _loadFromDatabase(publishUnchanged: false))
+              .whenComplete(() {
+                _refreshFuture = null;
+              }));
 
   bool _holdsLoadedSnapshot(List<DownloadHistoryItem> items, int totalCount) =>
       state.totalCount == totalCount &&
@@ -1055,9 +1055,8 @@ class DownloadHistoryNotifier extends Notifier<DownloadHistoryState> {
             }
 
             final moved = Platform.isAndroid || recoverMovedFiles
-                ? await DownloadFileRecovery(
-                    history: _db,
-                  ).recover(filePath, historyId: id, knownMissing: true)
+                ? await DownloadFileRecovery(history: _db)
+                      .recover(filePath, historyId: id, knownMissing: true)
                 : null;
             if (moved != null) {
               recoveredIds.add(id);

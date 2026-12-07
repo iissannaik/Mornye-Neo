@@ -9,9 +9,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/services/collection_restore_codec.dart';
-import 'package:mornye/services/library_collections_database.dart';
-import 'package:mornye/services/platform_bridge.dart';
+import 'package:mornye_neo/services/collection_restore_codec.dart';
+import 'package:mornye_neo/services/library_collections_database.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
 
 const _date = '2026-10-07T05:00:00.000';
 const _tables = {
@@ -267,13 +267,11 @@ void main() {
         'persisted_rows': 12003,
         'input_commands': 12005,
         'input_tracks': 10000,
-        'mode':
-            'five alternating paired samples; original per-row sqflite versus complete production worker+spool+native transaction',
+        'mode': 'five alternating paired samples; original per-row sqflite versus complete production worker+spool+native transaction',
         'times_us': timings,
         'heartbeat': heartbeats,
         'sha256_rows': expected,
-        'scope':
-            'Collection restore latency; unchanged UI; no claim of whole-app FPS or device RAM.',
+        'scope': 'Collection restore latency; unchanged UI; no claim of whole-app FPS or device RAM.',
       };
       binding.reportData ??= {};
       binding.reportData!['collection_restore'] = report;

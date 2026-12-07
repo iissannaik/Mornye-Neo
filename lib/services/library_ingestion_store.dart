@@ -1,10 +1,10 @@
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/services/library_cleanup.dart';
-import 'package:mornye/services/library_native_adapter.dart';
-import 'package:mornye/services/library_row_mapper.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/library_cleanup.dart';
+import 'package:mornye_neo/services/library_native_adapter.dart';
+import 'package:mornye_neo/services/library_row_mapper.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/sqlite_helpers.dart' as sqlite;
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('LibraryDatabase');
 
@@ -281,9 +281,9 @@ class LibraryIngestionStore {
       'SELECT COUNT(*) AS count FROM ${stage.rows}',
     );
     final staged = Sqflite.firstIntValue(stagedRows) ?? 0;
-    final columns = (await db.rawQuery(
-      'PRAGMA table_info(library)',
-    )).map((row) => row['name'] as String).toList(growable: false);
+    final columns = (await db.rawQuery('PRAGMA table_info(library)'))
+        .map((row) => row['name'] as String)
+        .toList(growable: false);
     final columnList = columns.join(', ');
     final selectedColumns = columns.map((column) => 's.$column').join(', ');
 

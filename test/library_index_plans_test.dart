@@ -9,14 +9,14 @@ import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common/sqflite_logger.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart'
     show databaseFactoryFfi, sqfliteFfiInit;
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/history_schema.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_lyrics_search.dart';
-import 'package:mornye/services/library_queue_store.dart';
-import 'package:mornye/services/library_row_mapper.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/history_schema.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/library_lyrics_search.dart';
+import 'package:mornye_neo/services/library_queue_store.dart';
+import 'package:mornye_neo/services/library_row_mapper.dart';
+import 'package:mornye_neo/services/library_search.dart';
+import 'package:mornye_neo/services/sqlite_helpers.dart' as sqlite;
 
 /// The indexes v21 and v16 dropped, as v20 and v15 created them.
 const _droppedLibraryIndexes = {
@@ -393,9 +393,9 @@ void main() {
         try {
           await db.rawQuery('EXPLAIN QUERY PLAN $sql', args);
         } on DatabaseException catch (error) {
-          final table = RegExp(
-            r'no such table: ([\w.]+)',
-          ).firstMatch('$error')?.group(1);
+          final table = RegExp(r'no such table: ([\w.]+)')
+              .firstMatch('$error')
+              ?.group(1);
           expect(table, isNotNull, reason: '$error');
           transient.add(table!);
           sqls.remove(sql);
@@ -536,11 +536,10 @@ void main() {
 
   test('the dropped History indexes match the native writer', () {
     final native = File(
-      'android/app/src/main/kotlin/com/zarz/mornye/NativeHistoryStore.kt',
+      'android/app/src/main/kotlin/com/mornye/neo/NativeHistoryStore.kt',
     ).readAsStringSync();
-    final list = RegExp(
-      r'unusedHistoryIndexes = listOf\(([^)]*)\)',
-    ).firstMatch(native);
+    final list = RegExp(r'unusedHistoryIndexes = listOf\(([^)]*)\)')
+        .firstMatch(native);
     expect(list, isNotNull);
     expect(
       RegExp(r'"(\w+)"').allMatches(list!.group(1)!).map((m) => m.group(1)),

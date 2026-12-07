@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/header_toolbar_actions.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/header_toolbar_actions.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -29,7 +29,9 @@ Future<List<String>> _pump(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.light) : AppTheme.light(),
+        theme: mornye
+            ? MornyeNeoTheme.build(Brightness.light)
+            : AppTheme.light(),
         home: Scaffold(
           body: CustomScrollView(
             slivers: [
@@ -96,7 +98,7 @@ void main() {
       for (final count in [1, 2, 3, 5]) {
         final total = count + (sort ? 1 : 0);
         testWidgets('$count actions${sort ? ' and Sort' : ''} '
-            '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
+            '(${mornye ? 'Mornye Neo' : 'Material'})', (tester) async {
           final ran = await _pump(
             tester,
             mornye: mornye,
@@ -116,13 +118,13 @@ void main() {
           }
 
           // Side by side they never touch in Material and share one
-          // capsule in Mornye.
+          // capsule in Mornye Neo.
           for (var i = 1; i < controls.length; i++) {
             final gap = controls[i].left - controls[i - 1].right;
             expect(gap, mornye ? greaterThanOrEqualTo(0) : 8);
           }
           expect(
-            find.byType(MornyeActionCapsule),
+            find.byType(MornyeNeoActionCapsule),
             mornye && controls.length == 2 ? findsOneWidget : findsNothing,
           );
           final back = tester.getRect(
@@ -154,7 +156,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('a disabled action stays disabled, as a button and in the '
-        'menu (${mornye ? 'Mornye' : 'Material'})', (tester) async {
+        'menu (${mornye ? 'Mornye Neo' : 'Material'})', (tester) async {
       var ran = await _pump(
         tester,
         mornye: mornye,
@@ -183,13 +185,13 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('desktop shows every action as before '
-        '(${mornye ? 'Mornye' : 'Material'})', (tester) async {
+        '(${mornye ? 'Mornye Neo' : 'Material'})', (tester) async {
       debugDesktopPlatformOverride = true;
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
             theme: mornye
-                ? MornyeTheme.build(Brightness.light)
+                ? MornyeNeoTheme.build(Brightness.light)
                 : AppTheme.light(),
             home: Scaffold(
               body: Center(
@@ -216,7 +218,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(_controls(tester), hasLength(6));
       expect(find.byType(HeaderMoreButton), findsNothing);
-      expect(find.byType(MornyeActionCapsule), findsNothing);
+      expect(find.byType(MornyeNeoActionCapsule), findsNothing);
       final row = tester.widget<Row>(
         find
             .descendant(

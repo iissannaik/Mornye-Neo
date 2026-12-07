@@ -1,7 +1,7 @@
 import 'dart:collection';
 
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/utils/chunked_list.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/utils/chunked_list.dart';
 
 /// Shares the stable key-to-position index across progress snapshots. Values
 /// come from the current immutable items, so old lookups keep their old values.
@@ -287,9 +287,8 @@ class DownloadQueueState {
 
   DownloadQueueState withItemReplacements(Map<int, DownloadItem> replacements) {
     if (replacements.isEmpty) return this;
-    final nextItems = ChunkedList<DownloadItem>.from(
-      items,
-    ).updated(replacements);
+    final nextItems = ChunkedList<DownloadItem>.from(items)
+        .updated(replacements);
     return copyWith(
       items: nextItems,
       lookup: lookup.updatedForIndices(

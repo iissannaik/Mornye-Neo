@@ -1,10 +1,10 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:mornye/models/album_track_time.dart';
-import 'package:mornye/models/automix_options.dart';
-import 'package:mornye/models/home_layout.dart';
-import 'package:mornye/models/library_layout.dart';
-import 'package:mornye/models/metadata_separators.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:mornye_neo/models/album_track_time.dart';
+import 'package:mornye_neo/models/automix_options.dart';
+import 'package:mornye_neo/models/home_layout.dart';
+import 'package:mornye_neo/models/library_layout.dart';
+import 'package:mornye_neo/models/metadata_separators.dart';
+import 'package:mornye_neo/utils/artist_utils.dart';
 
 part 'settings.g.dart';
 
@@ -392,7 +392,7 @@ class AppSettings {
   /// A full screen cover keeps its sides, and so ends above the title.
   final bool playerCoverWhole;
 
-  /// Mornye: the cover's colours drift behind the player where no artwork
+  /// Mornye Neo: the cover's colours drift behind the player where no artwork
   /// fills the page.
   final bool playerMovingBackground;
 
@@ -480,7 +480,7 @@ class AppSettings {
   @JsonKey(fromJson: homeLayoutFromJson)
   final HomeLayout homeLayout;
 
-  /// The order of the Mornye Library overview's rows and the ones unchecked.
+  /// The order of the Mornye Neo Library overview's rows and the ones unchecked.
   @JsonKey(fromJson: libraryLayoutFromJson)
   final LibraryLayout libraryLayout;
   final bool separateSingles;
@@ -507,7 +507,7 @@ class AppSettings {
   /// shows for a moment on a swipe from the top.
   final bool hideStatusBar;
 
-  /// Mornye on a computer: Songs is a striped table across the window. Off
+  /// Mornye Neo on a computer: Songs is a striped table across the window. Off
   /// brings back the earlier inset list with fewer columns.
   final bool desktopSongsTable;
 
@@ -539,7 +539,7 @@ class AppSettings {
   final bool lockScreenLyricsInWidget;
   final bool motionArtworkEnabled;
 
-  /// Mornye: animated artwork fills the screen once the player's controls
+  /// Mornye Neo: animated artwork fills the screen once the player's controls
   /// have hidden, by themselves after a quiet spell or on a tap.
   final bool fullScreenMotionArtwork;
 
@@ -575,10 +575,8 @@ class AppSettings {
   final bool autoExportFailedDownloads;
   final String
   downloadNetworkMode; // 'any' = WiFi + Mobile, 'wifi_only' = WiFi only
-  final bool
-  networkCompatibilityMode; // Try HTTP + allow invalid TLS cert for API requests
-  final bool
-  allowLocalNetwork; // Allow requests to private/local network targets (local proxy / custom DNS)
+  final bool networkCompatibilityMode; // Try HTTP + allow invalid TLS cert for API requests
+  final bool allowLocalNetwork; // Allow requests to private/local network targets (local proxy / custom DNS)
   final String
   songLinkRegion; // SongLink userCountry region code used for platform lookup
   final bool nativeDownloadWorkerEnabled; // Android service-owned worker
@@ -593,7 +591,7 @@ class AppSettings {
   final String
   localLibraryAutoScan; // Auto-scan mode: 'off', 'on_open', 'daily', 'weekly'
 
-  /// Hide a Mornye Link device's songs from the Library while it is not
+  /// Hide a Mornye Neo Link device's songs from the Library while it is not
   /// connected: a phone's on the desktop, a computer's on a phone.
   final bool linkHideDisconnectedSongs;
 
@@ -609,12 +607,9 @@ class AppSettings {
   lyricsIncludeTranslationNetease; // Append translated lyrics (Netease)
   final bool
   lyricsIncludeRomanizationNetease; // Append romanized lyrics (Netease)
-  final bool
-  lyricsMultiPersonWordByWord; // Enable v1/v2 + [bg:] tags for Apple/QQ syllable lyrics
-  final bool
-  lyricsAppleElrcWordSync; // Preserve Apple Music inline word timestamps for eLRC-capable players
-  final String
-  musixmatchLanguage; // Optional ISO language code for Musixmatch localized lyrics
+  final bool lyricsMultiPersonWordByWord; // Enable v1/v2 + [bg:] tags for Apple/QQ syllable lyrics
+  final bool lyricsAppleElrcWordSync; // Preserve Apple Music inline word timestamps for eLRC-capable players
+  final String musixmatchLanguage; // Optional ISO language code for Musixmatch localized lyrics
 
   /// AI lyrics translation. The API key lives in secure storage, never here.
   final String lyricsAiProvider;
@@ -925,7 +920,7 @@ class AppSettings {
       : startupTab;
 
   /// The cover art style the player shows: the one chosen, else the app
-  /// style's own, full screen in Material and a card in Mornye.
+  /// style's own, full screen in Material and a card in Mornye Neo.
   String playerCoverStyleFor({required bool mornye}) =>
       playerCoverStyle.isNotEmpty
       ? playerCoverStyle

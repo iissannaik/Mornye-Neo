@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/utils/artist_utils.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/theme_settings.dart';
+import 'package:mornye_neo/utils/artist_utils.dart';
 
 void main() {
   test('startup tab round-trips and falls back to Home for old settings', () {
@@ -19,9 +19,9 @@ void main() {
       final settings = const AppSettings().copyWith(startupTab: tab);
       expect(settings.toJson()['startupTab'], tab.name);
       expect(
-        AppSettings.fromJson(
-          settings.toJson(),
-        ).copyWith(locale: 'id').startupTab,
+        AppSettings.fromJson(settings.toJson())
+            .copyWith(locale: 'id')
+            .startupTab,
         tab,
       );
     }
@@ -38,9 +38,8 @@ void main() {
     }
     for (final invalid in [null, '', double.nan, double.infinity]) {
       expect(
-        AppSettings.fromJson({
-          'autoplayRandomness': invalid,
-        }).autoplayRandomness,
+        AppSettings.fromJson({'autoplayRandomness': invalid})
+            .autoplayRandomness,
         0,
       );
     }
@@ -238,9 +237,8 @@ void main() {
     expect(AppSettings.fromJson({}).libraryAlbumSortMode, 'a-z');
     for (final invalid in [null, '', 'unsupported', 42]) {
       expect(
-        AppSettings.fromJson({
-          'libraryAlbumSortMode': invalid,
-        }).libraryAlbumSortMode,
+        AppSettings.fromJson({'libraryAlbumSortMode': invalid})
+            .libraryAlbumSortMode,
         'a-z',
       );
     }
@@ -445,7 +443,7 @@ void main() {
         seedColorValue: 0xff123456,
         useAmoled: true,
         style: AppThemeStyle.mornye,
-        mornyeAccent: MornyeAccent.blue,
+        mornyeAccent: MornyeNeoAccent.blue,
         useSystemFont: true,
       );
 
@@ -458,19 +456,19 @@ void main() {
       expect(copied.themeMode, ThemeMode.light);
       expect(copied.useAmoled, isTrue);
       expect(decoded.style, AppThemeStyle.mornye);
-      expect(decoded.mornyeAccent, MornyeAccent.blue);
-      expect(copied.mornyeAccent, MornyeAccent.blue);
+      expect(decoded.mornyeAccent, MornyeNeoAccent.blue);
+      expect(copied.mornyeAccent, MornyeNeoAccent.blue);
       expect(decoded.useSystemFont, isTrue);
       expect(copied.useSystemFont, isTrue);
       expect(ThemeSettings.fromJson({}).useSystemFont, isFalse);
-      expect(ThemeSettings.fromJson({}).mornyeAccent, MornyeAccent.blue);
+      expect(ThemeSettings.fromJson({}).mornyeAccent, MornyeNeoAccent.blue);
       expect(
         ThemeSettings.fromJson({kMornyeAccentKey: 'unknown'}).mornyeAccent,
-        MornyeAccent.blue,
+        MornyeNeoAccent.blue,
       );
       expect(
         ThemeSettings.fromJson({kMornyeAccentKey: 'red'}).mornyeAccent,
-        MornyeAccent.red,
+        MornyeNeoAccent.red,
         reason: 'a saved choice stays',
       );
       expect(

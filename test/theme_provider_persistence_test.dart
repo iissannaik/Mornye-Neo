@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/providers/theme_provider.dart';
+import 'package:mornye_neo/models/theme_settings.dart';
+import 'package:mornye_neo/providers/theme_provider.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -13,18 +13,24 @@ void main() {
   test('a stored red moves to blue once, and red picked later stays', () async {
     SharedPreferences.setMockInitialValues({kMornyeAccentKey: 'red'});
     final prefs = await SharedPreferences.getInstance();
-    expect(loadBootstrapThemeSettings(prefs).mornyeAccent, MornyeAccent.blue);
+    expect(
+      loadBootstrapThemeSettings(prefs).mornyeAccent,
+      MornyeNeoAccent.blue,
+    );
     expect(prefs.getString(kMornyeAccentKey), 'blue');
 
     await prefs.setString(kMornyeAccentKey, 'red');
-    expect(loadBootstrapThemeSettings(prefs).mornyeAccent, MornyeAccent.red);
+    expect(loadBootstrapThemeSettings(prefs).mornyeAccent, MornyeNeoAccent.red);
     expect(prefs.getString(kMornyeAccentKey), 'red');
   });
 
   test('the move leaves any other accent alone', () async {
     SharedPreferences.setMockInitialValues({kMornyeAccentKey: 'pink'});
     final prefs = await SharedPreferences.getInstance();
-    expect(loadBootstrapThemeSettings(prefs).mornyeAccent, MornyeAccent.pink);
+    expect(
+      loadBootstrapThemeSettings(prefs).mornyeAccent,
+      MornyeNeoAccent.pink,
+    );
     expect(prefs.getString(kMornyeAccentKey), 'pink');
     expect(prefs.getBool(kMornyeAccentMovedToBlueKey), isTrue);
   });
@@ -55,7 +61,7 @@ void main() {
       final notifier = container.read(themeProvider.notifier);
       // An explicit edit equal to the bootstrap default still owns this field.
       final savingMode = notifier.setThemeMode(ThemeMode.system);
-      final savingAccent = notifier.setMornyeAccent(MornyeAccent.red);
+      final savingAccent = notifier.setMornyeAccent(MornyeNeoAccent.red);
       await notifier.setMornyeGlassClarity(0.8, persist: false);
       var saved = false;
       unawaited(savingAccent.then((_) => saved = true));
@@ -68,7 +74,7 @@ void main() {
       await Future.wait([savingMode, savingAccent]);
       final state = container.read(themeProvider);
       expect(state.themeMode, ThemeMode.system);
-      expect(state.mornyeAccent, MornyeAccent.red);
+      expect(state.mornyeAccent, MornyeNeoAccent.red);
       expect(state.mornyeGlassClarity, 0.8);
       expect(state.style, AppThemeStyle.mornye);
       expect(state.seedColorValue, 0xff123456);
@@ -96,7 +102,7 @@ void main() {
     );
     addTearDown(container.dispose);
     container.listen(themeProvider, (_, next) {
-      if (next.mornyeAccent == MornyeAccent.blue) loaded.complete();
+      if (next.mornyeAccent == MornyeNeoAccent.blue) loaded.complete();
     });
     await container
         .read(themeProvider.notifier)

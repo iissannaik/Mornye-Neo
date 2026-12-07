@@ -1,17 +1,19 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_inspector.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_glass_press.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_inspector.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/mornye_neo_glass_press.dart';
 
 /// Builds a horizontal list that scrolls with [controller].
-typedef DesktopScrollArrowsBuilder =
-    Widget Function(BuildContext context, ScrollController controller);
+typedef DesktopScrollArrowsBuilder = Widget Function(
+  BuildContext context,
+  ScrollController controller,
+);
 
 /// Back and forward buttons over a horizontal list on desktop, shown while
 /// the pointer is over it and more content lies in that direction.
@@ -97,12 +99,12 @@ class _DesktopScrollArrowsState extends State<DesktopScrollArrows> {
           ValueListenableBuilder<bool>(
             valueListenable: _hovered,
             builder: (context, hovered, _) {
-              // Mornye fades on its effects springs and leaves faster.
+              // Mornye Neo fades on its effects springs and leaves faster.
               if (context.isMornye) {
                 return _ArrowsFade(
                   hovered: hovered,
-                  enter: MornyeMotion.effects,
-                  exit: MornyeMotion.effectsFast,
+                  enter: MornyeNeoMotion.effects,
+                  exit: MornyeNeoMotion.effectsFast,
                   child: _arrows(context),
                 );
               }
@@ -145,7 +147,7 @@ class _DesktopScrollArrowsState extends State<DesktopScrollArrows> {
     );
   }
 
-  /// How far Mornye's glass inspector reaches over this shelf, so the forward
+  /// How far Mornye Neo's glass inspector reaches over this shelf, so the forward
   /// paddle stays beside it instead of beneath it.
   double _glassCover(BuildContext context) {
     if (desktopInspectorPanel.value == null) return 0;
@@ -180,9 +182,9 @@ class _DesktopScrollArrowsState extends State<DesktopScrollArrows> {
             child: SizedBox(
               width: 28,
               height: 52,
-              child: MornyeGlassPress(
+              child: MornyeNeoGlassPress(
                 radius: 14,
-                child: MornyeGlassPanel(
+                child: MornyeNeoGlassPanel(
                   radius: 14,
                   child: Material(
                     type: MaterialType.transparency,

@@ -7,18 +7,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/theme/material_expressive.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/android_tv.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_menu_button.dart';
-import 'package:mornye/widgets/desktop/compact_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_selection.dart';
-import 'package:mornye/widgets/mornye_context_menu.dart';
+import 'package:mornye_neo/theme/material_expressive.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/android_tv.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_menu_button.dart';
+import 'package:mornye_neo/widgets/desktop/compact_menu.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_selection.dart';
+import 'package:mornye_neo/widgets/mornye_neo_context_menu.dart';
 
-/// One row of a desktop context menu. Use `Icons.*`; Mornye swaps in the
+/// One row of a desktop context menu. Use `Icons.*`; Mornye Neo swaps in the
 /// Cupertino glyph.
 class ContextMenuAction {
   const ContextMenuAction({
@@ -43,23 +43,23 @@ class ContextMenuAction {
   final bool checked;
 }
 
-/// Mornye menus are as wide as the iOS popover, minus its touch padding.
+/// Mornye Neo menus are as wide as the iOS popover, minus its touch padding.
 const double _mornyeMenuWidth = 280;
 
 /// Shows [groups] as a context menu at [position], in global coordinates.
 ///
 /// Material opens the M3E menu popup of More buttons, or under reduced
-/// motion a [MenuAnchor] with the M3 Expressive menu container; Mornye
-/// opens the dense [MornyeContextMenu]. Empty groups are dropped and a
+/// motion a [MenuAnchor] with the M3 Expressive menu container; Mornye Neo
+/// opens the dense [MornyeNeoContextMenu]. Empty groups are dropped and a
 /// divider sets the remaining ones apart, inside the one menu surface. The
 /// chosen action runs once the menu has been dismissed, so it can open its
 /// own dialog or sheet. The future completes after that action has started,
 /// with whether a row was chosen.
 ///
-/// The Mornye menu opens out of [origin], the control that asked for it,
+/// The Mornye Neo menu opens out of [origin], the control that asked for it,
 /// or else out of [position]. It shows [quickActions] as a row of
 /// shortcuts above the groups; Material lists them as its first group.
-/// [roundControl] is as in [showMornyeContextMenu]. On desktop Mornye opens
+/// [roundControl] is as in [showMornyeContextMenu]. On desktop Mornye Neo opens
 /// the compact [CompactMenu] at [position] instead, with [quickActions] as
 /// its first group.
 Future<bool> showContextMenu(
@@ -80,17 +80,19 @@ Future<bool> showContextMenu(
   final navigator = Navigator.of(context, rootNavigator: true);
   final themes = InheritedTheme.capture(from: context, to: navigator.context);
   if (mornye) {
-    MornyeMenuAction row(BuildContext menuContext, ContextMenuAction action) =>
-        MornyeMenuAction(
-          icon: mornyeIconFor(action.icon),
-          label: action.label,
-          selected: action.checked,
-          destructive: action.destructive,
-          onPressed: action.onSelected == null
-              ? null
-              : () => Navigator.pop(menuContext, action),
-        );
-    Widget menu(BuildContext menuContext) => MornyeContextMenu(
+    MornyeNeoMenuAction row(
+      BuildContext menuContext,
+      ContextMenuAction action,
+    ) => MornyeNeoMenuAction(
+      icon: mornyeIconFor(action.icon),
+      label: action.label,
+      selected: action.checked,
+      destructive: action.destructive,
+      onPressed: action.onSelected == null
+          ? null
+          : () => Navigator.pop(menuContext, action),
+    );
+    Widget menu(BuildContext menuContext) => MornyeNeoContextMenu(
       dense: true,
       quickActions: [
         for (final action in quickActions) row(menuContext, action),
@@ -215,9 +217,8 @@ Future<bool> _showExpressiveContextMenu(
           // The popup draws its own scrollbar; the app's desktop scroll
           // behavior would stack a second one beside it.
           child: ScrollConfiguration(
-            behavior: ScrollConfiguration.of(
-              context,
-            ).copyWith(scrollbars: false),
+            behavior: ScrollConfiguration.of(context)
+                .copyWith(scrollbars: false),
             child: M3EMenuPopup<int>(
               anchor: anchor,
               historyRoute: route,
@@ -313,7 +314,7 @@ class _DesktopContextMenuRegionState extends State<DesktopContextMenuRegion>
         event.buttons == kPrimaryButton &&
         HardwareKeyboard.instance.isControlPressed;
     if (controlClick) widget.onContextMenu?.call(event.position);
-    // As in the reference app, a Mornye menu opens on the right press
+    // As in the reference app, a Mornye Neo menu opens on the right press
     // itself, from the innermost region under it.
     if (context.isMornye &&
         event.kind == PointerDeviceKind.mouse &&

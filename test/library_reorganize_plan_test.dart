@@ -9,14 +9,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/app_state_database.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_reorganizer.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/app_state_database.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/library_reorganizer.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -117,7 +117,7 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'app_state_migrated_queue_to_sqlite_v1': true,
     });
-    const backend = MethodChannel('com.zarz.mornye/backend');
+    const backend = MethodChannel('com.mornye.neo/backend');
     const sqlite = MethodChannel('com.tekartik.sqflite');
     const paths = MethodChannel('plugins.flutter.io/path_provider');
     const notifications = MethodChannel(
@@ -126,7 +126,7 @@ void main() {
     const connectivity = MethodChannel(
       'dev.fluttercommunity.plus/connectivity_status',
     );
-    const progress = MethodChannel('com.zarz.mornye/download_progress_stream');
+    const progress = MethodChannel('com.mornye.neo/download_progress_stream');
     messenger.setMockMethodCallHandler(paths, (_) async => root.path);
     messenger.setMockMethodCallHandler(connectivity, (_) async => null);
     messenger.setMockMethodCallHandler(progress, (_) async => null);
@@ -456,14 +456,13 @@ void main() {
         plan,
         reorganizer: LibraryReorganizer(
           onSourceRelocated: (_, _) async {},
-          updateHistoryPath:
-              (
-                id,
-                newFilePath, {
-                newSafFileName,
-                newSafRelativeDir,
-                required expectedFilePath,
-              }) async => true,
+          updateHistoryPath: (
+            id,
+            newFilePath, {
+            newSafFileName,
+            newSafRelativeDir,
+            required expectedFilePath,
+          }) async => true,
           relinkLibraryPath: (oldPath, newPath) async {
             relinked[oldPath] = newPath;
             return true;
@@ -472,9 +471,8 @@ void main() {
       );
       expect(result.moved, 2);
       expect(
-        await File(
-          p.join(root.path, 'Band', 'LP', 'Band - Other Song.mp3'),
-        ).exists(),
+        await File(p.join(root.path, 'Band', 'LP', 'Band - Other Song.mp3'))
+            .exists(),
         isTrue,
       );
       expect(await untagged.exists(), isTrue);

@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/theme_provider.dart';
-import 'package:mornye/providers/custom_font_provider.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/models/theme_settings.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/providers/theme_provider.dart';
+import 'package:mornye_neo/providers/custom_font_provider.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/models/theme_settings.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 class DynamicColorWrapper extends ConsumerWidget {
   final Widget Function(ThemeData light, ThemeData dark, ThemeMode mode)
@@ -115,7 +115,7 @@ class DynamicColorWrapper extends ConsumerWidget {
       builder: (lightDynamic, darkDynamic) {
         if (themeSettings.style == AppThemeStyle.mornye) {
           return builder(
-            MornyeTheme.build(
+            MornyeNeoTheme.build(
               Brightness.light,
               accent: themeSettings.mornyeAccent,
               useSystemFont: themeSettings.useSystemFont,
@@ -123,7 +123,7 @@ class DynamicColorWrapper extends ConsumerWidget {
               glassClarity: themeSettings.mornyeGlassClarity,
               glassOutlines: themeSettings.mornyeGlassOutlines,
             ),
-            MornyeTheme.build(
+            MornyeNeoTheme.build(
               Brightness.dark,
               accent: themeSettings.mornyeAccent,
               useSystemFont: themeSettings.useSystemFont,

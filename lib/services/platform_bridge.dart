@@ -1,19 +1,20 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/services/backend/backend_channel.dart';
-import 'package:mornye/services/desktop_diagnostics.dart';
-import 'package:mornye/services/download_request_payload.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/hash_utils.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/backend/backend_channel.dart';
+import 'package:mornye_neo/services/desktop_diagnostics.dart';
+import 'package:mornye_neo/services/download_request_payload.dart';
+import 'package:mornye_neo/utils/audio_format_utils.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/hash_utils.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 part 'platform_bridge/bridge_codec.dart';
 part 'platform_bridge/bridge_events.dart';
@@ -326,7 +327,7 @@ class PlatformBridge {
   static Stream<List<String>> iosBackgroundDownloadExpirationEvents() =>
       _events(_iosBackgroundDownloadExpirationEvents);
 
-  // Mornye Link, the desktop server phones connect to. The Rust backend owns
+  // Mornye Neo Link, the desktop server phones connect to. The Rust backend owns
   // the server; these calls and events follow the bridge table of the link
   // contract.
 
@@ -2782,9 +2783,8 @@ class PlatformBridge {
       // their stable names, so playlists and sessions keep valid paths.
       final covers = Directory('${scanDir.path}/library_covers');
       await covers.create(recursive: true);
-      await File(
-        '${covers.path}/$libraryCoverRegenerateMarker',
-      ).writeAsString(DateTime.now().toIso8601String(), flush: true);
+      await File('${covers.path}/$libraryCoverRegenerateMarker')
+          .writeAsString(DateTime.now().toIso8601String(), flush: true);
       await setLibraryCoverCacheDir(covers.path);
     }
     if (isCancelled?.call() == true) {

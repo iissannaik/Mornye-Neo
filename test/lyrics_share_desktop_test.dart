@@ -3,16 +3,16 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/screens/lyrics_share_screen.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart'
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/screens/lyrics_share_screen.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart'
     show DesktopSegmentedControl;
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> _pump(
@@ -35,7 +35,7 @@ Future<void> _pump(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
-        theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+        theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: LyricsShareScreen(
@@ -62,38 +62,42 @@ DesktopPushButton _button(WidgetTester tester, String label) =>
     );
 
 void main() {
-  testWidgets('a Mornye computer sets the card beside the lines and style', (
-    tester,
-  ) async {
-    await _pump(tester, mornye: true, selection: const {1});
-    debugDefaultTargetPlatformOverride = null;
+  testWidgets(
+    'a Mornye Neo computer sets the card beside the lines and style',
+    (tester) async {
+      await _pump(tester, mornye: true, selection: const {1});
+      debugDefaultTargetPlatformOverride = null;
 
-    // No phone chrome: no app bar, no pane switch, no large buttons.
-    expect(find.byType(AppBar), findsNothing);
-    expect(find.byType(ExpressiveButton), findsNothing);
-    expect(find.byType(SettingsSegmentedChoice<bool>), findsNothing);
+      // No phone chrome: no app bar, no pane switch, no large buttons.
+      expect(find.byType(AppBar), findsNothing);
+      expect(find.byType(ExpressiveButton), findsNothing);
+      expect(find.byType(SettingsSegmentedChoice<bool>), findsNothing);
 
-    // Lines and style show together, to the right of the card.
-    final card = tester.getRect(find.byType(LyricsShareCard));
-    final list = tester.getRect(find.byType(ListView));
-    expect(list.left, greaterThan(card.right));
-    expect(list.width, 340);
-    expect(find.text('Style'), findsOneWidget);
-    expect(find.byType(DesktopSegmentedControl<LyricsCardShape>), findsOne);
-    expect(find.byType(DesktopSegmentedControl<LyricsCardTextSize>), findsOne);
-    expect(find.byType(DesktopSegmentedControl<LyricsCardAlign>), findsOne);
-    expect(find.text('1/$lyricsShareMaxLines'), findsOneWidget);
+      // Lines and style show together, to the right of the card.
+      final card = tester.getRect(find.byType(LyricsShareCard));
+      final list = tester.getRect(find.byType(ListView));
+      expect(list.left, greaterThan(card.right));
+      expect(list.width, 340);
+      expect(find.text('Style'), findsOneWidget);
+      expect(find.byType(DesktopSegmentedControl<LyricsCardShape>), findsOne);
+      expect(
+        find.byType(DesktopSegmentedControl<LyricsCardTextSize>),
+        findsOne,
+      );
+      expect(find.byType(DesktopSegmentedControl<LyricsCardAlign>), findsOne);
+      expect(find.text('1/$lyricsShareMaxLines'), findsOneWidget);
 
-    // Rows are short checkbox rows; the panel ends in two capsules.
-    expect(find.byType(DesktopCheckRow), findsWidgets);
-    final first = tester.getRect(find.byType(DesktopCheckRow).at(0));
-    final second = tester.getRect(find.byType(DesktopCheckRow).at(1));
-    expect(second.top - first.top, 31);
-    expect(_button(tester, 'Save').accent, isFalse);
-    expect(_button(tester, 'Share').accent, isTrue);
-    expect(_button(tester, 'Share').onPressed, isNotNull);
-    expect(tester.takeException(), isNull);
-  });
+      // Rows are short checkbox rows; the panel ends in two capsules.
+      expect(find.byType(DesktopCheckRow), findsWidgets);
+      final first = tester.getRect(find.byType(DesktopCheckRow).at(0));
+      final second = tester.getRect(find.byType(DesktopCheckRow).at(1));
+      expect(second.top - first.top, 31);
+      expect(_button(tester, 'Save').accent, isFalse);
+      expect(_button(tester, 'Share').accent, isTrue);
+      expect(_button(tester, 'Share').onPressed, isNotNull);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('lines toggle, the limit holds and the style applies', (
     tester,

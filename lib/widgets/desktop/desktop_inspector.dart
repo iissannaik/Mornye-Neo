@@ -7,37 +7,37 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/runtime_profile_provider.dart';
-import 'package:mornye/services/shell_navigation_service.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/desktop_navigation.dart'
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/lyrics_translation_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/services/shell_navigation_service.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/playback_seek_preview.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_navigation.dart'
     show DesktopSidebar;
-import 'package:mornye/widgets/desktop/desktop_window.dart'
+import 'package:mornye_neo/widgets/desktop/desktop_window.dart'
     show desktopTitleBarHeight, desktopWindowFullScreen;
-import 'package:mornye/widgets/lyrics_options_button.dart';
-import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/mornye_player_queue.dart';
-import 'package:mornye/widgets/player_lyrics_section.dart';
-import 'package:mornye/widgets/player_queue_sheet.dart';
-import 'package:mornye/widgets/no_scrollbars.dart';
+import 'package:mornye_neo/widgets/lyrics_options_button.dart';
+import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
+import 'package:mornye_neo/widgets/mornye_neo_player_queue.dart';
+import 'package:mornye_neo/widgets/player_lyrics_section.dart';
+import 'package:mornye_neo/widgets/player_queue_sheet.dart';
+import 'package:mornye_neo/widgets/no_scrollbars.dart';
 
 enum DesktopInspectorPanel { lyrics, upNext }
 
 /// Width of the trailing inspector.
 const double desktopInspectorWidth = 340;
 
-/// Width of Mornye's floating glass inspector.
+/// Width of Mornye Neo's floating glass inspector.
 const double mornyeGlassInspectorWidth = 260;
 
-/// Width of Mornye's inspector beside the content, a side panel in the
+/// Width of Mornye Neo's inspector beside the content, a side panel in the
 /// sidebar's material.
 const double mornyeInspectorWidth = 258;
 
@@ -172,9 +172,8 @@ class DesktopInspector extends ConsumerWidget {
                 header: true,
                 child: Text(
                   title,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w600),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -198,9 +197,8 @@ class DesktopInspector extends ConsumerWidget {
             child: Text(
               l10n.nowPlayingNothingPlaying,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: colorScheme.onSurfaceVariant),
             ),
           ),
         );
@@ -211,7 +209,7 @@ class DesktopInspector extends ConsumerWidget {
           ),
           DesktopInspectorPanel.upNext =>
             mornye
-                ? MornyePlayerQueue(
+                ? MornyeNeoPlayerQueue(
                     colorScheme: colorScheme,
                     foreground: colorScheme.onSurface,
                     panel: !glass,
@@ -219,7 +217,7 @@ class DesktopInspector extends ConsumerWidget {
                 : DesktopMaterialQueue(colorScheme: colorScheme),
         };
       }
-      // The player capsule's toggles close Mornye's panel, which has no
+      // The player capsule's toggles close Mornye Neo's panel, which has no
       // header. Beside the content, Up Next sets its mode buttons in the
       // title bar row and lyrics start under it.
       if (mornye) {
@@ -252,8 +250,8 @@ class DesktopInspector extends ConsumerWidget {
       // lyrics and Up Next in white.
       final blur = ref.watch(mornyeBlurEnabledProvider);
       panelSurface = Theme(
-        data: MornyeTheme.fromContext(context, brightness: Brightness.dark),
-        child: MornyeGlassPanel.overlay(
+        data: MornyeNeoTheme.fromContext(context, brightness: Brightness.dark),
+        child: MornyeNeoGlassPanel.overlay(
           radius: 0,
           blurEnabled: blur,
           tintColor: const Color(0xff363636),
@@ -284,10 +282,10 @@ class DesktopInspector extends ConsumerWidget {
       );
     }
 
-    // Mornye's edge is one device pixel on a Retina screen, as measured.
+    // Mornye Neo's edge is one device pixel on a Retina screen, as measured.
     final divider = BorderSide(
       color: mornye
-          ? MornyeTheme.metadataDividerColor(context)
+          ? MornyeNeoTheme.metadataDividerColor(context)
           : Theme.of(context).colorScheme.outlineVariant,
       width: mornye ? 0.5 : 1,
     );
@@ -311,7 +309,7 @@ class DesktopInspector extends ConsumerWidget {
                       ? BorderSide(color: Colors.white.withValues(alpha: 0.1))
                       : divider,
                 ),
-          // The shadow falls toward the content the Mornye glass pane floats
+          // The shadow falls toward the content the Mornye Neo glass pane floats
           // over; Material relies on its container tier.
           boxShadow: overlay && mornye
               ? [
@@ -334,7 +332,7 @@ class DesktopInspector extends ConsumerWidget {
 }
 
 /// Motion for opening the inspector: Material's expressive spatial spring,
-/// or for Mornye a native split view's 250 ms ease in and out, both ways.
+/// or for Mornye Neo a native split view's 250 ms ease in and out, both ways.
 AppMotionSpec desktopInspectorMotion(BuildContext context) => context.isMornye
     ? AppMotionSpec(
         MotionPace.duration(const Duration(milliseconds: 250)),
@@ -405,7 +403,7 @@ class _DesktopInspectorTransitionState extends State<DesktopInspectorTransition>
       return;
     }
     final reduce = MediaQuery.disableAnimationsOf(context);
-    // Mornye's pane takes its timed curve for the share of the way left.
+    // Mornye Neo's pane takes its timed curve for the share of the way left.
     final mornye = desktopInspectorMotion(context);
     Duration mornyeTime(double distance) =>
         mornye.duration * distance.clamp(0.0, 1.0);
@@ -482,7 +480,7 @@ class _DesktopInspectorTransitionState extends State<DesktopInspectorTransition>
     final crossFade = AppMotion.effects(
       context,
       const AppMotionSpec(Duration.zero, Curves.linear),
-      mornye: MornyeMotion.effects,
+      mornye: MornyeNeoMotion.effects,
     );
     final content = AnimatedSwitcher(
       duration: crossFade.duration,
@@ -515,7 +513,7 @@ class _DesktopInspectorTransitionState extends State<DesktopInspectorTransition>
             : spring.clamp(0.0, 1.0);
         if (widget.overlay) {
           final translation = Offset((1 - value) * (rtl ? -1 : 1), 0);
-          // An opacity layer would hide the backdrop from Mornye's glass.
+          // An opacity layer would hide the backdrop from Mornye Neo's glass.
           return FractionalTranslation(
             translation: translation,
             child: context.isMornye

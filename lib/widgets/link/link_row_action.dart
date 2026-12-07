@@ -1,10 +1,10 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/expressive_icon_button.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/expressive_icon_button.dart';
 
 /// The trailing action of a device row on the phone's Link page, such as
-/// Forget or Remove: an expressive icon button, or in the Mornye style a
+/// Forget or Remove: an expressive icon button, or in the Mornye Neo style a
 /// plain Cupertino button with its SF-style glyph.
 class LinkRowAction extends StatelessWidget {
   const LinkRowAction({

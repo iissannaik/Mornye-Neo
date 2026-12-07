@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/ffmpeg_desktop.dart';
-import 'package:mornye/services/metadata_cover_resources.dart';
-import 'package:mornye/services/metadata_persistence_service.dart';
-import 'package:mornye/utils/artist_utils.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/services/ffmpeg_desktop.dart';
+import 'package:mornye_neo/services/metadata_cover_resources.dart';
+import 'package:mornye_neo/services/metadata_persistence_service.dart';
+import 'package:mornye_neo/utils/artist_utils.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 class _Covers extends MetadataCoverResources {
   @override
@@ -132,18 +132,16 @@ void main() {
       expect(result.failure, isNull);
       expect(await hash('0:a'), audioHash);
       expect(await hash('0:v'), coverHash);
-      final probe =
-          jsonDecode(
-                await run('ffprobe', [
-                  '-v',
-                  'error',
-                  '-show_format',
-                  '-of',
-                  'json',
-                  audio,
-                ]),
-              )
-              as Map;
+      final probe = jsonDecode(
+        await run('ffprobe', [
+          '-v',
+          'error',
+          '-show_format',
+          '-of',
+          'json',
+          audio,
+        ]),
+      ) as Map;
       final tags = (probe['format'] as Map)['tags'] as Map;
       expect(tags['title'], 'Keep title');
       expect(tags['artist'], 'Artist One; Artist Two');

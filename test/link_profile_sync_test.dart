@@ -5,14 +5,14 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/providers/user_profile_provider.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_host_router.dart';
-import 'package:mornye/services/link/sync/link_profile_sync.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_protocol.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_runner.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_store.dart';
-import 'package:mornye/services/user_profile_store.dart';
+import 'package:mornye_neo/providers/user_profile_provider.dart';
+import 'package:mornye_neo/services/link/link_client_api.dart';
+import 'package:mornye_neo/services/link/link_host_router.dart';
+import 'package:mornye_neo/services/link/sync/link_profile_sync.dart';
+import 'package:mornye_neo/services/link/sync/link_sound_sync_protocol.dart';
+import 'package:mornye_neo/services/link/sync/link_sound_sync_runner.dart';
+import 'package:mornye_neo/services/link/sync/link_sound_sync_store.dart';
+import 'package:mornye_neo/services/user_profile_store.dart';
 
 import 'support/link_sync_support.dart';
 
@@ -398,30 +398,28 @@ void main() {
       final clock = _Clock();
       final desk = await _side(clock);
       final router = desk.container.read(_deskRouter);
-      final reply =
-          await router.dispatch(
-                LinkRequest(
-                  requestId: 'r',
-                  op: LinkSoundSyncOps.profile,
-                  deviceId: 'phone-device',
-                  args: {
-                    '_method': 'POST',
-                    'device': 'phone',
-                    'items': [
-                      {
-                        'kind': 'profile',
-                        'key': 'photo',
-                        'updatedMs': 50,
-                        'origin': 'phone',
-                        'data': {'sha256': 'cd' * 32, 'size': 64},
-                      },
-                    ],
-                    // Bytes of some other picture.
-                    'photo': LinkProfilePhoto(_png(9)).toJson(),
-                  },
-                ),
-              )
-              as Map;
+      final reply = await router.dispatch(
+        LinkRequest(
+          requestId: 'r',
+          op: LinkSoundSyncOps.profile,
+          deviceId: 'phone-device',
+          args: {
+            '_method': 'POST',
+            'device': 'phone',
+            'items': [
+              {
+                'kind': 'profile',
+                'key': 'photo',
+                'updatedMs': 50,
+                'origin': 'phone',
+                'data': {'sha256': 'cd' * 32, 'size': 64},
+              },
+            ],
+            // Bytes of some other picture.
+            'photo': LinkProfilePhoto(_png(9)).toJson(),
+          },
+        ),
+      ) as Map;
       expect(reply[linkSyncResendField], isTrue);
       expect([
         for (final item in reply['items'] as List) (item as Map)['key'],

@@ -3,10 +3,10 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/page_transitions.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/page_transitions.dart';
 
 final _navigatorKey = GlobalKey<NavigatorState>();
 
@@ -67,7 +67,7 @@ double _opacityAbove(WidgetTester tester, String label) => tester
 
 void main() {
   final material = AppTheme.light();
-  final mornye = MornyeTheme.build(Brightness.light);
+  final mornye = MornyeNeoTheme.build(Brightness.light);
 
   test('page pushes and pops follow the Animation speed', () {
     addTearDown(() => MotionPace.speed = 1);
@@ -108,7 +108,7 @@ void main() {
           platform == TargetPlatform.linux;
       if (desktop) {
         expect(materialBuilder, isA<DesktopPageTransitionsBuilder>());
-        expect(mornyeBuilder, isA<MornyeDesktopPageTransitionsBuilder>());
+        expect(mornyeBuilder, isA<MornyeNeoDesktopPageTransitionsBuilder>());
       } else {
         expect(mornyeBuilder, isA<CupertinoPageTransitionsBuilder>());
       }
@@ -250,49 +250,52 @@ void main() {
       expect(find.text('home'), findsOneWidget);
     });
 
-    testWidgets('Mornye ${platform.name} shows a pushed page at once, fades '
-        'a popped one and ignores a mouse drag from the edge', (tester) async {
-      await _pumpApp(tester, mornye.copyWith(platform: platform));
-      _push('page');
-      await tester.pump();
-      // At rest on the first frame, with nothing sliding.
-      expect(tester.getTopLeft(find.byType(Scaffold).last).dx, 0);
-      expect(_opacityAbove(tester, 'page'), 1);
-      expect(
-        find.ancestor(
-          of: find.text('page'),
-          matching: find.byType(CupertinoPageTransition),
-        ),
-        findsNothing,
-      );
-      await tester.pump();
-      expect(tester.binding.hasScheduledFrame, isFalse);
+    testWidgets(
+      'Mornye Neo ${platform.name} shows a pushed page at once, fades '
+      'a popped one and ignores a mouse drag from the edge',
+      (tester) async {
+        await _pumpApp(tester, mornye.copyWith(platform: platform));
+        _push('page');
+        await tester.pump();
+        // At rest on the first frame, with nothing sliding.
+        expect(tester.getTopLeft(find.byType(Scaffold).last).dx, 0);
+        expect(_opacityAbove(tester, 'page'), 1);
+        expect(
+          find.ancestor(
+            of: find.text('page'),
+            matching: find.byType(CupertinoPageTransition),
+          ),
+          findsNothing,
+        );
+        await tester.pump();
+        expect(tester.binding.hasScheduledFrame, isFalse);
 
-      final gesture = await tester.startGesture(
-        const Offset(5, 300),
-        kind: PointerDeviceKind.mouse,
-      );
-      await gesture.moveBy(const Offset(200, 0));
-      await gesture.moveBy(const Offset(200, 0));
-      await gesture.up();
-      await tester.pumpAndSettle();
-      expect(find.text('page'), findsOneWidget);
+        final gesture = await tester.startGesture(
+          const Offset(5, 300),
+          kind: PointerDeviceKind.mouse,
+        );
+        await gesture.moveBy(const Offset(200, 0));
+        await gesture.moveBy(const Offset(200, 0));
+        await gesture.up();
+        await tester.pumpAndSettle();
+        expect(find.text('page'), findsOneWidget);
 
-      // A pop fades the page out over the page below, which stays put.
-      _navigatorKey.currentState!.pop();
-      await tester.pump();
-      // Half the 250 ms in, most of the way out.
-      await _frames(tester, 8);
-      expect(_opacityAbove(tester, 'page'), inExclusiveRange(0.1, 0.3));
-      expect(tester.getTopLeft(find.byType(Scaffold).last).dx, 0);
-      expect(tester.getTopLeft(find.byType(Scaffold).first).dx, 0);
-      await _frames(tester, 8);
-      await tester.pump();
-      expect(find.text('page'), findsNothing);
-    });
+        // A pop fades the page out over the page below, which stays put.
+        _navigatorKey.currentState!.pop();
+        await tester.pump();
+        // Half the 250 ms in, most of the way out.
+        await _frames(tester, 8);
+        expect(_opacityAbove(tester, 'page'), inExclusiveRange(0.1, 0.3));
+        expect(tester.getTopLeft(find.byType(Scaffold).last).dx, 0);
+        expect(tester.getTopLeft(find.byType(Scaffold).first).dx, 0);
+        await _frames(tester, 8);
+        await tester.pump();
+        expect(find.text('page'), findsNothing);
+      },
+    );
   }
 
-  testWidgets('Mornye Android push uses the Cupertino transition', (
+  testWidgets('Mornye Neo Android push uses the Cupertino transition', (
     tester,
   ) async {
     await _pumpApp(tester, mornye.copyWith(platform: TargetPlatform.android));
@@ -309,7 +312,7 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  for (final style in ['Material', 'Mornye']) {
+  for (final style in ['Material', 'Mornye Neo']) {
     testWidgets('$style Android back closes a sheet before the page', (
       tester,
     ) async {
@@ -574,8 +577,8 @@ void main() {
     for (final (style, theme, platform) in [
       ('Material', material, TargetPlatform.windows),
       ('Material', material, TargetPlatform.android),
-      ('Mornye', mornye, TargetPlatform.macOS),
-      ('Mornye', mornye, TargetPlatform.iOS),
+      ('Mornye Neo', mornye, TargetPlatform.macOS),
+      ('Mornye Neo', mornye, TargetPlatform.iOS),
     ]) {
       testWidgets('$style ${platform.name} pushes and pops at once', (
         tester,
@@ -601,7 +604,7 @@ void main() {
       });
     }
 
-    testWidgets('Mornye iOS back swipe still follows the finger', (
+    testWidgets('Mornye Neo iOS back swipe still follows the finger', (
       tester,
     ) async {
       await _pumpApp(

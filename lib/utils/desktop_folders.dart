@@ -2,17 +2,19 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider_windows/path_provider_windows.dart';
 
 /// Runs an external command; [Process.run] in production.
-typedef DesktopProcessRunner =
-    Future<ProcessResult> Function(String executable, List<String> arguments);
+typedef DesktopProcessRunner = Future<ProcessResult> Function(
+  String executable,
+  List<String> arguments,
+);
 
 /// Folder created inside the OS Music folder for desktop downloads, matching
-/// the mobile `Download/Mornye` and `Documents/Mornye` defaults.
-const desktopOutputFolderName = 'Mornye';
+/// the mobile `Download/Mornye Neo` and `Documents/Mornye Neo` defaults.
+const desktopOutputFolderName = 'Mornye Neo';
 
 /// Replaces the host Music folder in widget tests, which must not depend on
 /// the test machine's OS or run `xdg-user-dir`.
@@ -68,7 +70,7 @@ Future<String?> resolveDesktopMusicDirectory({
   return null;
 }
 
-/// The default download folder on desktop: `<Music>/Mornye`.
+/// The default download folder on desktop: `<Music>/Mornye Neo`.
 Future<String?> resolveDesktopDefaultOutputDirectory({
   String? operatingSystem,
   Map<String, String>? environment,

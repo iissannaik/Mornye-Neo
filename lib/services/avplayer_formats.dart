@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:mornye/services/content_uri_playback_cache.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/services/content_uri_playback_cache.dart';
+import 'package:mornye_neo/utils/audio_format_utils.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
-export 'package:mornye/utils/audio_format_utils.dart' show fileExtension;
+export 'package:mornye_neo/utils/audio_format_utils.dart' show fileExtension;
 
 final _log = AppLogger('AVPlayerFormats');
 

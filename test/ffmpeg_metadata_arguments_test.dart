@@ -2,10 +2,10 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/ffmpeg_conversion.dart';
-import 'package:mornye/services/ffmpeg_desktop.dart';
-import 'package:mornye/services/ffmpeg_metadata.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/services/ffmpeg_conversion.dart';
+import 'package:mornye_neo/services/ffmpeg_desktop.dart';
+import 'package:mornye_neo/services/ffmpeg_metadata.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -39,9 +39,8 @@ void main() {
       },
     );
     for (final extension in ['flac', 'mp3', 'm4a', 'opus']) {
-      await File.fromUri(
-        root.uri.resolve('Song.$extension'),
-      ).writeAsBytes([1, 2, 3, 4]);
+      await File.fromUri(root.uri.resolve('Song.$extension'))
+          .writeAsBytes([1, 2, 3, 4]);
     }
   });
 

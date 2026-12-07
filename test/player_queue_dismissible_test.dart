@@ -1,20 +1,20 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/player_queue_dismissible.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/player_queue_dismissible.dart';
 
 void main() {
   for (final brightness in Brightness.values) {
     for (final direction in TextDirection.values) {
       testWidgets(
-        'Mornye queue swipe expands and follows $brightness $direction',
+        'Mornye Neo queue swipe expands and follows $brightness $direction',
         (tester) async {
           var removals = 0;
           await tester.pumpWidget(
             MaterialApp(
-              theme: MornyeTheme.build(brightness),
+              theme: MornyeNeoTheme.build(brightness),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Directionality(

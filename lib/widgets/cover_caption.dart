@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
 
 /// Whether the lines under a shelf cover take the reference app's desktop
 /// measure: 12pt lines whose capitals start 10.25pt under the cover.
@@ -11,7 +11,7 @@ bool _desktopCaption(BuildContext context) =>
 double coverCaptionGap(BuildContext context) =>
     _desktopCaption(context) ? 7 : 8;
 
-/// [style] for a line under a shelf cover; a Mornye computer sets it in
+/// [style] for a line under a shelf cover; a Mornye Neo computer sets it in
 /// 12pt on a 15pt line.
 TextStyle? coverCaptionStyle(BuildContext context, TextStyle? style) =>
     _desktopCaption(context)

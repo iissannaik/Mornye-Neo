@@ -5,9 +5,9 @@ import 'package:audio_service/audio_service.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/cast_output.dart';
-import 'package:mornye/services/cast_playback_deck.dart';
-import 'package:mornye/services/playback_deck.dart';
+import 'package:mornye_neo/services/cast_output.dart';
+import 'package:mornye_neo/services/cast_playback_deck.dart';
+import 'package:mornye_neo/services/playback_deck.dart';
 
 /// A receiver that takes the audio's address and then says nothing.
 class _StuckLoadTransport implements CastTransport {
@@ -115,23 +115,20 @@ void main() {
     },
   );
 
-  test(
-    'only current media status can complete a track, and completion is emitted once',
-    () async {
-      var completed = 0;
-      final subscription = deck.onPlayerComplete.listen((_) => completed++);
-      addTearDown(subscription.cancel);
-      await deck.setFileSource('/song.flac');
-      await deck.resume();
-      events.add({'token': -1, 'finished': true});
-      expect(completed, 0);
-      events.add({'token': load['token'], 'state': 2, 'position': 17000});
-      expect(await deck.getCurrentPosition(), const Duration(seconds: 17));
-      events.add({'token': load['token'], 'finished': true});
-      events.add({'token': load['token'], 'finished': true});
-      expect(completed, 1);
-    },
-  );
+  test('only current media status can complete a track, and completion is emitted once', () async {
+    var completed = 0;
+    final subscription = deck.onPlayerComplete.listen((_) => completed++);
+    addTearDown(subscription.cancel);
+    await deck.setFileSource('/song.flac');
+    await deck.resume();
+    events.add({'token': -1, 'finished': true});
+    expect(completed, 0);
+    events.add({'token': load['token'], 'state': 2, 'position': 17000});
+    expect(await deck.getCurrentPosition(), const Duration(seconds: 17));
+    events.add({'token': load['token'], 'finished': true});
+    events.add({'token': load['token'], 'finished': true});
+    expect(completed, 1);
+  });
 
   test('a receiver idle without finishing shows as paused', () async {
     var completed = 0;

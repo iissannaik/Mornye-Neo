@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/home_layout.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/home_layout.dart';
 
 /// The title Home gives [section].
 String homeSectionName(AppLocalizations l10n, HomeSection section) =>

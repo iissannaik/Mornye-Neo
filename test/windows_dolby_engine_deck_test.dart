@@ -3,9 +3,10 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/dolby_audio_file.dart' show isMedia3AudioFile;
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/services/windows_media_playback_deck.dart';
+import 'package:mornye_neo/services/dolby_audio_file.dart'
+    show isMedia3AudioFile;
+import 'package:mornye_neo/services/playback_deck.dart';
+import 'package:mornye_neo/services/windows_media_playback_deck.dart';
 
 class _Deck implements PlaybackDeck, QueuedPlaybackDeck {
   _Deck(this.name);

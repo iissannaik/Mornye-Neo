@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/direct_usb_handover.dart';
-import 'package:mornye/services/music_playback_deck.dart';
-import 'package:mornye/services/playback_deck.dart';
+import 'package:mornye_neo/services/direct_usb_handover.dart';
+import 'package:mornye_neo/services/music_playback_deck.dart';
+import 'package:mornye_neo/services/playback_deck.dart';
 
 import 'support/music_player_automix_harness.dart';
 
@@ -14,8 +14,8 @@ void main() {
   setUpMusicPlayerHarness();
 
   group('USB playback transport', () {
-    const methods = MethodChannel('com.zarz.mornye/usb_pcm');
-    const events = MethodChannel('com.zarz.mornye/usb_pcm/events');
+    const methods = MethodChannel('com.mornye.neo/usb_pcm');
+    const events = MethodChannel('com.mornye.neo/usb_pcm/events');
     late AudioplayersPlaybackDeck deck;
     late List<String> usbCalls;
     late int token;
@@ -508,32 +508,29 @@ void main() {
       native.messenger.setMockMethodCallHandler(events, null);
     });
 
-    test(
-      'verified route plays, pauses and seeks without software gain or rate changes',
-      () async {
-        await deck.setFileSource('/one.flac', preferBitPerfect: true);
-        expect(usbAudioStatus.value.reason, 'ready');
-        await deck.resume();
-        await deck.setVolume(0.4);
-        await deck.setPlaybackRate(1.1);
-        expect(native.playing, isEmpty);
-        expect(usbAudioStatus.value.reason, 'active');
-        expect(usbAudioStatus.value.sampleRate, 96000);
-        await deck.seek(const Duration(seconds: 21));
-        expect(await deck.getCurrentPosition(), const Duration(seconds: 21));
-        await deck.pause();
-        expect(deck.state, PlaybackDeckState.paused);
-        expect(usbCalls, ['prepare', 'resume', 'seek', 'position', 'pause']);
-        expect(
-          native.calls.where(
-            (c) =>
-                c.$1 == 'usb-test' &&
-                ['setVolume', 'setPlaybackRate'].contains(c.$2),
-          ),
-          isEmpty,
-        );
-      },
-    );
+    test('verified route plays, pauses and seeks without software gain or rate changes', () async {
+      await deck.setFileSource('/one.flac', preferBitPerfect: true);
+      expect(usbAudioStatus.value.reason, 'ready');
+      await deck.resume();
+      await deck.setVolume(0.4);
+      await deck.setPlaybackRate(1.1);
+      expect(native.playing, isEmpty);
+      expect(usbAudioStatus.value.reason, 'active');
+      expect(usbAudioStatus.value.sampleRate, 96000);
+      await deck.seek(const Duration(seconds: 21));
+      expect(await deck.getCurrentPosition(), const Duration(seconds: 21));
+      await deck.pause();
+      expect(deck.state, PlaybackDeckState.paused);
+      expect(usbCalls, ['prepare', 'resume', 'seek', 'position', 'pause']);
+      expect(
+        native.calls.where(
+          (c) =>
+              c.$1 == 'usb-test' &&
+              ['setVolume', 'setPlaybackRate'].contains(c.$2),
+        ),
+        isEmpty,
+      );
+    });
 
     test('direct playback asks for a position only on wanted ticks', () async {
       var wanted = false;

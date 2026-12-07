@@ -5,21 +5,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/artist_concert.dart';
-import 'package:mornye/screens/artist_concerts_screen.dart';
-import 'package:mornye/screens/concert_detail_screen.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/animation_utils.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/artist_concert.dart';
+import 'package:mornye_neo/screens/artist_concerts_screen.dart';
+import 'package:mornye_neo/screens/concert_detail_screen.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
 
 import 'support/tooltip_finder.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const backend = MethodChannel('com.zarz.mornye/backend');
-  const calendar = MethodChannel('com.zarz.mornye/concert_calendar');
+  const backend = MethodChannel('com.mornye.neo/backend');
+  const calendar = MethodChannel('com.mornye.neo/concert_calendar');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
@@ -39,7 +39,7 @@ void main() {
   Widget app(Widget home, {Brightness brightness = Brightness.light}) =>
       ProviderScope(
         child: MaterialApp(
-          theme: MornyeTheme.build(brightness),
+          theme: MornyeNeoTheme.build(brightness),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: home,
@@ -67,9 +67,8 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(
-          Theme.of(
-            tester.element(find.text('All Upcoming Concerts')),
-          ).brightness,
+          Theme.of(tester.element(find.text('All Upcoming Concerts')))
+              .brightness,
           brightness,
         );
         await tester.tap(find.text('Example City'));
@@ -194,7 +193,9 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
-              theme: mornye ? MornyeTheme.build(Brightness.light) : ThemeData(),
+              theme: mornye
+                  ? MornyeNeoTheme.build(Brightness.light)
+                  : ThemeData(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: ConcertDetailScreen(
@@ -220,7 +221,7 @@ void main() {
   }
 
   testWidgets(
-    'a Mornye computer keeps the app theme and every concert action',
+    'a Mornye Neo computer keeps the app theme and every concert action',
     (tester) async {
       tester.view.physicalSize = const Size(1200, 800);
       tester.view.devicePixelRatio = 1;

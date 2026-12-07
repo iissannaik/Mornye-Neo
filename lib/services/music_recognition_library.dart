@@ -1,6 +1,6 @@
-import 'package:mornye/models/recognized_song.dart';
+import 'package:mornye_neo/models/recognized_song.dart';
 
-/// A playable file in Mornye for a recognized song.
+/// A playable file in Mornye Neo for a recognized song.
 class RecognitionLibraryMatch {
   const RecognitionLibraryMatch({
     required this.path,
@@ -32,7 +32,7 @@ abstract interface class BatchRecognitionLibrary implements RecognitionLibrary {
   Future<int> countMissing(List<RecognizedSong> history);
 }
 
-/// Finds a recognized song in Mornye: by ISRC first, then by title and
+/// Finds a recognized song in Mornye Neo: by ISRC first, then by title and
 /// artist, loosening each to its plain form.
 Future<RecognitionLibraryMatch?> findRecognizedSong(
   RecognizedSong song,

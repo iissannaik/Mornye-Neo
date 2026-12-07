@@ -1,12 +1,12 @@
 import 'dart:async';
 
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/services/app_state_database.dart';
-import 'package:mornye/services/download_queue_codec.dart';
-import 'package:mornye/utils/chunked_list.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/services/app_state_database.dart';
+import 'package:mornye_neo/services/download_queue_codec.dart';
+import 'package:mornye_neo/utils/chunked_list.dart';
 
-export 'package:mornye/services/download_queue_codec.dart'
+export 'package:mornye_neo/services/download_queue_codec.dart'
     show downloadQueuePersistenceStatus, encodeDownloadQueueItemForPersistence;
 
 /// Owns durable queue snapshots, including corrupt-row cleanup and write order.

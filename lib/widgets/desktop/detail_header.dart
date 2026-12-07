@@ -1,18 +1,18 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/cover_palette.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/player_artwork_theme.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
-import 'package:mornye/utils/image_cache_utils.dart';
-import 'package:mornye/widgets/album_detail_header.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/sliver_layout_info_builder.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/cover_palette.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/theme/player_artwork_theme.dart';
+import 'package:mornye_neo/utils/adaptive_layout.dart';
+import 'package:mornye_neo/utils/image_cache_utils.dart';
+import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/desktop/track_table.dart';
+import 'package:mornye_neo/widgets/sliver_layout_info_builder.dart';
 
 /// Space below a desktop detail page, so its last rows clear the floating
 /// player.
@@ -20,16 +20,16 @@ const double desktopDetailBottomInset = 90;
 
 const double _toolbarHeight = 52;
 
-/// The largest Mornye header artwork, and its distance from the pane's edge,
+/// The largest Mornye Neo header artwork, and its distance from the pane's edge,
 /// the album list's own.
 const double _mornyeArtworkMaxSize = 270;
 const double _mornyeInset = TrackTableLayout.albumListInset;
 
-/// The height of the Mornye toolbar's back button and capsule.
+/// The height of the Mornye Neo toolbar's back button and capsule.
 const double _mornyeToolbarExtent = 36;
 
 /// The header artwork side for a content column: about a third of it, from
-/// 200 to 300 (270 in Mornye).
+/// 200 to 300 (270 in Mornye Neo).
 double desktopDetailArtworkSize(double contentWidth, {bool mornye = false}) =>
     (contentWidth * 0.32).clamp(
       200.0,
@@ -60,8 +60,8 @@ TextStyle desktopDetailSubtitleStyle(BuildContext context) {
 ///
 /// The artwork sits on the left edge of the list below, with the title,
 /// [subtitle] and [meta] beside it (centered in Material, from the top in
-/// Mornye) and [actions] along its bottom edge. The page background stays
-/// plain. Mornye floats a glass back button and a capsule of
+/// Mornye Neo) and [actions] along its bottom edge. The page background stays
+/// plain. Mornye Neo floats a glass back button and a capsule of
 /// [appBarActions] over the pane; Material keeps a toolbar that shows the
 /// title once the header scrolls away. [moreMenu] adds a "More" button that
 /// opens those groups as a menu.
@@ -73,7 +73,7 @@ TextStyle desktopDetailSubtitleStyle(BuildContext context) {
 /// Without [artwork] the details and [actions] stack at the list's inset,
 /// as a page of files rather than an album.
 ///
-/// A Mornye header with artwork sets [description] just over [actions];
+/// A Mornye Neo header with artwork sets [description] just over [actions];
 /// the header grows past the artwork when the two need more room.
 List<Widget> desktopDetailHeaderSlivers(
   BuildContext context, {
@@ -94,7 +94,7 @@ List<Widget> desktopDetailHeaderSlivers(
 }) {
   final theme = Theme.of(context);
   final mornye = context.isMornye;
-  // A Mornye info page's smaller header: the cover at this side, a smaller
+  // A Mornye Neo info page's smaller header: the cover at this side, a smaller
   // title, and the details from the cover's top.
   final compact = mornye ? compactArtworkSize : null;
   // Lines the artwork up with the description and track table below.
@@ -114,7 +114,7 @@ List<Widget> desktopDetailHeaderSlivers(
     final radius = circularArtwork
         ? side / 2
         : (compact != null ? 6.0 : (mornye ? 8.0 : 20.0));
-    // Mornye uses continuous corners on rectangular covers.
+    // Mornye Neo uses continuous corners on rectangular covers.
     final continuous = mornye && !circularArtwork;
     final corners = BorderRadius.circular(radius);
     final shadows = [
@@ -173,7 +173,7 @@ List<Widget> desktopDetailHeaderSlivers(
         ],
       );
     }
-    // Mornye sets the details from the artwork's top, Material centers them.
+    // Mornye Neo sets the details from the artwork's top, Material centers them.
     final textAlignment = mornye
         ? AlignmentDirectional.topStart
         : AlignmentDirectional.centerStart;
@@ -277,17 +277,15 @@ List<Widget> desktopDetailHeaderSlivers(
           ? (mornye
                 ? HeaderCircleButton(
                     icon: CupertinoIcons.back,
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).backButtonTooltip,
+                    tooltip: MaterialLocalizations.of(context)
+                        .backButtonTooltip,
                     buttonSize: _mornyeToolbarExtent,
                     iconSize: 18,
                     onPressed: () => Navigator.maybePop(context),
                   )
                 : AppIconButton(
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).backButtonTooltip,
+                    tooltip: MaterialLocalizations.of(context)
+                        .backButtonTooltip,
                     icon: const AppIcon(Icons.arrow_back),
                     onPressed: () => Navigator.maybePop(context),
                   ))
@@ -307,7 +305,7 @@ List<Widget> desktopDetailHeaderSlivers(
           pinned: true,
           automaticallyImplyLeading: false,
           toolbarHeight: _toolbarHeight,
-          // Mornye controls float over the pane.
+          // Mornye Neo controls float over the pane.
           backgroundColor: mornye
               ? Colors.transparent
               : backgroundColor ?? theme.colorScheme.surface,
@@ -344,7 +342,7 @@ List<Widget> desktopDetailHeaderSlivers(
               ? null
               : mornye
               ? [
-                  MornyeActionCapsule(
+                  MornyeNeoActionCapsule(
                     extent: _mornyeToolbarExtent,
                     children: trailing,
                   ),

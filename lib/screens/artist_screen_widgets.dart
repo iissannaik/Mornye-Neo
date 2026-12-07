@@ -103,7 +103,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
       ),
     );
 
-    // Mornye keeps the full-pane hero on desktop.
+    // Mornye Neo keeps the full-pane hero on desktop.
     if (isDesktopPlatform && !context.isMornye) {
       return _buildDesktopHeader(
         context,
@@ -133,7 +133,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
               ),
             )
           : const Center(child: Icon(CupertinoIcons.person, size: 80));
-      return MornyeArtistHeader(
+      return MornyeNeoArtistHeader(
         name: widget.artistName,
         logoUrl: _headerLogoUrl ?? widget.headerLogoUrl,
         badge: _concerts.isEmpty || isSelectionMode ? null : _concertsButton(),
@@ -699,9 +699,8 @@ extension _ArtistScreenSections on _ArtistScreenState {
     final existingHistoryKeys = ref.watch(
       downloadHistoryVisibleBatchExistsProvider(_historySnapshot.request),
     );
-    final titleStyle = Theme.of(
-      context,
-    ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold);
+    final titleStyle = Theme.of(context).textTheme.titleMedium
+        ?.copyWith(fontWeight: FontWeight.bold);
     Widget column({required String? heading, required Widget child}) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -786,9 +785,8 @@ extension _ArtistScreenSections on _ArtistScreenState {
     final released = DateTime.tryParse(album.releaseDate);
     final date = released == null
         ? album.releaseDate
-        : DateFormat.yMMMd(
-            Localizations.localeOf(context).toLanguageTag(),
-          ).format(released);
+        : DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag())
+              .format(released);
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
@@ -877,9 +875,8 @@ extension _ArtistScreenSections on _ArtistScreenState {
           ),
           child: Text(
             context.l10n.artistPopular,
-            style: Theme.of(
-              context,
-            ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.bold),
           ),
         ),
         SizedBox(
@@ -953,7 +950,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
     bool first = false,
     bool last = false,
   }) {
-    // A filled row of a connected list in Material; Mornye rows are plain.
+    // A filled row of a connected list in Material; Mornye Neo rows are plain.
     final joined = !context.isMornye && !compact;
     return Consumer(
       builder: (context, ref, child) {
@@ -1024,9 +1021,8 @@ extension _ArtistScreenSections on _ArtistScreenState {
                       width: 24,
                       child: Text(
                         '$rank',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
+                        style: Theme.of(context).textTheme.bodyMedium
+                            ?.copyWith(color: colorScheme.onSurfaceVariant),
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -1273,9 +1269,8 @@ extension _ArtistScreenSections on _ArtistScreenState {
                 tile +
                 artistAlbumSectionHeight(context) -
                 artistAlbumTileSize(context),
-            headingStyle: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+            headingStyle: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.bold),
             headingPadding: EdgeInsets.fromLTRB(
               _mornyeSectionInset,
               28,
@@ -1297,9 +1292,8 @@ extension _ArtistScreenSections on _ArtistScreenState {
       showTypeBadge: showTypeBadge,
       tileSize: artistAlbumTileSize(context),
       sectionHeight: artistAlbumSectionHeight(context),
-      headingStyle: Theme.of(
-        context,
-      ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+      headingStyle: Theme.of(context).textTheme.titleLarge
+          ?.copyWith(fontWeight: FontWeight.bold),
       headingPadding: const EdgeInsets.fromLTRB(16, 24, 16, 12),
       listPadding: 12,
     );
@@ -1541,7 +1535,7 @@ extension _ArtistScreenSections on _ArtistScreenState {
           width: tileSize,
           height: sectionHeight,
           margin: const EdgeInsets.symmetric(horizontal: 4),
-          child: MornyeZoomSource(
+          child: MornyeNeoZoomSource(
             radius: 8,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

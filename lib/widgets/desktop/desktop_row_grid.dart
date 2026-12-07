@@ -1,13 +1,14 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/widgets/animation_utils.dart';
-import 'package:mornye/widgets/audio_quality_badges.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/widgets/animation_utils.dart';
+import 'package:mornye_neo/widgets/audio_quality_badges.dart'
     show ExplicitMarkedTitle;
-import 'package:mornye/widgets/desktop/compact_menu.dart' show CompactMenuPress;
-import 'package:mornye/widgets/desktop/context_menu.dart';
-import 'package:mornye/widgets/desktop/desktop_scroll_arrows.dart';
-import 'package:mornye/widgets/now_playing_indicator.dart';
+import 'package:mornye_neo/widgets/desktop/compact_menu.dart'
+    show CompactMenuPress;
+import 'package:mornye_neo/widgets/desktop/context_menu.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_scroll_arrows.dart';
+import 'package:mornye_neo/widgets/now_playing_indicator.dart';
 
 /// Rows in three lines that scroll sideways, as the reference app sets its
 /// episode lists on a desktop: columns 374pt apart, rows 118pt. A null
@@ -240,9 +241,8 @@ class DesktopRowGridCell extends StatelessWidget {
                       dimension: 28,
                       child: IconButton(
                         onPressed: onPressed,
-                        tooltip: MaterialLocalizations.of(
-                          context,
-                        ).showMenuTooltip,
+                        tooltip: MaterialLocalizations.of(context)
+                            .showMenuTooltip,
                         padding: EdgeInsets.zero,
                         iconSize: 14.5,
                         style: const ButtonStyle(

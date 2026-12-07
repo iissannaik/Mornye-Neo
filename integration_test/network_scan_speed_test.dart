@@ -5,8 +5,8 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:mornye/services/network_library_scanner.dart';
-import 'package:mornye/services/network_storage_service.dart';
+import 'package:mornye_neo/services/network_library_scanner.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
 
 Uint8List _track(int index) {
   final comments = BytesBuilder();
@@ -203,8 +203,7 @@ void main() {
         binding.reportData!['network_scan_speed'] = {
           'completed_cases': 1,
           'samples': samples,
-          'note':
-              'Native Rust metadata reader over local WebDAV; 40 ms simulated request latency. First sample is warmup. No live NAS comparison.',
+          'note': 'Native Rust metadata reader over local WebDAV; 40 ms simulated request latency. First sample is warmup. No live NAS comparison.',
         };
       } finally {
         await storage.dispose();

@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/expressive_seek_track.dart';
-import 'package:mornye/widgets/playback_seek_slider.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/expressive_seek_track.dart';
+import 'package:mornye_neo/widgets/playback_seek_slider.dart';
 
 Widget _host({
   bool playing = true,
@@ -18,7 +18,7 @@ Widget _host({
   Duration duration = const Duration(seconds: 100),
   Future<void> Function(Duration)? onSeek,
 }) => MaterialApp(
-  theme: mornye ? MornyeTheme.build(Brightness.dark) : null,
+  theme: mornye ? MornyeNeoTheme.build(Brightness.dark) : null,
   home: MediaQuery(
     data: MediaQueryData(disableAnimations: reduceMotion),
     child: Directionality(
@@ -77,9 +77,10 @@ void main() {
       Future<List<int>> pixels() async => (await tester.runAsync(() async {
         final image = await boundary.toImage();
         try {
-          return (await image.toByteData(
-            format: ui.ImageByteFormat.rawRgba,
-          ))!.buffer.asUint8List().toList(growable: false);
+          return (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!
+              .buffer
+              .asUint8List()
+              .toList(growable: false);
         } finally {
           image.dispose();
         }
@@ -205,17 +206,18 @@ void main() {
     }
   });
 
-  testWidgets('Mornye keeps its continuous track without a wave or handle', (
-    tester,
-  ) async {
-    await tester.pumpWidget(_host(mornye: true));
-    await tester.pumpAndSettle();
-    expect(find.byType(ExpressiveSeekTrack), findsNothing);
-    final theme = SliderTheme.of(tester.element(find.byType(Slider)));
-    expect(theme.trackShape, isA<RoundedRectSliderTrackShape>());
-    expect(theme.thumbShape, SliderComponentShape.noThumb);
-    expect(tester.binding.hasScheduledFrame, isFalse);
-  });
+  testWidgets(
+    'Mornye Neo keeps its continuous track without a wave or handle',
+    (tester) async {
+      await tester.pumpWidget(_host(mornye: true));
+      await tester.pumpAndSettle();
+      expect(find.byType(ExpressiveSeekTrack), findsNothing);
+      final theme = SliderTheme.of(tester.element(find.byType(Slider)));
+      expect(theme.trackShape, isA<RoundedRectSliderTrackShape>());
+      expect(theme.thumbShape, SliderComponentShape.noThumb);
+      expect(tester.binding.hasScheduledFrame, isFalse);
+    },
+  );
 
   testWidgets('RTL seeking and screen reader adjustment remain available', (
     tester,

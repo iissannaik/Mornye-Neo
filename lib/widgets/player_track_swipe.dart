@@ -7,9 +7,9 @@ import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart'
     show M3EMotion;
-import 'package:mornye/theme/app_motion.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/swipe_commit_haptic.dart';
+import 'package:mornye_neo/theme/app_motion.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/swipe_commit_haptic.dart';
 
 /// Shares one horizontal gesture between artwork and metadata. Only the
 /// titles translate; artwork, menus and the rest of the player stay anchored.
@@ -96,7 +96,7 @@ class _PlayerTrackSwipeState extends State<PlayerTrackSwipe>
     ratio: 1,
   );
 
-  /// Moves the titles to [target] on the style's spring (Mornye's standard
+  /// Moves the titles to [target] on the style's spring (Mornye Neo's standard
   /// one has no bounce either), starting from the [velocity] they had when
   /// the finger let go, in pixels a second. Reduced motion puts them there
   /// at once.
@@ -106,7 +106,7 @@ class _PlayerTrackSwipeState extends State<PlayerTrackSwipe>
       return TickerFuture.complete();
     }
     final spring = context.isMornye
-        ? MornyeMotion.standardSpring
+        ? MornyeNeoMotion.standardSpring
         : MotionPace.spring(_materialSpring);
     final offset = _offset.value;
     var start = velocity;

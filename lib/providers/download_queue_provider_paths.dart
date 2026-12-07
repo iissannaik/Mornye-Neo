@@ -32,7 +32,7 @@ extension DownloadQueuePaths on DownloadQueueNotifier {
     return downloadDir;
   }
 
-  /// `<Music>/Mornye` on desktop; null when the OS gives no Music folder.
+  /// `<Music>/Mornye Neo` on desktop; null when the OS gives no Music folder.
   Future<Directory?> _ensureDefaultDesktopOutputDir() async {
     final path = await resolveDesktopDefaultOutputDirectory();
     if (path == null) return null;
@@ -201,9 +201,8 @@ extension DownloadQueuePaths on DownloadQueueNotifier {
       return true;
     }
 
-    final normalizedAlbumType = normalizeOptionalString(
-      track.albumType,
-    )?.toLowerCase();
+    final normalizedAlbumType = normalizeOptionalString(track.albumType)
+        ?.toLowerCase();
     if (normalizedAlbumType != null && normalizedAlbumType.isNotEmpty) {
       return false;
     }
@@ -213,9 +212,8 @@ extension DownloadQueuePaths on DownloadQueueNotifier {
       return true;
     }
 
-    final normalizedAlbumName = normalizeOptionalString(
-      track.albumName,
-    )?.toLowerCase();
+    final normalizedAlbumName = normalizeOptionalString(track.albumName)
+        ?.toLowerCase();
     if (normalizedAlbumName == 'single' || normalizedAlbumName == 'singles') {
       return totalTracks == null || totalTracks <= 2;
     }

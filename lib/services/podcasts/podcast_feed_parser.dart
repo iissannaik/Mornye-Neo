@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:html/parser.dart' as html;
-import 'package:mornye/services/podcasts/podcast_models.dart';
+import 'package:mornye_neo/services/podcasts/podcast_models.dart';
 import 'package:xml/xml.dart';
 
 /// Why a feed could not be read or used.
@@ -122,9 +122,10 @@ String decodeFeedText(Uint8List bytes) {
     ),
     allowInvalid: true,
   );
-  final encoding = RegExp(
-    r'''encoding\s*=\s*["']([^"']+)["']''',
-  ).firstMatch(head)?.group(1)?.toLowerCase();
+  final encoding = RegExp(r'''encoding\s*=\s*["']([^"']+)["']''')
+      .firstMatch(head)
+      ?.group(1)
+      ?.toLowerCase();
   final body = bytes.sublist(start);
   if (encoding != null &&
       (encoding.contains('8859-1') ||

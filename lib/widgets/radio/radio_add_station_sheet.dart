@@ -1,24 +1,24 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/radio_provider.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/app_text_field.dart';
-import 'package:mornye/widgets/desktop/desktop_info_section.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/radio_provider.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/app_text_field.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_info_section.dart'
     show desktopInfoLabelGap, desktopInfoNoteStyle, desktopInfoValueStyle;
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/metadata_text_field.dart'
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/metadata_text_field.dart'
     show MetadataTextField, metadataEditorLabelWidth;
-import 'package:mornye/widgets/radio/radio_services.dart';
+import 'package:mornye_neo/widgets/radio/radio_services.dart';
 
 final _log = AppLogger('RadioView');
 
@@ -303,7 +303,7 @@ class _RadioAddStationFormState extends ConsumerState<RadioAddStationForm> {
     );
   }
 
-  /// Mornye on a computer: a labeled form, the check's result under the
+  /// Mornye Neo on a computer: a labeled form, the check's result under the
   /// fields, and push buttons at the bottom end.
   Widget _desktop(
     BuildContext context, {
@@ -418,9 +418,8 @@ class _RadioAddStationFormState extends ConsumerState<RadioAddStationForm> {
                     if (detail != null && detail.isNotEmpty)
                       Text(
                         detail,
-                        style: desktopInfoNoteStyle(
-                          context,
-                        ).copyWith(fontSize: 11),
+                        style: desktopInfoNoteStyle(context)
+                            .copyWith(fontSize: 11),
                       ),
                   ],
                 ),

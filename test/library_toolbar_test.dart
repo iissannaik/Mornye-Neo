@@ -6,38 +6,38 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_3_expressive/material_3_expressive.dart'
     show M3EButton, M3EButtonGroup, M3EButtonGroupType;
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/download_item.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/providers/library_directory_provider.dart';
-import 'package:mornye/providers/library_genres_provider.dart';
-import 'package:mornye/providers/library_search_provider.dart';
-import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/playback_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/screens/library_mix_screen.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/screens/queue_tab.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/library_directory_index.dart';
-import 'package:mornye/services/library_search.dart';
-import 'package:mornye/services/playable_media.dart' show PlayableMedia;
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_search_field.dart';
-import 'package:mornye/widgets/desktop/desktop_album_grid.dart';
-import 'package:mornye/widgets/animated_library_sliver_grid.dart';
-import 'package:mornye/widgets/library_directory_view.dart';
-import 'package:mornye/widgets/settings_form_choice.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/download_item.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/providers/library_browse_provider.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/providers/library_directory_provider.dart';
+import 'package:mornye_neo/providers/library_genres_provider.dart';
+import 'package:mornye_neo/providers/library_search_provider.dart';
+import 'package:mornye_neo/providers/local_library_provider.dart';
+import 'package:mornye_neo/providers/playback_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/screens/library_mix_screen.dart';
+import 'package:mornye_neo/screens/library_tracks_folder_screen.dart';
+import 'package:mornye_neo/screens/queue_tab.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/library_directory_index.dart';
+import 'package:mornye_neo/services/library_search.dart';
+import 'package:mornye_neo/services/playable_media.dart' show PlayableMedia;
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_search_field.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_album_grid.dart';
+import 'package:mornye_neo/widgets/animated_library_sliver_grid.dart';
+import 'package:mornye_neo/widgets/library_directory_view.dart';
+import 'package:mornye_neo/widgets/settings_form_choice.dart'
     show SettingsFormPopUp;
-import 'package:mornye/widgets/song_row_tap.dart';
+import 'package:mornye_neo/widgets/song_row_tap.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -211,7 +211,7 @@ void main() {
     LocalLibraryState? local,
     ValueNotifier<bool>? style,
   }) async {
-    // Whether the Mornye style is on; a test may change it while it runs.
+    // Whether the Mornye Neo style is on; a test may change it while it runs.
     final mornyeStyle = style ?? ValueNotifier(mornye);
     if (style == null) addTearDown(mornyeStyle.dispose);
     final preferences = await SharedPreferences.getInstance();
@@ -263,17 +263,16 @@ void main() {
           valueListenable: mornyeStyle,
           builder: (context, styleMornye, _) => MaterialApp(
             theme: styleMornye
-                ? MornyeTheme.build(Brightness.light)
+                ? MornyeNeoTheme.build(Brightness.light)
                 : AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(disableAnimations: reduceMotion),
+              data: MediaQuery.of(context)
+                  .copyWith(disableAnimations: reduceMotion),
               child: child!,
             ),
-            // Mornye opens Songs as a section page from its Library root.
+            // Mornye Neo opens Songs as a section page from its Library root.
             home: Scaffold(
               body: QueueTab(
                 librarySection: librarySection ?? (mornye ? 'all' : null),
@@ -293,7 +292,7 @@ void main() {
   AppLocalizations l10nOf(WidgetTester tester) =>
       AppLocalizations.of(tester.element(find.byType(QueueTab)));
 
-  /// What opens the sort choices: Material's Sort tool, Mornye's Filters
+  /// What opens the sort choices: Material's Sort tool, Mornye Neo's Filters
   /// button, which on a computer is the toolbar's Filters disc.
   Finder sortMenuButton(
     WidgetTester tester, {
@@ -309,7 +308,7 @@ void main() {
         .hitTestable();
   }
 
-  /// Picks a sort choice in the open sheet. Mornye on a computer keeps the
+  /// Picks a sort choice in the open sheet. Mornye Neo on a computer keeps the
   /// choices in the filter form's Sort pop-up.
   Future<void> chooseSort(
     WidgetTester tester,
@@ -494,7 +493,7 @@ void main() {
   for (final desktop in [false, true]) {
     for (final mornye in [false, true]) {
       testWidgets('title sort survives a fresh Library and settings scope '
-          '(desktop: $desktop, Mornye: $mornye)', (tester) async {
+          '(desktop: $desktop, Mornye Neo: $mornye)', (tester) async {
         await pumpLibrary(tester, desktop: desktop, mornye: mornye);
         final l10n = l10nOf(tester);
         await tester.tap(
@@ -541,7 +540,7 @@ void main() {
       });
 
       testWidgets('size sort applies from the Library menu '
-          '(desktop: $desktop, Mornye: $mornye)', (tester) async {
+          '(desktop: $desktop, Mornye Neo: $mornye)', (tester) async {
         await pumpLibrary(tester, desktop: desktop, mornye: mornye);
         final l10n = l10nOf(tester);
         // The search field scrolls with the page over its plain background.
@@ -614,7 +613,7 @@ void main() {
       });
 
       testWidgets('album grid preserves year order across local and downloads '
-          '(desktop: $desktop, Mornye: $mornye)', (tester) async {
+          '(desktop: $desktop, Mornye Neo: $mornye)', (tester) async {
         albumRows.addAll([
           ['local', 'new|artist', 'New', 'Artist', 2, 1, '/new.flac', 2026],
           [
@@ -674,7 +673,7 @@ void main() {
 
       for (final newest in [false, true]) {
         testWidgets('year sort applies and restores from the Library menu '
-            '(desktop: $desktop, Mornye: $mornye, newest: $newest)', (
+            '(desktop: $desktop, Mornye Neo: $mornye, newest: $newest)', (
           tester,
         ) async {
           await pumpLibrary(tester, desktop: desktop, mornye: mornye);
@@ -848,7 +847,7 @@ void main() {
     await settle();
     expect(page(), 1);
 
-    // Mornye shows its own Library root; Material builds its pager anew.
+    // Mornye Neo shows its own Library root; Material builds its pager anew.
     style.value = true;
     await settle();
     style.value = false;
@@ -1188,7 +1187,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('a searched song plays on into the Songs list in its sort '
-        'and filters (Mornye: $mornye)', (tester) async {
+        'and filters (Mornye Neo: $mornye)', (tester) async {
       UnifiedLibraryItem song(String id) => UnifiedLibraryItem.fromLocalLibrary(
         LocalLibraryItem(
           id: id,
@@ -1284,7 +1283,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('an unsearched song plays on into the loaded Songs list '
-        '(Mornye: $mornye)', (tester) async {
+        '(Mornye Neo: $mornye)', (tester) async {
       final lists = <LibrarySongListRequest>[];
       final player = _Playback();
       await pumpLibrary(
@@ -1314,7 +1313,7 @@ void main() {
     });
   }
 
-  testWidgets('Mornye keeps its filter button', (tester) async {
+  testWidgets('Mornye Neo keeps its filter button', (tester) async {
     await pumpLibrary(tester, mornye: true);
     final l10n = l10nOf(tester);
 
@@ -1324,7 +1323,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('an empty Playlists page offers Create playlist '
-        '(Mornye: $mornye)', (tester) async {
+        '(Mornye Neo: $mornye)', (tester) async {
       await pumpLibrary(tester, mornye: mornye, librarySection: 'playlists');
       final l10n = l10nOf(tester);
 
@@ -1338,7 +1337,7 @@ void main() {
     });
   }
 
-  testWidgets('a Mornye computer searches Playlists from the toolbar', (
+  testWidgets('a Mornye Neo computer searches Playlists from the toolbar', (
     tester,
   ) async {
     await pumpLibrary(
@@ -1361,7 +1360,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a Mornye computer sets playlists in the album grid', (
+  testWidgets('a Mornye Neo computer sets playlists in the album grid', (
     tester,
   ) async {
     final now = DateTime(2026);
@@ -1409,7 +1408,7 @@ void main() {
   });
 
   testWidgets(
-    'a Mornye computer keeps Loved with the playlists, not on Songs',
+    'a Mornye Neo computer keeps Loved with the playlists, not on Songs',
     (tester) async {
       final now = DateTime(2026);
       final loved = [
@@ -1564,7 +1563,7 @@ void main() {
 
   for (final mornye in [false, true]) {
     testWidgets('an empty Library shows a running first scan '
-        '(Mornye: $mornye)', (tester) async {
+        '(Mornye Neo: $mornye)', (tester) async {
       await pumpLibrary(
         tester,
         mornye: mornye,
@@ -1586,7 +1585,7 @@ void main() {
     });
 
     testWidgets('an empty Library after a failed scan points to the Library '
-        'settings (Mornye: $mornye)', (tester) async {
+        'settings (Mornye Neo: $mornye)', (tester) async {
       await pumpLibrary(
         tester,
         mornye: mornye,

@@ -1,13 +1,13 @@
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:mornye/models/track.dart';
-import 'package:mornye/services/autoplay_personalization.dart';
-import 'package:mornye/services/autoplay_taste.dart';
-import 'package:mornye/services/collection_suggestions.dart';
-import 'package:mornye/services/suggestion_outcomes.dart'
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/services/autoplay_personalization.dart';
+import 'package:mornye_neo/services/autoplay_taste.dart';
+import 'package:mornye_neo/services/collection_suggestions.dart';
+import 'package:mornye_neo/services/suggestion_outcomes.dart'
     show suggestionSongKey;
-import 'package:mornye/utils/artist_utils.dart' show splitArtistTagValues;
+import 'package:mornye_neo/utils/artist_utils.dart' show splitArtistTagValues;
 
 /// How many recommended songs Home shows.
 const homeRecommendationCount = 12;
@@ -146,11 +146,8 @@ List<Track> homeRecommendationPool({
   List<Track> added = const [],
   List<Track> loved = const [],
 }) => filterCollectionSuggestions(
-  interleaveSuggestions([
-    mostPlayed,
-    added,
-    loved,
-  ]).where((track) => track.artistName.trim().isNotEmpty),
+  interleaveSuggestions([mostPlayed, added, loved])
+      .where((track) => track.artistName.trim().isNotEmpty),
   const [],
   limit: homeRecommendationPoolSize,
 );
@@ -241,10 +238,8 @@ class HomeRecommendationOrder {
         ],
         fits: {
           for (final entry in fits.entries)
-            if ((int.tryParse('${entry.key}'), entry.value) case (
-              final key?,
-              final num fit,
-            ) when fit.isFinite)
+            if ((int.tryParse('${entry.key}'), entry.value)
+                case (final key?, final num fit) when fit.isFinite)
               key: fit.toDouble(),
         },
       );

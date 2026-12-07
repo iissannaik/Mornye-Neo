@@ -4,37 +4,37 @@ import 'dart:math' as math;
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/unified_library_item.dart';
-import 'package:mornye/screens/track_metadata_edit_sheet.dart';
-import 'package:mornye/services/batch_metadata_re_enrich.dart';
-import 'package:mornye/services/link/features/link_library_jobs_client.dart';
-import 'package:mornye/services/link/features/link_phone_client.dart';
-import 'package:mornye/services/link/features/link_track_refs.dart';
-import 'package:mornye/services/link/link_library_jobs.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_protocol.dart';
-import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/mornye_icons.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/widgets/app_alert_dialog.dart';
-import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_icon_button.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_progress_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/batch_convert_sheet.dart';
-import 'package:mornye/widgets/batch_progress_dialog.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
-import 'package:mornye/widgets/desktop/network_desktop_list.dart'
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/unified_library_item.dart';
+import 'package:mornye_neo/screens/track_metadata_edit_sheet.dart';
+import 'package:mornye_neo/services/batch_metadata_re_enrich.dart';
+import 'package:mornye_neo/services/link/features/link_library_jobs_client.dart';
+import 'package:mornye_neo/services/link/features/link_phone_client.dart';
+import 'package:mornye_neo/services/link/features/link_track_refs.dart';
+import 'package:mornye_neo/services/link/link_library_jobs.dart';
+import 'package:mornye_neo/services/link/link_client_api.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
+import 'package:mornye_neo/theme/app_tokens.dart';
+import 'package:mornye_neo/theme/mornye_neo_icons.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/audio_conversion_utils.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/widgets/app_alert_dialog.dart';
+import 'package:mornye_neo/widgets/app_bottom_sheet.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_icon_button.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_progress_indicator.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/batch_convert_sheet.dart';
+import 'package:mornye_neo/widgets/batch_progress_dialog.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_plain_row.dart';
+import 'package:mornye_neo/widgets/desktop/network_desktop_list.dart'
     show NetworkDesktopGlyphButton;
-import 'package:mornye/widgets/error_card.dart';
-import 'package:mornye/widgets/re_enrich_field_dialog.dart';
-import 'package:mornye/widgets/re_enrich_review_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart';
+import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/re_enrich_field_dialog.dart';
+import 'package:mornye_neo/widgets/re_enrich_review_sheet.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
 
 String linkLibraryActionLabel(BuildContext context, LinkLibraryAction action) =>
     switch (action) {
@@ -290,9 +290,8 @@ Future<void> runLinkLibraryAction(
         notify(_resultError(context, read.results.single['error']));
         return;
       }
-      final initial = linkLibraryMap(
-        read.results.single['metadata'],
-      ).map((key, value) => MapEntry(key, value.toString()));
+      final initial = linkLibraryMap(read.results.single['metadata'])
+          .map((key, value) => MapEntry(key, value.toString()));
       final saved = await showAppModalBottomSheet<bool>(
         context: context,
         useRootNavigator: true,
@@ -773,7 +772,7 @@ class LinkLibraryJobRow extends StatelessWidget {
     );
   }
 
-  /// Mornye on a computer: a plain row with 11 pt detail lines, a gray
+  /// Mornye Neo on a computer: a plain row with 11 pt detail lines, a gray
   /// status or a stop glyph at its end and a thin progress bar.
   Widget _desktop(
     BuildContext context, {

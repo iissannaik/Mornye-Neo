@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:mornye/services/playback_deck.dart';
-import 'package:mornye/utils/file_access.dart'
+import 'package:mornye_neo/services/playback_deck.dart';
+import 'package:mornye_neo/utils/file_access.dart'
     show cueTrackNumber, stripCueTrackSuffix;
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('PlaybackClip');
 

@@ -2,10 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/services/download_metadata_resolver.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/services/download_metadata_resolver.dart';
 
 Extension provider(
   String id, {
@@ -29,7 +29,7 @@ Extension provider(
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   const track = Track(
@@ -206,34 +206,31 @@ void main() {
     },
   );
 
-  test(
-    'source preparation enriches before naming and preserves selected recording',
-    () async {
-      final resolver = DownloadMetadataResolver(
-        loadMetadata: (provider, kind, id) async {
-          expect((provider, kind, id), ('deezer', 'track', 'source-id'));
-          return {
-            'track': {
-              'name': 'Other recording',
-              'album_artist': 'Artist',
-              'composer': 'Composer',
-              'track_number': 2,
-              'total_tracks': 8,
-              'isrc': 'USAAA2400001',
-            },
-          };
-        },
-      );
-      expect(await resolver.prepareSourceTrack(track), same(track));
-      final prepared = await resolver.prepareSourceTrack(
-        track.copyWith(id: 'deezer:source-id'),
-      );
-      expect(prepared.name, track.name);
-      expect(prepared.albumArtist, 'Artist');
-      expect(prepared.deezerId, 'source-id');
-      expect(prepared.trackNumber, 2);
-    },
-  );
+  test('source preparation enriches before naming and preserves selected recording', () async {
+    final resolver = DownloadMetadataResolver(
+      loadMetadata: (provider, kind, id) async {
+        expect((provider, kind, id), ('deezer', 'track', 'source-id'));
+        return {
+          'track': {
+            'name': 'Other recording',
+            'album_artist': 'Artist',
+            'composer': 'Composer',
+            'track_number': 2,
+            'total_tracks': 8,
+            'isrc': 'USAAA2400001',
+          },
+        };
+      },
+    );
+    expect(await resolver.prepareSourceTrack(track), same(track));
+    final prepared = await resolver.prepareSourceTrack(
+      track.copyWith(id: 'deezer:source-id'),
+    );
+    expect(prepared.name, track.name);
+    expect(prepared.albumArtist, 'Artist');
+    expect(prepared.deezerId, 'source-id');
+    expect(prepared.trackNumber, 2);
+  });
 
   test(
     'legacy provider lookup resolves through an enabled metadata replacement',

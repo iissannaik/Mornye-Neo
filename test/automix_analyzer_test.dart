@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/models/automix_options.dart';
-import 'package:mornye/services/automix_analysis.dart';
-import 'package:mornye/services/automix_analyzer.dart';
+import 'package:mornye_neo/models/automix_options.dart';
+import 'package:mornye_neo/services/automix_analysis.dart';
+import 'package:mornye_neo/services/automix_analyzer.dart';
 
 class WindowAnalyzer extends AutoMixAnalyzer {
   final calls = <double>[];

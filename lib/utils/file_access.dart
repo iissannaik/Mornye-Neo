@@ -5,12 +5,12 @@ import 'package:open_filex/open_filex.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/services/source_deletion_events.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/ios_container_paths.dart';
-import 'package:mornye/utils/mime_utils.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/services/source_deletion_events.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/ios_container_paths.dart';
+import 'package:mornye_neo/utils/mime_utils.dart';
 
 /// Returns whether [path] is an absolute local filesystem path (POSIX `/...`
 /// or Windows drive/UNC path, excluding root-relative `\...` paths).
@@ -120,7 +120,7 @@ bool isValidIosWritablePath(String path) {
 /// Returns a valid Documents subdirectory path if the input is invalid.
 Future<String> validateOrFixIosPath(
   String path, {
-  String subfolder = 'Mornye',
+  String subfolder = 'Mornye Neo',
 }) async {
   if (!Platform.isIOS) return path;
 
@@ -212,8 +212,7 @@ IosPathValidationResult validateIosPath(String path, {String bookmark = ''}) {
   if (_iosContainerRootPattern.hasMatch(path)) {
     return const IosPathValidationResult(
       isValid: false,
-      errorReason:
-          'Cannot write to app container root. Please choose a subfolder like Documents.',
+      errorReason: 'Cannot write to app container root. Please choose a subfolder like Documents.',
     );
   }
 
@@ -230,8 +229,7 @@ IosPathValidationResult validateIosPath(String path, {String bookmark = ''}) {
   if (_iosNestedLegacyDocumentsPattern.hasMatch(path)) {
     return const IosPathValidationResult(
       isValid: false,
-      errorReason:
-          'Invalid iOS app folder path. Please choose App Documents or another local folder.',
+      errorReason: 'Invalid iOS app folder path. Please choose App Documents or another local folder.',
     );
   }
 
@@ -245,8 +243,7 @@ IosPathValidationResult validateIosPath(String path, {String bookmark = ''}) {
     if (remainingPath.isEmpty || remainingPath == '/') {
       return const IosPathValidationResult(
         isValid: false,
-        errorReason:
-            'Cannot write to app container root. Please use the default folder or choose a different location.',
+        errorReason: 'Cannot write to app container root. Please use the default folder or choose a different location.',
       );
     }
   }

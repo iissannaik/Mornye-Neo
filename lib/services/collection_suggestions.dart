@@ -1,5 +1,5 @@
-import 'package:mornye/models/extension.dart';
-import 'package:mornye/models/track.dart';
+import 'package:mornye_neo/models/extension.dart';
+import 'package:mornye_neo/models/track.dart';
 
 /// Songs suggested under an album, single or playlist and how they were
 /// found.
@@ -290,9 +290,8 @@ Future<CollectionSuggestions> loadCollectionSuggestions({
         (results) => [
           for (final map in results)
             if (Track.fromBackendMap(map) case final track
-                when _artistKey(
-                  track.artistName,
-                ).contains(artist.toLowerCase()))
+                when _artistKey(track.artistName)
+                    .contains(artist.toLowerCase()))
               track,
         ],
         onError: (Object _) => <Track>[],

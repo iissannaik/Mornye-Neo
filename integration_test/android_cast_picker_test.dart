@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mornye/services/cast_output.dart';
+import 'package:mornye_neo/services/cast_output.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -22,8 +22,7 @@ void main() {
     expect(await output.showPicker(), isTrue);
     // The native picker stays above Flutter until the user chooses or cancels.
     output.dispose();
-    await const MethodChannel(
-      'com.zarz.mornye/cast',
-    ).invokeMethod<void>('disconnect');
+    await const MethodChannel('com.mornye.neo/cast')
+        .invokeMethod<void>('disconnect');
   });
 }

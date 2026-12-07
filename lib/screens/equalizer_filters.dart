@@ -24,14 +24,14 @@ class _Segments extends StatelessWidget {
   final ValueChanged<int> onChanged;
   final String semanticLabel;
 
-  /// The pointer-sized Mornye control of a computer.
+  /// The pointer-sized Mornye Neo control of a computer.
   final bool compact;
 
   @override
   Widget build(BuildContext context) => context.isMornye
       ? Semantics(
           label: semanticLabel,
-          child: MornyeSegmentedControl(
+          child: MornyeNeoSegmentedControl(
             labels: labels,
             selectedIndex: selected,
             onChanged: onChanged,
@@ -339,9 +339,9 @@ class _FilterRow extends ConsumerWidget {
                           AppIcon.adaptive(
                             Icons.chevron_right,
                             size: 13,
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurfaceVariant,
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurfaceVariant,
                           ),
                         ],
                       ),
@@ -520,9 +520,8 @@ class _FilterSheet extends ConsumerWidget {
               onSlide: (position) => _change(
                 ref,
                 filter.copyWith(
-                  q: _roundQ(
-                    EqualizerFilter.minQ * math.pow(_qSpan, position),
-                  ).clamp(EqualizerFilter.minQ, EqualizerFilter.maxQ),
+                  q: _roundQ(EqualizerFilter.minQ * math.pow(_qSpan, position))
+                      .clamp(EqualizerFilter.minQ, EqualizerFilter.maxQ),
                 ),
               ),
               onTyped: (value) => _change(ref, filter.copyWith(q: value)),
@@ -664,7 +663,7 @@ class _FilterSlider extends StatelessWidget {
           ),
         ),
         if (context.isMornye)
-          MornyeLevelSlider(
+          MornyeNeoLevelSlider(
             value: value,
             min: min,
             max: max,

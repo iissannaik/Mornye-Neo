@@ -1,17 +1,17 @@
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/providers/music_player_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/download_file_recovery.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/track_file_resolver.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/logger.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/download_queue_provider.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/history_database.dart';
+import 'package:mornye_neo/services/download_file_recovery.dart';
+import 'package:mornye_neo/services/music_player_service.dart';
+import 'package:mornye_neo/services/track_file_resolver.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/logger.dart';
 
 final _log = AppLogger('PlaybackProvider');
 
@@ -198,9 +198,7 @@ class PlaybackController extends Notifier<PlaybackState> {
         return;
       }
       throw Exception(
-        skippedCueVirtualTrack
-            ? cueVirtualTrackRequiresSplitMessage
-            : 'No local audio file is available to open. Download the track first.',
+        skippedCueVirtualTrack ? cueVirtualTrackRequiresSplitMessage : 'No local audio file is available to open. Download the track first.',
       );
     }
     final resolvedPaths = [...await resolveTrackFilePaths(tracks)];

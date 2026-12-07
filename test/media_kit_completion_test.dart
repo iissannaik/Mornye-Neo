@@ -6,8 +6,8 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:media_kit/media_kit.dart';
-import 'package:mornye/services/media_kit_playback_deck.dart';
-import 'package:mornye/services/playback_deck.dart';
+import 'package:mornye_neo/services/media_kit_playback_deck.dart';
+import 'package:mornye_neo/services/playback_deck.dart';
 
 // Runs the desktop engine on the host, using the same framework folder as
 // integration_test/media_kit_playback_deck_test.dart. A null audio output

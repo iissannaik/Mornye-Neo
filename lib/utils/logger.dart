@@ -2,11 +2,12 @@ import 'dart:async';
 import 'dart:collection';
 import 'dart:io';
 import 'dart:ui' as ui;
+
 import 'package:flutter/foundation.dart';
 import 'package:logger/logger.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/services/native_log_source.dart';
+import 'package:mornye_neo/constants/app_info.dart';
+import 'package:mornye_neo/services/native_log_source.dart';
 
 /// The renderer line of a log export. Only Impeller supports shader image
 /// filters, so their support tells Impeller from Skia.
@@ -321,7 +322,7 @@ class LogBuffer extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// [glassLevel] names the Mornye glass level the app renders.
+  /// [glassLevel] names the Mornye Neo glass level the app renders.
   Future<String> exportWithDeviceInfo({String? glassLevel}) async {
     final buffer = StringBuffer();
 

@@ -8,11 +8,11 @@ import 'package:material_3_expressive/material_3_expressive.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/theme/app_theme.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/hires_check_card.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/theme/app_theme.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/hires_check_card.dart';
 
 import 'support/tooltip_finder.dart';
 
@@ -41,7 +41,7 @@ const _limitedResult = <String, dynamic>{
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.zarz.mornye/backend');
+  const channel = MethodChannel('com.mornye.neo/backend');
   final capture = GlobalKey();
   var calls = 0;
 
@@ -87,7 +87,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: mornye
-            ? MornyeTheme.build(brightness)
+            ? MornyeNeoTheme.build(brightness)
             : brightness == Brightness.light
             ? AppTheme.light()
             : AppTheme.dark(),
@@ -95,9 +95,8 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('en'),
         builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(
-            context,
-          ).copyWith(textScaler: TextScaler.linear(textScale)),
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
           child: RepaintBoundary(key: capture, child: child),
         ),
         home: Scaffold(
@@ -118,9 +117,8 @@ void main() {
           capture.currentContext!.findRenderObject()! as RenderRepaintBoundary;
       final image = await boundary.toImage(pixelRatio: 2);
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      await File(
-        '/tmp/mornye-hires-$name.png',
-      ).writeAsBytes(data!.buffer.asUint8List());
+      await File('/tmp/mornye-hires-$name.png')
+          .writeAsBytes(data!.buffer.asUint8List());
       image.dispose();
     });
   }

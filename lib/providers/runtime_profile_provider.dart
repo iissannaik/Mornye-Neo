@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
 
 /// True on low-end hardware (arm32-only or low-RAM, resolved at startup in
 /// main.dart via a ProviderScope override). UI uses it to skip expensive
@@ -31,8 +31,8 @@ final mornyeGlassContrastBlockedProvider = Provider.family<bool, bool>(
       !ref.watch(settingsProvider.select((s) => s.forceBackdropBlur)),
 );
 
-/// How much of Mornye's glass the device renders.
-enum MornyeGlassLevel {
+/// How much of Mornye Neo's glass the device renders.
+enum MornyeNeoGlassLevel {
   /// Opaque surfaces; no backdrop sampling.
   flat,
 
@@ -43,22 +43,22 @@ enum MornyeGlassLevel {
   liquid,
 }
 
-final mornyeGlassLevelProvider = Provider<MornyeGlassLevel>((ref) {
+final mornyeGlassLevelProvider = Provider<MornyeNeoGlassLevel>((ref) {
   final lowEnd = ref.watch(lowEndDeviceProvider);
   if (!lowEnd && ref.watch(deviceSupportsLiquidGlassProvider)) {
-    return MornyeGlassLevel.liquid;
+    return MornyeNeoGlassLevel.liquid;
   }
   // The user's "always use blur effects" override restores the full material.
-  if (ref.watch(backdropBlurEnabledProvider)) return MornyeGlassLevel.liquid;
-  return lowEnd ? MornyeGlassLevel.flat : MornyeGlassLevel.frosted;
+  if (ref.watch(backdropBlurEnabledProvider)) return MornyeNeoGlassLevel.liquid;
+  return lowEnd ? MornyeNeoGlassLevel.flat : MornyeNeoGlassLevel.frosted;
 });
 
-/// Backdrop blur for Mornye surfaces (frosted or liquid).
+/// Backdrop blur for Mornye Neo surfaces (frosted or liquid).
 final mornyeBlurEnabledProvider = Provider<bool>(
-  (ref) => ref.watch(mornyeGlassLevelProvider) != MornyeGlassLevel.flat,
+  (ref) => ref.watch(mornyeGlassLevelProvider) != MornyeNeoGlassLevel.flat,
 );
 
 /// Higher-quality glass and continuously filtered artwork / lyric effects.
 final mornyeLiquidGlassProvider = Provider<bool>(
-  (ref) => ref.watch(mornyeGlassLevelProvider) == MornyeGlassLevel.liquid,
+  (ref) => ref.watch(mornyeGlassLevelProvider) == MornyeNeoGlassLevel.liquid,
 );

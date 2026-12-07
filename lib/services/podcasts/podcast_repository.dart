@@ -4,12 +4,12 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
-import 'package:mornye/services/media_progress.dart';
-import 'package:mornye/services/podcasts/podcast_database.dart';
-import 'package:mornye/services/podcasts/podcast_downloads.dart';
-import 'package:mornye/services/podcasts/podcast_feed_parser.dart';
-import 'package:mornye/services/podcasts/podcast_models.dart';
-import 'package:mornye/utils/ttl_cache.dart';
+import 'package:mornye_neo/services/media_progress.dart';
+import 'package:mornye_neo/services/podcasts/podcast_database.dart';
+import 'package:mornye_neo/services/podcasts/podcast_downloads.dart';
+import 'package:mornye_neo/services/podcasts/podcast_feed_parser.dart';
+import 'package:mornye_neo/services/podcasts/podcast_models.dart';
+import 'package:mornye_neo/utils/ttl_cache.dart';
 
 /// One fetched answer.
 class PodcastResponse {
@@ -35,8 +35,10 @@ class PodcastResponse {
   final bool movedPermanently;
 }
 
-typedef PodcastFetch =
-    Future<PodcastResponse> Function(Uri url, {Map<String, String> headers});
+typedef PodcastFetch = Future<PodcastResponse> Function(
+  Uri url, {
+  Map<String, String> headers,
+});
 
 /// Answers larger than this are refused.
 const podcastMaxResponseBytes = 16 << 20;

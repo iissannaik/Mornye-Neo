@@ -1,26 +1,26 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/providers/lyrics_translation_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/providers/song_lyrics_offset_provider.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/utils/lyrics_parser.dart';
-import 'package:mornye/utils/playback_seek_preview.dart';
-import 'package:mornye/utils/text_direction.dart';
-import 'package:mornye/widgets/app_icon.dart';
-import 'package:mornye/widgets/app_loading_indicator.dart';
-import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_push_button.dart'
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/lyrics_translation_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/providers/song_lyrics_offset_provider.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/utils/lyrics_parser.dart';
+import 'package:mornye_neo/utils/playback_seek_preview.dart';
+import 'package:mornye_neo/utils/text_direction.dart';
+import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:mornye_neo/widgets/app_loading_indicator.dart';
+import 'package:mornye_neo/widgets/app_snack_bar.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart'
     show DesktopPushButtonScope;
-import 'package:mornye/widgets/expressive_button.dart';
-import 'package:mornye/widgets/lyrics_editor_sheet.dart';
-import 'package:mornye/widgets/lyrics_options_activity.dart';
-import 'package:mornye/widgets/player_lyrics.dart';
-import 'package:mornye/widgets/lyrics_text_scale.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/lyrics_editor_sheet.dart';
+import 'package:mornye_neo/widgets/lyrics_options_activity.dart';
+import 'package:mornye_neo/widgets/player_lyrics.dart';
+import 'package:mornye_neo/widgets/lyrics_text_scale.dart';
 
 /// The directions of plain lyrics' lines, worked out once for each lyrics.
 final _plainLyricDirections =
@@ -218,9 +218,8 @@ class PlayerLyricsSection extends ConsumerWidget {
         Text(
           _noLyricsText(context),
           textAlign: TextAlign.center,
-          style: Theme.of(
-            context,
-          ).textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant),
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: colorScheme.onSurfaceVariant),
         ),
         if (metadata.canSearchOnline && !metadata.instrumental) ...[
           const SizedBox(height: 16),
@@ -311,10 +310,8 @@ class PlayerLyricsSection extends ConsumerWidget {
     (bool, bool) visibility,
     ParsedLyrics lyrics,
   ) {
-    final style = Theme.of(context).textTheme.titleMedium?.copyWith(
-      height: 1.6,
-      color: colorScheme.onSurface,
-    );
+    final style = Theme.of(context).textTheme.titleMedium
+        ?.copyWith(height: 1.6, color: colorScheme.onSurface);
     String? shown(String? value, bool visible) =>
         visible && value?.trim().isNotEmpty == true ? value!.trim() : null;
     final hasSupplements = lyrics.lines.any(
@@ -365,10 +362,8 @@ class PlayerLyricsSection extends ConsumerWidget {
         ),
       );
     }
-    final supplementStyle = Theme.of(context).textTheme.bodyLarge?.copyWith(
-      height: 1.4,
-      color: colorScheme.onSurfaceVariant,
-    );
+    final supplementStyle = Theme.of(context).textTheme.bodyLarge
+        ?.copyWith(height: 1.4, color: colorScheme.onSurfaceVariant);
     return SliverList.builder(
       itemCount: lyrics.lines.length,
       itemBuilder: (_, index) {

@@ -4,32 +4,32 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoButton;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mornye/l10n/app_localizations.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/album_gap_fill_provider.dart';
-import 'package:mornye/providers/extension_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/album_gap_fill.dart';
-import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
-import 'package:mornye/providers/library_collections_provider.dart';
-import 'package:mornye/widgets/album_gap_fill_sheet.dart';
-import 'package:mornye/widgets/create_playlist_sheet.dart';
-import 'package:mornye/widgets/desktop/desktop_page_controls.dart';
-import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
+import 'package:mornye_neo/l10n/app_localizations.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/album_gap_fill_provider.dart';
+import 'package:mornye_neo/providers/extension_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/album_gap_fill.dart';
+import 'package:mornye_neo/theme/mornye_neo_theme.dart';
+import 'package:mornye_neo/utils/desktop_platform.dart';
+import 'package:mornye_neo/providers/library_collections_provider.dart';
+import 'package:mornye_neo/widgets/album_gap_fill_sheet.dart';
+import 'package:mornye_neo/widgets/create_playlist_sheet.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_page_controls.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_plain_row.dart';
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter/services.dart' show MethodChannel, PlatformException;
-import 'package:mornye/widgets/open_on_platform_sheet.dart';
-import 'package:mornye/widgets/song_share_sheet.dart';
-import 'package:mornye/controllers/player_metadata_controller.dart';
-import 'package:mornye/widgets/audio_info_sheet.dart';
-import 'package:mornye/widgets/playback_tempo_sheet.dart';
-import 'package:mornye/widgets/playlist_picker_sheet.dart';
-import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/models/settings.dart';
-import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
-import 'package:mornye/widgets/download_service_picker.dart';
-import 'package:mornye/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/open_on_platform_sheet.dart';
+import 'package:mornye_neo/widgets/song_share_sheet.dart';
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
+import 'package:mornye_neo/widgets/audio_info_sheet.dart';
+import 'package:mornye_neo/widgets/playback_tempo_sheet.dart';
+import 'package:mornye_neo/widgets/playlist_picker_sheet.dart';
+import 'package:mornye_neo/widgets/settings_group.dart';
+import 'package:mornye_neo/models/settings.dart';
+import 'package:mornye_neo/widgets/desktop/desktop_sheet_controls.dart';
+import 'package:mornye_neo/widgets/download_service_picker.dart';
+import 'package:mornye_neo/widgets/expressive_button.dart';
 
 import 'support/fixed_settings.dart';
 
@@ -93,7 +93,7 @@ Future<void> _pump(
       ],
       child: MaterialApp(
         theme: mornye
-            ? MornyeTheme.build(Brightness.dark)
+            ? MornyeNeoTheme.build(Brightness.dark)
             : ThemeData(platform: TargetPlatform.macOS),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -148,7 +148,7 @@ void main() {
       onSelect: onSelect,
     );
 
-    testWidgets('Mornye computer lists services and qualities as plain '
+    testWidgets('Mornye Neo computer lists services and qualities as plain '
         'rows', (tester) async {
       (String, String)? chosen;
       await _pump(
@@ -189,7 +189,7 @@ void main() {
       expect(picker, findsNothing);
     });
 
-    testWidgets('Mornye computer Cancel closes without a choice', (
+    testWidgets('Mornye Neo computer Cancel closes without a choice', (
       tester,
     ) async {
       (String, String)? chosen;
@@ -242,7 +242,7 @@ void main() {
       albums: 2,
     );
 
-    testWidgets('Mornye computer ends in push buttons, the download one '
+    testWidgets('Mornye Neo computer ends in push buttons, the download one '
         'last', (tester) async {
       await _pump(
         tester,
@@ -310,7 +310,7 @@ void main() {
       ],
     );
 
-    testWidgets('Mornye computer lists playlists as 48 pt rows with '
+    testWidgets('Mornye Neo computer lists playlists as 48 pt rows with '
         'checkboxes', (tester) async {
       await _pump(
         tester,
@@ -364,7 +364,7 @@ void main() {
   group('speed and pitch', () {
     const tempo = AppSettings(playbackSpeed: 1.25);
 
-    testWidgets('Mornye computer uses thin sliders, a checkbox and push '
+    testWidgets('Mornye Neo computer uses thin sliders, a checkbox and push '
         'buttons with no cards', (tester) async {
       await _pump(
         tester,
@@ -420,10 +420,10 @@ void main() {
 
   group('audio info', () {
     for (final mornye in [true, false]) {
-      testWidgets('Mornye=$mornye lists the same facts', (tester) async {
+      testWidgets('Mornye Neo=$mornye lists the same facts', (tester) async {
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(
-              const MethodChannel('com.zarz.mornye/audio_route'),
+              const MethodChannel('com.mornye.neo/audio_route'),
               (call) async => null,
             );
         addTearDown(
@@ -431,7 +431,7 @@ void main() {
               .instance
               .defaultBinaryMessenger
               .setMockMethodCallHandler(
-                const MethodChannel('com.zarz.mornye/audio_route'),
+                const MethodChannel('com.mornye.neo/audio_route'),
                 null,
               ),
         );
@@ -462,7 +462,7 @@ void main() {
         if (mornye) {
           // No filled group sits behind the rows.
           final row = find.text('Volume normalization');
-          final fill = MornyeTheme.controlFill(tester.element(row));
+          final fill = MornyeNeoTheme.controlFill(tester.element(row));
           expect(
             find.ancestor(
               of: row,
@@ -480,7 +480,9 @@ void main() {
 
   group('share', () {
     for (final mornye in [true, false]) {
-      testWidgets('Mornye=$mornye keeps both ways to share', (tester) async {
+      testWidgets('Mornye Neo=$mornye keeps both ways to share', (
+        tester,
+      ) async {
         await _pump(
           tester,
           mornye: mornye,
@@ -503,9 +505,9 @@ void main() {
   });
 
   group('open on', () {
-    const backend = MethodChannel('com.zarz.mornye/backend');
+    const backend = MethodChannel('com.mornye.neo/backend');
     for (final failed in [false, true]) {
-      testWidgets('Mornye lists links as plain rows (failed=$failed)', (
+      testWidgets('Mornye Neo lists links as plain rows (failed=$failed)', (
         tester,
       ) async {
         var calls = 0;
@@ -529,7 +531,7 @@ void main() {
               .setMockMethodCallHandler(backend, null),
         );
         Widget app() => MaterialApp(
-          theme: MornyeTheme.build(Brightness.dark),
+          theme: MornyeNeoTheme.build(Brightness.dark),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(body: OpenOnPlatformSheet(isrc: 'XX0000000000')),
@@ -568,7 +570,7 @@ void main() {
 
   group('create playlist', () {
     for (final mornye in [true, false]) {
-      testWidgets('Mornye=$mornye offers the same three sources', (
+      testWidgets('Mornye Neo=$mornye offers the same three sources', (
         tester,
       ) async {
         await _pump(

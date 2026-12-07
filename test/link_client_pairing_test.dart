@@ -4,9 +4,9 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mornye/services/link/client/link_client_http.dart';
-import 'package:mornye/services/link/client/link_client_pairing.dart';
-import 'package:mornye/services/link/link_protocol.dart';
+import 'package:mornye_neo/services/link/client/link_client_http.dart';
+import 'package:mornye_neo/services/link/client/link_client_pairing.dart';
+import 'package:mornye_neo/services/link/link_protocol.dart';
 
 const _device = LinkDeviceIdentity(
   deviceId: 'phone-1',
@@ -63,21 +63,21 @@ Future<HttpServer> _desktop({
       );
     } else if (request.uri.path == '/mornye/v1/pair' &&
         request.method == 'POST') {
-      final body =
-          jsonDecode(await utf8.decoder.bind(request).join())
-              as Map<String, dynamic>;
+      final body = jsonDecode(
+        await utf8.decoder.bind(request).join(),
+      ) as Map<String, dynamic>;
       await onPair?.call(request, body);
     } else if (request.uri.path == '/mornye/v1/pair/request' &&
         request.method == 'POST') {
-      final body =
-          jsonDecode(await utf8.decoder.bind(request).join())
-              as Map<String, dynamic>;
+      final body = jsonDecode(
+        await utf8.decoder.bind(request).join(),
+      ) as Map<String, dynamic>;
       await onPairRequest?.call(request, body);
     } else if (request.uri.path == '/mornye/v1/pair/wait' &&
         request.method == 'POST') {
-      final body =
-          jsonDecode(await utf8.decoder.bind(request).join())
-              as Map<String, dynamic>;
+      final body = jsonDecode(
+        await utf8.decoder.bind(request).join(),
+      ) as Map<String, dynamic>;
       await onPairWait?.call(request, body);
     } else {
       response.statusCode = 404;

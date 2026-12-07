@@ -1,27 +1,28 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:mornye/utils/saf_display_path.dart';
+
+import 'package:mornye_neo/utils/saf_display_path.dart';
 import 'package:flutter/painting.dart' show PaintingBinding;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:path/path.dart' as p;
-import 'package:mornye/models/library_scan_failure.dart';
-import 'package:mornye/models/track.dart';
-import 'package:mornye/providers/library_album_artwork_provider.dart';
-import 'package:mornye/providers/settings_provider.dart';
-import 'package:mornye/services/cover_store.dart';
-import 'package:mornye/services/library_cleanup.dart';
-import 'package:mornye/services/library_collections_database.dart';
-import 'package:mornye/services/library_database.dart';
-import 'package:mornye/services/network_library_scanner.dart';
-import 'package:mornye/services/network_storage_service.dart';
-import 'package:mornye/services/notification_service.dart';
-import 'package:mornye/services/platform_bridge.dart';
-import 'package:mornye/utils/logger.dart';
-import 'package:mornye/utils/file_access.dart';
-import 'package:mornye/utils/local_library_scan_prefs.dart';
-import 'package:mornye/utils/progress_stream_poller.dart';
+import 'package:mornye_neo/models/library_scan_failure.dart';
+import 'package:mornye_neo/models/track.dart';
+import 'package:mornye_neo/providers/library_album_artwork_provider.dart';
+import 'package:mornye_neo/providers/settings_provider.dart';
+import 'package:mornye_neo/services/cover_store.dart';
+import 'package:mornye_neo/services/library_cleanup.dart';
+import 'package:mornye_neo/services/library_collections_database.dart';
+import 'package:mornye_neo/services/library_database.dart';
+import 'package:mornye_neo/services/network_library_scanner.dart';
+import 'package:mornye_neo/services/network_storage_service.dart';
+import 'package:mornye_neo/services/notification_service.dart';
+import 'package:mornye_neo/services/platform_bridge.dart';
+import 'package:mornye_neo/utils/logger.dart';
+import 'package:mornye_neo/utils/file_access.dart';
+import 'package:mornye_neo/utils/local_library_scan_prefs.dart';
+import 'package:mornye_neo/utils/progress_stream_poller.dart';
 
 part 'local_library_provider_sources.dart';
 part 'local_library_provider_scan.dart';
@@ -151,11 +152,13 @@ class LocalLibraryState {
   }
 }
 
-typedef LocalLibraryAvailabilityProbe =
-    Future<bool?> Function(String path, {String? bookmark});
+typedef LocalLibraryAvailabilityProbe = Future<bool?> Function(
+  String path, {
+  String? bookmark,
+});
 
 /// Whether the songs of the `network://` source [source] (its host) show:
-/// true or false, or null to keep them as they are. Mornye Link decides it,
+/// true or false, or null to keep them as they are. Mornye Neo Link decides it,
 /// so a paired device's songs hide while it is not connected.
 typedef NetworkSourceAvailability = bool? Function(String source);
 
@@ -250,11 +253,10 @@ class LocalLibraryNotifier extends Notifier<LocalLibraryState> {
         final requestId = _nativeLibraryRequestId;
         if (requestId != null) {
           unawaited(
-            PlatformBridge.cancelNativeDataJob(requestId).catchError((
-              Object error,
-            ) {
-              _log.w('Failed to cancel disposed library ingestion: $error');
-            }),
+            PlatformBridge.cancelNativeDataJob(requestId)
+                .catchError((Object error) {
+                  _log.w('Failed to cancel disposed library ingestion: $error');
+                }),
           );
         }
         unawaited(
@@ -781,9 +783,10 @@ class LocalLibraryNotifier extends Notifier<LocalLibraryState> {
             }
             // Recheck access after the file probes, before deleting a page.
             // An empty but readable source is valid; an offline one throws.
-            await Directory(
-              securityAccess?.path ?? source.path,
-            ).list(followLinks: false).take(1).drain<void>();
+            await Directory(securityAccess?.path ?? source.path)
+                .list(followLinks: false)
+                .take(1)
+                .drain<void>();
             return true;
           },
         );

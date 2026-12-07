@@ -93,10 +93,11 @@ class MornyeNeoMotionGlow extends ConsumerStatefulWidget {
   }
 
   @override
-  ConsumerState<MornyeNeoMotionGlow> createState() => _MornyeMotionGlowState();
+  ConsumerState<MornyeNeoMotionGlow> createState() =>
+      _MornyeNeoMotionGlowState();
 }
 
-class _MornyeMotionGlowState extends ConsumerState<MornyeNeoMotionGlow> {
+class _MornyeNeoMotionGlowState extends ConsumerState<MornyeNeoMotionGlow> {
   final _video = ShownArtworkVideo();
   bool _keepVideoMounted = true;
 

@@ -47,7 +47,7 @@ class AppSwitch extends StatelessWidget {
       return Switch(value: value, onChanged: onChanged);
     }
 
-    final toggle = _MornyeSwitch(
+    final toggle = _MornyeNeoSwitch(
       value: value,
       onChanged: onChanged,
       semanticLabel: semanticLabel,
@@ -65,8 +65,8 @@ class AppSwitch extends StatelessWidget {
   static const double desktopHeight = 24;
 }
 
-class _MornyeSwitch extends StatefulWidget {
-  const _MornyeSwitch({
+class _MornyeNeoSwitch extends StatefulWidget {
+  const _MornyeNeoSwitch({
     required this.value,
     required this.onChanged,
     required this.semanticLabel,
@@ -77,10 +77,10 @@ class _MornyeSwitch extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<_MornyeSwitch> createState() => _MornyeSwitchState();
+  State<_MornyeNeoSwitch> createState() => _MornyeNeoSwitchState();
 }
 
-class _MornyeSwitchState extends State<_MornyeSwitch>
+class _MornyeNeoSwitchState extends State<_MornyeNeoSwitch>
     with TickerProviderStateMixin {
   /// How far the thumb travels, from off to on.
   static const double _travel = 22;
@@ -120,7 +120,7 @@ class _MornyeSwitchState extends State<_MornyeSwitch>
   );
 
   @override
-  void didUpdateWidget(_MornyeSwitch oldWidget) {
+  void didUpdateWidget(_MornyeNeoSwitch oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.onChanged == null) {
       _lift?.cancel();

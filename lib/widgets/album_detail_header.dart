@@ -1066,7 +1066,7 @@ class AlbumPlayActions extends StatelessWidget {
               tonal: true,
               onPressed: onShuffle,
             ),
-          _MornyeHeaderButton(
+          _MornyeNeoHeaderButton(
             icon: isPlaying
                 ? CupertinoIcons.pause_fill
                 : CupertinoIcons.play_fill,
@@ -1151,7 +1151,7 @@ class HeaderFilledButton extends StatelessWidget {
     final tokens = context.tokens;
     final scheme = HeaderPalette.of(context);
     if (context.isMornye) {
-      return _MornyeHeaderButton(
+      return _MornyeNeoHeaderButton(
         icon: mornyeIconFor(icon),
         label: label,
         onPressed: onPressed,
@@ -1452,8 +1452,8 @@ class HeaderMoreButton extends StatelessWidget {
   );
 }
 
-class _MornyeHeaderButton extends StatelessWidget {
-  const _MornyeHeaderButton({
+class _MornyeNeoHeaderButton extends StatelessWidget {
+  const _MornyeNeoHeaderButton({
     required this.icon,
     required this.label,
     required this.onPressed,

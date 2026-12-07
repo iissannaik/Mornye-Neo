@@ -666,7 +666,7 @@ class _PlayerColumn extends StatelessWidget {
       children: [cover, ...details],
     );
     if (!mornye) return column(AspectRatio(aspectRatio: 1, child: cover));
-    final scaled = _MornyeCoverScale(child: cover);
+    final scaled = _MornyeNeoCoverScale(child: cover);
     // A short window shrinks the cover, not the column, keeping room for
     // the title and transport below. The rest is built once, outside.
     return LayoutBuilder(
@@ -797,16 +797,17 @@ const _actionPadding = EdgeInsets.all(6);
 
 /// Mornye Neo's cover steps back while paused, as the reference app's does,
 /// and springs on from where it is when playback flips.
-class _MornyeCoverScale extends ConsumerStatefulWidget {
-  const _MornyeCoverScale({required this.child});
+class _MornyeNeoCoverScale extends ConsumerStatefulWidget {
+  const _MornyeNeoCoverScale({required this.child});
 
   final Widget child;
 
   @override
-  ConsumerState<_MornyeCoverScale> createState() => _MornyeCoverScaleState();
+  ConsumerState<_MornyeNeoCoverScale> createState() =>
+      _MornyeNeoCoverScaleState();
 }
 
-class _MornyeCoverScaleState extends ConsumerState<_MornyeCoverScale>
+class _MornyeNeoCoverScaleState extends ConsumerState<_MornyeNeoCoverScale>
     with SingleTickerProviderStateMixin {
   static const _pausedScale = 0.73;
 

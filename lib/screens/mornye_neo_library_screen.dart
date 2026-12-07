@@ -98,10 +98,10 @@ class MornyeNeoLibraryScreen extends ConsumerStatefulWidget {
 
   @override
   ConsumerState<MornyeNeoLibraryScreen> createState() =>
-      _MornyeLibraryScreenState();
+      _MornyeNeoLibraryScreenState();
 }
 
-class _MornyeLibraryScreenState extends ConsumerState<MornyeNeoLibraryScreen>
+class _MornyeNeoLibraryScreenState extends ConsumerState<MornyeNeoLibraryScreen>
     with TickerProviderStateMixin {
   final _scroll = ScrollController();
   final _search = TextEditingController();

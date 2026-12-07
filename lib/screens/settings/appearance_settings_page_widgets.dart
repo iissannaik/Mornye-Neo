@@ -236,8 +236,8 @@ class _ThemePreviewCard extends StatelessWidget {
   }
 }
 
-class _MornyeGlassClaritySlider extends ConsumerWidget {
-  const _MornyeGlassClaritySlider();
+class _MornyeNeoGlassClaritySlider extends ConsumerWidget {
+  const _MornyeNeoGlassClaritySlider();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -369,8 +369,11 @@ class _MornyeGlassClaritySlider extends ConsumerWidget {
   }
 }
 
-class _MornyeAccentPicker extends StatelessWidget {
-  const _MornyeAccentPicker({required this.selected, required this.onChanged});
+class _MornyeNeoAccentPicker extends StatelessWidget {
+  const _MornyeNeoAccentPicker({
+    required this.selected,
+    required this.onChanged,
+  });
 
   final MornyeNeoAccent selected;
   final ValueChanged<MornyeNeoAccent> onChanged;

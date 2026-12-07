@@ -96,11 +96,11 @@ class AppearanceSettingsPage extends ConsumerWidget {
               ...settingsSectionSlivers(
                 title: context.l10n.sectionColor,
                 children: [
-                  _MornyeAccentPicker(
+                  _MornyeNeoAccentPicker(
                     selected: themeSettings.mornyeAccent,
                     onChanged: ref.read(themeProvider.notifier).setMornyeAccent,
                   ),
-                  const _MornyeGlassClaritySlider(),
+                  const _MornyeNeoGlassClaritySlider(),
                   SettingsSwitchItem(
                     key: const ValueKey('mornye-glass-outlines'),
                     icon: Icons.rounded_corner,

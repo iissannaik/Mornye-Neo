@@ -25,7 +25,7 @@ Future<T?> showAppDialog<T>({
     final navigator = Navigator.of(context, rootNavigator: useRootNavigator);
     final themes = InheritedTheme.capture(from: context, to: navigator.context);
     return navigator.push<T>(
-      _MornyeDialogRoute<T>(
+      _MornyeNeoDialogRoute<T>(
         context: context,
         builder: (context) => themes.wrap(Builder(builder: builder)),
         barrierDismissible: barrierDismissible,
@@ -216,9 +216,9 @@ class _MaterialDialogRoute<T> extends RawDialogRoute<T> {
   }
 }
 
-class _MornyeDialogRoute<T> extends RawDialogRoute<T>
+class _MornyeNeoDialogRoute<T> extends RawDialogRoute<T>
     with OverlayUnderlayRoute<T> {
-  _MornyeDialogRoute({
+  _MornyeNeoDialogRoute({
     required BuildContext context,
     required WidgetBuilder builder,
     required super.barrierDismissible,

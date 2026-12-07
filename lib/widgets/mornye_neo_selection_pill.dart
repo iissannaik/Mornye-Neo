@@ -73,10 +73,10 @@ class MornyeNeoSelectionPill extends StatefulWidget {
   interactionBuilder;
 
   @override
-  State<MornyeNeoSelectionPill> createState() => _MornyeSelectionPillState();
+  State<MornyeNeoSelectionPill> createState() => _MornyeNeoSelectionPillState();
 }
 
-class _MornyeSelectionPillState extends State<MornyeNeoSelectionPill>
+class _MornyeNeoSelectionPillState extends State<MornyeNeoSelectionPill>
     with TickerProviderStateMixin {
   int? _dragIndex;
   bool _dragCancelled = false;
@@ -585,10 +585,10 @@ class MornyeNeoSelectionForeground extends StatefulWidget {
 
   @override
   State<MornyeNeoSelectionForeground> createState() =>
-      _MornyeSelectionForegroundState();
+      _MornyeNeoSelectionForegroundState();
 }
 
-class _MornyeSelectionForegroundState
+class _MornyeNeoSelectionForegroundState
     extends State<MornyeNeoSelectionForeground> {
   ui.FragmentProgram? _program;
   ui.FragmentShader? _shader;

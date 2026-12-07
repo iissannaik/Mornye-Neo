@@ -60,10 +60,10 @@ class MornyeNeoQueuePanelRow extends StatefulWidget {
   final ValueChanged<Rect> onMenu;
 
   @override
-  State<MornyeNeoQueuePanelRow> createState() => _MornyeQueuePanelRowState();
+  State<MornyeNeoQueuePanelRow> createState() => _MornyeNeoQueuePanelRowState();
 }
 
-class _MornyeQueuePanelRowState extends State<MornyeNeoQueuePanelRow> {
+class _MornyeNeoQueuePanelRowState extends State<MornyeNeoQueuePanelRow> {
   final _moreKey = GlobalKey();
   bool _hovered = false;
 

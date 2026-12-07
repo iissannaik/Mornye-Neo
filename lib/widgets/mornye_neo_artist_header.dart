@@ -35,10 +35,10 @@ class MornyeNeoArtistSurface extends StatefulWidget {
   final bool neutralActions;
 
   @override
-  State<MornyeNeoArtistSurface> createState() => _MornyeArtistSurfaceState();
+  State<MornyeNeoArtistSurface> createState() => _MornyeNeoArtistSurfaceState();
 }
 
-class _MornyeArtistSurfaceState extends State<MornyeNeoArtistSurface> {
+class _MornyeNeoArtistSurfaceState extends State<MornyeNeoArtistSurface> {
   // Page rebuilds reuse the derived themes while their inputs are unchanged.
   ThemeData? _baseTheme;
   TargetPlatform? _basePlatform;

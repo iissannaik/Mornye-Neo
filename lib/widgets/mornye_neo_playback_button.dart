@@ -93,10 +93,11 @@ class MornyeNeoPlaybackButton extends StatefulWidget {
   final Duration? pressRelease;
 
   @override
-  State<MornyeNeoPlaybackButton> createState() => _MornyePlaybackButtonState();
+  State<MornyeNeoPlaybackButton> createState() =>
+      _MornyeNeoPlaybackButtonState();
 }
 
-class _MornyePlaybackButtonState extends State<MornyeNeoPlaybackButton>
+class _MornyeNeoPlaybackButtonState extends State<MornyeNeoPlaybackButton>
     with TickerProviderStateMixin {
   final _states = WidgetStatesController();
 

@@ -62,10 +62,10 @@ class MornyeNeoSlider extends ConsumerStatefulWidget {
   static const _lensClarity = 0.2;
 
   @override
-  ConsumerState<MornyeNeoSlider> createState() => _MornyeSliderState();
+  ConsumerState<MornyeNeoSlider> createState() => _MornyeNeoSliderState();
 }
 
-class _MornyeSliderState extends ConsumerState<MornyeNeoSlider>
+class _MornyeNeoSliderState extends ConsumerState<MornyeNeoSlider>
     with TickerProviderStateMixin {
   /// How far the thumb has lifted into a lens; it may overshoot 1.
   late final AnimationController _hold = AnimationController.unbounded(

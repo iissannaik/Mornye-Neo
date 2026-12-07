@@ -100,10 +100,10 @@ class MornyeNeoBottomBar extends ConsumerStatefulWidget {
   final bool blurEnabled;
 
   @override
-  ConsumerState<MornyeNeoBottomBar> createState() => _MornyeBottomBarState();
+  ConsumerState<MornyeNeoBottomBar> createState() => _MornyeNeoBottomBarState();
 }
 
-class _MornyeBottomBarState extends ConsumerState<MornyeNeoBottomBar>
+class _MornyeNeoBottomBarState extends ConsumerState<MornyeNeoBottomBar>
     with SingleTickerProviderStateMixin {
   /// Runs past 0 and 1 by the Liquid Glass morph spring's subtle overshoot.
   late final _controller = AnimationController.unbounded(

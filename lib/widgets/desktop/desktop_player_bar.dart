@@ -109,7 +109,7 @@ class DesktopPlayerBar extends ConsumerWidget {
     if (!ref.watch(playerUiEnabledProvider)) return const SizedBox.shrink();
     final mediaItem = ref.watch(currentMediaItemProvider).value;
     return context.isMornye
-        ? _OpaqueLabels(child: _MornyePlayerBar(mediaItem: mediaItem))
+        ? _OpaqueLabels(child: _MornyeNeoPlayerBar(mediaItem: mediaItem))
         // The bar takes the track's artwork scheme; the downloads popover
         // it hosts keeps the app scheme. Only the fill fades: moving the
         // whole scheme rebuilt the bar on every frame of a song change.
@@ -291,8 +291,8 @@ class _MaterialTransportRow extends StatelessWidget {
 /// then downloads, lyrics, Up Next and a volume button whose slider opens in
 /// a popover. Its buttons take macOS
 /// toolbar sizes rather than touch sizes.
-class _MornyePlayerBar extends StatelessWidget {
-  const _MornyePlayerBar({required this.mediaItem});
+class _MornyeNeoPlayerBar extends StatelessWidget {
+  const _MornyeNeoPlayerBar({required this.mediaItem});
 
   final MediaItem? mediaItem;
 
@@ -324,8 +324,8 @@ class _MornyePlayerBar extends StatelessWidget {
                 _KindStepButton(
                   next: false,
                   enabled: loaded,
-                  song: _MornyeModeButton(
-                    mode: _MornyeMode.shuffle,
+                  song: _MornyeNeoModeButton(
+                    mode: _MornyeNeoMode.shuffle,
                     enabled: loaded,
                   ),
                 ),
@@ -333,14 +333,14 @@ class _MornyePlayerBar extends StatelessWidget {
                 _KindStepButton(
                   next: true,
                   enabled: loaded,
-                  song: _MornyeModeButton(
-                    mode: _MornyeMode.repeat,
+                  song: _MornyeNeoModeButton(
+                    mode: _MornyeNeoMode.repeat,
                     enabled: loaded,
                   ),
                 ),
                 // The artwork starts 17.5 pt after repeat.
                 const SizedBox(width: 11),
-                Expanded(child: _MornyeLcd(mediaItem: mediaItem)),
+                Expanded(child: _MornyeNeoLcd(mediaItem: mediaItem)),
                 const SizedBox(width: 8),
                 _TrailingControls(enabled: loaded),
               ],
@@ -352,14 +352,14 @@ class _MornyePlayerBar extends StatelessWidget {
   }
 }
 
-enum _MornyeMode { shuffle, repeat }
+enum _MornyeNeoMode { shuffle, repeat }
 
 /// Shuffle or repeat in the capsule: small secondary glyphs, accent while
 /// on, and dimmed while nothing is loaded.
-class _MornyeModeButton extends ConsumerWidget {
-  const _MornyeModeButton({required this.mode, required this.enabled});
+class _MornyeNeoModeButton extends ConsumerWidget {
+  const _MornyeNeoModeButton({required this.mode, required this.enabled});
 
-  final _MornyeMode mode;
+  final _MornyeNeoMode mode;
   final bool enabled;
 
   @override
@@ -372,7 +372,7 @@ class _MornyeModeButton extends ConsumerWidget {
     late final String tooltip;
     late final VoidCallback onPressed;
     switch (mode) {
-      case _MornyeMode.shuffle:
+      case _MornyeNeoMode.shuffle:
         selected = ref.watch(
           playbackStateProvider.select(
             (state) => state.value?.shuffleMode == AudioServiceShuffleMode.all,
@@ -383,7 +383,7 @@ class _MornyeModeButton extends ConsumerWidget {
             ? l10n.nowPlayingShuffleOn
             : l10n.nowPlayingPlayInOrder;
         onPressed = () => controller.setShuffle(!selected);
-      case _MornyeMode.repeat:
+      case _MornyeNeoMode.repeat:
         final repeatMode = ref.watch(
           playbackStateProvider.select(
             (state) => state.value?.repeatMode ?? AudioServiceRepeatMode.none,
@@ -918,18 +918,18 @@ class _SeekRow extends ConsumerWidget {
 /// The Mornye Neo center display: artwork, then the title and artist aligned
 /// over a thin progress bar. Clicking the artwork or text opens Now
 /// Playing. With nothing loaded it shows a music glyph.
-class _MornyeLcd extends StatefulWidget {
-  const _MornyeLcd({required this.mediaItem});
+class _MornyeNeoLcd extends StatefulWidget {
+  const _MornyeNeoLcd({required this.mediaItem});
 
   static const double _artworkSize = 34;
 
   final MediaItem? mediaItem;
 
   @override
-  State<_MornyeLcd> createState() => _MornyeLcdState();
+  State<_MornyeNeoLcd> createState() => _MornyeNeoLcdState();
 }
 
-class _MornyeLcdState extends State<_MornyeLcd> {
+class _MornyeNeoLcdState extends State<_MornyeNeoLcd> {
   /// The pointer over the LCD shows the title's favorite star.
   final _hovered = ValueNotifier(false);
 
@@ -957,7 +957,7 @@ class _MornyeLcdState extends State<_MornyeLcd> {
       );
     }
     // Made outside the LayoutBuilder, so a resize frame only lays them out.
-    final lines = _MornyeLcdLines(mediaItem: item, hovered: _hovered);
+    final lines = _MornyeNeoLcdLines(mediaItem: item, hovered: _hovered);
     // Artwork and left-aligned lines centered on the capsule, as the
     // reference app's, with a hairline progress track under them from the
     // artwork's edge.
@@ -974,10 +974,10 @@ class _MornyeLcdState extends State<_MornyeLcd> {
             // nothing in the reference.
             child: Row(
               children: [
-                _MornyeLcdArtwork(
+                _MornyeNeoLcdArtwork(
                   child: _Artwork(
                     mediaItem: item,
-                    size: _MornyeLcd._artworkSize,
+                    size: _MornyeNeoLcd._artworkSize,
                     radius: 5,
                   ),
                 ),
@@ -996,7 +996,7 @@ class _MornyeLcdState extends State<_MornyeLcd> {
                     ),
                   ),
                 ),
-                _MornyeLcdTrailing(mediaItem: item),
+                _MornyeNeoLcdTrailing(mediaItem: item),
               ],
             ),
           ),
@@ -1022,16 +1022,17 @@ class _MornyeLcdState extends State<_MornyeLcd> {
 /// whose dots end 10pt before the progress track. More holds the song's
 /// actions and the bar's own: downloads, the mini player and, while paused,
 /// dismiss.
-class _MornyeLcdTrailing extends ConsumerStatefulWidget {
-  const _MornyeLcdTrailing({required this.mediaItem});
+class _MornyeNeoLcdTrailing extends ConsumerStatefulWidget {
+  const _MornyeNeoLcdTrailing({required this.mediaItem});
 
   final MediaItem mediaItem;
 
   @override
-  ConsumerState<_MornyeLcdTrailing> createState() => _MornyeLcdTrailingState();
+  ConsumerState<_MornyeNeoLcdTrailing> createState() =>
+      _MornyeNeoLcdTrailingState();
 }
 
-class _MornyeLcdTrailingState extends ConsumerState<_MornyeLcdTrailing> {
+class _MornyeNeoLcdTrailingState extends ConsumerState<_MornyeNeoLcdTrailing> {
   final _metadata = PlayerMetadataController();
 
   @override
@@ -1041,7 +1042,7 @@ class _MornyeLcdTrailingState extends ConsumerState<_MornyeLcdTrailing> {
   }
 
   @override
-  void didUpdateWidget(_MornyeLcdTrailing oldWidget) {
+  void didUpdateWidget(_MornyeNeoLcdTrailing oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.mediaItem.id != widget.mediaItem.id) _load();
   }
@@ -1154,16 +1155,16 @@ class _MornyeLcdTrailingState extends ConsumerState<_MornyeLcdTrailing> {
 
 /// The LCD's artwork, which grows by a tenth under the pointer and shows
 /// that a click opens Now Playing.
-class _MornyeLcdArtwork extends StatefulWidget {
-  const _MornyeLcdArtwork({required this.child});
+class _MornyeNeoLcdArtwork extends StatefulWidget {
+  const _MornyeNeoLcdArtwork({required this.child});
 
   final Widget child;
 
   @override
-  State<_MornyeLcdArtwork> createState() => _MornyeLcdArtworkState();
+  State<_MornyeNeoLcdArtwork> createState() => _MornyeNeoLcdArtworkState();
 }
 
-class _MornyeLcdArtworkState extends State<_MornyeLcdArtwork> {
+class _MornyeNeoLcdArtworkState extends State<_MornyeNeoLcdArtwork> {
   bool _hovered = false;
 
   @override
@@ -1243,8 +1244,8 @@ class _MornyeLcdArtworkState extends State<_MornyeLcdArtwork> {
 
 /// The display's title and "artist · album" line, both left-aligned.
 /// A line too long for the capsule scrolls twice, then rests at its start.
-class _MornyeLcdLines extends ConsumerWidget {
-  const _MornyeLcdLines({required this.mediaItem, required this.hovered});
+class _MornyeNeoLcdLines extends ConsumerWidget {
+  const _MornyeNeoLcdLines({required this.mediaItem, required this.hovered});
 
   final MediaItem mediaItem;
   final ValueListenable<bool> hovered;
@@ -1297,7 +1298,7 @@ class _MornyeLcdLines extends ConsumerWidget {
                 ),
               ),
               if (mediaKindOf(mediaItem).isSong)
-                _MornyeLcdFavorite(mediaItem: mediaItem, hovered: hovered),
+                _MornyeNeoLcdFavorite(mediaItem: mediaItem, hovered: hovered),
             ],
           ),
           // The capsule has two lines: while the desktop follows a phone,
@@ -1332,8 +1333,8 @@ class _MornyeLcdLines extends ConsumerWidget {
 /// The title's favorite star, as the reference app's LCD: a dim outline
 /// that shows at once while the pointer is over the LCD. A loved song keeps
 /// a filled star.
-class _MornyeLcdFavorite extends ConsumerWidget {
-  const _MornyeLcdFavorite({required this.mediaItem, required this.hovered});
+class _MornyeNeoLcdFavorite extends ConsumerWidget {
+  const _MornyeNeoLcdFavorite({required this.mediaItem, required this.hovered});
 
   final MediaItem mediaItem;
   final ValueListenable<bool> hovered;
@@ -1410,7 +1411,7 @@ class _TrailingControls extends ConsumerWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         const DesktopLinkDevicesButton(),
-        _MornyeVolume(
+        _MornyeNeoVolume(
           covered: ValueListenableBuilder<DesktopInspectorPanel?>(
             valueListenable: desktopInspectorPanel,
             builder: (context, panel, _) => Row(
@@ -1582,17 +1583,17 @@ class _ExpoOut extends Curve {
 /// speaker grows a glass pill with the slider leftward over [covered],
 /// which fades out under it, and the pill folds once the pointer leaves.
 /// A click on the speaker while the pill is open mutes or unmutes.
-class _MornyeVolume extends ConsumerStatefulWidget {
-  const _MornyeVolume({required this.covered});
+class _MornyeNeoVolume extends ConsumerStatefulWidget {
+  const _MornyeNeoVolume({required this.covered});
 
   /// The buttons the open pill covers.
   final Widget covered;
 
   @override
-  ConsumerState<_MornyeVolume> createState() => _MornyeVolumeState();
+  ConsumerState<_MornyeNeoVolume> createState() => _MornyeNeoVolumeState();
 }
 
-class _MornyeVolumeState extends ConsumerState<_MornyeVolume>
+class _MornyeNeoVolumeState extends ConsumerState<_MornyeNeoVolume>
     with TickerProviderStateMixin {
   // Measured on the reference app: a 40pt pill, 113pt wide when open, grows
   // from a disc around the speaker, 1pt past the row's end. Its 54pt track

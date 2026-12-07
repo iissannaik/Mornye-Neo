@@ -128,7 +128,7 @@ void main() {
       expect(
         UpdateHost.detectLinuxPackage(
           environment: {'APPIMAGE': '/home/user/Mornye Neo.AppImage'},
-          resolvedExecutable: '/tmp/.mount_MornyeAbc/usr/lib/mornye/mornye',
+          resolvedExecutable: '/tmp/.mount_MornyeNeoAbc/usr/lib/mornye/mornye',
         ),
         LinuxPackageKind.appImage,
       );

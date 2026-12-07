@@ -207,7 +207,7 @@ ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showAppSnackBar(
   }
   final theme = Theme.of(context);
   final reduceMotion = MediaQuery.disableAnimationsOf(context);
-  final snackBar = _MornyeSnackBar(
+  final snackBar = _MornyeNeoSnackBar(
     duration: duration,
     reduceMotion: reduceMotion,
     margin: EdgeInsets.fromLTRB(20, 8, 20, 12 + lift),
@@ -264,8 +264,8 @@ ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showAppSnackBar(
   return messenger.showSnackBar(snackBar);
 }
 
-class _MornyeSnackBar extends SnackBar {
-  const _MornyeSnackBar({
+class _MornyeNeoSnackBar extends SnackBar {
+  const _MornyeNeoSnackBar({
     required super.content,
     required super.duration,
     required this.reduceMotion,

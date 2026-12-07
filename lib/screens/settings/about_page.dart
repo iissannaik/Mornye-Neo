@@ -125,10 +125,6 @@ class AboutPage extends StatelessWidget {
                   icon: Icons.lyrics_outlined,
                   title: 'Zarz-LRC',
                   subtitle: context.l10n.lyricsProviderZarzLrcDesc,
-                  onTap: () => _launchUrl(
-                    context,
-                    'https://api.zarz.moe/apple-music/docs',
-                  ),
                   showDivider: true,
                 ),
                 _AboutSettingsItem(
@@ -157,20 +153,6 @@ class AboutPage extends StatelessWidget {
                   title: context.l10n.aboutMobileSource,
                   subtitle: 'github.com/${AppInfo.githubRepo}',
                   onTap: () => _launchUrl(context, AppInfo.githubUrl),
-                  showDivider: true,
-                ),
-                _AboutSettingsItem(
-                  icon: Icons.lyrics_outlined,
-                  title: context.l10n.aboutLyricsWebsite,
-                  subtitle: 'lyrics.zarz.moe',
-                  onTap: () => _launchUrl(context, 'https://lyrics.zarz.moe'),
-                  showDivider: true,
-                ),
-                _AboutSettingsItem(
-                  icon: Icons.monitor_heart_outlined,
-                  title: context.l10n.aboutServiceStatus,
-                  subtitle: 'status.zarz.moe',
-                  onTap: () => _launchUrl(context, 'https://status.zarz.moe'),
                   showDivider: true,
                 ),
                 _AboutSettingsItem(

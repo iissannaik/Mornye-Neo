@@ -18,7 +18,7 @@ class MornyeNeoPlayerNavigationMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _MornyePlayerMenuSurface(
+    return _MornyeNeoPlayerMenuSurface(
       child: MornyeNeoContextMenu(
         inheritSurface: true,
         clearGlass: true,
@@ -166,7 +166,7 @@ class MornyeNeoPlayerActionsSheet extends ConsumerWidget {
         subtitle: sleepTimerSubtitle,
       ),
     ];
-    return _MornyePlayerMenuSurface(
+    return _MornyeNeoPlayerMenuSurface(
       child: MornyeNeoContextMenu(
         inheritSurface: true,
         clearGlass: true,
@@ -189,7 +189,7 @@ class MornyeNeoPlayerActionsSheet extends ConsumerWidget {
         (state) => track != null && state.isLoved(track),
       ),
     );
-    return _MornyePlayerMenuSurface(
+    return _MornyeNeoPlayerMenuSurface(
       child: MornyeNeoContextMenu(
         inheritSurface: true,
         clearGlass: true,
@@ -336,8 +336,8 @@ class MornyeNeoPlayerActionsSheet extends ConsumerWidget {
 /// The player is dark in both themes, and so are its menus. Their glass is
 /// clear (`clearGlass`): the page behind colours it, as it colours the rest
 /// of the player, instead of a tint taken from the cover's average.
-class _MornyePlayerMenuSurface extends StatelessWidget {
-  const _MornyePlayerMenuSurface({required this.child});
+class _MornyeNeoPlayerMenuSurface extends StatelessWidget {
+  const _MornyeNeoPlayerMenuSurface({required this.child});
 
   final Widget child;
 

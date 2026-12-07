@@ -80,7 +80,7 @@ class MornyeNeoAlbumPick extends StatefulWidget {
   }
 
   @override
-  State<MornyeNeoAlbumPick> createState() => _MornyeAlbumPickState();
+  State<MornyeNeoAlbumPick> createState() => _MornyeNeoAlbumPickState();
 }
 
 /// One drawn soft copy and what it was drawn from.
@@ -88,7 +88,7 @@ typedef _Soft = ({ui.Image image, Object inputs});
 typedef _SoftKey = (String source, int width, int height);
 typedef _Decode = WeakReference<ImageStreamCompleter>;
 
-class _MornyeAlbumPickState extends State<MornyeNeoAlbumPick>
+class _MornyeNeoAlbumPickState extends State<MornyeNeoAlbumPick>
     with WidgetsBindingObserver {
   /// What a card without a cover, or still waiting for it, is filled with.
   static const _bare = Color(0xff2c2c2e);

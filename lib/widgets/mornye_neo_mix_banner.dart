@@ -257,10 +257,10 @@ class MornyeNeoBannerField extends StatefulWidget {
   final ValueListenable<double>? drift;
 
   @override
-  State<MornyeNeoBannerField> createState() => _MornyeBannerFieldState();
+  State<MornyeNeoBannerField> createState() => _MornyeNeoBannerFieldState();
 }
 
-class _MornyeBannerFieldState extends State<MornyeNeoBannerField> {
+class _MornyeNeoBannerFieldState extends State<MornyeNeoBannerField> {
   ui.FragmentShader? _silk;
 
   @override

@@ -58,7 +58,7 @@ class MornyeNeoCoverGlow extends StatefulWidget {
     required int width,
     required int height,
     required Size artwork,
-  }) => _MornyeCoverGlowState._lowerEdgeColour(
+  }) => _MornyeNeoCoverGlowState._lowerEdgeColour(
     pixels,
     width: width,
     height: height,
@@ -66,13 +66,13 @@ class MornyeNeoCoverGlow extends StatefulWidget {
   );
 
   @override
-  State<MornyeNeoCoverGlow> createState() => _MornyeCoverGlowState();
+  State<MornyeNeoCoverGlow> createState() => _MornyeNeoCoverGlowState();
 }
 
 /// One drawn glow, where on the page it goes and what it was drawn from.
 typedef _Glow = ({ui.Image image, double top, double height, Object inputs});
 
-class _MornyeCoverGlowState extends State<MornyeNeoCoverGlow>
+class _MornyeNeoCoverGlowState extends State<MornyeNeoCoverGlow>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   /// The lightest the one colour may be: the controls' full dark layer
   /// ([MornyeNeoControlsDim]) brings it down to the lightest background white

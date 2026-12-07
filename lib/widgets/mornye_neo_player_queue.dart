@@ -43,10 +43,10 @@ class MornyeNeoPlayerQueue extends ConsumerStatefulWidget {
 
   @override
   ConsumerState<MornyeNeoPlayerQueue> createState() =>
-      _MornyePlayerQueueState();
+      _MornyeNeoPlayerQueueState();
 }
 
-class _MornyePlayerQueueState extends ConsumerState<MornyeNeoPlayerQueue> {
+class _MornyeNeoPlayerQueueState extends ConsumerState<MornyeNeoPlayerQueue> {
   static const _placeId = ValueKey('mornye-player-queue-rows');
   final _listKey = GlobalKey();
 

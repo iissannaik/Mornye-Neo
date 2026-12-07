@@ -24,12 +24,12 @@ class MornyeNeoZoomSource extends StatefulWidget {
   final Widget child;
 
   @override
-  State<MornyeNeoZoomSource> createState() => _MornyeZoomSourceState();
+  State<MornyeNeoZoomSource> createState() => _MornyeNeoZoomSourceState();
 }
 
-class _MornyeZoomSourceState extends State<MornyeNeoZoomSource> {
+class _MornyeNeoZoomSourceState extends State<MornyeNeoZoomSource> {
   /// The card a pointer was just lifted from, until the tap it ends has run.
-  static _MornyeZoomSourceState? _lifted;
+  static _MornyeNeoZoomSourceState? _lifted;
 
   void _handlePointerUp(PointerUpEvent event) {
     _lifted = this;
@@ -59,14 +59,14 @@ class _MornyeZoomSourceState extends State<MornyeNeoZoomSource> {
 final class TappedCard {
   const TappedCard._(this._source);
 
-  final _MornyeZoomSourceState? _source;
+  final _MornyeNeoZoomSourceState? _source;
 }
 
 /// Takes the [MornyeNeoZoomSource] just tapped, if any, so a page opened later
 /// still zooms out of it.
 TappedCard takeTappedCard() {
-  final source = _MornyeZoomSourceState._lifted;
-  _MornyeZoomSourceState._lifted = null;
+  final source = _MornyeNeoZoomSourceState._lifted;
+  _MornyeNeoZoomSourceState._lifted = null;
   return TappedCard._(source);
 }
 

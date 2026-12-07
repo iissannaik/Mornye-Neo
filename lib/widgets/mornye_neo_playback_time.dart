@@ -27,7 +27,7 @@ class MornyeNeoPlaybackTime extends StatefulWidget {
   final bool hours;
 
   @override
-  State<MornyeNeoPlaybackTime> createState() => _MornyePlaybackTimeState();
+  State<MornyeNeoPlaybackTime> createState() => _MornyeNeoPlaybackTimeState();
 }
 
 /// One digit in a slot, moving like an [AnimatedSwitcher] entry: a linear
@@ -50,7 +50,7 @@ class _RollingDigit {
       entering ? math.min(1, from + rolls) : math.max(0, from - rolls);
 }
 
-class _MornyePlaybackTimeState extends State<MornyeNeoPlaybackTime> {
+class _MornyeNeoPlaybackTimeState extends State<MornyeNeoPlaybackTime> {
   static const _roll = Duration(milliseconds: 280);
 
   // Measures roll time; a loop far longer than a roll never wraps within one.

@@ -30,10 +30,10 @@ class MornyeNeoGlassPress extends StatefulWidget {
   final bool enabled;
 
   @override
-  State<MornyeNeoGlassPress> createState() => _MornyeGlassPressState();
+  State<MornyeNeoGlassPress> createState() => _MornyeNeoGlassPressState();
 }
 
-class _MornyeGlassPressState extends State<MornyeNeoGlassPress>
+class _MornyeNeoGlassPressState extends State<MornyeNeoGlassPress>
     with SingleTickerProviderStateMixin {
   late final AnimationController _press = AnimationController.unbounded(
     vsync: this,

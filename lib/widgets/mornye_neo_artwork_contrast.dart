@@ -78,7 +78,7 @@ class MornyeNeoArtworkContrast extends StatefulWidget {
 
   @visibleForTesting
   static int debugReadbackCount(GlobalKey key) =>
-      (key.currentState! as _MornyeArtworkContrastState)._readbacks;
+      (key.currentState! as _MornyeNeoArtworkContrastState)._readbacks;
 
   @visibleForTesting
   static Future<ui.Image> Function(RenderRepaintBoundary, double)?
@@ -86,10 +86,10 @@ class MornyeNeoArtworkContrast extends StatefulWidget {
 
   @override
   State<MornyeNeoArtworkContrast> createState() =>
-      _MornyeArtworkContrastState();
+      _MornyeNeoArtworkContrastState();
 }
 
-class _MornyeArtworkContrastState extends State<MornyeNeoArtworkContrast>
+class _MornyeNeoArtworkContrastState extends State<MornyeNeoArtworkContrast>
     with WidgetsBindingObserver {
   final _background = GlobalKey();
   Timer? _timer;

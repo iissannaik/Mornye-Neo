@@ -57,10 +57,10 @@ class MornyeNeoPlayerFavoriteButton extends ConsumerStatefulWidget {
 
   @override
   ConsumerState<MornyeNeoPlayerFavoriteButton> createState() =>
-      _MornyePlayerFavoriteButtonState();
+      _MornyeNeoPlayerFavoriteButtonState();
 }
 
-class _MornyePlayerFavoriteButtonState
+class _MornyeNeoPlayerFavoriteButtonState
     extends ConsumerState<MornyeNeoPlayerFavoriteButton> {
   bool _saving = false;
 

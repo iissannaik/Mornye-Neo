@@ -54,10 +54,10 @@ class MornyeNeoLandscapePlayer extends StatefulWidget {
 
   @override
   State<MornyeNeoLandscapePlayer> createState() =>
-      _MornyeLandscapePlayerState();
+      _MornyeNeoLandscapePlayerState();
 }
 
-class _MornyeLandscapePlayerState extends State<MornyeNeoLandscapePlayer> {
+class _MornyeNeoLandscapePlayerState extends State<MornyeNeoLandscapePlayer> {
   /// The height a short window needs over its actions to keep the volume row
   /// under the transport: with less, the hardware buttons set the volume.
   static const double _volumeRoom = 160;

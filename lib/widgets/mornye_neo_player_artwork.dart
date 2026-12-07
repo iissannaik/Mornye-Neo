@@ -36,10 +36,11 @@ class MornyeNeoPlayerArtwork extends ConsumerStatefulWidget {
 
   @override
   ConsumerState<MornyeNeoPlayerArtwork> createState() =>
-      _MornyePlayerArtworkState();
+      _MornyeNeoPlayerArtworkState();
 }
 
-class _MornyePlayerArtworkState extends ConsumerState<MornyeNeoPlayerArtwork> {
+class _MornyeNeoPlayerArtworkState
+    extends ConsumerState<MornyeNeoPlayerArtwork> {
   final _shown = ShownArtworkVideo();
 
   @override

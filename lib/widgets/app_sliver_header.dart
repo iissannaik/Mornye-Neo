@@ -288,7 +288,7 @@ class AppSliverHeader extends StatelessWidget {
     }
     // Mornye Neo desktop pages take a 52pt toolbar with a small title.
     if (_showLeading && context.isMornye && isDesktopPlatform) {
-      return _MornyeDesktopToolbar(
+      return _MornyeNeoDesktopToolbar(
         title: title,
         actions: actions,
         band: desktopBand,
@@ -354,7 +354,9 @@ class AppSliverHeader extends StatelessWidget {
         (actions?.isEmpty ?? true);
     // Only its own toolbar row stays, when it has one.
     final toolbar = desktopRoot ? desktopToolbar : null;
-    final toolbarExtent = toolbar == null ? 0.0 : _MornyeDesktopToolbar.height;
+    final toolbarExtent = toolbar == null
+        ? 0.0
+        : _MornyeNeoDesktopToolbar.height;
     final maxHeight = toolbar == null
         ? expandedHeight + (titleLed ? 0 : topPadding)
         : math.max(
@@ -682,8 +684,8 @@ class SidebarRootPage extends InheritedWidget {
 /// The Mornye Neo desktop page toolbar, as in the reference app: a pinned 52pt
 /// row, optionally on a band a step lighter than the page with a hairline
 /// under it, a 13pt secondary title and round glass buttons.
-class _MornyeDesktopToolbar extends StatelessWidget {
-  const _MornyeDesktopToolbar({
+class _MornyeNeoDesktopToolbar extends StatelessWidget {
+  const _MornyeNeoDesktopToolbar({
     required this.title,
     required this.actions,
     required this.leading,

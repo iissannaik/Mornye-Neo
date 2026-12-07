@@ -302,7 +302,7 @@ class TrackListSkeleton extends StatelessWidget {
               if (showCoverHeader)
                 const _CollectionHeaderSkeleton(showSubtitle: false),
               for (var index = 0; index < itemCount; index++)
-                _MornyeTrackSkeleton(
+                _MornyeNeoTrackSkeleton(
                   numbered: false,
                   index: index,
                   showPreview: true,
@@ -479,7 +479,7 @@ class AlbumTrackListSkeleton extends StatelessWidget {
             children: [
               if (showCoverHeader) const _CollectionHeaderSkeleton(),
               for (var index = 0; index < itemCount; index++)
-                _MornyeTrackSkeleton(
+                _MornyeNeoTrackSkeleton(
                   numbered: true,
                   index: index,
                   showPreview: true,
@@ -1017,7 +1017,7 @@ class ArtistScreenSkeleton extends StatelessWidget {
                   child: SkeletonBox(width: 110, height: 24, borderRadius: 4),
                 ),
                 for (var index = 0; index < _popularCount; index++)
-                  _MornyeTrackSkeleton(numbered: false, index: index),
+                  _MornyeNeoTrackSkeleton(numbered: false, index: index),
               ],
               const Padding(
                 padding: EdgeInsets.fromLTRB(20, 24, 20, 12),
@@ -1188,8 +1188,8 @@ class _ArtistAlbumShelfSkeleton extends StatelessWidget {
   }
 }
 
-class _MornyeTrackSkeleton extends StatelessWidget {
-  const _MornyeTrackSkeleton({
+class _MornyeNeoTrackSkeleton extends StatelessWidget {
+  const _MornyeNeoTrackSkeleton({
     required this.numbered,
     required this.index,
     this.showPreview = false,

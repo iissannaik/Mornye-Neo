@@ -47,7 +47,8 @@ class MornyeNeoMovingBackdrop extends StatefulWidget {
   static const loop = Duration(seconds: 60);
 
   @override
-  State<MornyeNeoMovingBackdrop> createState() => _MornyeMovingBackdropState();
+  State<MornyeNeoMovingBackdrop> createState() =>
+      _MornyeNeoMovingBackdropState();
 }
 
 /// One cover's soft copy and its two patches.
@@ -61,7 +62,7 @@ extension on _Fields {
   }
 }
 
-class _MornyeMovingBackdropState extends State<MornyeNeoMovingBackdrop>
+class _MornyeNeoMovingBackdropState extends State<MornyeNeoMovingBackdrop>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   /// The side of each drawn image: nothing in one is finer than its blur.
   static const _extent = 192;
@@ -373,8 +374,8 @@ class _Drift extends CustomPainter {
   static final _source = Rect.fromLTWH(
     0,
     0,
-    _MornyeMovingBackdropState._extent.toDouble(),
-    _MornyeMovingBackdropState._extent.toDouble(),
+    _MornyeNeoMovingBackdropState._extent.toDouble(),
+    _MornyeNeoMovingBackdropState._extent.toDouble(),
   );
 
   @override

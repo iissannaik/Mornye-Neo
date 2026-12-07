@@ -29,6 +29,8 @@ dependencies:
   # Keep the compatibility release until old encrypted installs can be migrated.
   flutter_secure_storage: 10.3.4
   path_provider: ^2.1.6
+  # Resolves the Windows Music known folder in lib/utils/desktop_folders.dart.
+  path_provider_windows: ^2.3.0
   path: ^1.9.1
   # Desktop backend library bindings (lib/services/backend).
   ffi: ^2.2.0

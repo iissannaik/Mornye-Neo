@@ -25,8 +25,9 @@ Widget formDragProxy(Widget child, int index, Animation<double> animation) =>
 /// the desktop form.
 ReorderItemProxyDecorator priorityDragProxy(BuildContext context) {
   if (MornyeNeoSettingsForm.of(context)) return formDragProxy;
-  if (!MornyeNeoSettingsTheme.desktopList(context))
+  if (!MornyeNeoSettingsTheme.desktopList(context)) {
     return ScaledDragProxy.plain;
+  }
   // The dragged row builds outside the page, so it takes the page's themes.
   final themes = InheritedTheme.capture(from: context, to: null);
   return (child, index, animation) =>
@@ -289,8 +290,9 @@ class ReorderablePriorityItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (form) return _formRow(context);
-    if (MornyeNeoSettingsTheme.desktopList(context))
+    if (MornyeNeoSettingsTheme.desktopList(context)) {
       return _desktopRow(context);
+    }
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 

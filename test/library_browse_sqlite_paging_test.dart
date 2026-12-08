@@ -70,9 +70,11 @@ void main() {
       container.listen(provider, (_, _) {});
       await container.read(provider.future);
       final notifier = container.read(provider.notifier);
-      while (container.read(provider).requireValue.entries.length < 1000) {
+      while (container.read(provider).requireValue.entries.length < 1000 &&
+          container.read(provider).requireValue.hasMore) {
         await notifier.loadMore();
       }
+      expect(container.read(provider).requireValue.entries, hasLength(1000));
       await db.rawUpdate('UPDATE library SET album_name=? WHERE album_key=?', [
         'Fresh album',
         'album 0000|artist 0000',

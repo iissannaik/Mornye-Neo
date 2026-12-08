@@ -183,12 +183,12 @@ void main() {
     // picture is read outside it, and kept while the row is built.
     Future<void> settle() async {
       debugPrint('ARTIST_PIC: settle start');
+      await tester.pump();
+      // Let the store's real file reads finish, then pump the fake zone so
+      // the provider rebuilds with their result.
       await tester.runAsync(
-        () => pictures
-            .read(libraryArtistPictureProvider(_artist).future)
-            .timeout(const Duration(seconds: 10)),
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
       );
-      debugPrint('ARTIST_PIC: settle read done');
       await tester.pump();
       debugPrint('ARTIST_PIC: settle pump done');
     }

@@ -113,9 +113,7 @@ void main() {
     );
     await tester.pump();
 
-    final method = _donate.methods.firstWhere(
-      (method) => method.isWallet,
-    );
+    final method = _donate.methods.firstWhere((method) => method.isWallet);
     final row = find.text(method.title);
     await tester.ensureVisible(row);
     await tester.pump();

@@ -246,30 +246,27 @@ void main() {
       },
     );
 
-    test(
-      'a saved repository list is reused offline',
-      () async {
-        // Saved by an earlier build, which read the same repository.
-        SharedPreferences.setMockInitialValues({
-          'update_checker_releases_json': jsonEncode([release()]),
-          'update_checker_releases_etag': '"main"',
-        });
-        final headers = <Map<String, String>>[];
-        final offline = UpdateChecker(
-          installedVersion: '5.2.1',
-          host: _appImageHost,
-          client: MockClient((request) async {
-            headers.add(request.headers);
-            throw http.ClientException('Offline');
-          }),
-        );
-        expect(
-          (await offline.checkForUpdate())?.assetName,
-          'Mornye Neo-$_version-linux-x86_64.AppImage',
-        );
-        expect(headers.single.containsKey('If-None-Match'), isTrue);
-      },
-    );
+    test('a saved repository list is reused offline', () async {
+      // Saved by an earlier build, which read the same repository.
+      SharedPreferences.setMockInitialValues({
+        'update_checker_releases_json': jsonEncode([release()]),
+        'update_checker_releases_etag': '"main"',
+      });
+      final headers = <Map<String, String>>[];
+      final offline = UpdateChecker(
+        installedVersion: '5.2.1',
+        host: _appImageHost,
+        client: MockClient((request) async {
+          headers.add(request.headers);
+          throw http.ClientException('Offline');
+        }),
+      );
+      expect(
+        (await offline.checkForUpdate())?.assetName,
+        'Mornye Neo-$_version-linux-x86_64.AppImage',
+      );
+      expect(headers.single.containsKey('If-None-Match'), isTrue);
+    });
 
     test('an AppImage gets its package, checksums and target path', () async {
       final update = await checker(_appImageHost).checkForUpdate();

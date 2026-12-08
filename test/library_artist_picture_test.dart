@@ -182,7 +182,6 @@ void main() {
     // The store reads real files, which the test clock does not run: the
     // picture is read outside it, and kept while the row is built.
     Future<void> settle() async {
-      debugPrint('ARTIST_PIC: settle start');
       await tester.pump();
       // Let the store's real file reads finish, then pump the fake zone so
       // the provider rebuilds with their result.
@@ -190,7 +189,6 @@ void main() {
         () => Future<void>.delayed(const Duration(milliseconds: 50)),
       );
       await tester.pump();
-      debugPrint('ARTIST_PIC: settle pump done');
     }
 
     // Start the store's index future in the real async zone: the provider
@@ -234,35 +232,27 @@ void main() {
         action.label,
     ];
     Future<void> select(String label) => tester.runAsync(() async {
-      debugPrint('ARTIST_PIC: select start $label');
       final action = artistPictureMenuActions(
         rowContext,
         rowRef,
         _artist,
       ).firstWhere((action) => action.label == label);
-      debugPrint('ARTIST_PIC: action found');
       // The action is async, but ContextMenuAction types it as VoidCallback.
       final result = (action.onSelected as dynamic)();
       if (result is Future) {
         await result.timeout(const Duration(seconds: 10));
       }
-      debugPrint('ARTIST_PIC: onSelected done');
       // What follows the awaited step in the action.
       await Future<void>.delayed(const Duration(milliseconds: 50));
-      debugPrint('ARTIST_PIC: select done');
     });
 
     await settle();
-    debugPrint('ARTIST_PIC: first settled');
     expect(find.text('own cover'), findsOneWidget);
     expect(labels(), ['Choose Picture']);
 
     debugArtistPicturePicker = (_) async => source.path;
-    debugPrint('ARTIST_PIC: choosing');
     await select('Choose Picture');
-    debugPrint('ARTIST_PIC: chosen');
     await settle();
-    debugPrint('ARTIST_PIC: after chosen settle');
     final chosen = await tester.runAsync(() => store.customPath(_artist));
     expect(
       tester
@@ -275,9 +265,7 @@ void main() {
     expect(labels(), ['Choose Picture', 'Remove Picture']);
 
     await select('Remove Picture');
-    debugPrint('ARTIST_PIC: removed');
     await settle();
-    debugPrint('ARTIST_PIC: after removed settle');
     expect(find.byType(LocalOrNetworkCoverImage), findsNothing);
     expect(find.text('own cover'), findsOneWidget);
     expect(labels(), ['Choose Picture']);

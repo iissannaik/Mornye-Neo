@@ -62,12 +62,20 @@ class LibraryQueueStore {
     List<String> local = const [],
   }) =>
       '''
-    SELECT album_key, SUM(n) AS total, COUNT(*) AS sources FROM (
-      SELECT h.album_key, COUNT(*) AS n FROM history_db.history h
-      ${history.isEmpty ? '' : 'WHERE ${history.join(' AND ')}'} GROUP BY h.album_key
+    SELECT album_key, COUNT(DISTINCT track_key) AS total, COUNT(DISTINCT source) AS sources FROM (
+      SELECT h.album_key, 'history' AS source,
+        CASE WHEN COALESCE(h.track_number, 0) > 0
+          THEN COALESCE(h.disc_number, 0) || ':' || h.track_number
+          ELSE COALESCE(NULLIF(h.track_name_norm, ''), h.file_path) END AS track_key
+      FROM history_db.history h
+      ${history.isEmpty ? '' : 'WHERE ${history.join(' AND ')}'}
       UNION ALL
-      SELECT l.album_key, COUNT(*) AS n FROM ${LibrarySchema.visibleView} l
-      WHERE ${[_notShadowedByHistory('l'), ...local].join(' AND ')} GROUP BY l.album_key
+      SELECT l.album_key, 'local' AS source,
+        CASE WHEN COALESCE(l.track_number, 0) > 0
+          THEN COALESCE(l.disc_number, 0) || ':' || l.track_number
+          ELSE COALESCE(NULLIF(l.track_name_norm, ''), l.file_path) END AS track_key
+      FROM ${LibrarySchema.visibleView} l
+      WHERE ${[_notShadowedByHistory('l'), ...local].join(' AND ')}
     ) GROUP BY album_key
   ''';
 
@@ -948,10 +956,10 @@ class LibraryQueueStore {
           : '';
       return '''
         SELECT * FROM (
-          SELECT CASE WHEN ${unfiltered ? 'COUNT(*)' : 'inventory.sources'} > 1 THEN 'mixed' ELSE MIN(queue_source) END AS queue_source,
+          SELECT CASE WHEN inventory.sources > 1 THEN 'mixed' ELSE MIN(queue_source) END AS queue_source,
             album_key, MIN(album_name) AS album_name, MIN(artist_name) AS artist_name,
             MAX(cover_url) AS cover_url, MAX(cover_path) AS cover_path,
-            MAX(sample_file_path) AS sample_file_path, MAX(track_count) AS track_count,
+            MAX(sample_file_path) AS sample_file_path, inventory.total AS track_count,
             MAX(album_completeness) AS album_completeness,
             MAX(album_present_tracks) AS album_present_tracks,
             MAX(album_expected_tracks) AS album_expected_tracks,
@@ -964,9 +972,9 @@ class LibraryQueueStore {
             MAX(sort_genre) AS sort_genre
             ${isLibrarySizeSort(request.sortMode) ? ', MAX(sort_size_unknown) AS sort_size_unknown, SUM(sort_size) AS sort_size' : ''}
           FROM (${parts.join(' UNION ALL ')})
-          ${unfiltered ? '' : 'JOIN (${_albumInventory()}) inventory USING (album_key)'}
+          JOIN (${_albumInventory()}) inventory USING (album_key)
           GROUP BY album_key
-          HAVING ${unfiltered ? 'SUM(track_count)' : 'inventory.total'} > $minimumTracks
+          HAVING inventory.total > $minimumTracks
         ) ${cursor.isEmpty ? '' : 'WHERE $cursor'}
       ''';
     }

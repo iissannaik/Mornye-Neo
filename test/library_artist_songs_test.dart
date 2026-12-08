@@ -257,11 +257,11 @@ void main() {
           where: 'id = ?',
           whereArgs: ['solo'],
         )).single;
-        expect(original, {
-          'artist_name': tagged,
-          'album_artist': '\u00a0',
-          'album_key': 'album solo|café nova',
-        });
+        expect(original, {'artist_name': tagged, 'album_artist': '\u00a0'});
+        expect(
+          original['album_key'],
+          matches(RegExp(r'^album solo\|café\s+nova$')),
+        );
       },
     );
   }

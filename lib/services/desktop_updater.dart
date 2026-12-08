@@ -24,7 +24,7 @@ class DesktopUpdateException implements Exception {
 class DesktopUpdater {
   static const _streamIdleTimeout = Duration(seconds: 60);
   static final _sha256Pattern = RegExp(r'^[a-f0-9]{64}$');
-  static final _safeName = RegExp(r'^[A-Za-z0-9][A-Za-z0-9._-]*$');
+  static final _safeName = RegExp(r'^[A-Za-z0-9][A-Za-z0-9 ._-]*$');
 
   final http.Client? _client;
   final Directory? _downloadDirectory;

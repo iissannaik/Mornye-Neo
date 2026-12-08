@@ -810,7 +810,7 @@ class _BarGlass extends StatelessWidget {
         foregroundColor: Theme.of(context).colorScheme.onSurface,
         minimumSize: const Size.square(AppSliverHeader._barButton),
         iconSize: 22,
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        tapTargetSize: MaterialTapTargetSize.padded,
       ).merge(IconButtonTheme.of(context).style),
     ),
     child: MornyeNeoActionCapsule(

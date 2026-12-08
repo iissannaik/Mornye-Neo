@@ -247,9 +247,9 @@ void main() {
     );
 
     test(
-      'a main repository list saved before the split is not reused',
+      'a saved repository list is reused offline',
       () async {
-        // Saved by an earlier desktop build, which read the main repository.
+        // Saved by an earlier build, which read the same repository.
         SharedPreferences.setMockInitialValues({
           'update_checker_releases_json': jsonEncode([release()]),
           'update_checker_releases_etag': '"main"',
@@ -263,15 +263,11 @@ void main() {
             throw http.ClientException('Offline');
           }),
         );
-        expect(await offline.checkForUpdate(), isNull);
-        expect(headers.single.containsKey('If-None-Match'), isFalse);
-
-        // A list fetched from the desktop repository is reused offline.
-        await checker(_appImageHost).checkForUpdate();
         expect(
           (await offline.checkForUpdate())?.assetName,
           'Mornye Neo-$_version-linux-x86_64.AppImage',
         );
+        expect(headers.single.containsKey('If-None-Match'), isTrue);
       },
     );
 

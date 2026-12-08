@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -119,12 +120,14 @@ void main() {
         }),
       );
       await tester.pumpWidget(
-        MaterialApp(
-          theme: MornyeNeoTheme.build(brightness),
-          localizationsDelegates: appLocalizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('id'),
-          home: DonatePage(remoteConfigService: service),
+        ProviderScope(
+          child: MaterialApp(
+            theme: MornyeNeoTheme.build(brightness),
+            localizationsDelegates: appLocalizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: const Locale('id'),
+            home: DonatePage(remoteConfigService: service),
+          ),
         ),
       );
       await tester.pumpAndSettle();
@@ -159,7 +162,9 @@ void main() {
         ),
       );
       await tester.pumpWidget(
-        MaterialApp(home: DonatePage(remoteConfigService: service)),
+        ProviderScope(
+          child: MaterialApp(home: DonatePage(remoteConfigService: service)),
+        ),
       );
       await tester.pumpAndSettle();
       expect(find.text('Monthly development goal'), findsNothing);
@@ -193,7 +198,9 @@ void main() {
         ),
       );
       await tester.pumpWidget(
-        MaterialApp(home: DonatePage(remoteConfigService: service)),
+        ProviderScope(
+          child: MaterialApp(home: DonatePage(remoteConfigService: service)),
+        ),
       );
       await tester.pumpAndSettle();
       expect(find.text(r'$90.00 / $1,000.00'), findsOneWidget);
@@ -295,7 +302,9 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(home: DonatePage(remoteConfigService: service)),
+      ProviderScope(
+        child: MaterialApp(home: DonatePage(remoteConfigService: service)),
+      ),
     );
     await tester.pump();
 

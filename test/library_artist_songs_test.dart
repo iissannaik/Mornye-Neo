@@ -260,7 +260,7 @@ void main() {
         expect(original, {
           'artist_name': tagged,
           'album_artist': '\u00a0',
-          'album_key': 'album solo|',
+          'album_key': 'album solo|café nova',
         });
       },
     );

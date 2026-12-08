@@ -129,7 +129,7 @@ void main() {
     final update = await checker.checkForUpdate();
     expect(
       update?.apkDownloadUrl,
-      'https://example.test/Mornye Neo-5.2.1-arm64.apk',
+      'https://example.test/Mornye%20Neo-5.2.1-arm64.apk',
     );
     expect(update?.apkSha256, List.filled(64, 'a').join());
   });

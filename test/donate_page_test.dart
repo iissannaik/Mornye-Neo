@@ -10,14 +10,38 @@ import 'package:mornye_neo/utils/desktop_platform.dart';
 import 'package:mornye_neo/widgets/app_content_card.dart';
 import 'package:mornye_neo/widgets/settings_form.dart';
 
-/// Keeps the built-in methods: no cache, no network.
+/// Test donation methods: no cache, no network.
+final _donate = DonateConfig.fromJson({
+  'enabled': true,
+  'title': 'Support Mornye Neo',
+  'methods': [
+    {
+      'id': 'ko-fi',
+      'title': 'Ko-fi',
+      'subtitle': 'ko-fi.com/example',
+      'url': 'https://ko-fi.com/example',
+      'icon': 'kofi',
+    },
+    {
+      'id': 'usdt-trc20',
+      'title': 'USDT (TRC20)',
+      'subtitle': 'TExampleWallet',
+      'wallet_address': 'TExampleWallet',
+    },
+  ],
+});
+
 class _OfflineConfig extends AppRemoteConfigService {
   @override
   Future<RemoteConfigSnapshot?> readCachedConfig() async => null;
 
   @override
   Future<RemoteConfigSnapshot?> fetchConfigSnapshot({String? locale}) async =>
-      null;
+      RemoteConfigSnapshot(
+        config: AppRemoteConfig(donate: _donate),
+        rawJson: 'test-config',
+        changed: false,
+      );
 }
 
 void main() {
@@ -49,7 +73,7 @@ void main() {
     );
     await tester.pump();
 
-    final method = DonateConfig.fallback().methods.firstWhere(
+    final method = _donate.methods.firstWhere(
       (method) => !method.isWallet && (method.url ?? '').isNotEmpty,
     );
     final row = find.text(method.title);
@@ -89,7 +113,7 @@ void main() {
     );
     await tester.pump();
 
-    final method = DonateConfig.fallback().methods.firstWhere(
+    final method = _donate.methods.firstWhere(
       (method) => method.isWallet,
     );
     final row = find.text(method.title);
@@ -151,7 +175,7 @@ void main() {
     );
     await tester.pump();
 
-    final methods = DonateConfig.fallback().methods;
+    final methods = _donate.methods;
     expect(find.byType(SettingsFormLinkRow), findsNWidgets(methods.length));
     expect(find.byType(AppContentCard), findsNothing);
 

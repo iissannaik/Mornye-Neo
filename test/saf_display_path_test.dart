@@ -94,7 +94,7 @@ void main() {
     test('normalizes an external-storage document URI', () {
       const uri =
           'content://com.android.externalstorage.documents/'
-          'document/primary%3AMusic%2FMornye%2FSong.flac';
+          'document/primary%3AMusic%2FMornye%20Neo%2FSong.flac';
 
       expect(
         formatSafUriForDisplay(uri),

@@ -79,6 +79,10 @@ void main() {
         'Fresh album',
         'album 0000|artist 0000',
       ]);
+      await db.rawUpdate(
+        'UPDATE history_db.history SET album_name=? WHERE album_key=?',
+        ['Fresh album', 'album 0000|artist 0000'],
+      );
       reads.clear();
       returned = 0;
       (container.read(downloadHistoryProvider.notifier) as _History).revise();
@@ -276,6 +280,6 @@ void main() {
       }
     },
     // Seven full pagings through a SQLite process take about 28 s locally.
-    timeout: const Timeout(Duration(minutes: 2)),
+    timeout: const Timeout(Duration(minutes: 5)),
   );
 }

@@ -113,9 +113,7 @@ class ArtistPictureStore {
     final key = libraryArtistKey(artist);
     if (key.isEmpty) return Future.value();
     return _writing = _writing.then((_) async {
-      stderr.writeln('STORE: update callback');
       final records = await _records;
-      stderr.writeln('STORE: records read');
       final next = change(records[key] ?? const ArtistPictureRecord());
       if (next.isEmpty) {
         records.remove(key);
@@ -123,7 +121,6 @@ class ArtistPictureStore {
         records[key] = next;
       }
       final root = await _root;
-      stderr.writeln('STORE: update root');
       await root.create(recursive: true);
       final draft = File(p.join(root.path, 'index.json.tmp'));
       await draft.writeAsString(
@@ -131,9 +128,7 @@ class ArtistPictureStore {
           for (final entry in records.entries) entry.key: entry.value.toJson(),
         }),
       );
-      stderr.writeln('STORE: update wrote');
       await draft.rename(p.join(root.path, 'index.json'));
-      stderr.writeln('STORE: update renamed');
     });
   }
 
@@ -155,20 +150,16 @@ class ArtistPictureStore {
   Future<String> setCustom(String artist, String sourcePath) async {
     final key = libraryArtistKey(artist);
     if (key.isEmpty) throw ArgumentError.value(artist, 'artist');
-    stderr.writeln('STORE: root');
     final root = await _root;
-    stderr.writeln('STORE: create');
     await root.create(recursive: true);
     // A new name each time: a replaced picture never shows from a cache.
     final digest = sha1.convert(utf8.encode(key)).toString().substring(0, 16);
     final name = '$digest-${DateTime.now().microsecondsSinceEpoch}.jpg';
     final path = p.join(root.path, name);
-    stderr.writeln('STORE: resize');
     if (!await _resize(sourcePath, path)) {
       await deleteFileQuietly(File(path));
       throw StateError('Unable to read the chosen picture');
     }
-    stderr.writeln('STORE: update');
     String? previous;
     await _update(artist, (record) {
       previous = record.custom;
@@ -178,11 +169,9 @@ class ArtistPictureStore {
         lookedUp: record.lookedUp,
       );
     });
-    stderr.writeln('STORE: updated');
     if (previous != null && previous != name) {
       await deleteFileQuietly(File(p.join(root.path, previous)));
     }
-    stderr.writeln('STORE: done');
     return path;
   }
 

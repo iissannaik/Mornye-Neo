@@ -193,6 +193,10 @@ void main() {
       debugPrint('ARTIST_PIC: settle pump done');
     }
 
+    // Start the store's index future in the real async zone: the provider
+    // below is built in the fake test zone, and awaiting its future from
+    // runAsync would otherwise wait on the test clock.
+    await tester.runAsync(() => store.read(_artist));
     pictures.listen(libraryArtistPictureProvider(_artist), (_, _) {});
     await settle();
     await tester.pumpWidget(

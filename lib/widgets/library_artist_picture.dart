@@ -81,16 +81,22 @@ List<ContextMenuAction> artistPictureMenuActions(
       label: l10n.libraryArtistChoosePicture,
       onSelected: () async {
         final failed = l10n.libraryArtistPictureFailed;
+        debugPrint('ARTIST_MENU: create temp');
         final scratch = await Directory.systemTemp.createTemp(
           'mornye_artist_picture_',
         );
         try {
+          debugPrint('ARTIST_MENU: open picker');
           final path = await (debugArtistPicturePicker ?? _pickImage)(scratch);
+          debugPrint('ARTIST_MENU: picked $path');
           if (path == null) return;
+          debugPrint('ARTIST_MENU: set custom');
           await container
               .read(artistPictureStoreProvider)
               .setCustom(artist, path);
+          debugPrint('ARTIST_MENU: set done');
           container.invalidate(libraryArtistPictureProvider(artist));
+          debugPrint('ARTIST_MENU: invalidated');
         } catch (error) {
           _log.w('Could not keep an artist picture: ${error.runtimeType}');
           if (context.mounted) {
@@ -98,7 +104,9 @@ List<ContextMenuAction> artistPictureMenuActions(
           }
         } finally {
           try {
+            debugPrint('ARTIST_MENU: delete scratch');
             await scratch.delete(recursive: true);
+            debugPrint('ARTIST_MENU: scratch deleted');
           } catch (_) {
             // The picture is already copied into app storage.
           }

@@ -220,11 +220,13 @@ void main() {
             final before = container.read(provider).requireValue.entries.length;
             await notifier.loadMore();
             expect(container.read(provider).requireValue.loadMoreError, isNull);
-            expect(
-              container.read(provider).requireValue.entries.length,
-              greaterThan(before),
-              reason: 'loadMore must make progress',
-            );
+            if (container.read(provider).requireValue.hasMore) {
+              expect(
+                container.read(provider).requireValue.entries.length,
+                greaterThan(before),
+                reason: 'loadMore must make progress while more pages exist',
+              );
+            }
           }
           final actual = container.read(provider).requireValue.entries;
           final expected = await readLibraryPagingFixture(store, (

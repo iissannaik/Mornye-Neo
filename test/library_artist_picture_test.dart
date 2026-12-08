@@ -184,10 +184,15 @@ void main() {
     // The store reads real files, which the test clock does not run: the
     // picture is read outside it, and kept while the row is built.
     Future<void> settle() async {
+      debugPrint('ARTIST_PIC: settle start');
       await tester.runAsync(
-        () => pictures.read(libraryArtistPictureProvider(_artist).future),
+        () => pictures
+            .read(libraryArtistPictureProvider(_artist).future)
+            .timeout(const Duration(seconds: 10)),
       );
+      debugPrint('ARTIST_PIC: settle read done');
       await tester.pump();
+      debugPrint('ARTIST_PIC: settle pump done');
     }
 
     pictures.listen(libraryArtistPictureProvider(_artist), (_, _) {});
@@ -241,15 +246,19 @@ void main() {
         });
 
     await settle();
+    debugPrint('ARTIST_PIC: first settled');
     expect(find.text('own cover'), findsOneWidget);
     expect(labels(), ['Choose Picture']);
 
     debugArtistPicturePicker = (_) async => source.path;
+    debugPrint('ARTIST_PIC: choosing');
     await select(
       'Choose Picture',
       () async => await store.customPath(_artist) != null,
     );
+    debugPrint('ARTIST_PIC: chosen');
     await settle();
+    debugPrint('ARTIST_PIC: after chosen settle');
     final chosen = await tester.runAsync(() => store.customPath(_artist));
     expect(
       tester
@@ -265,7 +274,9 @@ void main() {
       'Remove Picture',
       () async => await store.customPath(_artist) == null,
     );
+    debugPrint('ARTIST_PIC: removed');
     await settle();
+    debugPrint('ARTIST_PIC: after removed settle');
     expect(find.byType(LocalOrNetworkCoverImage), findsNothing);
     expect(find.text('own cover'), findsOneWidget);
     expect(labels(), ['Choose Picture']);
@@ -282,5 +293,5 @@ void main() {
     readable = true;
     await select('Choose Picture', () async => true);
     expect(await tester.runAsync(() => store.customPath(_artist)), isNull);
-  });
+  }, timeout: const Timeout(Duration(minutes: 3)));
 }

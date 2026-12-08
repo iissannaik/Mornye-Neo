@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart'
     show MethodCall, StandardMethodCodec, SystemChannels;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -217,7 +218,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Appearance'));
     await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
+    final error = tester.takeException();
+    if (error != null) {
+      debugPrint('SETTINGS_OVERFLOW: $error');
+      debugDumpRenderTree();
+    }
+    expect(error, isNull);
     expect(findByTooltip('Back'), findsOneWidget);
   });
 

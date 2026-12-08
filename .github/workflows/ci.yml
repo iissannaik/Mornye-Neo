@@ -91,6 +91,7 @@ jobs:
 
   flutter:
     name: Flutter analyze & test
+    timeout-minutes: 120
     runs-on: ubuntu-latest
     needs: changes
     if: needs.changes.outputs.dart == 'true'
@@ -139,6 +140,7 @@ jobs:
 
   rust:
     name: Rust checks & Android libraries
+    timeout-minutes: 60
     runs-on: ubuntu-latest
     needs: changes
     if: needs.changes.outputs.rust == 'true'
@@ -173,6 +175,7 @@ jobs:
 
   android:
     name: Android Rust builds & native tests
+    timeout-minutes: 90
     runs-on: ubuntu-latest
     needs: changes
     if: needs.changes.outputs.android == 'true'

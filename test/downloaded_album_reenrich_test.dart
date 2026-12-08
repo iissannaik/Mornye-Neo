@@ -299,6 +299,8 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.scrollUntilVisible(find.text('Track'), 200);
+        await tester.ensureVisible(find.text('Track'));
+        await tester.pumpAndSettle();
         await tester.longPress(find.text('Track'));
         await tester.pumpAndSettle();
         final l10n = AppLocalizations.of(

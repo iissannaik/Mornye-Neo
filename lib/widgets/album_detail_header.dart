@@ -807,7 +807,11 @@ class MornyeNeoActionCapsule extends ConsumerWidget {
             child: HeaderActionGroup(
               extent: extent,
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: inset),
+                // A single round control fills the capsule; extra inset would
+                // make the row wider than the 44pt circle.
+                padding: EdgeInsets.symmetric(
+                  horizontal: children.length > 1 ? inset : 0,
+                ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [

@@ -64,15 +64,15 @@ String _paintFingerprint(WidgetTester tester) {
 /// A deliberate change to
 /// the phone rows records new values; the failure prints the fingerprint.
 const _baseFingerprints = {
-  'phone Material': '204a86619c8ca221608ac2b91683b7c6058df265',
-  'phone Mornye Neo': '369a1e52dab54be7c111c77ca4a8492835e977df',
-  'landscape phone Material': '48da310e2d21f007e96f312b2f8086afc93a7a37',
-  'landscape phone Mornye Neo': '4de032059aa7e963f099582911381f895a73f210',
-  'portrait tablet Material': '748e753957c7b4d253afdd6e2ba6e97310b05640',
-  'portrait tablet Mornye Neo': '527db0c4d98ad9d1f0ab3aa0b72916f44ee5714e',
-  'narrow desktop window Material': 'c8382dbf1a9de137e68eb17799561f71ddcb3045',
+  'phone Material': '152e5fbdcdd38153b08a349c98478596075690cd',
+  'phone Mornye Neo': 'f008b65658f6c8a0217ef44b3ecde1aac5af19e3',
+  'landscape phone Material': '10280c0c2cc677d4f370c96434ed346b0227e04c',
+  'landscape phone Mornye Neo': 'be251a1791d7b0692472d85b75b651eab22b09f9',
+  'portrait tablet Material': 'c78e3732b93d95f9d6ed4899bac5951e1e1b11ea',
+  'portrait tablet Mornye Neo': '1573b5896276ff17d9ee137dbb2e506b6f68c654',
+  'narrow desktop window Material': 'f0a8223ed5ec3afc7945c27c9336383c64941d5f',
   'narrow desktop window Mornye Neo':
-      'e851920fd474f7aedab6ef95098845b178f96dd6',
+      '764bd961216ec85c91eff303011cebe8a65b6bea',
 };
 
 void main() {

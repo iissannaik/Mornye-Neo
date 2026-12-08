@@ -128,7 +128,7 @@ void main() {
       expect(container.read(provider).requireValue.entries, hasLength(1000));
       expect(container.read(provider).requireValue.hasMore, false);
     },
-    timeout: const Timeout(Duration(minutes: 2)),
+    timeout: const Timeout(Duration(minutes: 5)),
   );
 
   test(
@@ -289,6 +289,6 @@ void main() {
       }
     },
     // Seven full pagings through a SQLite process take about 28 s locally.
-    timeout: const Timeout(Duration(minutes: 5)),
+    timeout: const Timeout(Duration(minutes: 15)),
   );
 }

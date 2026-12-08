@@ -68,6 +68,7 @@ void main() {
     test('5.0.0 discovers 5.0.5 despite a recent cache ($abi)', () async {
       SharedPreferences.setMockInitialValues({
         'update_checker_releases_json': jsonEncode([release('5.0.0')]),
+        'update_checker_releases_repo': 'iissannaik/Mornye-Neo',
         'update_checker_releases_fetched_at':
             DateTime.now().millisecondsSinceEpoch,
         'update_checker_releases_etag': '"old-release-list"',
@@ -165,6 +166,7 @@ void main() {
   test('a delayed 304 preserves a newer body and its matching ETag', () async {
     SharedPreferences.setMockInitialValues({
       'update_checker_releases_json': jsonEncode([release('5.0.1')]),
+      'update_checker_releases_repo': 'iissannaik/Mornye-Neo',
       'update_checker_releases_etag': '"old"',
     });
     final requestStarted = Completer<void>();
@@ -206,6 +208,7 @@ void main() {
     () async {
       SharedPreferences.setMockInitialValues({
         'update_checker_releases_json': jsonEncode([release('5.0.0')]),
+        'update_checker_releases_repo': 'iissannaik/Mornye-Neo',
         'update_checker_releases_etag': '"old"',
       });
       final checker = UpdateChecker(
@@ -226,6 +229,7 @@ void main() {
       final cachedBody = jsonEncode([release('5.0.0')]);
       SharedPreferences.setMockInitialValues({
         'update_checker_releases_json': cachedBody,
+        'update_checker_releases_repo': 'iissannaik/Mornye-Neo',
         'update_checker_releases_etag': '"cached"',
       });
       final checker = UpdateChecker(
@@ -256,6 +260,7 @@ void main() {
     () async {
       SharedPreferences.setMockInitialValues({
         'update_checker_releases_json': jsonEncode([release('5.0.5')]),
+        'update_checker_releases_repo': 'iissannaik/Mornye-Neo',
       });
       final checker = UpdateChecker(
         installedVersion: '5.0.0',
@@ -272,6 +277,7 @@ void main() {
     () async {
       SharedPreferences.setMockInitialValues({
         'update_checker_releases_json': '{broken',
+        'update_checker_releases_repo': 'iissannaik/Mornye-Neo',
         'update_checker_releases_etag': '"broken"',
       });
       final checker = UpdateChecker(

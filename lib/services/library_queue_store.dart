@@ -951,7 +951,7 @@ class LibraryQueueStore {
           SELECT CASE WHEN ${unfiltered ? 'COUNT(*)' : 'inventory.sources'} > 1 THEN 'mixed' ELSE MIN(queue_source) END AS queue_source,
             album_key, MIN(album_name) AS album_name, MIN(artist_name) AS artist_name,
             MAX(cover_url) AS cover_url, MAX(cover_path) AS cover_path,
-            MAX(sample_file_path) AS sample_file_path, SUM(track_count) AS track_count,
+            MAX(sample_file_path) AS sample_file_path, MAX(track_count) AS track_count,
             MAX(album_completeness) AS album_completeness,
             MAX(album_present_tracks) AS album_present_tracks,
             MAX(album_expected_tracks) AS album_expected_tracks,

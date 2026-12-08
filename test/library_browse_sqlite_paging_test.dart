@@ -31,7 +31,7 @@ void main() {
   late LibraryQueueStore store;
   setUp(() async {
     db = await SqliteProcessDatabase.open();
-    store = await createLibraryPagingFixture(db);
+    store = await createLibraryPagingFixture(db, albumsPerSource: 1000);
   });
   tearDown(() => db.close());
 

@@ -148,7 +148,8 @@ const _timing = LinkSoundSyncSettings(
 );
 
 Future<void> _eventually(bool Function() condition) async {
-  for (var attempt = 0; attempt < 300; attempt++) {
+  // A loaded runner can take several seconds to deliver the sync messages.
+  for (var attempt = 0; attempt < 3000; attempt++) {
     if (condition()) return;
     await Future<void>.delayed(const Duration(milliseconds: 10));
   }

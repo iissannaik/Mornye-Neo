@@ -1,0 +1,46 @@
+name: Targeted tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      tests:
+        description: Space-separated test paths
+        required: true
+        default: "test/library_browse_sqlite_paging_test.dart"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: "stable"
+          flutter-version-file: .fvmrc
+          cache: true
+
+      - name: Prepare Flutter framework patch
+        run: dart scripts/prepare_flutter_sdk.dart
+
+      - name: Get Flutter dependencies
+        run: |
+          flutter pub get
+          dart scripts/gen_l10n.dart
+
+      - name: Install media test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Run selected tests
+        env:
+          TESTS: ${{ inputs.tests }}
+        run: |
+          read -r -a paths <<< "$TESTS"
+          flutter test "${paths[@]}"

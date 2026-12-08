@@ -25,7 +25,6 @@ void main() {
   late Map<String, String> saved;
   late List<String> searches;
   var readable = true;
-  var resizes = 0;
 
   ProviderContainer container({
     // The lookup is off until the person turns it on.
@@ -77,7 +76,6 @@ void main() {
     store = ArtistPictureStore(
       directory: () async => root,
       resize: (input, output) async {
-        resizes++;
         if (!readable) return false;
         await File(input).copy(output);
         return true;
@@ -231,30 +229,24 @@ void main() {
       ))
         action.label,
     ];
-    Future<void> select(String label, Future<bool> Function() done) =>
-        tester.runAsync(() async {
-          debugPrint('ARTIST_PIC: select start $label');
-          final action = artistPictureMenuActions(
-            rowContext,
-            rowRef,
-            _artist,
-          ).firstWhere((action) => action.label == label);
-          debugPrint('ARTIST_PIC: action found');
-          action.onSelected!();
-          debugPrint('ARTIST_PIC: onSelected returned');
-          for (var i = 0; i < 200; i++) {
-            final ready = await done().timeout(
-              const Duration(seconds: 5),
-              onTimeout: () => false,
-            );
-            if (ready) break;
-            await Future<void>.delayed(const Duration(milliseconds: 10));
-          }
-          debugPrint('ARTIST_PIC: wait loop done');
-          // What follows the awaited step in the action.
-          await Future<void>.delayed(const Duration(milliseconds: 50));
-          debugPrint('ARTIST_PIC: select done');
-        });
+    Future<void> select(String label) => tester.runAsync(() async {
+      debugPrint('ARTIST_PIC: select start $label');
+      final action = artistPictureMenuActions(
+        rowContext,
+        rowRef,
+        _artist,
+      ).firstWhere((action) => action.label == label);
+      debugPrint('ARTIST_PIC: action found');
+      // The action is async, but ContextMenuAction types it as VoidCallback.
+      final result = (action.onSelected as dynamic)();
+      if (result is Future) {
+        await result.timeout(const Duration(seconds: 10));
+      }
+      debugPrint('ARTIST_PIC: onSelected done');
+      // What follows the awaited step in the action.
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      debugPrint('ARTIST_PIC: select done');
+    });
 
     await settle();
     debugPrint('ARTIST_PIC: first settled');
@@ -263,10 +255,7 @@ void main() {
 
     debugArtistPicturePicker = (_) async => source.path;
     debugPrint('ARTIST_PIC: choosing');
-    await select(
-      'Choose Picture',
-      () async => await store.customPath(_artist) != null,
-    );
+    await select('Choose Picture');
     debugPrint('ARTIST_PIC: chosen');
     await settle();
     debugPrint('ARTIST_PIC: after chosen settle');
@@ -281,10 +270,7 @@ void main() {
     );
     expect(labels(), ['Choose Picture', 'Remove Picture']);
 
-    await select(
-      'Remove Picture',
-      () async => await store.customPath(_artist) == null,
-    );
+    await select('Remove Picture');
     debugPrint('ARTIST_PIC: removed');
     await settle();
     debugPrint('ARTIST_PIC: after removed settle');
@@ -294,15 +280,14 @@ void main() {
 
     // An image that cannot be read says so and changes nothing.
     readable = false;
-    final before = resizes;
-    await select('Choose Picture', () async => resizes > before);
+    await select('Choose Picture');
     await tester.pump();
     expect(find.text('Could not use this picture.'), findsOneWidget);
     expect(await tester.runAsync(() => store.customPath(_artist)), isNull);
     // Nothing picked changes nothing either.
     debugArtistPicturePicker = (_) async => null;
     readable = true;
-    await select('Choose Picture', () async => true);
+    await select('Choose Picture');
     expect(await tester.runAsync(() => store.customPath(_artist)), isNull);
   }, timeout: const Timeout(Duration(minutes: 3)));
 }

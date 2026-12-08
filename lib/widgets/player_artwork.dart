@@ -58,16 +58,20 @@ class PlayerArtwork extends StatelessWidget {
   /// Share one full-size decode while artwork moves between player panels.
   /// A full-bleed cover is scaled to its box's height and cropped at the
   /// sides, so the decode must cover that height, not only the width.
-  static int transitionCacheWidth(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
+  static int transitionCacheWidth(BuildContext context) =>
+      transitionCacheWidthFor(
+        MediaQuery.sizeOf(context),
+        MediaQuery.devicePixelRatioOf(context),
+      );
+
+  /// The same width for a known view size, for tests and callers without a
+  /// [BuildContext].
+  static int transitionCacheWidthFor(Size size, double devicePixelRatio) {
     final side = math.max(
       size.shortestSide,
       size.longestSide * _fullBleedHeight,
     );
-    return (side * MediaQuery.devicePixelRatioOf(context)).round().clamp(
-      1,
-      _transitionCacheMax,
-    );
+    return (side * devicePixelRatio).round().clamp(1, _transitionCacheMax);
   }
 
   Widget _placeholder() => Container(

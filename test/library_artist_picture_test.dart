@@ -233,16 +233,27 @@ void main() {
     ];
     Future<void> select(String label, Future<bool> Function() done) =>
         tester.runAsync(() async {
-          artistPictureMenuActions(
+          debugPrint('ARTIST_PIC: select start $label');
+          final action = artistPictureMenuActions(
             rowContext,
             rowRef,
             _artist,
-          ).firstWhere((action) => action.label == label).onSelected!();
-          for (var i = 0; i < 200 && !await done(); i++) {
+          ).firstWhere((action) => action.label == label);
+          debugPrint('ARTIST_PIC: action found');
+          action.onSelected!();
+          debugPrint('ARTIST_PIC: onSelected returned');
+          for (var i = 0; i < 200; i++) {
+            final ready = await done().timeout(
+              const Duration(seconds: 5),
+              onTimeout: () => false,
+            );
+            if (ready) break;
             await Future<void>.delayed(const Duration(milliseconds: 10));
           }
+          debugPrint('ARTIST_PIC: wait loop done');
           // What follows the awaited step in the action.
           await Future<void>.delayed(const Duration(milliseconds: 50));
+          debugPrint('ARTIST_PIC: select done');
         });
 
     await settle();

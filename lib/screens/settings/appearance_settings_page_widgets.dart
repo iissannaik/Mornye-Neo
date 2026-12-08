@@ -35,9 +35,13 @@ class _ThemePreviewCard extends StatelessWidget {
                       color: colorScheme.primary,
                     ),
                     const SizedBox(width: 16),
-                    Text(
-                      context.l10n.appName,
-                      style: Theme.of(context).textTheme.bodyLarge,
+                    Flexible(
+                      child: Text(
+                        context.l10n.appName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
                     ),
                   ],
                 ),

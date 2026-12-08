@@ -125,8 +125,9 @@ void main() {
       await tester.pumpWidget(
         _player(Stream.value(item), mornye: false, coverStyle: coverStyle),
       );
-      final transitionWidth = PlayerArtwork.transitionCacheWidth(
-        tester.element(find.byType(PlayerArtwork).first),
+      final transitionWidth = PlayerArtwork.transitionCacheWidthFor(
+        tester.view.physicalSize / tester.view.devicePixelRatio,
+        tester.view.devicePixelRatio,
       );
       final fullProvider = coverImageProvider(
         item.artUri.toString(),
@@ -189,8 +190,9 @@ void main() {
     await tester.pumpWidget(_player(Stream.value(item)));
     final key = await coverImageProvider(
       item.artUri.toString(),
-      cacheWidth: PlayerArtwork.transitionCacheWidth(
-        tester.element(find.byType(PlayerArtwork).first),
+      cacheWidth: PlayerArtwork.transitionCacheWidthFor(
+        tester.view.physicalSize / tester.view.devicePixelRatio,
+        tester.view.devicePixelRatio,
       ),
     )!.obtainKey(ImageConfiguration.empty);
     final cache = PaintingBinding.instance.imageCache;

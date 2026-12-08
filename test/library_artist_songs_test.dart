@@ -257,7 +257,8 @@ void main() {
           where: 'id = ?',
           whereArgs: ['solo'],
         )).single;
-        expect(original, {'artist_name': tagged, 'album_artist': '\u00a0'});
+        expect(original['artist_name'], tagged);
+        expect(original['album_artist'], '\u00a0');
         expect(
           original['album_key'],
           matches(RegExp(r'^album solo\|café\s+nova$')),

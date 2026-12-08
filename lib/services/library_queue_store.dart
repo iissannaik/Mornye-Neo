@@ -66,14 +66,14 @@ class LibraryQueueStore {
       SELECT h.album_key, 'history' AS source,
         CASE WHEN COALESCE(h.track_number, 0) > 0
           THEN COALESCE(h.disc_number, 0) || ':' || h.track_number
-          ELSE COALESCE(NULLIF(h.track_name_norm, ''), h.file_path) END AS track_key
+          ELSE COALESCE(NULLIF(h.track_name, ''), h.file_path) END AS track_key
       FROM history_db.history h
       ${history.isEmpty ? '' : 'WHERE ${history.join(' AND ')}'}
       UNION ALL
       SELECT l.album_key, 'local' AS source,
         CASE WHEN COALESCE(l.track_number, 0) > 0
           THEN COALESCE(l.disc_number, 0) || ':' || l.track_number
-          ELSE COALESCE(NULLIF(l.track_name_norm, ''), l.file_path) END AS track_key
+          ELSE COALESCE(NULLIF(l.track_name, ''), l.file_path) END AS track_key
       FROM ${LibrarySchema.visibleView} l
       WHERE ${[_notShadowedByHistory('l'), ...local].join(' AND ')}
     ) GROUP BY album_key

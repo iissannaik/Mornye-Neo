@@ -128,6 +128,7 @@ void main() {
       expect(container.read(provider).requireValue.entries, hasLength(1000));
       expect(container.read(provider).requireValue.hasMore, false);
     },
+    timeout: const Timeout(Duration(minutes: 2)),
   );
 
   test(

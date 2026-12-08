@@ -328,6 +328,20 @@ void main() {
     },
   );
 
+  test('a four-part hotfix compares after its three-part base', () async {
+    Future<UpdateInfo?> check(String installed, String latest) => UpdateChecker(
+      installedVersion: installed,
+      isAndroid: true,
+      client: MockClient(
+        (_) async => http.Response(jsonEncode([release(latest)]), 200),
+      ),
+    ).checkForUpdate();
+
+    expect((await check('5.5.1', '5.5.1.1'))?.version, '5.5.1.1');
+    expect(await check('5.5.1.1', '5.5.1'), isNull);
+    expect((await check('5.5.1.1', '5.5.1.2'))?.version, '5.5.1.2');
+  });
+
   test('non-Android platforms do not request or offer an APK', () async {
     final checker = UpdateChecker(
       installedVersion: '5.0.0',

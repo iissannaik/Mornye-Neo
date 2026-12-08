@@ -11,6 +11,13 @@ first: the dialog stops at 2000 characters in versions before 5.4.5 and at
 Versions 4.9.7 to 5.4.0 have their notes on the
 [releases page](https://github.com/iissannaik/Mornye-Neo/releases).
 
+## [5.5.1.1] - 2026-12-08
+
+### Fixed
+
+- The first Mornye Neo release: Android-only builds under the new app identity, with arm32, arm64 and universal APKs.
+- In-app updates now follow Mornye Neo's own GitHub releases, and a cached release list from another project is ignored.
+
 ## [5.5.1] - 2026-12-06
 
 ### Added

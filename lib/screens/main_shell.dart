@@ -44,9 +44,7 @@ import 'package:mornye_neo/services/share_intent_service.dart';
 import 'package:mornye_neo/services/music_playback_deck.dart';
 import 'package:mornye_neo/services/listening_statistics.dart';
 import 'package:mornye_neo/services/notification_service.dart';
-import 'package:mornye_neo/services/app_remote_config_service.dart';
 import 'package:mornye_neo/services/update_checker.dart';
-import 'package:mornye_neo/widgets/app_announcement_dialog.dart';
 import 'package:mornye_neo/widgets/app_snack_bar.dart';
 import 'package:mornye_neo/widgets/download_queue_feedback.dart';
 import 'package:mornye_neo/widgets/open_audio_button.dart';
@@ -141,7 +139,6 @@ class _MainShellState extends ConsumerState<MainShell>
     end: 1,
   ).animate(_tabJumpScaleCurve);
   bool _hasCheckedUpdate = false;
-  bool _hasCheckedAppAnnouncement = false;
   bool _initialSafRepairComplete = false;
   bool _safRepairDialogVisible = false;
   bool _usbVolumeWarningShown = false;
@@ -368,10 +365,7 @@ class _MainShellState extends ConsumerState<MainShell>
       _setupShareListener();
       await _checkSafMigration();
       if (!mounted) return;
-      final updateDialogShown = await _checkForUpdates();
-      if (!updateDialogShown) {
-        await _checkAppAnnouncement();
-      }
+      await _checkForUpdates();
     });
   }
 

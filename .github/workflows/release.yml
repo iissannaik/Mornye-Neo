@@ -148,8 +148,12 @@ jobs:
         env:
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
           LASTFM_API_SECRET: ${{ secrets.LASTFM_API_SECRET }}
+          VERSION: ${{ needs.get-version.outputs.version }}
         run: |
+          # Android's versionName accepts the hotfix part that pubspec cannot.
+          export ORG_GRADLE_PROJECT_appVersionName="${VERSION#v}"
           bash scripts/build_android.sh --target lib/main.dart \
+            --dart-define="APP_VERSION=${VERSION#v}" \
             --dart-define="LASTFM_API_KEY=$LASTFM_API_KEY" \
             --dart-define="LASTFM_API_SECRET=$LASTFM_API_SECRET"
           ls -la build/app/outputs/flutter-apk/
@@ -175,9 +179,13 @@ jobs:
           apksigner="$ANDROID_HOME/build-tools/37.0.0/apksigner"
           apk_dir=build/app/outputs/flutter-apk
 
-          for target in arm64-v8a:arm64 armeabi-v7a:arm32; do
+          for target in arm64-v8a:arm64 armeabi-v7a:arm32 universal:universal; do
             abi="${target%%:*}"
             label="${target##*:}"
+            source="$apk_dir/app-${abi}-release.apk"
+            if [ "$abi" = universal ]; then
+              source="$apk_dir/app-release.apk"
+            fi
             apk="$apk_dir/MornyeNeo-${VERSION}-${label}.apk"
             "$apksigner" sign \
               --ks "$signing_dir/release.jks" \
@@ -188,7 +196,7 @@ jobs:
               --v2-signing-enabled true \
               --v3-signing-enabled true \
               --v4-signing-enabled true \
-              --out "$apk" "$apk_dir/app-${abi}-release.apk"
+              --out "$apk" "$source"
 
             # V4 is written beside the APK as "$apk.idsig" for incremental
             # ADB installs; normal installers keep using V1-V3 inside the APK.
@@ -225,7 +233,9 @@ jobs:
             --backend rust --abis arm64-v8a
           python3 scripts/check_backend_apk.py "$apk_dir/MornyeNeo-${VERSION}-arm32.apk" \
             --backend rust --abis armeabi-v7a
-          for abi in arm64 arm32; do
+          python3 scripts/check_backend_apk.py "$apk_dir/MornyeNeo-${VERSION}-universal.apk" \
+            --backend rust --abis arm64-v8a,armeabi-v7a
+          for abi in arm64 arm32 universal; do
             "$ANDROID_HOME/build-tools/37.0.0/zipalign" -c -P 16 4 \
               "$apk_dir/MornyeNeo-${VERSION}-${abi}.apk"
           done
@@ -336,6 +346,7 @@ jobs:
           #### Android
           - **arm64**: \`MornyeNeo-${VERSION}-arm64.apk\` (recommended for modern devices)
           - **arm32**: \`MornyeNeo-${VERSION}-arm32.apk\` (older devices)
+          - **universal**: \`MornyeNeo-${VERSION}-universal.apk\` (works on any Android device)
           - \`*.apk.idsig\`: V4 signatures for \`adb install --incremental\` only; normal installs do not need them
 
           \`SHA256SUMS.txt\` lists the SHA-256 of every file above.

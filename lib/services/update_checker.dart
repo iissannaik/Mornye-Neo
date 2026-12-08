@@ -263,9 +263,10 @@ class UpdateChecker {
     final prefs = await SharedPreferences.getInstance();
     final cached = (await _cache.read(prefs)).values;
     final repo = _releaseRepo;
-    // A list saved before the desktop repository split (no repo recorded) is
-    // the main repository's.
-    final cachedRepo = cached[_cachedRepoKey] as String? ?? AppInfo.githubRepo;
+    // Only a list fetched for this repository is trusted. A list saved before
+    // the repository changed (no repo recorded) must not prompt for another
+    // project's release.
+    final cachedRepo = cached[_cachedRepoKey] as String?;
     var cachedBody = cachedRepo == repo
         ? cached[_cachedBodyKey] as String?
         : null;
@@ -278,7 +279,9 @@ class UpdateChecker {
       }
     }
 
-    final cachedEtag = cached[_cachedEtagKey] as String?;
+    final cachedEtag = cachedBody == null
+        ? null
+        : cached[_cachedEtagKey] as String?;
     try {
       final response = await (_client?.get ?? http.get)(
         Uri.parse('https://api.github.com/repos/$repo/releases?per_page=30'),
@@ -463,14 +466,17 @@ class UpdateChecker {
       final latestParts = latestBase.split('.').map(int.parse).toList();
       final currentParts = currentBase.split('.').map(int.parse).toList();
 
-      while (latestParts.length < 3) {
+      final length = latestParts.length > currentParts.length
+          ? latestParts.length
+          : currentParts.length;
+      while (latestParts.length < length) {
         latestParts.add(0);
       }
-      while (currentParts.length < 3) {
+      while (currentParts.length < length) {
         currentParts.add(0);
       }
 
-      for (int i = 0; i < 3; i++) {
+      for (int i = 0; i < length; i++) {
         if (latestParts[i] > currentParts[i]) return true;
         if (latestParts[i] < currentParts[i]) return false;
       }

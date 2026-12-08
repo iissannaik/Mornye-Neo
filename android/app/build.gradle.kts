@@ -156,7 +156,11 @@ android {
         minSdk = flutter.minSdkVersion
         targetSdk = 37
         versionCode = flutter.versionCode
-        versionName = flutter.versionName
+        // A release tag can carry a hotfix part (5.5.1.1) that pubspec's
+        // semver cannot; the release workflow passes it as a Gradle property.
+        versionName = providers.gradleProperty("appVersionName").getOrElse(
+            flutter.versionName
+        )
         multiDexEnabled = true
         externalNativeBuild {
             cmake {

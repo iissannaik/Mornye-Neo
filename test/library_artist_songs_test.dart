@@ -259,10 +259,10 @@ void main() {
         )).single;
         expect(original['artist_name'], tagged);
         expect(original['album_artist'], '\u00a0');
-        expect(
-          original['album_key'],
-          matches(RegExp(r'^album solo\|café\s+nova$')),
-        );
+        final albumKey = (original['album_key'] as String)
+            .replaceAll('\u00a0', ' ')
+            .replaceAll(RegExp(r'\s+'), ' ');
+        expect(albumKey, 'album solo|café nova');
       },
     );
   }

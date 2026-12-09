@@ -517,7 +517,7 @@ internal class Media3Player(
         }
         // A start at a waveform edge clicks as a pause does; ramp in from
         // silence. Run here, nothing can move the output during the ramp.
-        val target = _volume.toFloat()
+        val target = exo.volume
         exo.volume = 0f
         exo.play()
         for (step in 1..5) {

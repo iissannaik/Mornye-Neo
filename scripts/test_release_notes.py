@@ -113,6 +113,38 @@ class ReleaseNotesTest(unittest.TestCase):
             "• <b>Cards</b>: A <i>Style</i> pane, <code>URL</code> columns and 2 * 3 * 4",
         )
 
+    def test_the_brand_is_mornye_neo(self):
+        text = (
+            "- **mornye**: Open Mornye menus and Mornye Link\n"
+            "- **desktop**: Keep the Mornye-Neo repo and Mornye Neo\n"
+            "- Built by the original Mornye project\n"
+            "- Made by the Mornye contributors\n"
+            "- https://github.com/iissannaik/Mornye-Neo\n"
+            "- Use Mornye-Extension, Mornye Desktop and Mornye-Python"
+        )
+        branded = notes.brand(text)
+        self.assertIn(
+            "- **Mornye Neo**: Open Mornye Neo menus and Mornye Neo Link",
+            branded,
+        )
+        self.assertIn("Keep the Mornye-Neo repo and Mornye Neo", branded)
+        self.assertIn("original Mornye project", branded)
+        self.assertIn("Mornye contributors", branded)
+        self.assertIn("https://github.com/iissannaik/Mornye-Neo", branded)
+        self.assertIn(
+            "Mornye-Extension, Mornye Desktop and Mornye-Python",
+            branded,
+        )
+        self.assertNotIn("Mornye Neo Neo", branded)
+
+    def test_the_brand_reaches_the_body_and_telegram(self):
+        body = notes.body("- **mornye**: Open Mornye menus", "")
+        self.assertIn("**Mornye Neo**: Open Mornye Neo menus", body)
+        self.assertEqual(
+            notes.telegram("- **mornye**: Open Mornye menus", ""),
+            "• <b>Mornye Neo</b>: Open Mornye Neo menus",
+        )
+
     def test_long_telegram_text_ends_on_a_whole_line(self):
         text = "\n".join(f"- **Item {index}**: " + "word " * 20 for index in range(60))
         message = notes.telegram(text, "")

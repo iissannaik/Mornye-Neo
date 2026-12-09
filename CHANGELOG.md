@@ -11,6 +11,18 @@ first: the dialog stops at 2000 characters in versions before 5.4.5 and at
 Versions 4.9.7 to 5.4.0 have their notes on the
 [releases page](https://github.com/iissannaik/Mornye-Neo/releases).
 
+## [5.5.1.2] - 2026-12-09
+
+### Improved
+
+- **Opening Now Playing**: In the Mornye Neo style, the mini player now grows into the player the way Oto Music does: the cover and the surface travel together, the corners open up, and the bottom bar slides away as the player takes over. Swiping the mini player up follows the finger the same way.
+- **Closing Now Playing**: Swiping or dragging the player back now shrinks it into the mini player in one motion, and the bottom bar returns as the player settles.
+- **Resting surfaces**: The mini player and the bottom bar keep the same resting translucency whether or not backdrop blur is on, so opening and closing the player no longer changes how they look.
+
+### Fixed
+
+- **Changelog names**: Release notes now use Mornye Neo, so the update prompt and the website changelog match the app.
+
 ## [5.5.1.1] - 2026-12-08
 
 ### Fixed

@@ -22,6 +22,21 @@ CODE = re.compile(r"`([^`]+)`")
 TELEGRAM_LIMIT = 2500
 NO_NOTES = "See release notes on GitHub for details."
 
+# The app is Mornye Neo, but commit scopes and older messages still say
+# "mornye" or "Mornye". User-facing notes carry the new name; the upstream
+# projects, the repo name and the original project's credit stay as they are.
+MORNYE_SCOPE = re.compile(r"\*\*mornye\*\*:", re.IGNORECASE)
+MORNYE_ALONE = re.compile(
+    r"(?<![/\w-])Mornye\b"
+    r"(?![-_ ](?:Neo|Extension|Desktop|Python)\b| project\b| contributors\b|/)"
+)
+
+
+def brand(text: str) -> str:
+    """Name the app Mornye Neo in notes that still say Mornye."""
+    text = MORNYE_SCOPE.sub("**Mornye Neo**:", text)
+    return MORNYE_ALONE.sub("Mornye Neo", text)
+
 
 def written_notes(changelog: str, version: str) -> Optional[Tuple[str, str]]:
     """The section written for this version, else the Unreleased one."""
@@ -51,9 +66,10 @@ def commit_list(text: str) -> str:
 
 def body(notes: Optional[str], commits: str) -> str:
     """The notes lead; the app's update dialog reads up to the first rule."""
+    commits = brand(commits)
     if not notes:
         return commits
-    parts = ["## What's New", "", notes]
+    parts = ["## What's New", "", brand(notes)]
     if commits:
         parts += ["", "---", "", "<details>", "<summary>All changes</summary>",
                   "", commits, "", "</details>"]
@@ -63,7 +79,7 @@ def body(notes: Optional[str], commits: str) -> str:
 def telegram(notes: Optional[str], commits: str) -> str:
     """Telegram HTML, cut at a line so no tag is left open."""
     lines = []
-    for line in (notes or commits).splitlines():
+    for line in brand(notes or commits).splitlines():
         line = LINK.sub(r"\1", CREDIT.sub("", line.strip()))
         if not line:
             continue

@@ -510,14 +510,39 @@ internal class Media3Player(
     private fun play() {
         stopped = false
         if (exo.playbackState == Player.STATE_ENDED) exo.seekToDefaultPosition()
+        if (exo.isPlaying) {
+            exo.play()
+            refreshState()
+            return
+        }
+        // A start at a waveform edge clicks as a pause does; ramp in from
+        // silence. Run here, nothing can move the output during the ramp.
+        val target = _volume.toFloat()
+        exo.volume = 0f
         exo.play()
+        for (step in 1..5) {
+            exo.volume = target * step / 5f
+            Thread.sleep(4)
+        }
         refreshState()
     }
 
     private fun stop() {
         supersede()
+        // Pausing wherever the waveform is clicks. A gain ramp of a few
+        // milliseconds is inaudible and, run here, cannot be overtaken by the
+        // next source: this thread stays busy until it is done.
+        val gain = exo.volume
+        val faded = exo.isPlaying
+        if (faded) {
+            for (step in 1..5) {
+                exo.volume = gain * (1 - step / 5f)
+                Thread.sleep(5)
+            }
+        }
         exo.pause()
         exo.seekTo(0)
+        if (faded) exo.volume = gain
         stopped = true
         refreshState()
     }

@@ -100,7 +100,8 @@ class WrappedPlayer internal constructor(
     private fun continueAfterPrevious() {
         if (released || !prepared || playing) return
         playing = true
-        requestFocusAndStart()
+        // The previous song's tail runs into this one: no ramp.
+        requestFocusAndStart(fadeIn = false)
     }
 
     var source: Source? = null
@@ -196,12 +197,15 @@ class WrappedPlayer internal constructor(
     var playing = false
     var shouldSeekTo = -1
 
+    /** Whether the next start ramps in; gapless continuation does not. */
+    private var fadeInOnStart = true
+
     private val focusManager = FocusManager.create(
         this,
         onGranted = {
             // Check if in playing state, as the focus can also be gained e.g. after a phone call, even if not playing.
             if (playing) {
-                player?.start()
+                startPlayer(fadeIn = fadeInOnStart)
             }
         },
         onLoss = { isTransient ->
@@ -298,14 +302,52 @@ class WrappedPlayer internal constructor(
             if (player == null) {
                 initPlayer()
             } else if (prepared) {
-                requestFocusAndStart()
+                requestFocusAndStart(fadeIn = true)
             }
         }
     }
 
     // Try to get audio focus and then start.
-    private fun requestFocusAndStart() {
+    private fun requestFocusAndStart(fadeIn: Boolean) {
+        fadeInOnStart = fadeIn
         focusManager.maybeRequestAudioFocus()
+    }
+
+    /**
+     * Starts [player], ramping the gain in from silence when [fadeIn]: a
+     * start at a waveform edge clicks as a pause does. Runs on the platform
+     * thread, so nothing can move the output during the ramp.
+     */
+    private fun startPlayer(fadeIn: Boolean) {
+        val output = player ?: return
+        val target = volume
+        if (!fadeIn) {
+            output.setVolumeAndBalance(target, balance)
+            output.start()
+            return
+        }
+        output.setVolumeAndBalance(0f, balance)
+        output.start()
+        for (step in 1..5) {
+            output.setVolumeAndBalance(target * step / 5f, balance)
+            Thread.sleep(4)
+        }
+    }
+
+    /**
+     * MediaPlayer pauses wherever the waveform is, which clicks. A gain ramp
+     * of a few milliseconds is inaudible and, run here, cannot be overtaken
+     * by the next source: the platform thread stays busy until it is done.
+     * Leaves the gain at silence; [stop] puts it back once paused.
+     */
+    private fun fadeOutBeforeStop(): Boolean {
+        if (!playing || !prepared) return false
+        val target = volume
+        for (step in 1..5) {
+            player?.setVolumeAndBalance(target * (1 - step / 5f), balance)
+            Thread.sleep(5)
+        }
+        return true
     }
 
     fun stop() {
@@ -314,6 +356,7 @@ class WrappedPlayer internal constructor(
             return
         }
         if (releaseMode != ReleaseMode.RELEASE) {
+            val faded = fadeOutBeforeStop()
             pause()
             if (prepared) {
                 if (player?.isLiveStream() == true) {
@@ -325,6 +368,7 @@ class WrappedPlayer internal constructor(
                     seek(0)
                 }
             }
+            if (faded) player?.setVolumeAndBalance(volume, balance)
         } else {
             release()
         }
@@ -372,7 +416,7 @@ class WrappedPlayer internal constructor(
         prepared = true
         ref.handleDuration(this)
         if (playing) {
-            requestFocusAndStart()
+            requestFocusAndStart(fadeIn = true)
         }
         if (shouldSeekTo >= 0 && player?.isLiveStream() != true) {
             player?.seekTo(shouldSeekTo)

@@ -1657,12 +1657,12 @@ void main() {
         if (!reducedMotion) {
           expect(
             tester.getRect(cover).width,
-            inExclusiveRange(playingCover.width * 0.73, playingCover.width),
+            inExclusiveRange(playingCover.width * 0.85, playingCover.width),
           );
         }
         await settlePlayer(tester);
         final pausedCover = tester.getRect(cover);
-        expect(pausedCover.width, closeTo(playingCover.width * 0.73, 0.01));
+        expect(pausedCover.width, closeTo(playingCover.width * 0.85, 0.01));
         expect(pausedCover.center.dx, closeTo(playingCover.center.dx, 0.01));
         expect(pausedCover.center.dy, closeTo(playingCover.center.dy, 0.01));
         expect(tester.getRect(titleFinder), title);
@@ -4888,7 +4888,7 @@ void main() {
           }
           final releasedCover = tester.getRect(fullCover);
           final releasedPanel = tester.getRect(
-            find.byType(MornyeNeoPlayerBackground),
+            find.byKey(const ValueKey('player-surface')),
           );
           if (drag) {
             route.endDrag(DragEndDetails(primaryVelocity: 0), 852);

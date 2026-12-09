@@ -583,6 +583,11 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   bool _draggedShut = false;
   _LandingSimulation? _landing;
 
+  /// A full-screen drag leaves the page's own cover in place; when the finger
+  /// lets go, the route takes the cover from where it is drawn for the flight
+  /// to the mini player.
+  bool _coverOnRelease = false;
+
   /// How far open the surface was when its dismissal began.
   double _dismissOpen = 1;
 
@@ -973,6 +978,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     _dragGeneration++;
     _releaseVelocity = 0;
     _draggedShut = false;
+    _coverOnRelease = false;
     final ctrl = controller;
     if (ctrl == null) return;
     ctrl.stop();
@@ -992,7 +998,13 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     } else if (_dismissTarget == null) {
       // Start a live Oto Music morph right as the finger begins dragging down.
       ctrl.value = _slideAt(ctrl.value);
-      if (isCurrent) _captureDismiss(fromFullScreen: true);
+      if (isCurrent && _captureDismiss(fromFullScreen: true)) {
+        // The page draws its own cover while the finger drags. The route's
+        // copy only takes over on release, from the cover as drawn then.
+        _dismissArtwork = null;
+        coverLanding.value = false;
+        _coverOnRelease = true;
+      }
     }
     _openLinear = false;
     _openFromProgress = 0;
@@ -1042,6 +1054,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     // Only the player itself is popped, never a route above or below it.
     if (isCurrent && (velocity > 1.0 || (velocity >= 0 && value < 0.7))) {
       _draggedShut = true;
+      if (_coverOnRelease) _captureCoverOnRelease();
       final nav = navigator;
       nav?.pop();
       if (_dragUserGesture) {
@@ -1220,6 +1233,25 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     return true;
   }
 
+  /// Takes the cover's current drawn bounds when a full-screen drag is let go,
+  /// so the flight to the mini player starts where the finger left the page.
+  void _captureCoverOnRelease() {
+    final context = subtreeContext;
+    final target = _dismissTarget;
+    final cover = readArtwork?.call();
+    if (context == null || target == null || cover == null) return;
+    final size = MediaQuery.sizeOf(context);
+    final value = (controller?.value ?? 1).clamp(0.0001, 1.0);
+    final open = _openFraction(value);
+    _dismissStartValue = value;
+    _dismissOpen = open;
+    _dismissStart = morphBounds(target.surface, size, open);
+    _dismissFromMorph = true;
+    _dismissArtwork = cover;
+    coverLanding.value = true;
+    _coverOnRelease = false;
+  }
+
   /// The opening cover flight at [value]: as far as the surface is open, and
   /// back with it when the player closes before the flight has ended.
   Rect? _openingRect(Rect? from, Rect? to, double value) {
@@ -1313,6 +1345,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     _dismissSize = null;
     _dismissArtwork = null;
     _dismissFromMorph = false;
+    _coverOnRelease = false;
     coverLanding.value = false;
     _endShrink();
   }

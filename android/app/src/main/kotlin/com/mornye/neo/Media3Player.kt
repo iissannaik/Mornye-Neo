@@ -301,6 +301,12 @@ internal class Media3Player(
         exo.addAnalyticsListener(OutputTrace())
     }
 
+    /** One player step for the app's log, as [OutputTrace] does for output. */
+    private fun step(message: String) {
+        Log.i(TAG, message)
+        if (!released) emit(mapOf("event" to "trace", "message" to message))
+    }
+
     /**
      * What the phone's decoder and audio output did with a song, for the
      * app's log: the decoder that ran, the output opened for it, and the
@@ -379,6 +385,7 @@ internal class Media3Player(
             "seek" -> {
                 val position = call.argument<Number>("positionMs")?.toLong()
                     ?: return invalid(result, "positionMs is required")
+                step("seek ${position.coerceAtLeast(0)} ms")
                 exo.seekTo(position.coerceAtLeast(0))
                 positionSetAtMs = SystemClock.elapsedRealtime()
                 result.success(null)
@@ -456,6 +463,7 @@ internal class Media3Player(
     private fun setSource(uri: String, isLocal: Boolean, result: MethodChannel.Result) {
         supersede()
         cancelRamp()
+        step("source set")
         stopped = false
         lastDurationMs = null
         val kind = Media3SourceKind.classify(uri, isLocal)
@@ -512,6 +520,7 @@ internal class Media3Player(
     )
 
     private fun play() {
+        step("play")
         stopped = false
         if (exo.playbackState == Player.STATE_ENDED) exo.seekToDefaultPosition()
         if (exo.isPlaying) {
@@ -551,6 +560,7 @@ internal class Media3Player(
     private fun stop() {
         supersede()
         cancelRamp()
+        step("stop")
         // Pausing wherever the waveform is clicks. A gain ramp of a few
         // milliseconds is inaudible and, run here, cannot be overtaken by the
         // next source: this thread stays busy until it is done.

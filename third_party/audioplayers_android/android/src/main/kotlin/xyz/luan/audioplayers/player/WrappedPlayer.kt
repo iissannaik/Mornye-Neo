@@ -112,6 +112,7 @@ class WrappedPlayer internal constructor(
         set(value) {
             if (field != value) {
                 cancelRamp()
+                handleLog("source set (prepared=$prepared)")
                 // Resetting MediaPlayer drops its link to the next player.
                 next = null
                 if (value != null) {
@@ -132,10 +133,12 @@ class WrappedPlayer internal constructor(
 
     var volume = 1.0f
         set(value) {
+            val changed = field != value
             field = value
             cancelRamp()
             if (!released) {
                 player?.setVolumeAndBalance(value, balance)
+                if (changed) handleLog("volume $value")
             }
         }
 
@@ -213,6 +216,7 @@ class WrappedPlayer internal constructor(
         onGranted = {
             // Check if in playing state, as the focus can also be gained e.g. after a phone call, even if not playing.
             if (playing) {
+                handleLog("start (fade=$fadeInOnStart)")
                 startPlayer(fadeIn = fadeInOnStart)
             }
         },
@@ -306,6 +310,7 @@ class WrappedPlayer internal constructor(
      */
     fun play() {
         if (!playing && !released) {
+            handleLog("play (prepared=$prepared)")
             playing = true
             if (player == null) {
                 initPlayer()
@@ -381,6 +386,7 @@ class WrappedPlayer internal constructor(
             return
         }
         cancelRamp()
+        handleLog("stop (playing=$playing prepared=$prepared)")
         if (releaseMode != ReleaseMode.RELEASE) {
             val faded = fadeOutBeforeStop()
             pause()
@@ -418,6 +424,7 @@ class WrappedPlayer internal constructor(
 
     fun pause() {
         if (playing) {
+            handleLog("pause")
             playing = false
             if (prepared) {
                 cancelRamp()
@@ -429,6 +436,7 @@ class WrappedPlayer internal constructor(
     // seek operations cannot be called until after
     // the player is ready.
     fun seek(position: Int) {
+        handleLog("seek $position ms (prepared=$prepared)")
         shouldSeekTo = if (prepared && player?.isLiveStream() != true) {
             player?.seekTo(position)
             -1
@@ -441,6 +449,7 @@ class WrappedPlayer internal constructor(
      * Player callbacks
      */
     fun onPrepared() {
+        handleLog("prepared")
         prepared = true
         ref.handleDuration(this)
         if (playing) {
@@ -467,6 +476,7 @@ class WrappedPlayer internal constructor(
     }
 
     fun onSeekComplete() {
+        handleLog("seek complete")
         ref.handleSeekComplete(this)
     }
 

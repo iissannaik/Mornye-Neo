@@ -268,6 +268,10 @@ class AudioplayersPlaybackDeck implements PlaybackDeck {
               _durations.add(event.duration!);
             case AudioEventType.complete:
               _completions.add(null);
+            case AudioEventType.log:
+              // The Android player's own steps (source, seek, start, stop),
+              // which a click at the start of a song needs to be traced by.
+              _log.d('Player: ${event.logMessage}');
             default:
               break;
           }

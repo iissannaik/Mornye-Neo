@@ -3,15 +3,15 @@ import 'package:mornye_neo/services/shell_navigation_service.dart';
 import 'package:mornye_neo/utils/desktop_platform.dart';
 
 void main() {
-  test('Radio follows Library, Search follows the Store', () {
+  test('Radio follows Library, Search leads the Store', () {
     expect(
       shellTabOrder(showRadio: true, showStore: true, settingsTab: false),
       [
         ShellTab.home,
         ShellTab.library,
         ShellTab.radio,
-        ShellTab.repository,
         ShellTab.search,
+        ShellTab.repository,
       ],
     );
     expect(

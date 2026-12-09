@@ -56,7 +56,8 @@ class _ThemePreviewCard extends StatelessWidget {
                       icon: const AppIcon(Icons.library_music_outlined),
                       label: context.l10n.navLibrary,
                     ),
-                    // The Mornye Neo bar ends in Search; Settings is not a tab.
+                    // Search leads the Store on the Mornye Neo bar; Settings is
+                    // not a tab.
                     NavigationDestination(
                       icon: const AppIcon(Icons.search),
                       label: context.l10n.mornyeSearch,

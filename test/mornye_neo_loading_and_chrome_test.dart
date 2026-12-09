@@ -6,7 +6,7 @@ import 'package:mornye_neo/theme/page_transitions.dart';
 import 'package:mornye_neo/widgets/animation_utils.dart';
 import 'package:mornye_neo/widgets/mornye_neo_artist_header.dart';
 
-/// Home, Library, the Store, then Search.
+/// Home, Library, Search, then the Store.
 final _tabs = shellTabOrder(
   showRadio: false,
   showStore: true,

@@ -4,8 +4,7 @@ import 'package:mornye_neo/l10n/app_localizations.dart';
 import 'package:mornye_neo/services/shell_navigation_service.dart';
 import 'package:mornye_neo/widgets/view_queue_snackbar_action.dart';
 
-/// A phone's destinations without Radio: Search is third, or fourth after
-/// the Store.
+/// A phone's destinations without Radio: Search is third, before the Store.
 List<ShellTab> _order({bool showRepo = false}) =>
     shellTabOrder(showRadio: false, showStore: showRepo, settingsTab: false);
 
@@ -213,7 +212,7 @@ class _SearchShellState extends State<_SearchShell> {
   final _pages = PageController(initialPage: 1);
   GlobalKey<NavigatorState> get _navigatorKey =>
       ShellNavigationService.searchTabNavigatorKey;
-  int get _searchIndex => widget.showRepo ? 3 : 2;
+  int get _searchIndex => 2;
   late final _observer = ShellChromeObserver(_navigatorKey);
 
   @override

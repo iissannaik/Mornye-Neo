@@ -1193,6 +1193,13 @@ class _MainShellState extends ConsumerState<MainShell>
           heroAnimationsEnabled: heroAnimationsEnabled,
           child: const RadioTab(),
         ),
+      _TabNavigator(
+        key: const ValueKey('tab-search'),
+        navigatorKey: _searchTabNavigatorKey,
+        observers: [_searchPreviewStopObserver],
+        heroAnimationsEnabled: heroAnimationsEnabled,
+        child: const HomeTab(mode: HomeTabMode.search),
+      ),
       if (showStore)
         _TabNavigator(
           key: const ValueKey('tab-repo'),
@@ -1201,13 +1208,6 @@ class _MainShellState extends ConsumerState<MainShell>
           heroAnimationsEnabled: heroAnimationsEnabled,
           child: const RepoTab(),
         ),
-      _TabNavigator(
-        key: const ValueKey('tab-search'),
-        navigatorKey: _searchTabNavigatorKey,
-        observers: [_searchPreviewStopObserver],
-        heroAnimationsEnabled: heroAnimationsEnabled,
-        child: const HomeTab(mode: HomeTabMode.search),
-      ),
       // Phones and tablets open Settings as a page instead.
       if (settingsTab) const SettingsTab(key: ValueKey('tab-settings')),
     ];

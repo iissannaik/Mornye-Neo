@@ -163,34 +163,36 @@ void main() {
       );
       ShellNavigationService.resetHistory();
 
-      // With the Store: Home, Library, Store, Search, Settings.
+      // With the Store: Home, Library, Search, Store, Settings.
       for (final index in [1, 2, 3]) {
         ShellNavigationService.syncState(
           currentTabIndex: index,
           tabs: _tabs(store: true),
         );
       }
-      expect(ShellNavigationService.currentTabForTesting, ShellTab.search);
+      expect(ShellNavigationService.currentTabForTesting, ShellTab.repository);
       expect(ShellNavigationService.backHistoryForTesting, [
         ShellTab.home,
         ShellTab.library,
+        ShellTab.search,
+      ]);
+
+      // Hiding the Store returns Home; Back skips the Store that is gone.
+      ShellNavigationService.syncState(
+        currentTabIndex: 0,
+        tabs: _tabs(store: false),
+      );
+      expect(ShellNavigationService.backHistoryForTesting, [
+        ShellTab.home,
+        ShellTab.library,
+        ShellTab.search,
         ShellTab.repository,
       ]);
 
-      // Hiding the Store moves Search to index 2; it is the same destination.
-      ShellNavigationService.syncState(
-        currentTabIndex: 2,
-        tabs: _tabs(store: false),
-      );
-      expect(ShellNavigationService.backHistoryForTesting, hasLength(3));
-
-      // Back skips the Store, which is no longer shown.
       expect(ShellNavigationService.navigateBack(), isTrue);
-      expect(requested, [ShellTab.library]);
-      expect(ShellNavigationService.currentTabForTesting, ShellTab.library);
-      expect(ShellNavigationService.forwardHistoryForTesting, [
-        ShellTab.search,
-      ]);
+      expect(requested, [ShellTab.search]);
+      expect(ShellNavigationService.currentTabForTesting, ShellTab.search);
+      expect(ShellNavigationService.forwardHistoryForTesting, [ShellTab.home]);
     });
 
     test('Boundary conditions for empty history', () {

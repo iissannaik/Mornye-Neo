@@ -10,8 +10,8 @@ enum ShellTab { home, library, radio, repository, settings, search }
 bool shellSettingsIsTab({required bool mornye, required bool showRadio}) =>
     isDesktopPlatform || isAndroidTv || (!mornye && !showRadio);
 
-/// The destinations in order: Home, Library, Radio when switched on, the
-/// Store when shown, Search, then Settings where it is a destination.
+/// The destinations in order: Home, Library, Radio when switched on, Search,
+/// the Store when shown, then Settings where it is a destination.
 List<ShellTab> shellTabOrder({
   required bool showRadio,
   required bool showStore,
@@ -20,8 +20,8 @@ List<ShellTab> shellTabOrder({
   ShellTab.home,
   ShellTab.library,
   if (showRadio) ShellTab.radio,
-  if (showStore) ShellTab.repository,
   ShellTab.search,
+  if (showStore) ShellTab.repository,
   if (settingsTab) ShellTab.settings,
 ];
 

@@ -1765,7 +1765,7 @@ void main() {
       expect(store.top, greaterThan(library.bottom + 100));
       expect(account.top, greaterThanOrEqualTo(store.bottom));
       expect(account.top - store.bottom, lessThan(8));
-      expect(findByTooltip('repository (Ctrl+3)'), findsNothing);
+      expect(findByTooltip('repository (Ctrl+4)'), findsNothing);
       await tester.tap(find.text('repository'));
       expect(selections, [ShellTab.repository]);
     });

@@ -1661,6 +1661,7 @@ class _MainShellState extends ConsumerState<MainShell>
                       _MorphSlidingBottomBar(
                         surface: Theme.of(context).colorScheme.surface,
                         overlay: settingsGroupOverlay(context),
+                        blurEnabled: blurEnabled,
                         child: ExpressiveNavigationBar(
                           selectedIndex: _currentIndex.clamp(0, maxIndex),
                           onDestinationSelected: _onNavTap,
@@ -1671,45 +1672,7 @@ class _MainShellState extends ConsumerState<MainShell>
                       ),
                   ],
                 );
-                // The backdrop blur re-filters everything scrolling
-                // underneath on every frame; low-end devices get an
-                // opaque base instead unless the user forces blur on in
-                // appearance settings.
-                if (!blurEnabled) {
-                  final baseSurface = Theme.of(context).colorScheme.surface;
-                  final baseOverlay = settingsGroupOverlay(context);
-                  return ValueListenableBuilder<double>(
-                    valueListenable: NowPlayingRoute.morphProgress,
-                    builder: (context, morph, child) {
-                      final blend = NowPlayingRoute.surfaceColorBlend(morph);
-                      return PlayerArtworkSurface(
-                        surface: baseSurface,
-                        overlay: baseOverlay == null
-                            ? null
-                            : baseOverlay.withValues(
-                                alpha: baseOverlay.a * (1.0 - blend),
-                              ),
-                        child: child!,
-                      );
-                    },
-                    child: bottomBar,
-                  );
-                }
-                return ClipRect(
-                  child: Stack(
-                    fit: StackFit.passthrough,
-                    children: [
-                      Positioned.fill(
-                        child: BackdropFilter(
-                          filter: _materialBottomBarBlur,
-                          blendMode: BlendMode.src,
-                          child: const SizedBox.expand(),
-                        ),
-                      ),
-                      RepaintBoundary(child: bottomBar),
-                    ],
-                  ),
-                );
+                return RepaintBoundary(child: bottomBar);
               },
             ),
           );
@@ -1970,16 +1933,19 @@ class _KeepAliveTabPageState extends State<_KeepAliveTabPage>
 }
 
 /// Slides the Material bottom navigation bar cleanly off the bottom edge and
-/// smoothly blends its surface color in lockstep with the morphing mini player.
+/// smoothly fades its translucency and surface tint in lockstep with the
+/// morphing mini player.
 class _MorphSlidingBottomBar extends StatelessWidget {
   const _MorphSlidingBottomBar({
     required this.surface,
     required this.overlay,
+    required this.blurEnabled,
     required this.child,
   });
 
   final Color surface;
   final Color? overlay;
+  final bool blurEnabled;
   final Widget child;
 
   @override
@@ -1988,20 +1954,29 @@ class _MorphSlidingBottomBar extends StatelessWidget {
     builder: (context, morph, child) {
       final slide = NowPlayingRoute.bottomBarSlideFactor(morph);
       final blend = NowPlayingRoute.surfaceColorBlend(morph);
+      final alpha = NowPlayingRoute.surfaceAlpha(morph);
+      final fill = PlayerArtworkSurface(
+        surface: surface,
+        overlay: overlay == null
+            ? null
+            : overlay!.withValues(alpha: overlay!.a * (1.0 - blend)),
+        opacity: alpha,
+        child: child!,
+      );
       return ClipRect(
         clipBehavior: slide > 0 ? Clip.hardEdge : Clip.none,
         child: IgnorePointer(
           ignoring: slide > 0.05,
           child: FractionalTranslation(
             translation: Offset(0, slide),
-            child: PlayerArtworkSurface(
-              surface: surface,
-              overlay: overlay == null
-                  ? null
-                  : overlay!.withValues(alpha: overlay!.a * (1.0 - blend)),
-              opacity: 0.72 + 0.28 * blend,
-              child: child!,
-            ),
+            child: blurEnabled && alpha < 0.999
+                ? ClipRect(
+                    child: BackdropFilter(
+                      filter: _materialBottomBarBlur,
+                      child: fill,
+                    ),
+                  )
+                : fill,
           ),
         ),
       );

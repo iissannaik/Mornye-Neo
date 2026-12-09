@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
 
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter/gestures.dart' show DragStartBehavior;
@@ -50,6 +51,8 @@ import 'package:mornye_neo/widgets/mornye_neo_context_menu.dart'
 import 'package:mornye_neo/widgets/mornye_neo_glass_press.dart';
 import 'package:mornye_neo/widgets/mornye_neo_player_background.dart'
     show mornyePlayerGradient;
+
+final _miniPlayerBlurFilter = ImageFilter.blur(sigmaX: 10, sigmaY: 10);
 
 class MiniPlayer extends ConsumerStatefulWidget {
   const MiniPlayer({super.key, this.compact = false, this.bottomPadding = 8});
@@ -206,6 +209,10 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     NowPlayingRoute.coverLanding,
     _draggingUp,
   ]);
+  late final _miniHidden = Listenable.merge([
+    _draggingUp,
+    NowPlayingRoute.morphProgress,
+  ]);
 
   /// Whether the bar is shown as the card of its hold menu instead.
   final _lifted = ValueNotifier<bool>(false);
@@ -335,6 +342,16 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     final compact = mornye && widget.compact;
     final skipBack = _lastSkipBack;
     final miniSurfaceColor = _miniSurfaceColor(context);
+    final blurEnabled = ref.read(backdropBlurEnabledProvider);
+    final materialFullBleed =
+        !mornye &&
+        ref.read(settingsProvider).playerCoverStyleFor(mornye: false) ==
+            'fullscreen';
+    if (!mornye) {
+      NowPlayingRoute.materialCoverRadius = materialFullBleed
+          ? 0.0
+          : (isPlaying ? 20.0 : 26.0);
+    }
     final headerTopInset = _progressBarHeight(
       _bounds(_surfaceKey),
       _bounds(_artworkKey),
@@ -344,6 +361,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
       initialOpenProgress: initialOpenProgress,
       initialOpenVelocity: initialOpenVelocity,
       initialPlaying: isPlaying,
+      miniBlurEnabled: !mornye && blurEnabled,
       miniSurfaceColor: miniSurfaceColor,
       miniPlayerGeometry: () {
         if (!mounted) return null;
@@ -556,21 +574,25 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
       _dragHeldMoving = true;
     }
     final isPlaying = ref.read(playbackPlayingProvider);
-    final fullBleed = mornye
-        ? _opensFullBleed(mediaItem)
-        : ref.read(settingsProvider).playerCoverStyleFor(mornye: false) ==
-              'fullscreen';
+    final blurEnabled = !mornye && ref.read(backdropBlurEnabledProvider);
+    final mornyeFullBleed = mornye && _opensFullBleed(mediaItem);
+    final materialFullBleed =
+        !mornye &&
+        ref.read(settingsProvider).playerCoverStyleFor(mornye: false) ==
+            'fullscreen';
     final cachedCover = NowPlayingRoute.restingCoverFor(
       screenSize,
       mornye: mornye,
       playing: isPlaying,
     );
-    final estimatedCover = NowPlayingRoute.estimatedRestingCover(
-      screenSize,
-      topPadding: topPadding,
-      mornye: mornye,
-      playing: isPlaying,
-    );
+    final estimatedCover = materialFullBleed
+        ? Rect.fromLTWH(0, 0, screenSize.width, screenSize.height * 0.56)
+        : NowPlayingRoute.estimatedRestingCover(
+            screenSize,
+            topPadding: topPadding,
+            mornye: mornye,
+            playing: isPlaying,
+          );
     if (miniBounds != null && !miniBounds.isEmpty) {
       _draggingUp.value = true;
     }
@@ -597,7 +619,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
 
     // Lazily mount the real NowPlayingScreen once the drag passes 34% so
     // short drags stay ultra-lightweight, while full upward drags smoothly
-    // fade in the real player UI with zero jump or blank screen on release.
+    // fade in the real player UI with live seekbar/wave and zero text clip.
     final previewRootKey = GlobalKey();
     Widget? previewPage;
     Rect? measuredHeroRect;
@@ -618,32 +640,35 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                 if (previewPage == null && progress > 0.34) {
                   previewPage = KeyedSubtree(
                     key: previewRootKey,
-                    child: const TickerMode(
-                      enabled: false,
-                      child: HeroMode(
+                    child: NowPlayingPreviewScope(
+                      hideArtwork: !mornyeFullBleed && !materialFullBleed,
+                      child: const HeroMode(
                         enabled: false,
                         child: NowPlayingScreen(),
                       ),
                     ),
                   );
                 }
-                if (previewPage != null &&
-                    !fullBleed &&
-                    measuredHeroRect == null &&
-                    !measuringHero) {
+                if (previewPage != null && !mornyeFullBleed && !measuringHero) {
                   measuringHero = true;
                   WidgetsBinding.instance.addPostFrameCallback((_) {
                     measuringHero = false;
                     if (!mounted || !identical(_dragOverlay, entry)) return;
                     final found = _findHeroArtworkRect(previewRootKey);
-                    if (found != null) {
+                    if (found != null &&
+                        (measuredHeroRect == null ||
+                            (found.top - measuredHeroRect!.top).abs() > 0.5 ||
+                            (found.height - measuredHeroRect!.height).abs() >
+                                0.5)) {
                       measuredHeroRect = found;
-                      NowPlayingRoute.cacheRestingCover(
-                        size,
-                        found,
-                        mornye: mornye,
-                        playing: isPlaying,
-                      );
+                      if (!materialFullBleed) {
+                        NowPlayingRoute.cacheRestingCover(
+                          size,
+                          found,
+                          mornye: mornye,
+                          playing: isPlaying,
+                        );
+                      }
                       entry.markNeedsBuild();
                     }
                   });
@@ -666,14 +691,16 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                 final effectiveContentOpacity =
                     fullBgOpacity *
                     NowPlayingRoute.fullContentOpacity(progress);
-                final targetCover = fullBleed
+                final targetCover = mornyeFullBleed
                     ? null
-                    : (measuredHeroRect ?? cachedCover ?? estimatedCover);
+                    : (measuredHeroRect ??
+                          (materialFullBleed ? null : cachedCover) ??
+                          estimatedCover);
                 final showPreviewPage =
-                    previewPage != null &&
-                    effectiveContentOpacity > 0 &&
-                    (fullBleed || measuredHeroRect != null);
-                final fullArtRadius = isPlaying ? 20.0 : 26.0;
+                    previewPage != null && effectiveContentOpacity > 0;
+                final fullArtRadius = materialFullBleed
+                    ? 0.0
+                    : (isPlaying ? 20.0 : 26.0);
                 final artRadius = mornye
                     ? 6.0 + 6.0 * progress
                     : 12.0 + (fullArtRadius - 12.0) * progress;
@@ -684,6 +711,105 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                         colorScheme.surface,
                         NowPlayingRoute.surfaceColorBlend(progress),
                       )!;
+                final sheetAlpha = mornye
+                    ? 1.0
+                    : NowPlayingRoute.surfaceAlpha(progress);
+                final useBlur = blurEnabled && sheetAlpha < 0.999;
+                final fullBleedArtOpacity = materialFullBleed
+                    ? (1.0 - effectiveContentOpacity).clamp(0.0, 1.0)
+                    : 1.0;
+
+                final sheetFill = Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    ColoredBox(color: sheetColor.withValues(alpha: sheetAlpha)),
+                    if (fullBgOpacity > 0)
+                      Opacity(
+                        opacity: fullBgOpacity,
+                        child: mornye
+                            ? DecoratedBox(
+                                decoration: BoxDecoration(
+                                  gradient: mornyeGradient,
+                                ),
+                              )
+                            : ColoredBox(color: colorScheme.surface),
+                      ),
+                    if (materialFullBleed &&
+                        targetCover != null &&
+                        miniArtwork != null &&
+                        fullBleedArtOpacity > 0)
+                      Positioned.fromRect(
+                        rect: Rect.lerp(
+                          miniArtwork,
+                          targetCover,
+                          progress,
+                        )!.shift(-bounds.topLeft),
+                        child: Opacity(
+                          opacity: fullBleedArtOpacity,
+                          child: ClipRRect(
+                            key: const ValueKey('mini-player-drag-cover'),
+                            borderRadius: BorderRadius.circular(artRadius),
+                            child: PlayerArtwork(
+                              artUri: artSource,
+                              colorScheme: colorScheme,
+                              cacheWidth: PlayerArtwork.transitionCacheWidth(
+                                context,
+                              ),
+                              iconSize: 48,
+                              crossfade: null,
+                            ),
+                          ),
+                        ),
+                      ),
+                    if (previewPage != null)
+                      OverflowBox(
+                        alignment: Alignment.topLeft,
+                        minWidth: size.width,
+                        maxWidth: size.width,
+                        minHeight: size.height,
+                        maxHeight: size.height,
+                        child: Opacity(
+                          opacity: showPreviewPage
+                              ? effectiveContentOpacity
+                              : 0,
+                          child: Transform.scale(
+                            scale: bounds.width / size.width,
+                            alignment: Alignment.topLeft,
+                            filterQuality: bounds.width == size.width
+                                ? null
+                                : FilterQuality.low,
+                            child: previewPage,
+                          ),
+                        ),
+                      ),
+                    if (headerOpacity > 0)
+                      Align(
+                        alignment: Alignment.topCenter,
+                        child: SizedBox(
+                          height: miniBounds.height,
+                          child: Opacity(
+                            opacity: headerOpacity,
+                            child: _buildHandoverHeader(
+                              context,
+                              mediaItem: mediaItem,
+                              colorScheme: colorScheme,
+                              coverSize: coverSize,
+                              isPlaying: isPlaying,
+                              isLoading: isLoading,
+                              remote: remote,
+                              expressive: expressive,
+                              mornye: mornye,
+                              compact: compact,
+                              skipBack: skipBack,
+                              topInset: headerTopInset,
+                              includeArtwork: targetCover == null,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                );
+
                 return Stack(
                   fit: StackFit.expand,
                   children: [
@@ -697,80 +823,17 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                       child: ClipRRect(
                         key: const ValueKey('mini-player-drag-preview'),
                         borderRadius: borderRadius,
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            ColoredBox(color: sheetColor),
-                            if (fullBgOpacity > 0)
-                              Opacity(
-                                opacity: fullBgOpacity,
-                                child: mornye
-                                    ? DecoratedBox(
-                                        decoration: BoxDecoration(
-                                          gradient: mornyeGradient,
-                                        ),
-                                      )
-                                    : ColoredBox(color: colorScheme.surface),
-                              ),
-                            if (previewPage != null)
-                              OverflowBox(
-                                alignment: Alignment.topLeft,
-                                minWidth: size.width,
-                                maxWidth: size.width,
-                                minHeight: size.height,
-                                maxHeight: size.height,
-                                child: Opacity(
-                                  opacity: showPreviewPage
-                                      ? effectiveContentOpacity
-                                      : 0,
-                                  child: Transform.scale(
-                                    scale: bounds.width / size.width,
-                                    alignment: Alignment.topLeft,
-                                    filterQuality: bounds.width == size.width
-                                        ? null
-                                        : FilterQuality.low,
-                                    child:
-                                        (!fullBleed && measuredHeroRect != null)
-                                        ? ClipPath(
-                                            clipper: _ExcludeRectClipper(
-                                              measuredHeroRect!,
-                                            ),
-                                            child: previewPage,
-                                          )
-                                        : previewPage,
-                                  ),
-                                ),
-                              ),
-                            if (headerOpacity > 0)
-                              Align(
-                                alignment: Alignment.topCenter,
-                                child: SizedBox(
-                                  height: miniBounds.height,
-                                  child: Opacity(
-                                    opacity: headerOpacity,
-                                    child: _buildHandoverHeader(
-                                      context,
-                                      mediaItem: mediaItem,
-                                      colorScheme: colorScheme,
-                                      coverSize: coverSize,
-                                      isPlaying: isPlaying,
-                                      isLoading: isLoading,
-                                      remote: remote,
-                                      expressive: expressive,
-                                      mornye: mornye,
-                                      compact: compact,
-                                      skipBack: skipBack,
-                                      topInset: headerTopInset,
-                                      includeArtwork: targetCover == null,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
+                        child: useBlur
+                            ? BackdropFilter(
+                                filter: _miniPlayerBlurFilter,
+                                child: sheetFill,
+                              )
+                            : sheetFill,
                       ),
                     ),
-                    if (targetCover != null && miniArtwork != null)
+                    if (!materialFullBleed &&
+                        targetCover != null &&
+                        miniArtwork != null)
                       Positioned.fromRect(
                         rect: Rect.lerp(miniArtwork, targetCover, progress)!,
                         child: DecoratedBox(
@@ -1399,17 +1462,33 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
           )
         // A shell scope that moves only the surface fades this fill while
         // the rest of the scheme swaps at once.
-        : ValueListenableBuilder<bool>(
-            valueListenable: _draggingUp,
-            // Opacity stays mounted so that hiding the bar under the drag
-            // preview does not remount the swipe region mid-drag.
-            builder: (context, dragging, child) =>
-                Opacity(opacity: dragging ? 0 : 1, child: child),
-            child: PlayerArtworkSurface(
-              surface: colorScheme.surface,
-              overlay: settingsGroupOverlay(context),
-              opacity: 0.72,
-              child: swipeable,
+        : ListenableBuilder(
+            listenable: _miniHidden,
+            // Opacity stays mounted so hiding the bar under a drag preview or
+            // morphing route does not remount the swipe region mid-gesture and
+            // avoids double-stacking translucency on tap.
+            builder: (context, child) {
+              final hidden =
+                  _draggingUp.value || NowPlayingRoute.morphProgress.value > 0;
+              return Opacity(opacity: hidden ? 0 : 1, child: child);
+            },
+            child: Builder(
+              builder: (context) {
+                final blurEnabled = ref.watch(backdropBlurEnabledProvider);
+                final fill = PlayerArtworkSurface(
+                  surface: colorScheme.surface,
+                  overlay: settingsGroupOverlay(context),
+                  opacity: 0.72,
+                  child: swipeable,
+                );
+                if (!blurEnabled) return fill;
+                return ClipRect(
+                  child: BackdropFilter(
+                    filter: _miniPlayerBlurFilter,
+                    child: fill,
+                  ),
+                );
+              },
             ),
           );
   }
@@ -1695,22 +1774,4 @@ class _MiniPlayerWaveState extends State<_MiniPlayerWave>
       ),
     );
   }
-}
-
-/// Clips out the static artwork slot of the live drag-preview [NowPlayingScreen]
-/// so only the single morphing album cover is visible during an upward drag.
-class _ExcludeRectClipper extends CustomClipper<Path> {
-  const _ExcludeRectClipper(this.excluded);
-
-  final Rect excluded;
-
-  @override
-  Path getClip(Size size) => Path()
-    ..fillType = PathFillType.evenOdd
-    ..addRect(Offset.zero & size)
-    ..addRect(excluded.inflate(1.5));
-
-  @override
-  bool shouldReclip(_ExcludeRectClipper oldClipper) =>
-      oldClipper.excluded != excluded;
 }

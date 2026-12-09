@@ -1,5 +1,5 @@
 import 'dart:async' show scheduleMicrotask;
-import 'dart:ui' show lerpDouble;
+import 'dart:ui' show ImageFilter, lerpDouble;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/physics.dart'
@@ -58,6 +58,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     this.initialOpenProgress = 0,
     this.initialOpenVelocity = 0,
     this.initialPlaying = true,
+    this.miniBlurEnabled = false,
     this.miniPlayerHeader,
     this.miniSurfaceColor,
     this.openingCover,
@@ -89,6 +90,11 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// Whether playback was active when the route opened (used to look up and
   /// cache play vs pause artwork bounds separately).
   final bool initialPlaying;
+
+  /// Whether the Material mini player uses backdrop blur at rest, so the
+  /// morphing sheet starts at the exact same translucency (0.72 + blur) and
+  /// fades to opaque smoothly.
+  final bool miniBlurEnabled;
 
   /// Collapsed mini player content (without artwork) that rides the morphing
   /// surface's top edge while fading out early on open and back in on close.
@@ -151,9 +157,26 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// without a jump on release).
   static const maxHandoffProgress = 0.995;
 
+  static final _morphBlurFilter = ImageFilter.blur(sigmaX: 10, sigmaY: 10);
+
   /// Target corner radius of the Material full-player artwork (20dp playing,
-  /// 26dp paused), interpolated smoothly by [coverShuttle].
+  /// 26dp paused, 0dp full-screen), interpolated smoothly by [coverShuttle].
   static double materialCoverRadius = 20.0;
+
+  /// Smooth translucency ramp for the morphing sheet and bottom nav bar:
+  /// starts at the exact resting 0.72 alpha and eases to 1.0 in sync with
+  /// [surfaceColorBlend].
+  static double surfaceAlpha(double open) =>
+      lerpDouble(0.72, 1.0, surfaceColorBlend(open))!;
+
+  /// Whether [context] is inside a live upward-drag preview that renders its
+  /// own floating morphing cover (so the page hides its static artwork slot
+  /// without clipping adjacent text).
+  static bool hidesPreviewArtwork(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<NowPlayingPreviewScope>()
+          ?.hideArtwork ??
+      false;
 
   /// How much of the mini-player header shows at [open] (0 = mini, 1 = full).
   /// Quadratic falloff clears the text before the growing artwork reaches it.
@@ -358,6 +381,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
             ? morphProgress.value.clamp(0.0, 1.0)
             : animation.value.clamp(0.0, 1.0);
         final radius = lerpDouble(12.0, materialCoverRadius, p)!;
+        if (radius <= 0.1) return child!;
         return ClipRRect(
           borderRadius: BorderRadius.circular(radius),
           child: child,
@@ -1223,6 +1247,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     Rect? bounds;
     var borderRadius = BorderRadius.zero;
     var surfaceColor = Colors.transparent;
+    var sheetAlpha = 1.0;
     var pageOpacity = 1.0;
     Animation<Offset> position = const AlwaysStoppedAnimation(Offset.zero);
     Animation<double> fade = kAlwaysCompleteAnimation;
@@ -1254,6 +1279,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
               Theme.of(context).colorScheme.surface,
               surfaceColorBlend(open),
             )!;
+      sheetAlpha = context.isMornye ? 1.0 : surfaceAlpha(open);
       pageOpacity = fullSurfaceOpacity(open);
       if (miniPlayerHeader != null) {
         final headerOpacity = handoverBarOpacity(open);
@@ -1291,6 +1317,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
               Theme.of(context).colorScheme.surface,
               surfaceColorBlend(open),
             )!;
+      sheetAlpha = context.isMornye ? 1.0 : surfaceAlpha(open);
       pageOpacity = fullSurfaceOpacity(open);
       if (miniPlayerHeader != null) {
         final headerOpacity = handoverBarOpacity(open);
@@ -1358,6 +1385,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
           size: size,
           borderRadius: borderRadius,
           surfaceColor: surfaceColor,
+          sheetAlpha: sheetAlpha,
           pageOpacity: pageOpacity,
           child: SlideTransition(
             position: position,
@@ -1502,38 +1530,45 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     required Size size,
     required BorderRadius borderRadius,
     required Color surfaceColor,
+    required double sheetAlpha,
     required double pageOpacity,
     required Widget child,
   }) {
+    final useBlur = bounds != null && miniBlurEnabled && sheetAlpha < 0.999;
+    final fill = ColoredBox(
+      color: bounds == null
+          ? Colors.transparent
+          : surfaceColor.withValues(alpha: sheetAlpha),
+      child: OverflowBox(
+        alignment: Alignment.topLeft,
+        minWidth: bounds == null ? null : size.width,
+        maxWidth: bounds == null ? null : size.width,
+        minHeight: bounds == null ? null : size.height,
+        maxHeight: bounds == null ? null : size.height,
+        // Outside the scale, so the fade joins the picture's own layer
+        // instead of taking a second full-screen pass.
+        child: Opacity(
+          opacity: pageOpacity,
+          child: Transform.scale(
+            scale: bounds == null ? 1 : bounds.width / size.width,
+            alignment: Alignment.topLeft,
+            // Scaled as a picture, so its text is not drawn again at a new
+            // size on every frame.
+            filterQuality: bounds == null || bounds.width == size.width
+                ? null
+                : FilterQuality.low,
+            child: child,
+          ),
+        ),
+      ),
+    );
     final surface = ClipRRect(
       key: const ValueKey('player-surface'),
       clipBehavior: bounds == null ? Clip.none : Clip.antiAlias,
       borderRadius: borderRadius,
-      child: ColoredBox(
-        color: bounds == null ? Colors.transparent : surfaceColor,
-        child: OverflowBox(
-          alignment: Alignment.topLeft,
-          minWidth: bounds == null ? null : size.width,
-          maxWidth: bounds == null ? null : size.width,
-          minHeight: bounds == null ? null : size.height,
-          maxHeight: bounds == null ? null : size.height,
-          // Outside the scale, so the fade joins the picture's own layer
-          // instead of taking a second full-screen pass.
-          child: Opacity(
-            opacity: pageOpacity,
-            child: Transform.scale(
-              scale: bounds == null ? 1 : bounds.width / size.width,
-              alignment: Alignment.topLeft,
-              // Scaled as a picture, so its text is not drawn again at a new
-              // size on every frame.
-              filterQuality: bounds == null || bounds.width == size.width
-                  ? null
-                  : FilterQuality.low,
-              child: child,
-            ),
-          ),
-        ),
-      ),
+      child: useBlur
+          ? BackdropFilter(filter: _morphBlurFilter, child: fill)
+          : fill,
     );
     return bounds == null
         ? Positioned.fill(child: surface)
@@ -1659,4 +1694,20 @@ class _RouteDragRegion extends StatelessWidget {
       child: child,
     );
   }
+}
+
+/// Marks a live upward-drag preview of [NowPlayingScreen] so its static
+/// artwork slot hides cleanly without clipping surrounding text.
+class NowPlayingPreviewScope extends InheritedWidget {
+  const NowPlayingPreviewScope({
+    super.key,
+    required this.hideArtwork,
+    required super.child,
+  });
+
+  final bool hideArtwork;
+
+  @override
+  bool updateShouldNotify(NowPlayingPreviewScope oldWidget) =>
+      hideArtwork != oldWidget.hideArtwork;
 }

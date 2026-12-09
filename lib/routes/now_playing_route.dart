@@ -1224,17 +1224,8 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// back with it when the player closes before the flight has ended.
   Rect? _openingRect(Rect? from, Rect? to, double value) {
     final liveTo = readRestingArtworkBounds?.call();
-    final targetTo = liveTo ?? initialCoverTarget ?? to;
-    if (liveTo != null &&
-        _openSize != null &&
-        liveTo.width >= _openSize!.width / 2) {
-      cacheRestingCover(
-        _openSize!,
-        liveTo,
-        mornye: false,
-        playing: initialPlaying,
-      );
-    }
+    final targetTo =
+        liveTo ?? (initialOpenProgress > 0 ? initialCoverTarget : null) ?? to;
     return Rect.lerp(
       from,
       targetTo,
@@ -1790,7 +1781,11 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       clipBehavior: bounds == null ? Clip.none : Clip.antiAlias,
       borderRadius: borderRadius,
       child: useBlur
-          ? BackdropFilter(filter: _morphBlurFilter, child: fill)
+          ? BackdropFilter(
+              filter: _morphBlurFilter,
+              blendMode: BlendMode.src,
+              child: fill,
+            )
           : fill,
     );
     return bounds == null

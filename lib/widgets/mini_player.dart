@@ -226,6 +226,8 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
   int? _lastSkipBack;
   Rect? _lastPreviewCoverRect;
   PlayerMetadataController? _previewMetadata;
+  double _dragSlop = 0;
+  bool _dragSlopSet = false;
 
   static const _dragTolerance = Tolerance(distance: 0.002, velocity: 0.02);
 
@@ -286,15 +288,6 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     return overlay == null
         ? colorScheme.surface
         : Color.alphaBlend(overlay, colorScheme.surface);
-  }
-
-  /// Exact height of the Material progress bar above the mini-player row,
-  /// derived from the measured surface and artwork rects so the handover
-  /// header aligns with zero vertical jump.
-  double _progressBarHeight(Rect? surface, Rect? artwork) {
-    if (surface == null || artwork == null) return 0;
-    return ((artwork.top - surface.top) - (surface.bottom - artwork.bottom))
-        .clamp(0.0, 32.0);
   }
 
   /// Finds the unscaled Hero artwork rect inside a live preview [NowPlayingScreen].
@@ -370,7 +363,6 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
           : (isPlaying ? 20.0 : 26.0);
     }
     final miniRect = _bounds(_surfaceKey);
-    final headerTopInset = _progressBarHeight(miniRect, _bounds(_artworkKey));
     final handedOffMetadata = _previewMetadata;
     _previewMetadata = null;
     final handedOffCover = _lastPreviewCoverRect;
@@ -445,7 +437,6 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                     mornye: mornye,
                     compact: compact,
                     skipBack: skipBack,
-                    topInset: headerTopInset,
                   ),
       openingCover: mornye && mediaItem != null && !_opensFullBleed(mediaItem)
           ? (routeContext) => PlayerArtwork(
@@ -474,7 +465,6 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     required bool mornye,
     required bool compact,
     required int? skipBack,
-    double topInset = 0,
     bool includeArtwork = false,
   }) {
     final subtitle = remote
@@ -484,124 +474,152 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
         : playerSubtitle(context, ref, mediaItem);
     final vertical = mornye ? 0.0 : 8.0;
     final horizontal = compact ? 8.0 : 12.0;
+    final kind = mediaKindOf(mediaItem);
     return Material(
       type: MaterialType.transparency,
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(
-          horizontal,
-          topInset + vertical,
-          horizontal,
-          vertical,
-        ),
-        child: Row(
-          children: [
-            if (includeArtwork)
-              ClipRRect(
-                borderRadius: BorderRadius.circular(mornye ? 6 : 12),
-                child: SizedBox.square(
-                  dimension: coverSize,
-                  child: PlayerArtwork(
-                    artUri: mediaItem.artUri?.toString(),
-                    colorScheme: colorScheme,
-                    cacheWidth: PlayerArtwork.miniCacheWidth,
-                    iconSize: 22,
-                    crossfade: null,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (!mornye)
+            ExcludeSemantics(
+              child: TickerMode(
+                enabled: false,
+                child: Opacity(
+                  opacity: kind.isLive ? 0 : 1,
+                  child: _MiniPlayerProgress(
+                    duration: kind.isLive
+                        ? Duration.zero
+                        : (mediaItem.duration ?? Duration.zero),
+                    backgroundColor: colorScheme.surfaceContainerHighest,
+                    playing: isPlaying,
                   ),
                 ),
-              )
-            else
-              // Leave space for the morphing cover so two covers never stack.
-              SizedBox.square(dimension: coverSize),
-            SizedBox(width: compact ? 8 : 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ExplicitTrackTitle(
-                    title: mediaItem.title,
-                    explicit:
-                        parseExplicitFlag(mediaItem.extras?['explicit']) ==
-                        true,
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: colorScheme.onSurface,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  Text(
-                    subtitle,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: remote
-                          ? colorScheme.primary
-                          : mornye
-                          ? Color.lerp(
-                              colorScheme.onSurfaceVariant,
-                              colorScheme.onSurface,
-                              colorScheme.brightness == Brightness.dark
-                                  ? 0.7
-                                  : 0.6,
-                            )
-                          : colorScheme.onSurfaceVariant,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
               ),
             ),
-            if (expressive) ...[
-              const SizedBox(width: 8),
-              ExpressivePlaybackTransport(
-                colorScheme: colorScheme,
-                playing: isPlaying,
-                loading: isLoading,
-                mini: true,
-                playTooltip: '',
-                previousTooltip: '',
-                nextTooltip: '',
-                onPlayPause: () {},
-                onPrevious: () {},
-                onNext: () {},
-              ),
-            ] else ...[
-              Row(
-                textDirection: TextDirection.ltr,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  AppIconButton(
-                    color: mornye ? colorScheme.onSurface : null,
-                    tooltip: '',
-                    icon: isLoading
-                        ? const AppLoadingIndicator(size: 20, strokeWidth: 2.5)
-                        : AppIcon(
-                            mornye
-                                ? (isPlaying
-                                      ? CupertinoIcons.pause_fill
-                                      : CupertinoIcons.play_fill)
-                                : (isPlaying ? Icons.pause : Icons.play_arrow),
-                          ),
-                    onPressed: () {},
-                  ),
-                  if (!compact)
-                    AppIconButton(
-                      color: mornye ? colorScheme.onSurface : null,
-                      tooltip: '',
-                      icon: skipBack != null
-                          ? SkipSecondsIcon(seconds: skipBack, forward: false)
-                          : AppIcon(
-                              mornye
-                                  ? CupertinoIcons.forward_fill
-                                  : Icons.skip_next,
-                            ),
-                      onPressed: () {},
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: horizontal,
+              vertical: vertical,
+            ),
+            child: Row(
+              children: [
+                if (includeArtwork)
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(mornye ? 6 : 12),
+                    child: SizedBox.square(
+                      dimension: coverSize,
+                      child: PlayerArtwork(
+                        artUri: mediaItem.artUri?.toString(),
+                        colorScheme: colorScheme,
+                        cacheWidth: PlayerArtwork.miniCacheWidth,
+                        iconSize: 22,
+                        crossfade: null,
+                      ),
                     ),
+                  )
+                else
+                  // Leave space for the morphing cover so two covers never stack.
+                  SizedBox.square(dimension: coverSize),
+                SizedBox(width: compact ? 8 : 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ExplicitTrackTitle(
+                        title: mediaItem.title,
+                        explicit:
+                            parseExplicitFlag(mediaItem.extras?['explicit']) ==
+                            true,
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: colorScheme.onSurface,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text(
+                        subtitle,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: remote
+                              ? colorScheme.primary
+                              : mornye
+                              ? Color.lerp(
+                                  colorScheme.onSurfaceVariant,
+                                  colorScheme.onSurface,
+                                  colorScheme.brightness == Brightness.dark
+                                      ? 0.7
+                                      : 0.6,
+                                )
+                              : colorScheme.onSurfaceVariant,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+                if (expressive) ...[
+                  const SizedBox(width: 8),
+                  ExpressivePlaybackTransport(
+                    colorScheme: colorScheme,
+                    playing: isPlaying,
+                    loading: isLoading,
+                    mini: true,
+                    playTooltip: '',
+                    previousTooltip: '',
+                    nextTooltip: '',
+                    onPlayPause: () {},
+                    onPrevious: () {},
+                    onNext: () {},
+                  ),
+                ] else ...[
+                  Row(
+                    textDirection: TextDirection.ltr,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AppIconButton(
+                        color: mornye ? colorScheme.onSurface : null,
+                        tooltip: '',
+                        icon: isLoading
+                            ? const AppLoadingIndicator(
+                                size: 20,
+                                strokeWidth: 2.5,
+                              )
+                            : AppIcon(
+                                mornye
+                                    ? (isPlaying
+                                          ? CupertinoIcons.pause_fill
+                                          : CupertinoIcons.play_fill)
+                                    : (isPlaying
+                                          ? Icons.pause
+                                          : Icons.play_arrow),
+                              ),
+                        onPressed: () {},
+                      ),
+                      if (!compact)
+                        AppIconButton(
+                          color: mornye ? colorScheme.onSurface : null,
+                          tooltip: '',
+                          icon: skipBack != null
+                              ? SkipSecondsIcon(
+                                  seconds: skipBack,
+                                  forward: false,
+                                )
+                              : AppIcon(
+                                  mornye
+                                      ? CupertinoIcons.forward_fill
+                                      : Icons.skip_next,
+                                ),
+                          onPressed: () {},
+                        ),
+                    ],
+                  ),
                 ],
-              ),
-            ],
-          ],
-        ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -616,7 +634,6 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     final skipBack = _lastSkipBack;
     final miniBounds = _bounds(_surfaceKey);
     final miniArtwork = _bounds(_artworkKey);
-    final headerTopInset = _progressBarHeight(miniBounds, miniArtwork);
     final screenSize = MediaQuery.sizeOf(context);
     final topPadding = MediaQuery.paddingOf(context).top;
     // The surface grows out of the bar, its top edge under the finger.
@@ -757,14 +774,6 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                                 0.5)) {
                       measuredHeroRect = found;
                       _lastPreviewCoverRect = found;
-                      if (!materialFullBleed) {
-                        NowPlayingRoute.cacheRestingCover(
-                          size,
-                          found,
-                          mornye: mornye,
-                          playing: isPlaying,
-                        );
-                      }
                       entry.markNeedsBuild();
                     }
                   });
@@ -889,7 +898,6 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                               mornye: mornye,
                               compact: compact,
                               skipBack: skipBack,
-                              topInset: headerTopInset,
                               includeArtwork: targetCover == null,
                             ),
                           ),
@@ -927,6 +935,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                         child: useBlur
                             ? BackdropFilter(
                                 filter: _miniPlayerBlurFilter,
+                                blendMode: BlendMode.src,
                                 child: sheetFill,
                               )
                             : sheetFill,
@@ -1126,12 +1135,19 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     _openHaptic.update(_dragUp > 48);
     if (isDesktopPlatform || MediaQuery.disableAnimationsOf(context)) return;
     if (_dragUp > 0) {
+      if (!_dragSlopSet) {
+        _dragSlopSet = true;
+        // Absorb the touch-slop burst delivered on the first update so the
+        // sheet lifts smoothly from rest instead of jumping ~18dp on frame 1.
+        _dragSlop = (_dragUp - 2.0).clamp(0.0, 18.0);
+      }
       _dragSettleGen++;
       _ensureDragPreview();
+      final visualTravel = (_dragUp - _dragSlop).clamp(0.0, _dragRange);
       final controller = _dragController;
       if (controller != null) {
         controller.stop();
-        controller.value = (_dragUp / _dragRange).clamp(
+        controller.value = (visualTravel / _dragRange).clamp(
           0.0,
           NowPlayingRoute.maxHandoffProgress,
         );
@@ -1508,6 +1524,8 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                 _dragUp = settling == null
                     ? 0
                     : settling.value.clamp(0.0, 1.0) * _dragRange;
+                _dragSlop = 0;
+                _dragSlopSet = settling != null;
                 _openHaptic.update(false);
               },
               onVerticalDragUpdate: _onVerticalDragUpdate,
@@ -1589,6 +1607,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                 return ClipRect(
                   child: BackdropFilter(
                     filter: _miniPlayerBlurFilter,
+                    blendMode: BlendMode.src,
                     child: fill,
                   ),
                 );

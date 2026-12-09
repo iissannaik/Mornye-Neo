@@ -693,7 +693,6 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
             Offset.zero & box.size,
           );
         }
-        if (_trackMetadata.loading) return null;
         final box = _materialArtworkKey.currentContext?.findRenderObject();
         if (box is! RenderBox || !box.attached || !box.hasSize) return null;
         return MatrixUtils.transformRect(

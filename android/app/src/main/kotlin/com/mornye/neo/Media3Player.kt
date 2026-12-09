@@ -792,7 +792,7 @@ internal class Media3Player(
         const val UNDERRUNS_TRACED = 5
 
         /** Steps of the gain ramp at a start, and the wait between them. */
-        const val START_RAMP_STEPS = 80
-        const val START_RAMP_STEP_MS = 10L
+        const val START_RAMP_STEPS = 5
+        const val START_RAMP_STEP_MS = 4L
     }
 }

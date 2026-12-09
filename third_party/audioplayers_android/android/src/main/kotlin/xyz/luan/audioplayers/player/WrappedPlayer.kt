@@ -19,8 +19,8 @@ import kotlin.math.pow
 private const val MEDIA_ERROR_SYSTEM = -2147483648
 
 /** Steps of the gain ramp at a start, and the wait between them. */
-private const val START_RAMP_STEPS = 80
-private const val START_RAMP_STEP_MS = 10L
+private const val START_RAMP_STEPS = 5
+private const val START_RAMP_STEP_MS = 4L
 
 class WrappedPlayer internal constructor(
     private val ref: AudioplayersPlugin,

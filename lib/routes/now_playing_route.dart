@@ -21,14 +21,20 @@ class PlayerCoverRectTween extends RectTween {
   PlayerCoverRectTween._(
     this._route, {
     required bool landing,
+    Rect? measureBounds,
     super.begin,
     super.end,
-  }) : _landing = landing;
+  }) : _landing = landing,
+       _measureBounds = measureBounds;
 
   final NowPlayingRoute _route;
 
   /// Onto the mini player, rather than out of it.
   final bool _landing;
+
+  /// Surface bounds laid out on the frame [begin] was measured, so a live
+  /// downward drag can unshift [begin] back to its unshifted resting rect.
+  final Rect? _measureBounds;
 
   // A Tween skips lerp at either end; the route decides there too.
   @override
@@ -36,7 +42,7 @@ class PlayerCoverRectTween extends RectTween {
 
   @override
   Rect? lerp(double t) => _landing
-      ? _route._landingRect(begin, end, t)
+      ? _route._landingRect(begin, end, t, _measureBounds)
       : _route._openingRect(begin, end, t);
 }
 
@@ -51,6 +57,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     this.morph,
     this.initialOpenProgress = 0,
     this.initialOpenVelocity = 0,
+    this.initialPlaying = true,
     this.miniPlayerHeader,
     this.miniSurfaceColor,
     this.openingCover,
@@ -78,6 +85,10 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// Finger release velocity in controller units per second for an
   /// [initialOpenProgress] handoff.
   final double initialOpenVelocity;
+
+  /// Whether playback was active when the route opened (used to look up and
+  /// cache play vs pause artwork bounds separately).
+  final bool initialPlaying;
 
   /// Collapsed mini player content (without artwork) that rides the morphing
   /// surface's top edge while fading out early on open and back in on close.
@@ -127,10 +138,11 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// - Full-player controls fade in smoothly from 0.48 -> 0.92.
   static const _handoverEnd = 0.22;
   static const _bottomBarSlideEnd = 0.35;
-  static const _surfaceFadeStart = 0.40;
+  static const _surfaceColorBlendEnd = 0.42;
+  static const _surfaceFadeStart = 0.36;
   static const _surfaceFadeSpan = 0.44;
-  static const _contentFadeStart = 0.48;
-  static const _contentFadeSpan = 0.42;
+  static const _contentFadeStart = 0.44;
+  static const _contentFadeSpan = 0.44;
   static const _materialCornerRadius = 28.0;
   static const _morphScrim = 0.36;
 
@@ -139,9 +151,22 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// without a jump on release).
   static const maxHandoffProgress = 0.995;
 
+  /// Target corner radius of the Material full-player artwork (20dp playing,
+  /// 26dp paused), interpolated smoothly by [coverShuttle].
+  static double materialCoverRadius = 20.0;
+
   /// How much of the mini-player header shows at [open] (0 = mini, 1 = full).
-  static double handoverBarOpacity(double open) =>
-      (1.0 - open / _handoverEnd).clamp(0.0, 1.0);
+  /// Quadratic falloff clears the text before the growing artwork reaches it.
+  static double handoverBarOpacity(double open) {
+    final linear = (1.0 - open / _handoverEnd).clamp(0.0, 1.0);
+    return linear * linear;
+  }
+
+  /// Smoothly blends the mini player and bottom navigation bar surface tint
+  /// into the full player surface over the opening 42% of the morph.
+  static double surfaceColorBlend(double open) => Curves.easeInOut.transform(
+    (open / _surfaceColorBlendEnd).clamp(0.0, 1.0),
+  );
 
   /// How far the full-player background has blended over the mini-player
   /// surface at [open] (0 = mini surface, 1 = full player surface).
@@ -150,7 +175,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   );
 
   /// How much of the full-player controls show at [open].
-  static double fullContentOpacity(double open) => Curves.easeOut.transform(
+  static double fullContentOpacity(double open) => Curves.easeInOut.transform(
     ((open - _contentFadeStart) / _contentFadeSpan).clamp(0.0, 1.0),
   );
 
@@ -193,32 +218,35 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     );
   }
 
-  /// Where the player last drew its square cover at rest, by theme and screen
-  /// size: upward drags carry the cover directly to this rect.
-  static ({Size size, Rect bounds})? _restingCover;
-  static ({Size size, Rect bounds})? _materialRestingCover;
+  /// Where the player last drew its square cover at rest, keyed by
+  /// (mornye, playing) and screen size so both play and pause morph smoothly.
+  static ({Size size, Rect bounds})? _debugRestingCover;
+  static final Map<(bool, bool), ({Size size, Rect bounds})> _restingCovers =
+      {};
 
   /// The player's resting cover on a page of [size], when it is known.
-  static Rect? restingCoverFor(Size size, {bool mornye = true}) {
-    final cached = mornye ? _restingCover : _materialRestingCover;
+  static Rect? restingCoverFor(
+    Size size, {
+    bool mornye = true,
+    bool playing = true,
+  }) {
+    if (mornye && _debugRestingCover?.size == size) {
+      return _debugRestingCover!.bounds;
+    }
+    final cached = _restingCovers[(mornye, playing)];
     return cached?.size == size ? cached!.bounds : null;
   }
 
-  /// Caches a measured resting square cover rect without overwriting an
-  /// existing entry for [size].
+  /// Caches a measured resting square cover rect for [size], [mornye], and
+  /// [playing].
   static void cacheRestingCover(
     Size size,
     Rect bounds, {
     required bool mornye,
+    bool playing = true,
   }) {
     if (bounds.width < size.width / 2) return;
-    if (mornye) {
-      if (_restingCover?.size == size) return;
-      _restingCover = (size: size, bounds: bounds);
-    } else {
-      if (_materialRestingCover?.size == size) return;
-      _materialRestingCover = (size: size, bounds: bounds);
-    }
+    _restingCovers[(mornye, playing)] = (size: size, bounds: bounds);
   }
 
   /// Fallback target rect used only on the very first upward drag before the
@@ -227,17 +255,21 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     Size size, {
     required double topPadding,
     required bool mornye,
+    bool playing = true,
   }) {
     if (mornye) {
+      final pauseScale = playing ? 1.0 : 0.85;
       final topBar = topPadding + 36.0;
       final stageHeight = (size.height - topBar - 310.0).clamp(
         160.0,
         size.height * 0.55,
       );
-      final artSize = (size.width - 48.0).clamp(
-        120.0,
-        (stageHeight - 8.0).clamp(120.0, 360.0),
-      );
+      final artSize =
+          (size.width - 40.0).clamp(
+            120.0,
+            (stageHeight - 8.0).clamp(120.0, 360.0),
+          ) *
+          pauseScale;
       return Rect.fromLTWH(
         (size.width - artSize) / 2,
         topBar + (stageHeight - artSize) / 2,
@@ -245,22 +277,27 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
         artSize,
       );
     }
+    final pauseScale = playing ? 1.0 : 0.93;
     final topBar = topPadding + kToolbarHeight;
-    final artSize = (size.width - 48.0).clamp(
-      160.0,
-      (size.height * 0.42).clamp(160.0, 340.0),
-    );
+    final artSize =
+        (size.width - 52.0).clamp(
+          160.0,
+          (size.height * 0.42).clamp(160.0, 348.0),
+        ) *
+        pauseScale;
     return Rect.fromLTWH(
       (size.width - artSize) / 2,
-      topBar + 24.0,
+      topBar + 20.0,
       artSize,
       artSize,
     );
   }
 
   @visibleForTesting
-  static set debugRestingCover(({Size size, Rect bounds})? value) =>
-      _restingCover = value;
+  static set debugRestingCover(({Size size, Rect bounds})? value) {
+    _debugRestingCover = value;
+    if (value == null) _restingCovers.clear();
+  }
 
   void _noteRestingCover() {
     final size = _overlaySize;
@@ -273,7 +310,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
         cover.bounds.width < size.width / 2) {
       return;
     }
-    _restingCover = (size: size, bounds: cover.bounds);
+    _restingCovers[(true, initialPlaying)] = (size: size, bounds: cover.bounds);
   }
 
   /// The cover flight of a player that grows out of the mini player, for
@@ -291,11 +328,18 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     final route = _shrinking;
     return route == null
         ? MaterialRectArcTween(begin: begin, end: end)
-        : PlayerCoverRectTween._(route, landing: true, begin: begin, end: end);
+        : PlayerCoverRectTween._(
+            route,
+            landing: true,
+            measureBounds: route._lastSurfaceBounds,
+            begin: begin,
+            end: end,
+          );
   }
 
   /// Both ways the Material cover flight shows the player's own cover, at
-  /// its resolution and crop, never the mini player's small one enlarged.
+  /// its resolution and crop, smoothly interpolating its corner radius between
+  /// the mini player (12dp) and the full player ([materialCoverRadius]).
   static Widget coverShuttle(
     BuildContext flightContext,
     Animation<double> animation,
@@ -306,7 +350,21 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     final player = direction == HeroFlightDirection.push
         ? toHeroContext
         : fromHeroContext;
-    return (player.widget as Hero).child;
+    final child = (player.widget as Hero).child;
+    return AnimatedBuilder(
+      animation: Listenable.merge([animation, morphProgress]),
+      builder: (context, child) {
+        final p = moving.value
+            ? morphProgress.value.clamp(0.0, 1.0)
+            : animation.value.clamp(0.0, 1.0);
+        final radius = lerpDouble(12.0, materialCoverRadius, p)!;
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(radius),
+          child: child,
+        );
+      },
+      child: child,
+    );
   }
 
   /// The player whose surface is shrinking into the mini player.
@@ -343,6 +401,9 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// The mini player's bounds while the player grows out of them.
   ({Rect surface, Rect artwork})? _openFrom;
   Size? _openSize;
+  ({Rect surface, Rect artwork})? _cachedMiniGeometry;
+  Size? _cachedMiniSize;
+  Rect? _lastSurfaceBounds;
   _PlayerBackGesture? _backGesture;
   bool _backGestureActive = false;
   bool _dragUserGesture = false;
@@ -537,8 +598,14 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       if (from != null && !from.surface.isEmpty) {
         _openFrom = from;
         _openSize = _overlaySize;
+        _cachedMiniGeometry = from;
+        _cachedMiniSize = _openSize;
         if (openingCover != null && _openSize != null) {
-          _openCoverTo = restingCoverFor(_openSize!, mornye: true);
+          _openCoverTo = restingCoverFor(
+            _openSize!,
+            mornye: true,
+            playing: initialPlaying,
+          );
           // The bar's own cover is the one on its way.
           if (_openCoverTo != null) {
             coverLanding.value = true;
@@ -556,7 +623,12 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
                   bounds.width < size.width / 2) {
                 return;
               }
-              _restingCover = (size: size, bounds: bounds);
+              cacheRestingCover(
+                size,
+                bounds,
+                mornye: true,
+                playing: initialPlaying,
+              );
               _openCoverTo = bounds;
               coverLanding.value = true;
               changedInternalState();
@@ -782,17 +854,6 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     _openLinear = false;
     _openFromProgress = 0;
     _interactiveTransition = true;
-    // In Material mode, engage an interactive Hero flight so the artwork
-    // shrinks and tracks the finger 1:1 with the morphing sheet.
-    final context = subtreeContext;
-    if (_dismissTarget != null &&
-        !_dragUserGesture &&
-        context != null &&
-        !context.isMornye &&
-        morph != null) {
-      _dragUserGesture = true;
-      navigator?.didStartUserGesture();
-    }
     moving.value = true;
     _syncMorphProgress();
     changedInternalState();
@@ -810,6 +871,19 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       _dragUserGesture ? 0.9999 : 1.0,
     );
     ctrl.value = next;
+    // Engage the interactive Material Hero flight only once ctrl.value < 1.0
+    // so HeroController never receives AnimationStatus.completed on frame 0.
+    final context = subtreeContext;
+    if (_dismissTarget != null &&
+        !_dragUserGesture &&
+        next < 1.0 &&
+        context != null &&
+        !context.isMornye &&
+        morph != null) {
+      _dragUserGesture = true;
+      navigator?.didStartUserGesture();
+      changedInternalState();
+    }
   }
 
   void endDrag(DragEndDetails details, double pageHeight) {
@@ -847,15 +921,14 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   void _settleOpen() {
     final generation = _dragGeneration;
     final velocity = _takeReleaseVelocity();
+    if (_dragUserGesture) {
+      _dragUserGesture = false;
+      navigator?.didStopUserGesture();
+    }
     final controller = this.controller;
     if (controller == null) return;
     void settled() {
-      if (generation != _dragGeneration) return;
-      if (_dragUserGesture) {
-        _dragUserGesture = false;
-        navigator?.didStopUserGesture();
-      }
-      if (!isCurrent) return;
+      if (generation != _dragGeneration || !isCurrent) return;
       _clearDismiss();
       _interactiveTransition = false;
       moving.value = false;
@@ -946,10 +1019,15 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       return false;
     }
     final coveredSize = _coveredOverlaySize;
-    final target = coveredSize == null || coveredSize == _overlaySize
+    final liveTarget = coveredSize == null || coveredSize == _overlaySize
         ? miniPlayerGeometry?.call()
         : null;
+    final target = liveTarget != null && !liveTarget.surface.isEmpty
+        ? liveTarget
+        : (_cachedMiniSize == _overlaySize ? _cachedMiniGeometry : null);
     if (target == null || target.surface.isEmpty) return false;
+    _cachedMiniGeometry = target;
+    _cachedMiniSize = _overlaySize;
     final size = MediaQuery.sizeOf(context);
     if (fromFullScreen) {
       _dismissStartValue = 1;
@@ -1002,7 +1080,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// back with it when the player closes before the flight has ended.
   Rect? _openingRect(Rect? from, Rect? to, double value) {
     if (to != null && _openSize != null && to.width >= _openSize!.width / 2) {
-      _materialRestingCover = (size: _openSize!, bounds: to);
+      cacheRestingCover(_openSize!, to, mornye: false, playing: initialPlaying);
     }
     return Rect.lerp(
       from,
@@ -1016,23 +1094,31 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     );
   }
 
-  /// The landing cover flight at [time] (0 as closing starts): from where the
-  /// page drew the cover then, a drag included, as far as the surface went.
-  Rect? _landingRect(Rect? from, Rect? to, double time) {
+  /// The landing cover flight at [time] (0 as closing starts): unshifts [from]
+  /// by [measureBounds] so even a fast frame-1 downward drag stays 100% locked
+  /// to the morphing surface without jumping or squishing.
+  Rect? _landingRect(Rect? from, Rect? to, double time, Rect? measureBounds) {
     final start = _dismissStart;
     final size = _dismissSize;
-    if (from != null && size != null && from.width >= size.width / 2) {
-      _materialRestingCover = (size: size, bounds: from);
-    }
     if (from == null || start == null || size == null) {
       return Rect.lerp(from, to, time);
     }
+    Rect resting = from;
+    if (measureBounds != null && measureBounds.width > 0 && size.width > 0) {
+      final mScale = measureBounds.width / size.width;
+      resting = Rect.fromLTWH(
+        (from.left - measureBounds.left) / mScale,
+        (from.top - measureBounds.top) / mScale,
+        from.width / mScale,
+        from.height / mScale,
+      );
+    }
     final scale = start.width / size.width;
     final drawn = Rect.fromLTWH(
-      start.left + from.left * scale,
-      start.top + from.top * scale,
-      from.width * scale,
-      from.height * scale,
+      start.left + resting.left * scale,
+      start.top + resting.top * scale,
+      resting.width * scale,
+      resting.height * scale,
     );
     final progress = (1 - (1 - time) / _dismissStartValue).clamp(0.0, 1.0);
     return Rect.lerp(drawn, to, progress);
@@ -1159,7 +1245,15 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
           ? morphBounds(target.surface, size, open)
           : Rect.lerp(_dismissStart, target.surface, progress)!;
       borderRadius = morphBorderRadius(context, open);
-      surfaceColor = miniSurfaceColor ?? Theme.of(context).colorScheme.surface;
+      final baseMini =
+          miniSurfaceColor ?? Theme.of(context).colorScheme.surface;
+      surfaceColor = context.isMornye
+          ? baseMini
+          : Color.lerp(
+              baseMini,
+              Theme.of(context).colorScheme.surface,
+              surfaceColorBlend(open),
+            )!;
       pageOpacity = fullSurfaceOpacity(open);
       if (miniPlayerHeader != null) {
         final headerOpacity = handoverBarOpacity(open);
@@ -1188,7 +1282,15 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       scrimOpacity = morphScrimAlpha(open);
       bounds = _openRect(size, animation.value);
       borderRadius = morphBorderRadius(context, open);
-      surfaceColor = miniSurfaceColor ?? Theme.of(context).colorScheme.surface;
+      final baseMini =
+          miniSurfaceColor ?? Theme.of(context).colorScheme.surface;
+      surfaceColor = context.isMornye
+          ? baseMini
+          : Color.lerp(
+              baseMini,
+              Theme.of(context).colorScheme.surface,
+              surfaceColorBlend(open),
+            )!;
       pageOpacity = fullSurfaceOpacity(open);
       if (miniPlayerHeader != null) {
         final headerOpacity = handoverBarOpacity(open);
@@ -1242,6 +1344,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       if (inPlacePop) fade = animation;
       cornerRadius = _pageRadius(context, size.height * (1 - slideValue));
     }
+    _lastSurfaceBounds = bounds ?? (Offset.zero & size);
     return Stack(
       fit: StackFit.expand,
       children: [

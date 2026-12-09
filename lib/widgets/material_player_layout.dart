@@ -86,68 +86,77 @@ class MaterialPlayerLayout extends StatelessWidget {
               )
             : Center(
                 child: PlayerArtworkDragRegion(
-                  child: Hero(
-                    tag: kNowPlayingArtworkHeroTag,
-                    createRectTween: NowPlayingRoute.coverFlightOf(context),
-                    // On the route's own time, as the surface moves.
-                    curve: Curves.linear,
-                    transitionOnUserGestures: true,
-                    child: Consumer(
-                      builder: (context, ref, artwork) {
-                        final resting =
-                            !ref.watch(playbackPlayingProvider) &&
-                            !ref.watch(playbackLoadingProvider);
-                        // The cover is as large as a panel, so it settles
-                        // on the slow spatial spring, which stops at its
-                        // size; reduced motion changes it at once.
-                        final motion = AppMotion.spatialSlow(
-                          context,
-                          const AppMotionSpec(Duration.zero, Curves.linear),
-                        );
-                        return AnimatedScale(
-                          scale: resting ? 0.9 : 1,
+                  child: Consumer(
+                    builder: (context, ref, artwork) {
+                      final resting =
+                          !ref.watch(playbackPlayingProvider) &&
+                          !ref.watch(playbackLoadingProvider);
+                      // The cover is as large as a panel, so it settles
+                      // on the slow spatial spring, which stops at its
+                      // size; reduced motion changes it at once.
+                      final motion = AppMotion.spatialSlow(
+                        context,
+                        const AppMotionSpec(Duration.zero, Curves.linear),
+                      );
+                      final targetRadius = artSize < 96
+                          ? (resting ? 14.0 : 12.0)
+                          : (resting ? 26.0 : 20.0);
+                      if (artSize >= 96) {
+                        NowPlayingRoute.materialCoverRadius = targetRadius;
+                      }
+                      // Keep scale and rounded clip outside Hero so the Hero
+                      // measures the true visual rect in both play and pause
+                      // states, and coverShuttle interpolates corner radius
+                      // cleanly from 12dp to targetRadius without snapping.
+                      return AnimatedScale(
+                        scale: resting ? 0.93 : 1,
+                        duration: motion.duration,
+                        curve: motion.curve,
+                        child: TweenAnimationBuilder<double>(
+                          // The small cover of a short window keeps a
+                          // corner in proportion.
+                          tween: Tween(end: targetRadius),
                           duration: motion.duration,
                           curve: motion.curve,
-                          child: TweenAnimationBuilder<double>(
-                            // The small cover of a short window keeps a
-                            // corner in proportion.
-                            tween: Tween(
-                              end: artSize < 96
-                                  ? (resting ? 16 : 12)
-                                  : (resting ? 40 : 20),
-                            ),
-                            duration: motion.duration,
-                            curve: motion.curve,
-                            builder: (context, radius, artwork) => ClipRRect(
-                              borderRadius: BorderRadius.circular(radius),
-                              child: artwork,
-                            ),
-                            child: artwork,
+                          builder: (context, radius, child) => ClipRRect(
+                            borderRadius: BorderRadius.circular(radius),
+                            child: child,
                           ),
-                        );
-                      },
-                      child: SizedBox(
-                        width: artSize,
-                        height: artSize,
-                        // A track change keeps the old cover until the new
-                        // one has a frame. It then fades in on the effects
-                        // spring and grows from 0.94 on the slow spatial
-                        // spring, which does not overshoot because the app
-                        // started this motion.
-                        child: PlayerArtwork(
-                          artUri: mediaItem.artUri?.toString(),
-                          trackAnimation:
-                              mediaItem.extras?['trackArtworkAnimation']
-                                  as String?,
-                          colorScheme: colorScheme,
-                          cacheWidth:
-                              (artSize * MediaQuery.devicePixelRatioOf(context))
-                                  .round(),
-                          crossfade: playerTrackChangeMotion(context),
-                          crossfadeScale: AppMotion.spatialSlow(
-                            context,
-                            playerTrackChangeMotion(context),
+                          child: Hero(
+                            tag: kNowPlayingArtworkHeroTag,
+                            createRectTween: NowPlayingRoute.coverFlightOf(
+                              context,
+                            ),
+                            flightShuttleBuilder: NowPlayingRoute.coverShuttle,
+                            // On the route's own time, as the surface moves.
+                            curve: Curves.linear,
+                            transitionOnUserGestures: true,
+                            child: artwork!,
                           ),
+                        ),
+                      );
+                    },
+                    child: SizedBox(
+                      width: artSize,
+                      height: artSize,
+                      // A track change keeps the old cover until the new
+                      // one has a frame. It then fades in on the effects
+                      // spring and grows from 0.94 on the slow spatial
+                      // spring, which does not overshoot because the app
+                      // started this motion.
+                      child: PlayerArtwork(
+                        artUri: mediaItem.artUri?.toString(),
+                        trackAnimation:
+                            mediaItem.extras?['trackArtworkAnimation']
+                                as String?,
+                        colorScheme: colorScheme,
+                        cacheWidth:
+                            (artSize * MediaQuery.devicePixelRatioOf(context))
+                                .round(),
+                        crossfade: playerTrackChangeMotion(context),
+                        crossfadeScale: AppMotion.spatialSlow(
+                          context,
+                          playerTrackChangeMotion(context),
                         ),
                       ),
                     ),
@@ -166,7 +175,7 @@ class MaterialPlayerLayout extends StatelessWidget {
                         MediaQuery.sizeOf(context),
                         userScale: AdaptiveUiScale.userOf(context),
                       ),
-                      math.min(area.maxWidth - 64, area.maxHeight - 24),
+                      math.min(area.maxWidth - 52, area.maxHeight - 16),
                     ),
                   ) *
                   ref.watch(settingsProvider.select((s) => s.playerCoverSize)),

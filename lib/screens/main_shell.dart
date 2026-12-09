@@ -1659,17 +1659,14 @@ class _MainShellState extends ConsumerState<MainShell>
                     // so the mini player and the bar read as one surface.
                     if (!useNavigationRail)
                       _MorphSlidingBottomBar(
-                        child: PlayerArtworkSurface(
-                          surface: Theme.of(context).colorScheme.surface,
-                          overlay: settingsGroupOverlay(context),
-                          opacity: 0.72,
-                          child: ExpressiveNavigationBar(
-                            selectedIndex: _currentIndex.clamp(0, maxIndex),
-                            onDestinationSelected: _onNavTap,
-                            isTablet: isTablet,
-                            backgroundColor: Colors.transparent,
-                            destinations: destinations,
-                          ),
+                        surface: Theme.of(context).colorScheme.surface,
+                        overlay: settingsGroupOverlay(context),
+                        child: ExpressiveNavigationBar(
+                          selectedIndex: _currentIndex.clamp(0, maxIndex),
+                          onDestinationSelected: _onNavTap,
+                          isTablet: isTablet,
+                          backgroundColor: Colors.transparent,
+                          destinations: destinations,
                         ),
                       ),
                   ],
@@ -1679,9 +1676,22 @@ class _MainShellState extends ConsumerState<MainShell>
                 // opaque base instead unless the user forces blur on in
                 // appearance settings.
                 if (!blurEnabled) {
-                  return PlayerArtworkSurface(
-                    surface: Theme.of(context).colorScheme.surface,
-                    overlay: settingsGroupOverlay(context),
+                  final baseSurface = Theme.of(context).colorScheme.surface;
+                  final baseOverlay = settingsGroupOverlay(context);
+                  return ValueListenableBuilder<double>(
+                    valueListenable: NowPlayingRoute.morphProgress,
+                    builder: (context, morph, child) {
+                      final blend = NowPlayingRoute.surfaceColorBlend(morph);
+                      return PlayerArtworkSurface(
+                        surface: baseSurface,
+                        overlay: baseOverlay == null
+                            ? null
+                            : baseOverlay.withValues(
+                                alpha: baseOverlay.a * (1.0 - blend),
+                              ),
+                        child: child!,
+                      );
+                    },
                     child: bottomBar,
                   );
                 }
@@ -1959,12 +1969,17 @@ class _KeepAliveTabPageState extends State<_KeepAliveTabPage>
   }
 }
 
-/// Slides the Material bottom navigation bar cleanly off the bottom edge in
-/// 1:1 lockstep with [NowPlayingRoute.morphProgress] without changing layout
-/// height or rebuilding the bar.
+/// Slides the Material bottom navigation bar cleanly off the bottom edge and
+/// smoothly blends its surface color in lockstep with the morphing mini player.
 class _MorphSlidingBottomBar extends StatelessWidget {
-  const _MorphSlidingBottomBar({required this.child});
+  const _MorphSlidingBottomBar({
+    required this.surface,
+    required this.overlay,
+    required this.child,
+  });
 
+  final Color surface;
+  final Color? overlay;
   final Widget child;
 
   @override
@@ -1972,13 +1987,21 @@ class _MorphSlidingBottomBar extends StatelessWidget {
     valueListenable: NowPlayingRoute.morphProgress,
     builder: (context, morph, child) {
       final slide = NowPlayingRoute.bottomBarSlideFactor(morph);
+      final blend = NowPlayingRoute.surfaceColorBlend(morph);
       return ClipRect(
         clipBehavior: slide > 0 ? Clip.hardEdge : Clip.none,
         child: IgnorePointer(
           ignoring: slide > 0.05,
           child: FractionalTranslation(
             translation: Offset(0, slide),
-            child: child,
+            child: PlayerArtworkSurface(
+              surface: surface,
+              overlay: overlay == null
+                  ? null
+                  : overlay!.withValues(alpha: overlay!.a * (1.0 - blend)),
+              opacity: 0.72 + 0.28 * blend,
+              child: child!,
+            ),
           ),
         ),
       );

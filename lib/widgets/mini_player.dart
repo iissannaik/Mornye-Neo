@@ -259,8 +259,12 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
           ? colorScheme.surface
           : colorScheme.surfaceContainerHigh;
     }
-    // Material mini player uses the track's artwork surface directly.
-    return colorScheme.surface;
+    // Preserve the resting overlay's own natural alpha so the morphing sheet
+    // starts at the exact resting color of the mini player with zero jump.
+    final Color? overlay = settingsGroupOverlay(context);
+    return overlay == null
+        ? colorScheme.surface
+        : Color.alphaBlend(overlay, colorScheme.surface);
   }
 
   /// Exact height of the Material progress bar above the mini-player row,
@@ -339,6 +343,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
       child: const NowPlayingScreen(),
       initialOpenProgress: initialOpenProgress,
       initialOpenVelocity: initialOpenVelocity,
+      initialPlaying: isPlaying,
       miniSurfaceColor: miniSurfaceColor,
       miniPlayerGeometry: () {
         if (!mounted) return null;
@@ -550,6 +555,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
       NowPlayingRoute.moving.value = true;
       _dragHeldMoving = true;
     }
+    final isPlaying = ref.read(playbackPlayingProvider);
     final fullBleed = mornye
         ? _opensFullBleed(mediaItem)
         : ref.read(settingsProvider).playerCoverStyleFor(mornye: false) ==
@@ -557,18 +563,19 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     final cachedCover = NowPlayingRoute.restingCoverFor(
       screenSize,
       mornye: mornye,
+      playing: isPlaying,
     );
     final estimatedCover = NowPlayingRoute.estimatedRestingCover(
       screenSize,
       topPadding: topPadding,
       mornye: mornye,
+      playing: isPlaying,
     );
     if (miniBounds != null && !miniBounds.isEmpty) {
       _draggingUp.value = true;
     }
     final colorScheme = Theme.of(context).colorScheme;
     final miniSurfaceColor = _miniSurfaceColor(context);
-    final isPlaying = ref.read(playbackPlayingProvider);
     final isLoading = ref.read(playbackLoadingProvider);
     final remote = ref.read(activeRemotePlaybackProvider) != null;
     final expressive = materialExpressiveEnabled(context);
@@ -635,6 +642,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                         size,
                         found,
                         mornye: mornye,
+                        playing: isPlaying,
                       );
                       entry.markNeedsBuild();
                     }
@@ -660,14 +668,22 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                     NowPlayingRoute.fullContentOpacity(progress);
                 final targetCover = fullBleed
                     ? null
-                    : (cachedCover ?? measuredHeroRect ?? estimatedCover);
+                    : (measuredHeroRect ?? cachedCover ?? estimatedCover);
                 final showPreviewPage =
                     previewPage != null &&
                     effectiveContentOpacity > 0 &&
                     (fullBleed || measuredHeroRect != null);
+                final fullArtRadius = isPlaying ? 20.0 : 26.0;
                 final artRadius = mornye
                     ? 6.0 + 6.0 * progress
-                    : 12.0 + 12.0 * progress;
+                    : 12.0 + (fullArtRadius - 12.0) * progress;
+                final sheetColor = mornye
+                    ? miniSurfaceColor
+                    : Color.lerp(
+                        miniSurfaceColor,
+                        colorScheme.surface,
+                        NowPlayingRoute.surfaceColorBlend(progress),
+                      )!;
                 return Stack(
                   fit: StackFit.expand,
                   children: [
@@ -684,7 +700,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
-                            ColoredBox(color: miniSurfaceColor),
+                            ColoredBox(color: sheetColor),
                             if (fullBgOpacity > 0)
                               Opacity(
                                 opacity: fullBgOpacity,
@@ -1169,38 +1185,40 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                 ),
                 child: Row(
                   children: [
-                    Hero(
-                      tag: kNowPlayingArtworkHeroTag,
-                      // Back from the Material player the cover keeps step
-                      // with the shrinking surface, on a back gesture too.
-                      createRectTween: mornye || isDesktopPlatform
-                          ? null
-                          : NowPlayingRoute.landingFlight,
-                      flightShuttleBuilder: mornye || isDesktopPlatform
-                          ? null
-                          : NowPlayingRoute.coverShuttle,
-                      transitionOnUserGestures: !mornye && !isDesktopPlatform,
-                      child: ClipRRect(
-                        key: _artworkKey,
-                        borderRadius: BorderRadius.circular(mornye ? 6 : 12),
-                        child: SizedBox(
-                          width: context.tokens.coverMini,
-                          height: context.tokens.coverMini,
-                          // A closing Mornye Neo player lands its own cover here,
-                          // and a drag up lifts one off; two would show.
-                          child: ListenableBuilder(
-                            listenable: _coverAway,
-                            builder: (context, cover) => Opacity(
-                              opacity:
-                                  NowPlayingRoute.coverLanding.value ||
-                                      _draggingUp.value
-                                  ? 0
-                                  : 1,
-                              child: cover,
-                            ),
-                            child: _MiniPlayerCover(
-                              mediaItem: mediaItem,
-                              colorScheme: colorScheme,
+                    KeyedSubtree(
+                      key: _artworkKey,
+                      child: Hero(
+                        tag: kNowPlayingArtworkHeroTag,
+                        // Back from the Material player the cover keeps step
+                        // with the shrinking surface, on a back gesture too.
+                        createRectTween: mornye || isDesktopPlatform
+                            ? null
+                            : NowPlayingRoute.landingFlight,
+                        flightShuttleBuilder: mornye || isDesktopPlatform
+                            ? null
+                            : NowPlayingRoute.coverShuttle,
+                        transitionOnUserGestures: !mornye && !isDesktopPlatform,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(mornye ? 6 : 12),
+                          child: SizedBox(
+                            width: context.tokens.coverMini,
+                            height: context.tokens.coverMini,
+                            // A closing Mornye Neo player lands its own cover here,
+                            // and a drag up lifts one off; two would show.
+                            child: ListenableBuilder(
+                              listenable: _coverAway,
+                              builder: (context, cover) => Opacity(
+                                opacity:
+                                    NowPlayingRoute.coverLanding.value ||
+                                        _draggingUp.value
+                                    ? 0
+                                    : 1,
+                                child: cover,
+                              ),
+                              child: _MiniPlayerCover(
+                                mediaItem: mediaItem,
+                                colorScheme: colorScheme,
+                              ),
                             ),
                           ),
                         ),

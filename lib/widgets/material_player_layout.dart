@@ -42,10 +42,12 @@ class MaterialPlayerLayout extends StatelessWidget {
     this.compactPlayer = false,
     this.onCompactPlayerTouch,
     this.showSourceLabel = true,
+    this.artworkKey,
   });
 
   /// False where the Playing on row names the song's source instead.
   final bool showSourceLabel;
+  final GlobalKey? artworkKey;
   final MediaItem mediaItem;
   final PlayerMetadataController metadata;
   final PlaybackSeekPreview seekPreview;
@@ -123,6 +125,7 @@ class MaterialPlayerLayout extends StatelessWidget {
                       duration: motion.duration,
                       curve: motion.curve,
                       builder: (context, radius, child) => ClipRRect(
+                        key: artworkKey,
                         borderRadius: BorderRadius.circular(radius),
                         child: child,
                       ),

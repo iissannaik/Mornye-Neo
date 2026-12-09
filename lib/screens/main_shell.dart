@@ -112,6 +112,20 @@ class _MainShellState extends ConsumerState<MainShell>
   final GlobalKey _pageViewKey = GlobalKey();
   // Lets a message measure how far a selection bar rises above this bar.
   final GlobalKey _bottomBarKey = GlobalKey();
+
+  Rect? _materialChromeBounds() {
+    final box = _bottomBarKey.currentContext?.findRenderObject();
+    if (box is! RenderBox || !box.attached || !box.hasSize) return null;
+    final overlay = Navigator.of(
+      context,
+      rootNavigator: true,
+    ).overlay?.context.findRenderObject();
+    return MatrixUtils.transformRect(
+      box.getTransformTo(overlay),
+      Offset.zero & box.size,
+    );
+  }
+
   late PageController _pageController;
   late final AnimationController _tabJumpTransitionController;
   // Material fade through between destinations: [_fadeThroughToCurrentTab]
@@ -1651,28 +1665,75 @@ class _MainShellState extends ConsumerState<MainShell>
             ),
             child: Builder(
               builder: (context) {
+                if (useNavigationRail) {
+                  return const RepaintBoundary(child: MiniPlayer());
+                }
+                final navTheme = Theme.of(context);
+                final selected = _currentIndex.clamp(0, maxIndex);
+                final overlayDestinations = [
+                  for (final d in destinations)
+                    NavigationDestination(
+                      icon: d.icon is SearchMovedHintAnchor
+                          ? const AppIcon(Icons.search)
+                          : d.icon,
+                      selectedIcon: d.selectedIcon,
+                      label: d.label,
+                    ),
+                ];
+                Widget buildNavOverlay(BuildContext _) => TickerMode(
+                  enabled: false,
+                  child: Theme(
+                    data: navTheme,
+                    child: ExpressiveNavigationBar(
+                      selectedIndex: selected,
+                      onDestinationSelected: (_) {},
+                      isTablet: isTablet,
+                      backgroundColor: Colors.transparent,
+                      destinations: overlayDestinations,
+                    ),
+                  ),
+                );
                 final bottomBar = Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const MiniPlayer(),
-                    // The bar's container fill separates it; no divider,
-                    // so the mini player and the bar read as one surface.
-                    if (!useNavigationRail)
-                      _MorphSlidingBottomBar(
-                        surface: Theme.of(context).colorScheme.surface,
-                        overlay: settingsGroupOverlay(context),
-                        blurEnabled: blurEnabled,
-                        child: ExpressiveNavigationBar(
-                          selectedIndex: _currentIndex.clamp(0, maxIndex),
-                          onDestinationSelected: _onNavTap,
-                          isTablet: isTablet,
-                          backgroundColor: Colors.transparent,
-                          destinations: destinations,
-                        ),
-                      ),
+                    ExpressiveNavigationBar(
+                      selectedIndex: selected,
+                      onDestinationSelected: _onNavTap,
+                      isTablet: isTablet,
+                      backgroundColor: Colors.transparent,
+                      destinations: destinations,
+                    ),
                   ],
                 );
-                return RepaintBoundary(child: bottomBar);
+                // ONE shared surface + ONE shared BackdropFilter across both
+                // MiniPlayer and ExpressiveNavigationBar -> zero seam/border.
+                final filled = PlayerArtworkSurface(
+                  surface: navTheme.colorScheme.surface,
+                  overlay: settingsGroupOverlay(context),
+                  opacity: 0.72,
+                  child: bottomBar,
+                );
+                final unifiedGlass = blurEnabled
+                    ? ClipRect(
+                        child: BackdropFilter(
+                          filter: _materialBottomBarBlur,
+                          blendMode: BlendMode.src,
+                          child: filled,
+                        ),
+                      )
+                    : filled;
+                return MaterialBottomChromeScope(
+                  chromeBounds: _materialChromeBounds,
+                  navIconsBuilder: buildNavOverlay,
+                  blurEnabled: blurEnabled,
+                  child: ValueListenableBuilder<double>(
+                    valueListenable: NowPlayingRoute.morphProgress,
+                    builder: (context, morph, child) =>
+                        Opacity(opacity: morph > 0 ? 0 : 1, child: child),
+                    child: RepaintBoundary(child: unifiedGlass),
+                  ),
+                );
               },
             ),
           );
@@ -1930,57 +1991,4 @@ class _KeepAliveTabPageState extends State<_KeepAliveTabPage>
     super.build(context);
     return widget.child;
   }
-}
-
-/// Slides the Material bottom navigation bar cleanly off the bottom edge and
-/// smoothly fades its translucency and surface tint in lockstep with the
-/// morphing mini player.
-class _MorphSlidingBottomBar extends StatelessWidget {
-  const _MorphSlidingBottomBar({
-    required this.surface,
-    required this.overlay,
-    required this.blurEnabled,
-    required this.child,
-  });
-
-  final Color surface;
-  final Color? overlay;
-  final bool blurEnabled;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => ValueListenableBuilder<double>(
-    valueListenable: NowPlayingRoute.morphProgress,
-    builder: (context, morph, child) {
-      final slide = NowPlayingRoute.bottomBarSlideFactor(morph);
-      final blend = NowPlayingRoute.surfaceColorBlend(morph);
-      final alpha = NowPlayingRoute.surfaceAlpha(morph);
-      final fill = PlayerArtworkSurface(
-        surface: surface,
-        overlay: overlay == null
-            ? null
-            : overlay!.withValues(alpha: overlay!.a * (1.0 - blend)),
-        opacity: alpha,
-        child: child!,
-      );
-      return ClipRect(
-        clipBehavior: slide > 0 ? Clip.hardEdge : Clip.none,
-        child: IgnorePointer(
-          ignoring: slide > 0.05,
-          child: FractionalTranslation(
-            translation: Offset(0, slide),
-            child: blurEnabled && alpha < 0.999
-                ? ClipRect(
-                    child: BackdropFilter(
-                      filter: _materialBottomBarBlur,
-                      child: fill,
-                    ),
-                  )
-                : fill,
-          ),
-        ),
-      );
-    },
-    child: child,
-  );
 }

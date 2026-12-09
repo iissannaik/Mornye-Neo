@@ -11,7 +11,11 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_3_expressive/components/progress_indicators/components/m3e_linear_progress_painter.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
+import 'package:mornye_neo/controllers/player_metadata_controller.dart';
 import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/models/settings.dart' show playerCoverFadeStart;
+import 'package:mornye_neo/widgets/material_player_backdrop.dart'
+    show MaterialPlayerBackdrop;
 import 'package:mornye_neo/widgets/app_icon.dart';
 import 'package:mornye_neo/widgets/app_icon_button.dart';
 import 'package:mornye_neo/widgets/app_loading_indicator.dart';
@@ -220,6 +224,8 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
   bool _dragHeldMoving = false;
   int _dragSettleGen = 0;
   int? _lastSkipBack;
+  Rect? _lastPreviewCoverRect;
+  PlayerMetadataController? _previewMetadata;
 
   static const _dragTolerance = Tolerance(distance: 0.002, velocity: 0.02);
 
@@ -240,13 +246,21 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     }
   }
 
-  void _removeDragPreview({required bool resetMoving}) {
+  void _removeDragPreview({
+    required bool resetMoving,
+    bool disposeMetadata = false,
+  }) {
     _dragSettleGen++;
     _dragOverlay
       ?..remove()
       ..dispose();
     _dragOverlay = null;
     _dragController?.stop();
+    if (resetMoving || disposeMetadata) {
+      _lastPreviewCoverRect = null;
+      _previewMetadata?.dispose();
+      _previewMetadata = null;
+    }
     if (_draggingUp.value) _draggingUp.value = false;
     if (_dragHeldMoving) {
       _dragHeldMoving = false;
@@ -342,33 +356,78 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     final compact = mornye && widget.compact;
     final skipBack = _lastSkipBack;
     final miniSurfaceColor = _miniSurfaceColor(context);
-    final blurEnabled = ref.read(backdropBlurEnabledProvider);
+    final settings = ref.read(settingsProvider);
+    final bottomChrome = mornye
+        ? null
+        : MaterialBottomChromeScope.maybeOf(context);
+    final bool blurEnabled =
+        bottomChrome?.blurEnabled ?? ref.read(backdropBlurEnabledProvider);
     final materialFullBleed =
-        !mornye &&
-        ref.read(settingsProvider).playerCoverStyleFor(mornye: false) ==
-            'fullscreen';
+        !mornye && settings.playerCoverStyleFor(mornye: false) == 'fullscreen';
     if (!mornye) {
       NowPlayingRoute.materialCoverRadius = materialFullBleed
           ? 0.0
           : (isPlaying ? 20.0 : 26.0);
     }
-    final headerTopInset = _progressBarHeight(
-      _bounds(_surfaceKey),
-      _bounds(_artworkKey),
-    );
+    final miniRect = _bounds(_surfaceKey);
+    final headerTopInset = _progressBarHeight(miniRect, _bounds(_artworkKey));
+    final handedOffMetadata = _previewMetadata;
+    _previewMetadata = null;
+    final handedOffCover = _lastPreviewCoverRect;
+    _lastPreviewCoverRect = null;
+    final coverTarget =
+        handedOffCover ??
+        (materialFullBleed
+            ? null
+            : NowPlayingRoute.restingCoverFor(
+                MediaQuery.sizeOf(context),
+                mornye: mornye,
+                playing: isPlaying,
+              ));
     return NowPlayingRoute(
-      child: const NowPlayingScreen(),
+      child: NowPlayingScreen(
+        metadataControllerFactory: handedOffMetadata == null
+            ? null
+            : () => handedOffMetadata,
+      ),
       initialOpenProgress: initialOpenProgress,
       initialOpenVelocity: initialOpenVelocity,
       initialPlaying: isPlaying,
       miniBlurEnabled: !mornye && blurEnabled,
+      miniHeaderHeight: miniRect?.height,
+      bottomNavOverlay: bottomChrome?.navIconsBuilder,
+      initialCoverTarget: coverTarget,
+      materialFullBleedMorph: materialFullBleed,
+      materialFullBleedWholeCover: settings.playerCoverWhole,
+      materialFullBleedFadeStart: playerCoverFadeStart(
+        MaterialPlayerBackdrop.mediumFadeStart,
+        settings.playerCoverFade,
+      ),
+      materialFullBleedCover: materialFullBleed && mediaItem != null
+          ? (routeContext) => PlayerArtwork(
+              artUri: mediaItem.artUri?.toString(),
+              colorScheme: colorScheme,
+              cacheWidth: PlayerArtwork.transitionCacheWidth(routeContext),
+              iconSize: 48,
+              crossfade: null,
+            )
+          : null,
       miniSurfaceColor: miniSurfaceColor,
       miniPlayerGeometry: () {
         if (!mounted) return null;
         final surface = _bounds(_surfaceKey);
         final artwork = _bounds(_artworkKey);
         if (surface == null || artwork == null) return null;
-        return (surface: surface, artwork: artwork);
+        final chrome = bottomChrome?.chromeBounds();
+        final fullSurface = chrome != null && !chrome.isEmpty
+            ? Rect.fromLTRB(
+                surface.left,
+                surface.top,
+                surface.right,
+                chrome.bottom,
+              )
+            : surface;
+        return (surface: fullSurface, artwork: artwork);
       },
       miniPlayerHeader: isDesktopPlatform || mediaItem == null
           ? null
@@ -573,20 +632,48 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
       NowPlayingRoute.moving.value = true;
       _dragHeldMoving = true;
     }
+    final settings = ref.read(settingsProvider);
+    final bottomChrome = mornye
+        ? null
+        : MaterialBottomChromeScope.maybeOf(context);
+    final chromeBounds = bottomChrome?.chromeBounds();
+    final sheetStartBounds =
+        miniBounds != null &&
+            chromeBounds != null &&
+            !miniBounds.isEmpty &&
+            !chromeBounds.isEmpty
+        ? Rect.fromLTRB(
+            miniBounds.left,
+            miniBounds.top,
+            miniBounds.right,
+            chromeBounds.bottom,
+          )
+        : miniBounds;
     final isPlaying = ref.read(playbackPlayingProvider);
-    final blurEnabled = !mornye && ref.read(backdropBlurEnabledProvider);
+    final blurEnabled =
+        !mornye &&
+        (bottomChrome?.blurEnabled ?? ref.read(backdropBlurEnabledProvider));
     final mornyeFullBleed = mornye && _opensFullBleed(mediaItem);
     final materialFullBleed =
-        !mornye &&
-        ref.read(settingsProvider).playerCoverStyleFor(mornye: false) ==
-            'fullscreen';
+        !mornye && settings.playerCoverStyleFor(mornye: false) == 'fullscreen';
+    final fullBleedFadeStart = playerCoverFadeStart(
+      MaterialPlayerBackdrop.mediumFadeStart,
+      settings.playerCoverFade,
+    );
     final cachedCover = NowPlayingRoute.restingCoverFor(
       screenSize,
       mornye: mornye,
       playing: isPlaying,
     );
     final estimatedCover = materialFullBleed
-        ? Rect.fromLTWH(0, 0, screenSize.width, screenSize.height * 0.56)
+        ? Rect.fromLTWH(
+            0,
+            0,
+            screenSize.width,
+            settings.playerCoverWhole
+                ? screenSize.width
+                : screenSize.height * 0.56,
+          )
         : NowPlayingRoute.estimatedRestingCover(
             screenSize,
             topPadding: topPadding,
@@ -635,16 +722,24 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
             builder: (context, _) {
               final progress = controller.value.clamp(0.0, 1.0);
               final size = MediaQuery.sizeOf(context);
-              final grows = miniBounds != null && !miniBounds.isEmpty;
+              final grows =
+                  sheetStartBounds != null &&
+                  !sheetStartBounds.isEmpty &&
+                  miniBounds != null;
               if (grows) {
                 if (previewPage == null && progress > 0.34) {
+                  final previewMeta = _previewMetadata ??=
+                      PlayerMetadataController();
                   previewPage = KeyedSubtree(
                     key: previewRootKey,
                     child: NowPlayingPreviewScope(
-                      hideArtwork: !mornyeFullBleed && !materialFullBleed,
-                      child: const HeroMode(
+                      hideArtwork: !mornyeFullBleed,
+                      child: HeroMode(
                         enabled: false,
-                        child: NowPlayingScreen(),
+                        child: NowPlayingScreen(
+                          metadataControllerFactory: () => previewMeta,
+                          disposeMetadataController: false,
+                        ),
                       ),
                     ),
                   );
@@ -661,6 +756,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                             (found.height - measuredHeroRect!.height).abs() >
                                 0.5)) {
                       measuredHeroRect = found;
+                      _lastPreviewCoverRect = found;
                       if (!materialFullBleed) {
                         NowPlayingRoute.cacheRestingCover(
                           size,
@@ -674,7 +770,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                   });
                 }
                 final bounds = NowPlayingRoute.morphBounds(
-                  miniBounds,
+                  sheetStartBounds,
                   size,
                   progress,
                 );
@@ -715,9 +811,8 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                     ? 1.0
                     : NowPlayingRoute.surfaceAlpha(progress);
                 final useBlur = blurEnabled && sheetAlpha < 0.999;
-                final fullBleedArtOpacity = materialFullBleed
-                    ? (1.0 - effectiveContentOpacity).clamp(0.0, 1.0)
-                    : 1.0;
+                final navSlide = NowPlayingRoute.bottomBarSlideFactor(progress);
+                final navOpacity = (1.0 - navSlide).clamp(0.0, 1.0);
 
                 final sheetFill = Stack(
                   fit: StackFit.expand,
@@ -736,29 +831,22 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                       ),
                     if (materialFullBleed &&
                         targetCover != null &&
-                        miniArtwork != null &&
-                        fullBleedArtOpacity > 0)
-                      Positioned.fromRect(
-                        rect: Rect.lerp(
-                          miniArtwork,
-                          targetCover,
-                          progress,
-                        )!.shift(-bounds.topLeft),
-                        child: Opacity(
-                          opacity: fullBleedArtOpacity,
-                          child: ClipRRect(
-                            key: const ValueKey('mini-player-drag-cover'),
-                            borderRadius: BorderRadius.circular(artRadius),
-                            child: PlayerArtwork(
-                              artUri: artSource,
-                              colorScheme: colorScheme,
-                              cacheWidth: PlayerArtwork.transitionCacheWidth(
-                                context,
-                              ),
-                              iconSize: 48,
-                              crossfade: null,
-                            ),
+                        miniArtwork != null)
+                      NowPlayingRoute.buildFullBleedMorphCover(
+                        coverKey: const ValueKey('mini-player-drag-cover'),
+                        bounds: bounds,
+                        miniArtwork: miniArtwork,
+                        targetRect: targetCover,
+                        open: progress,
+                        fadeStart: fullBleedFadeStart,
+                        child: PlayerArtwork(
+                          artUri: artSource,
+                          colorScheme: colorScheme,
+                          cacheWidth: PlayerArtwork.transitionCacheWidth(
+                            context,
                           ),
+                          iconSize: 48,
+                          crossfade: null,
                         ),
                       ),
                     if (previewPage != null)
@@ -804,6 +892,19 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                               topInset: headerTopInset,
                               includeArtwork: targetCover == null,
                             ),
+                          ),
+                        ),
+                      ),
+                    if (bottomChrome != null && navOpacity > 0.001)
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        child: Opacity(
+                          opacity: navOpacity,
+                          child: Transform.translate(
+                            offset: Offset(0, navSlide * 28),
+                            child: bottomChrome.navIconsBuilder(context),
                           ),
                         ),
                       ),
@@ -1042,7 +1143,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
 
   void _openNowPlaying() {
     // A tap while a let-go preview still settles: the player opens alone.
-    _removeDragPreview(resetMoving: false);
+    _removeDragPreview(resetMoving: false, disposeMetadata: true);
     Navigator.of(context, rootNavigator: true).push(_createNowPlayingRoute());
   }
 
@@ -1462,11 +1563,14 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
           )
         // A shell scope that moves only the surface fades this fill while
         // the rest of the scheme swaps at once.
+        : MaterialBottomChromeScope.maybeOf(context) != null
+        // MainShell owns one unified translucent glass layer across both
+        // MiniPlayer and ExpressiveNavigationBar so there is zero seam/border.
+        ? swipeable
         : ListenableBuilder(
             listenable: _miniHidden,
-            // Opacity stays mounted so hiding the bar under a drag preview or
-            // morphing route does not remount the swipe region mid-gesture and
-            // avoids double-stacking translucency on tap.
+            // Standalone fallback (landscape rail & widget tests): keep
+            // Opacity mounted so hiding never remounts the swipe region.
             builder: (context, child) {
               final hidden =
                   _draggingUp.value || NowPlayingRoute.morphProgress.value > 0;

@@ -142,11 +142,16 @@ class NowPlayingScreen extends ConsumerStatefulWidget {
   const NowPlayingScreen({
     super.key,
     this.metadataControllerFactory,
+    this.disposeMetadataController = true,
     this.initialPage = 0,
     this.embedded = false,
   });
 
   final PlayerMetadataController Function()? metadataControllerFactory;
+
+  /// False when a drag preview borrows a controller that will be handed off
+  /// directly to the pushed full-player route.
+  final bool disposeMetadataController;
 
   /// The page shown first: 0 is the player, 1 the lyrics and 2 Up Next
   /// (Mornye Neo only).
@@ -226,6 +231,8 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
   final _expandedArtworkKey = GlobalKey();
   final _compactArtworkKey = GlobalKey();
   final _motionArtworkKey = GlobalKey();
+  final _materialArtworkKey = GlobalKey();
+  final _materialBackdropKey = GlobalKey();
   final _artworkDim = ValueNotifier(0.0);
 
   /// The still cover [_artworkDim] belongs to, and what was read for the
@@ -411,6 +418,7 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
     }
     _artworkRoute?.readArtwork = null;
     _artworkRoute?.readRestingArtworkBounds = null;
+    _artworkRoute?.showsFullBleedArtwork = null;
     _lyricsIdleTimer?.cancel();
     _coverControls.dispose();
     if (_statusBarHidden) AppStatusBar.release();
@@ -421,7 +429,7 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
     _nextColoursSub?.close();
     _lyricLineSub?.close();
     _lyricsTranslation.cancel(owner: this);
-    _trackMetadata.dispose();
+    if (widget.disposeMetadataController) _trackMetadata.dispose();
     _artworkDim.dispose();
     _seekPreview.dispose();
     super.dispose();
@@ -648,7 +656,51 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
     if (_artworkRoute != route) {
       _artworkRoute?.readArtwork = null;
       _artworkRoute?.readRestingArtworkBounds = null;
+      _artworkRoute?.showsFullBleedArtwork = null;
       _artworkRoute = null;
+    }
+    if (!mornye && route is NowPlayingRoute) {
+      _artworkRoute = route;
+      route.showsFullBleedArtwork = () =>
+          materialFullScreen && _currentPage == 0;
+      route.readRestingArtworkBounds = () {
+        if (_twoPane ||
+            _currentPage != 0 ||
+            playerShort(MediaQuery.sizeOf(context))) {
+          return null;
+        }
+        final root = route.pageRootRenderObject;
+        if (root == null) return null;
+        if (materialFullScreen) {
+          final rootCtx = _materialBackdropKey.currentContext;
+          if (rootCtx is! Element) return null;
+          Element? heroEl;
+          void visit(Element el) {
+            if (heroEl != null) return;
+            final w = el.widget;
+            if (w is Hero && w.tag == kNowPlayingArtworkHeroTag) {
+              heroEl = el;
+              return;
+            }
+            el.visitChildren(visit);
+          }
+
+          visit(rootCtx);
+          final box = heroEl?.renderObject;
+          if (box is! RenderBox || !box.attached || !box.hasSize) return null;
+          return MatrixUtils.transformRect(
+            box.getTransformTo(root),
+            Offset.zero & box.size,
+          );
+        }
+        if (_trackMetadata.loading) return null;
+        final box = _materialArtworkKey.currentContext?.findRenderObject();
+        if (box is! RenderBox || !box.attached || !box.hasSize) return null;
+        return MatrixUtils.transformRect(
+          box.getTransformTo(root),
+          Offset.zero & box.size,
+        );
+      };
     }
     if (mornye && route is NowPlayingRoute) {
       _artworkRoute = route;
@@ -918,6 +970,7 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
                     : MaterialPlayerLayout(
                         mediaItem: mediaItem,
                         showSourceLabel: !reservesPlayingOnRow,
+                        artworkKey: _materialArtworkKey,
                         metadata: _trackMetadata,
                         seekPreview: _seekPreview,
                         colorScheme: colorScheme,
@@ -1116,39 +1169,63 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
           PlayerArtworkSurface(surface: colorScheme.surface, child: player),
         );
       }
+      final useInSheetFullBleed =
+          materialFullScreen &&
+          route is NowPlayingRoute &&
+          route.materialFullBleedMorph;
       return Stack(
         fit: StackFit.expand,
         children: [
           RepaintBoundary(
             // Its answer, a few frames into the open or a song, rebuilds
             // only the backdrop.
-            child: Consumer(
-              builder: (context, ref, _) {
-                final state = materialFullScreen && !customCover
-                    ? _watchMotionArtwork(context, ref, motionSong)
-                    : null;
-                final motionArtwork = _shownMotion(state);
-                return MaterialPlayerBackdrop(
-                  mediaItem: mediaItem,
-                  colorScheme: colorScheme,
-                  showArtwork: materialFullScreen && _currentPage != 1,
-                  fadeStart: playerCoverFadeStart(
-                    MaterialPlayerBackdrop.mediumFadeStart,
-                    coverFade,
-                  ),
-                  wholeCover: wholeCover,
-                  playsMotionArtwork: true,
-                  videoUrl: motionArtwork?.source,
-                  resolvingVideo: state?.isLoading == true,
-                  onVideoError: () {
-                    if (mounted) {
-                      setState(
-                        () => _failedMotionSource = motionArtwork?.source,
-                      );
-                    }
-                  },
+            child: ValueListenableBuilder<double>(
+              valueListenable: NowPlayingRoute.morphProgress,
+              builder: (context, morph, child) {
+                final hideForPreview =
+                    materialFullScreen &&
+                    NowPlayingRoute.hidesPreviewArtwork(context);
+                final hideForRouteMorph =
+                    useInSheetFullBleed && _currentPage == 0 && morph < 0.999;
+                return Opacity(
+                  opacity: hideForPreview || hideForRouteMorph ? 0 : 1,
+                  child: child,
                 );
               },
+              child: KeyedSubtree(
+                key: _materialBackdropKey,
+                child: HeroMode(
+                  enabled: !materialFullScreen,
+                  child: Consumer(
+                    builder: (context, ref, _) {
+                      final state = materialFullScreen && !customCover
+                          ? _watchMotionArtwork(context, ref, motionSong)
+                          : null;
+                      final motionArtwork = _shownMotion(state);
+                      return MaterialPlayerBackdrop(
+                        mediaItem: mediaItem,
+                        colorScheme: colorScheme,
+                        showArtwork: materialFullScreen && _currentPage != 1,
+                        fadeStart: playerCoverFadeStart(
+                          MaterialPlayerBackdrop.mediumFadeStart,
+                          coverFade,
+                        ),
+                        wholeCover: wholeCover,
+                        playsMotionArtwork: true,
+                        videoUrl: motionArtwork?.source,
+                        resolvingVideo: state?.isLoading == true,
+                        onVideoError: () {
+                          if (mounted) {
+                            setState(
+                              () => _failedMotionSource = motionArtwork?.source,
+                            );
+                          }
+                        },
+                      );
+                    },
+                  ),
+                ),
+              ),
             ),
           ),
           _lyricsPointerListener(player),

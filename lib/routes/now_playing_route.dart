@@ -59,6 +59,13 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     this.initialOpenVelocity = 0,
     this.initialPlaying = true,
     this.miniBlurEnabled = false,
+    this.miniHeaderHeight,
+    this.bottomNavOverlay,
+    this.initialCoverTarget,
+    this.materialFullBleedMorph = false,
+    this.materialFullBleedCover,
+    this.materialFullBleedFadeStart = 0.58,
+    this.materialFullBleedWholeCover = false,
     this.miniPlayerHeader,
     this.miniSurfaceColor,
     this.openingCover,
@@ -95,6 +102,37 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// morphing sheet starts at the exact same translucency (0.72 + blur) and
   /// fades to opaque smoothly.
   final bool miniBlurEnabled;
+
+  /// Height of the mini-player row alone when [miniPlayerGeometry] reports the
+  /// unified mini-player + bottom-nav glass chrome rect.
+  final double? miniHeaderHeight;
+
+  /// Transparent bottom-navigation icons rendered inside the unified morphing
+  /// glass surface so only the icons glide out/in while the glass stays one
+  /// seamless layer with zero border.
+  final WidgetBuilder? bottomNavOverlay;
+
+  /// Pre-measured resting cover rect (e.g. handed off from an upward drag
+  /// preview) so Hero flights never jump before metadata finishes loading.
+  final Rect? initialCoverTarget;
+
+  /// Whether Material full-screen artwork is active and should morph inside
+  /// the sheet behind the AppBar and controls instead of as a foreground Hero.
+  final bool materialFullBleedMorph;
+
+  /// Artwork widget rendered inside the sheet when [materialFullBleedMorph] is
+  /// true.
+  final WidgetBuilder? materialFullBleedCover;
+
+  /// Bottom fade start fraction matching [MaterialPlayerBackdrop].
+  final double materialFullBleedFadeStart;
+
+  /// Whether full-screen artwork keeps a 1:1 square height (`wholeCover`).
+  final bool materialFullBleedWholeCover;
+
+  /// Returns whether the full player is currently showing the full-bleed cover
+  /// (portrait player page, not lyrics).
+  bool Function()? showsFullBleedArtwork;
 
   /// Collapsed mini player content (without artwork) that rides the morphing
   /// surface's top edge while fading out early on open and back in on close.
@@ -210,6 +248,79 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   static double morphScrimAlpha(double open) =>
       _morphScrim * open.clamp(0.0, 1.0);
 
+  /// Renders the single full-bleed Material album cover inside the morphing
+  /// sheet (behind the AppBar and controls, clipped to the sheet's top
+  /// corners), smoothly morphing from [miniArtwork] to [targetRect] with
+  /// rounded corners flattening 12 -> 0 and a soft bottom gradient fade.
+  static Widget buildFullBleedMorphCover({
+    required Rect bounds,
+    required Rect miniArtwork,
+    required Rect targetRect,
+    required double open,
+    required double fadeStart,
+    required Widget child,
+    Key? coverKey,
+  }) {
+    final p = open.clamp(0.0, 1.0);
+    final rect = Rect.lerp(miniArtwork, targetRect, p)!.shift(-bounds.topLeft);
+    final radius = lerpDouble(12.0, 0.0, Curves.easeOut.transform(p))!;
+    final bottomFade = Curves.easeInOut.transform(
+      ((p - 0.25) / 0.60).clamp(0.0, 1.0),
+    );
+    final topScrim = 0.28 * fullContentOpacity(p);
+    Widget art = child;
+    if (bottomFade > 0.001) {
+      final start = fadeStart.clamp(0.2, 0.9);
+      art = ShaderMask(
+        blendMode: BlendMode.dstIn,
+        shaderCallback: (r) => LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          stops: [0.0, start, 1.0],
+          colors: [
+            Colors.white,
+            Colors.white,
+            Colors.white.withValues(alpha: 1.0 - bottomFade),
+          ],
+        ).createShader(r),
+        child: art,
+      );
+    }
+    if (topScrim > 0.001) {
+      art = Stack(
+        fit: StackFit.expand,
+        children: [
+          art,
+          IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: const [0.0, 0.28],
+                  colors: [
+                    Colors.black.withValues(alpha: topScrim),
+                    Colors.transparent,
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+    return Positioned.fromRect(
+      rect: rect,
+      child: radius > 0.1
+          ? ClipRRect(
+              key: coverKey,
+              borderRadius: BorderRadius.circular(radius),
+              child: art,
+            )
+          : KeyedSubtree(key: coverKey, child: art),
+    );
+  }
+
   /// Bounds of the morphing sheet at [open] (0 = mini player, 1 = full screen).
   /// Top/left/right track [open] 1:1 with the finger while the bottom edge
   /// glides smoothly over the bottom navigation bar in the first 35%.
@@ -324,11 +435,19 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
 
   void _noteRestingCover() {
     final size = _overlaySize;
+    if (size == null || !(controller?.isCompleted ?? false)) return;
+    final context = subtreeContext;
+    if (context != null && !context.isMornye) {
+      if (materialFullBleedMorph) return;
+      final bounds = readRestingArtworkBounds?.call();
+      if (bounds != null && bounds.width >= size.width / 2) {
+        cacheRestingCover(size, bounds, mornye: false, playing: initialPlaying);
+      }
+      return;
+    }
     final cover = readArtwork?.call();
-    if (size == null ||
-        cover == null ||
+    if (cover == null ||
         cover.fullBleed ||
-        !(controller?.isCompleted ?? false) ||
         // The lyrics and queue pages' small cover is not where it opens.
         cover.bounds.width < size.width / 2) {
       return;
@@ -903,6 +1022,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
         next < 1.0 &&
         context != null &&
         !context.isMornye &&
+        !materialFullBleedMorph &&
         morph != null) {
       _dragUserGesture = true;
       navigator?.didStartUserGesture();
@@ -1103,12 +1223,21 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// The opening cover flight at [value]: as far as the surface is open, and
   /// back with it when the player closes before the flight has ended.
   Rect? _openingRect(Rect? from, Rect? to, double value) {
-    if (to != null && _openSize != null && to.width >= _openSize!.width / 2) {
-      cacheRestingCover(_openSize!, to, mornye: false, playing: initialPlaying);
+    final liveTo = readRestingArtworkBounds?.call();
+    final targetTo = liveTo ?? initialCoverTarget ?? to;
+    if (liveTo != null &&
+        _openSize != null &&
+        liveTo.width >= _openSize!.width / 2) {
+      cacheRestingCover(
+        _openSize!,
+        liveTo,
+        mornye: false,
+        playing: initialPlaying,
+      );
     }
     return Rect.lerp(
       from,
-      to,
+      targetTo,
       (_dismissTarget != null
               ? _dismissOpen * value / _dismissStartValue
               : _openLinear
@@ -1254,6 +1383,61 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     var cornerRadius = 0.0;
     Widget? cover;
     Widget? handover;
+    Widget? fullBleedLayer;
+    Widget? navOverlay;
+    Widget? buildNavIconsOverlay(double open) {
+      if (bottomNavOverlay == null) return null;
+      final navSlide = bottomBarSlideFactor(open);
+      final navOpacity = (1.0 - navSlide).clamp(0.0, 1.0);
+      if (navOpacity <= 0.001) return null;
+      return Positioned(
+        left: 0,
+        right: 0,
+        bottom: 0,
+        child: IgnorePointer(
+          child: ExcludeSemantics(
+            child: Opacity(
+              opacity: navOpacity,
+              child: Transform.translate(
+                offset: Offset(0, navSlide * 28),
+                child: bottomNavOverlay!(context),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    Widget? buildFullBleedLayer(
+      Rect sheetBounds,
+      Rect miniArtwork,
+      double open,
+    ) {
+      if (!materialFullBleedMorph ||
+          materialFullBleedCover == null ||
+          open >= 0.999 ||
+          !(showsFullBleedArtwork?.call() ?? true)) {
+        return null;
+      }
+      final fullTarget =
+          readRestingArtworkBounds?.call() ??
+          initialCoverTarget ??
+          Rect.fromLTWH(
+            0,
+            0,
+            size.width,
+            materialFullBleedWholeCover ? size.width : size.height * 0.56,
+          );
+      return buildFullBleedMorphCover(
+        bounds: sheetBounds,
+        miniArtwork: miniArtwork,
+        targetRect: fullTarget,
+        open: open,
+        fadeStart: materialFullBleedFadeStart,
+        child: materialFullBleedCover!(context),
+      );
+    }
+
     // Restoring portrait can resize the window during dismissal. Geometry
     // captured in landscape no longer points at the mini player in that case.
     if (target != null && _dismissSize == size) {
@@ -1281,13 +1465,17 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
             )!;
       sheetAlpha = context.isMornye ? 1.0 : surfaceAlpha(open);
       pageOpacity = fullSurfaceOpacity(open);
+      if (open > 0) {
+        fullBleedLayer = buildFullBleedLayer(bounds, target.artwork, open);
+        navOverlay = buildNavIconsOverlay(open);
+      }
       if (miniPlayerHeader != null) {
         final headerOpacity = handoverBarOpacity(open);
         if (headerOpacity > 0) {
           handover = _handoverBar(
             context,
             bounds: bounds,
-            height: target.surface.height,
+            height: miniHeaderHeight ?? target.surface.height,
             borderRadius: borderRadius,
             opacity: headerOpacity,
           );
@@ -1305,6 +1493,10 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
                   ? _openValue(animation.value)
                   : morph!.curve.transform(animation.value))
               .clamp(0.0, 1.0);
+      final waitFirstFrame =
+          open <= 0 &&
+          !_openLinear &&
+          (miniBlurEnabled || bottomNavOverlay != null);
       scrimOpacity = morphScrimAlpha(open);
       bounds = _openRect(size, animation.value);
       borderRadius = morphBorderRadius(context, open);
@@ -1317,15 +1509,23 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
               Theme.of(context).colorScheme.surface,
               surfaceColorBlend(open),
             )!;
-      sheetAlpha = context.isMornye ? 1.0 : surfaceAlpha(open);
+      sheetAlpha = waitFirstFrame
+          ? 0.0
+          : context.isMornye
+          ? 1.0
+          : surfaceAlpha(open);
       pageOpacity = fullSurfaceOpacity(open);
-      if (miniPlayerHeader != null) {
+      if (!waitFirstFrame) {
+        fullBleedLayer = buildFullBleedLayer(bounds, _openFrom!.artwork, open);
+        navOverlay = buildNavIconsOverlay(open);
+      }
+      if (!waitFirstFrame && miniPlayerHeader != null) {
         final headerOpacity = handoverBarOpacity(open);
         if (headerOpacity > 0) {
           handover = _handoverBar(
             context,
             bounds: bounds,
-            height: _openFrom!.surface.height,
+            height: miniHeaderHeight ?? _openFrom!.surface.height,
             borderRadius: borderRadius,
             opacity: headerOpacity,
           );
@@ -1387,6 +1587,8 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
           surfaceColor: surfaceColor,
           sheetAlpha: sheetAlpha,
           pageOpacity: pageOpacity,
+          fullBleedLayer: fullBleedLayer,
+          navOverlay: navOverlay,
           child: SlideTransition(
             position: position,
             child: FadeTransition(
@@ -1532,36 +1734,57 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     required Color surfaceColor,
     required double sheetAlpha,
     required double pageOpacity,
+    required Widget? fullBleedLayer,
+    required Widget? navOverlay,
     required Widget child,
   }) {
-    final useBlur = bounds != null && miniBlurEnabled && sheetAlpha < 0.999;
-    final fill = ColoredBox(
-      color: bounds == null
-          ? Colors.transparent
-          : surfaceColor.withValues(alpha: sheetAlpha),
-      child: OverflowBox(
-        alignment: Alignment.topLeft,
-        minWidth: bounds == null ? null : size.width,
-        maxWidth: bounds == null ? null : size.width,
-        minHeight: bounds == null ? null : size.height,
-        maxHeight: bounds == null ? null : size.height,
-        // Outside the scale, so the fade joins the picture's own layer
-        // instead of taking a second full-screen pass.
-        child: Opacity(
-          opacity: pageOpacity,
-          child: Transform.scale(
-            scale: bounds == null ? 1 : bounds.width / size.width,
-            alignment: Alignment.topLeft,
-            // Scaled as a picture, so its text is not drawn again at a new
-            // size on every frame.
-            filterQuality: bounds == null || bounds.width == size.width
-                ? null
-                : FilterQuality.low,
-            child: child,
-          ),
+    final useBlur =
+        bounds != null &&
+        miniBlurEnabled &&
+        sheetAlpha > 0.001 &&
+        sheetAlpha < 0.999;
+    final pageLayer = OverflowBox(
+      alignment: Alignment.topLeft,
+      minWidth: bounds == null ? null : size.width,
+      maxWidth: bounds == null ? null : size.width,
+      minHeight: bounds == null ? null : size.height,
+      maxHeight: bounds == null ? null : size.height,
+      // Outside the scale, so the fade joins the picture's own layer
+      // instead of taking a second full-screen pass.
+      child: Opacity(
+        opacity: pageOpacity,
+        child: Transform.scale(
+          scale: bounds == null ? 1 : bounds.width / size.width,
+          alignment: Alignment.topLeft,
+          // Scaled as a picture, so its text is not drawn again at a new
+          // size on every frame.
+          filterQuality: bounds == null || bounds.width == size.width
+              ? null
+              : FilterQuality.low,
+          child: child,
         ),
       ),
     );
+    final fill = fullBleedLayer == null && navOverlay == null
+        ? ColoredBox(
+            color: bounds == null
+                ? Colors.transparent
+                : surfaceColor.withValues(alpha: sheetAlpha),
+            child: pageLayer,
+          )
+        : Stack(
+            fit: StackFit.expand,
+            children: [
+              ColoredBox(
+                color: bounds == null
+                    ? Colors.transparent
+                    : surfaceColor.withValues(alpha: sheetAlpha),
+              ),
+              if (fullBleedLayer != null) fullBleedLayer,
+              pageLayer,
+              if (navOverlay != null) navOverlay,
+            ],
+          );
     final surface = ClipRRect(
       key: const ValueKey('player-surface'),
       clipBehavior: bounds == null ? Clip.none : Clip.antiAlias,
@@ -1710,4 +1933,28 @@ class NowPlayingPreviewScope extends InheritedWidget {
   @override
   bool updateShouldNotify(NowPlayingPreviewScope oldWidget) =>
       hideArtwork != oldWidget.hideArtwork;
+}
+
+/// Shared by [MainShell] (Material phone mode) so [MiniPlayer] and
+/// [NowPlayingRoute] treat the mini player and bottom navigation bar as one
+/// seamless translucent glass surface with zero border between them.
+class MaterialBottomChromeScope extends InheritedWidget {
+  const MaterialBottomChromeScope({
+    super.key,
+    required this.chromeBounds,
+    required this.navIconsBuilder,
+    required this.blurEnabled,
+    required super.child,
+  });
+
+  final Rect? Function() chromeBounds;
+  final WidgetBuilder navIconsBuilder;
+  final bool blurEnabled;
+
+  static MaterialBottomChromeScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<MaterialBottomChromeScope>();
+
+  @override
+  bool updateShouldNotify(MaterialBottomChromeScope oldWidget) =>
+      blurEnabled != oldWidget.blurEnabled;
 }

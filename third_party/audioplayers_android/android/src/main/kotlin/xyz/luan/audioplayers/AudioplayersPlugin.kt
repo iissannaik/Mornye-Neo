@@ -99,6 +99,13 @@ class AudioplayersPlugin : FlutterPlugin {
         }
     }
 
+    /** Runs [action] on the playback thread after [delayMs], if it still lives. */
+    fun playbackPostDelayed(delayMs: Long, action: () -> Unit) {
+        val handler = playbackHandler ?: return action()
+        val epoch = generation
+        handler.postDelayed({ if (epoch == generation) action() }, delayMs)
+    }
+
     private fun safeCall(
         call: MethodCall,
         response: MethodChannel.Result,

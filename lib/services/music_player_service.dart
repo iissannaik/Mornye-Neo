@@ -2689,7 +2689,14 @@ class MusicPlayerHandler extends BaseAudioHandler
       await _player.seek(position);
       if (!_isCurrentPlayRequest(generation, media)) return path;
     }
+    final watch = Stopwatch()..start();
     if (!startPaused) await _player.resume();
+    // How long a song took to become audible after its source was ready; a
+    // slow start is what an underrun at the beginning sounds like.
+    _log.d(
+      'Playback started in ${watch.elapsedMilliseconds} ms'
+      '${_player.isDirect ? ' (direct)' : ''}',
+    );
     if (!_isCurrentPlayRequest(generation, media)) await _player.pause();
     return path;
   }

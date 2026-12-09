@@ -18,6 +18,10 @@ import kotlin.math.pow
 // For some reason this cannot be accessed from MediaPlayer.MEDIA_ERROR_SYSTEM
 private const val MEDIA_ERROR_SYSTEM = -2147483648
 
+/** Steps of the gain ramp at a start, and the wait between them. */
+private const val START_RAMP_STEPS = 15
+private const val START_RAMP_STEP_MS = 10L
+
 class WrappedPlayer internal constructor(
     private val ref: AudioplayersPlugin,
     val eventHandler: EventHandler,
@@ -107,6 +111,7 @@ class WrappedPlayer internal constructor(
     var source: Source? = null
         set(value) {
             if (field != value) {
+                cancelRamp()
                 // Resetting MediaPlayer drops its link to the next player.
                 next = null
                 if (value != null) {
@@ -127,11 +132,10 @@ class WrappedPlayer internal constructor(
 
     var volume = 1.0f
         set(value) {
-            if (field != value) {
-                field = value
-                if (!released) {
-                    player?.setVolumeAndBalance(value, balance)
-                }
+            field = value
+            cancelRamp()
+            if (!released) {
+                player?.setVolumeAndBalance(value, balance)
             }
         }
 
@@ -139,6 +143,7 @@ class WrappedPlayer internal constructor(
         set(value) {
             if (field != value) {
                 field = value
+                cancelRamp()
                 if (!released) {
                     player?.setVolumeAndBalance(volume, value)
                 }
@@ -199,6 +204,9 @@ class WrappedPlayer internal constructor(
 
     /** Whether the next start ramps in; gapless continuation does not. */
     private var fadeInOnStart = true
+
+    /** The running start ramp; a new one, a pause or a source change ends it. */
+    private var rampToken = 0
 
     private val focusManager = FocusManager.create(
         this,
@@ -315,12 +323,13 @@ class WrappedPlayer internal constructor(
 
     /**
      * Starts [player], ramping the gain in from silence when [fadeIn]: a
-     * start at a waveform edge clicks as a pause does. Runs on the platform
-     * thread, so nothing can move the output during the ramp.
+     * start at a waveform edge clicks as a pause does. The ramp runs on the
+     * playback thread in steps; a newer request ([rampToken]) wins over it.
      */
     private fun startPlayer(fadeIn: Boolean) {
         val output = player ?: return
         val target = volume
+        rampToken++
         if (!fadeIn) {
             output.setVolumeAndBalance(target, balance)
             output.start()
@@ -328,10 +337,26 @@ class WrappedPlayer internal constructor(
         }
         output.setVolumeAndBalance(0f, balance)
         output.start()
-        for (step in 1..5) {
-            output.setVolumeAndBalance(target * step / 5f, balance)
-            Thread.sleep(4)
+        rampIn(rampToken, target)
+    }
+
+    /** The steps of [startPlayer]'s ramp; a long one is still inaudible. */
+    private fun rampIn(token: Int, target: Float) {
+        var step = 0
+        fun next() {
+            if (token != rampToken || released) return
+            step++
+            player?.setVolumeAndBalance(target * step / START_RAMP_STEPS, balance)
+            if (step < START_RAMP_STEPS) {
+                ref.playbackPostDelayed(START_RAMP_STEP_MS) { next() }
+            }
         }
+        next()
+    }
+
+    /** Drops a running ramp; the caller sets the volume it wants next. */
+    private fun cancelRamp() {
+        rampToken++
     }
 
     /**
@@ -355,6 +380,7 @@ class WrappedPlayer internal constructor(
         if (released) {
             return
         }
+        cancelRamp()
         if (releaseMode != ReleaseMode.RELEASE) {
             val faded = fadeOutBeforeStop()
             pause()
@@ -376,6 +402,7 @@ class WrappedPlayer internal constructor(
 
     fun release() {
         focusManager.handleStop()
+        cancelRamp()
         if (released) {
             return
         }
@@ -393,6 +420,7 @@ class WrappedPlayer internal constructor(
         if (playing) {
             playing = false
             if (prepared) {
+                cancelRamp()
                 player?.pause()
             }
         }

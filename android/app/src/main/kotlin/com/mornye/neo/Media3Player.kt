@@ -257,6 +257,9 @@ internal class Media3Player(
 
     /** The parametric filters, which the platform equalizer cannot hold. */
     private val parametric = ParametricEqualizerDsp()
+
+    /** The running start ramp; a new one, a pause or a source change ends it. */
+    private var rampToken = 0
     private var released = false
 
     /** Read by the renderer on media3's playback thread. */
@@ -370,7 +373,7 @@ internal class Media3Player(
                 result,
             )
             "play" -> { play(); result.success(null) }
-            "pause" -> { exo.pause(); refreshState(); result.success(null) }
+            "pause" -> { cancelRamp(); exo.pause(); refreshState(); result.success(null) }
             "stop" -> { stop(); result.success(null) }
             "clearSource" -> { clearSource(); result.success(null) }
             "seek" -> {
@@ -452,6 +455,7 @@ internal class Media3Player(
 
     private fun setSource(uri: String, isLocal: Boolean, result: MethodChannel.Result) {
         supersede()
+        cancelRamp()
         stopped = false
         lastDurationMs = null
         val kind = Media3SourceKind.classify(uri, isLocal)
@@ -516,19 +520,37 @@ internal class Media3Player(
             return
         }
         // A start at a waveform edge clicks as a pause does; ramp in from
-        // silence. Run here, nothing can move the output during the ramp.
+        // silence in steps, which a newer request can end.
         val target = exo.volume
+        val token = ++rampToken
         exo.volume = 0f
         exo.play()
-        for (step in 1..5) {
-            exo.volume = target * step / 5f
-            Thread.sleep(4)
-        }
+        rampIn(token, target)
         refreshState()
+    }
+
+    /** The steps of [play]'s ramp; a long one is still inaudible. */
+    private fun rampIn(token: Int, target: Float) {
+        var step = 0
+        fun next() {
+            if (token != rampToken || released) return
+            step++
+            exo.volume = target * step / START_RAMP_STEPS
+            if (step < START_RAMP_STEPS) {
+                handler.postDelayed({ next() }, START_RAMP_STEP_MS)
+            }
+        }
+        next()
+    }
+
+    /** Drops a running ramp; the caller sets the volume it wants next. */
+    private fun cancelRamp() {
+        rampToken++
     }
 
     private fun stop() {
         supersede()
+        cancelRamp()
         // Pausing wherever the waveform is clicks. A gain ramp of a few
         // milliseconds is inaudible and, run here, cannot be overtaken by the
         // next source: this thread stays busy until it is done.
@@ -618,6 +640,7 @@ internal class Media3Player(
     }
 
     private fun applyVolume(volume: Double) {
+        cancelRamp()
         exo.volume = volume.toFloat().coerceIn(0f, 1f)
     }
 
@@ -757,5 +780,9 @@ internal class Media3Player(
 
         /** Dry runs logged for one output; a broken one would flood the log. */
         const val UNDERRUNS_TRACED = 5
+
+        /** Steps of the gain ramp at a start, and the wait between them. */
+        const val START_RAMP_STEPS = 15
+        const val START_RAMP_STEP_MS = 10L
     }
 }

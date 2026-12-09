@@ -1771,9 +1771,9 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
                     ? Colors.transparent
                     : surfaceColor.withValues(alpha: sheetAlpha),
               ),
-              if (fullBleedLayer != null) fullBleedLayer,
+              ?fullBleedLayer,
               pageLayer,
-              if (navOverlay != null) navOverlay,
+              ?navOverlay,
             ],
           );
     final surface = ClipRRect(

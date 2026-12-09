@@ -284,10 +284,8 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     }
     // Preserve the resting overlay's own natural alpha so the morphing sheet
     // starts at the exact resting color of the mini player with zero jump.
-    final Color? overlay = settingsGroupOverlay(context);
-    return overlay == null
-        ? colorScheme.surface
-        : Color.alphaBlend(overlay, colorScheme.surface);
+    final overlay = settingsGroupOverlay(context);
+    return Color.alphaBlend(overlay, colorScheme.surface);
   }
 
   /// Finds the unscaled Hero artwork rect inside a live preview [NowPlayingScreen].

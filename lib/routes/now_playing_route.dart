@@ -39,14 +39,10 @@ class PlayerCoverRectTween extends RectTween {
       : _route._openingRect(begin, end, t);
 }
 
-/// Slide-up route for the full player. Supports live drag-to-dismiss: the
-/// page follows the finger (via [startDrag]/[updateDrag]/[endDrag]) and
-/// settles open or pops based on release position and velocity. Either way
-/// a spring finishes the move from the finger's velocity.
-///
-/// With [morph], the player instead grows out of the mini player's bounds
-/// and shrinks back into them on close, and Android's predictive back
-/// previews that shrink.
+/// Slide-up / Oto-Music-style morph route for the full player. Supports live
+/// 1:1 drag-to-dismiss morphing in both themes: the sheet, corners, background
+/// blend, controls, and artwork follow the finger and settle on a spring from
+/// the finger's release velocity.
 class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   NowPlayingRoute({
     required this.child,
@@ -55,6 +51,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     this.initialOpenProgress = 0,
     this.initialOpenVelocity = 0,
     this.miniPlayerHeader,
+    this.miniSurfaceColor,
     this.openingCover,
   }) : super(
          fullscreenDialog: true,
@@ -67,9 +64,9 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// stale destination from when the player was opened.
   final ({Rect surface, Rect artwork})? Function()? miniPlayerGeometry;
 
-  /// The Material opening motion. A zero duration (reduced motion) opens
-  /// and closes at once. Null keeps the slide up and, for Mornye Neo, the
-  /// shrink on close.
+  /// The opening morph motion. A zero duration (reduced motion) opens and
+  /// closes at once. Null keeps the slide up and, for Mornye Neo, the shrink
+  /// on close.
   final AppMotionSpec? morph;
 
   /// Starting progress when handed off from an interactive upward drag on the
@@ -81,13 +78,25 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// [initialOpenProgress] handoff.
   final double initialOpenVelocity;
 
-  /// Collapsed Material mini player content that rides the growing surface's
-  /// top edge while fading out during the first frames (and back in on close).
+  /// Collapsed mini player content (without artwork) that rides the morphing
+  /// surface's top edge while fading out early on open and back in on close.
   final WidgetBuilder? miniPlayerHeader;
 
+  /// Base surface color of the mini player, which the morphing sheet starts on
+  /// before blending into the full player background past the midpoint.
+  final Color? miniSurfaceColor;
+
   /// The Mornye Neo cover that rises out of the mini player's onto the page's
-  /// own as the player grows, once the page's resting cover is known.
+  /// own as the player grows.
   final WidgetBuilder? openingCover;
+
+  /// Unscaled root of the player page inside the morph surface, so artwork
+  /// bounds can be measured at full screen size on the very first open.
+  final _pageRootKey = GlobalKey();
+
+  /// RenderObject of the unscaled player page root.
+  RenderObject? get pageRootRenderObject =>
+      _pageRootKey.currentContext?.findRenderObject();
 
   /// Where [openingCover] lands, while it rises.
   Rect? _openCoverTo;
@@ -110,27 +119,111 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// mini player before the person lets go.
   static const _backGesturePreview = 0.25;
 
-  /// The growing surface is solid once a fifth of the way open, and the
-  /// player's content shows from a quarter of the way.
-  static const _solidBy = 0.2;
-  static const _contentFrom = 0.25;
+  /// Oto Music choreography intervals (0 = mini player, 1 = full player):
+  /// - Mini-player text/controls clear quickly by 0.22.
+  /// - Bottom navigation bar slides out over 0.0 -> 0.35.
+  /// - Full-player background crossfades over the mini surface from 0.44 -> 0.88.
+  /// - Full-player controls fade in smoothly from 0.48 -> 0.92.
+  static const _handoverEnd = 0.22;
+  static const _bottomBarSlideEnd = 0.35;
+  static const _surfaceFadeStart = 0.44;
+  static const _surfaceFadeSpan = 0.44;
+  static const _contentFadeStart = 0.48;
+  static const _contentFadeSpan = 0.44;
+  static const _materialCornerRadius = 28.0;
+  static const _morphScrim = 0.36;
 
   /// The furthest a drag on the mini player may open the player before it
   /// is let go.
   static const maxHandoffProgress = 0.95;
 
-  /// How much of the bar's copy still shows on a surface [open] this far.
-  /// The drag preview and the route that takes it over share it.
+  /// How much of the mini-player header shows at [open] (0 = mini, 1 = full).
   static double handoverBarOpacity(double open) =>
-      (1 - open / _contentFrom).clamp(0.0, 1.0);
+      (1.0 - open / _handoverEnd).clamp(0.0, 1.0);
 
-  /// Where the Mornye Neo player last drew its square cover at rest, and on what
-  /// size of page: a drag up the mini player carries its cover there.
+  /// How far the full-player background has blended over the mini-player
+  /// surface at [open] (0 = mini surface, 1 = full player surface).
+  static double fullSurfaceOpacity(double open) => Curves.easeInOut.transform(
+    ((open - _surfaceFadeStart) / _surfaceFadeSpan).clamp(0.0, 1.0),
+  );
+
+  /// How much of the full-player controls show at [open].
+  static double fullContentOpacity(double open) => Curves.easeOut.transform(
+    ((open - _contentFadeStart) / _contentFadeSpan).clamp(0.0, 1.0),
+  );
+
+  /// How far the bottom navigation bar has slid out of view at [open].
+  static double bottomBarSlideFactor(double open) =>
+      Curves.easeOut.transform((open / _bottomBarSlideEnd).clamp(0.0, 1.0));
+
+  /// Background scrim alpha behind the morphing sheet at [open].
+  static double morphScrimAlpha(double open) =>
+      _morphScrim * open.clamp(0.0, 1.0);
+
+  /// Rounded corners of the morphing sheet at [open]: smoothly rounded
+  /// throughout the drag and completely flat at full screen (`open == 1`).
+  static BorderRadius morphBorderRadius(BuildContext context, double open) {
+    final p = open.clamp(0.0, 1.0);
+    final flatten = 1.0 - Curves.easeIn.transform(p);
+    if (context.isMornye) {
+      return BorderRadius.vertical(
+        top: Radius.circular(_capsuleRadius * flatten),
+        bottom: Radius.circular(_capsuleRadius * (1.0 - p)),
+      );
+    }
+    final lift = (p / 0.06).clamp(0.0, 1.0);
+    return BorderRadius.vertical(
+      top: Radius.circular(_materialCornerRadius * lift * flatten),
+    );
+  }
+
+  /// Where the player last drew its square cover at rest, by theme and screen
+  /// size: upward drags carry the cover directly to this rect.
   static ({Size size, Rect bounds})? _restingCover;
+  static ({Size size, Rect bounds})? _materialRestingCover;
 
   /// The player's resting cover on a page of [size], when it is known.
-  static Rect? restingCoverFor(Size size) =>
-      _restingCover?.size == size ? _restingCover!.bounds : null;
+  static Rect? restingCoverFor(Size size, {bool mornye = true}) {
+    final cached = mornye ? _restingCover : _materialRestingCover;
+    return cached?.size == size ? cached!.bounds : null;
+  }
+
+  /// Fallback target rect used only on the very first upward drag before the
+  /// full player has ever laid out and cached its exact resting cover bounds.
+  static Rect estimatedRestingCover(
+    Size size, {
+    required double topPadding,
+    required bool mornye,
+  }) {
+    if (mornye) {
+      final topBar = topPadding + 36.0;
+      final stageHeight = (size.height - topBar - 310.0).clamp(
+        160.0,
+        size.height * 0.55,
+      );
+      final artSize = (size.width - 48.0).clamp(
+        120.0,
+        (stageHeight - 8.0).clamp(120.0, 360.0),
+      );
+      return Rect.fromLTWH(
+        (size.width - artSize) / 2,
+        topBar + (stageHeight - artSize) / 2,
+        artSize,
+        artSize,
+      );
+    }
+    final topBar = topPadding + kToolbarHeight;
+    final artSize = (size.width - 48.0).clamp(
+      160.0,
+      (size.height * 0.42).clamp(160.0, 340.0),
+    );
+    return Rect.fromLTWH(
+      (size.width - artSize) / 2,
+      topBar + 24.0,
+      artSize,
+      artSize,
+    );
+  }
 
   @visibleForTesting
   static set debugRestingCover(({Size size, Rect bounds})? value) =>
@@ -201,8 +294,13 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// included. The page under it is drawn as one picture meanwhile.
   static final ValueNotifier<bool> moving = ValueNotifier(false);
 
-  /// True while a closing player flies its cover onto the mini player, which
-  /// hides its own until that cover lands.
+  /// Live morph progress from 0 (mini player at rest) to 1 (full player open),
+  /// shared across upward drag preview and route transitions so the bottom bar
+  /// slides out in sync.
+  static final ValueNotifier<double> morphProgress = ValueNotifier(0);
+
+  /// True while a closing or opening player flies its cover onto/from the mini
+  /// player, which hides its own until that cover lands.
   static final ValueNotifier<bool> coverLanding = ValueNotifier(false);
 
   /// How far, in points, a player dragged shut has carried the mini player
@@ -214,12 +312,16 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   Size? _openSize;
   _PlayerBackGesture? _backGesture;
   bool _backGestureActive = false;
+  bool _dragUserGesture = false;
   ({Rect bounds, Widget child, bool fullBleed})? Function()? readArtwork;
 
+  /// Measures the unscaled full-screen artwork bounds inside [_pageRootKey] so
+  /// even the very first tap-to-open can morph the cover accurately.
+  Rect? Function()? readRestingArtworkBounds;
+
   /// How much of its own cover the page shows while the route's copy is on
-  /// its way to the mini player. A card cover is the copy from the start. A
-  /// full bleed cover stays until the page starts to fade ([_coverSwap]):
-  /// the copy is narrower at once and would bare the page beside it.
+  /// its way to/from the mini player. A card cover is the copy from the start.
+  /// A full bleed cover stays until the page starts to fade ([_coverSwap]).
   double get pageArtworkOpacity => switch (_dismissArtwork?.fullBleed) {
     // The route's copy is rising onto it.
     null when _coverRises => 0,
@@ -347,22 +449,46 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
         _openLinear = false;
         _openFromProgress = 0;
       }
-      moving.value = status.isAnimating;
+      moving.value = status.isAnimating || _interactiveTransition;
+      _syncMorphProgress();
       // The frame that removes the closed player shows the mini player's.
       if (status.isDismissed) {
         _openLinear = false;
         _openFromProgress = 0;
         coverLanding.value = false;
+        if (morphProgress.value != 0) morphProgress.value = 0;
         _endLanding();
         _endShrink();
       }
     });
-    controller!.addListener(_followLanding);
+    controller!.addListener(_onControllerTick);
     if (morph != null) {
       WidgetsBinding.instance.addObserver(
         _backGesture = _PlayerBackGesture(this),
       );
     }
+  }
+
+  void _onControllerTick() {
+    _followLanding();
+    _syncMorphProgress();
+  }
+
+  void _syncMorphProgress() {
+    final ctrl = controller;
+    if (ctrl == null) return;
+    if (ctrl.isDismissed) {
+      if (morphProgress.value != 0) morphProgress.value = 0;
+      return;
+    }
+    if (ctrl.isCompleted && !_interactiveTransition && _dismissTarget == null) {
+      if (morphProgress.value != 1) morphProgress.value = 1;
+      return;
+    }
+    final next = _openFrom != null || _dismissTarget != null
+        ? _openFraction(ctrl.value)
+        : _slideAt(ctrl.value).clamp(0.0, 1.0);
+    if (morphProgress.value != next) morphProgress.value = next;
   }
 
   @override
@@ -375,9 +501,30 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
         _openFrom = from;
         _openSize = _overlaySize;
         if (openingCover != null && _openSize != null) {
-          _openCoverTo = restingCoverFor(_openSize!);
+          _openCoverTo = restingCoverFor(_openSize!, mornye: true);
           // The bar's own cover is the one on its way.
-          if (_openCoverTo != null) coverLanding.value = true;
+          if (_openCoverTo != null) {
+            coverLanding.value = true;
+          } else {
+            // Measure the unscaled resting cover after the first offstage
+            // layout frame so the very first open morphs cleanly too.
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (!isActive || _openFrom == null || _openCoverTo != null) {
+                return;
+              }
+              final bounds = readRestingArtworkBounds?.call();
+              final size = _openSize;
+              if (bounds == null ||
+                  size == null ||
+                  bounds.width < size.width / 2) {
+                return;
+              }
+              _restingCover = (size: size, bounds: bounds);
+              _openCoverTo = bounds;
+              coverLanding.value = true;
+              changedInternalState();
+            });
+          }
         }
       }
     }
@@ -397,11 +544,20 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     if (_backGesture case final observer?) {
       WidgetsBinding.instance.removeObserver(observer);
     }
+    if (_dragUserGesture) {
+      _dragUserGesture = false;
+      navigator?.didStopUserGesture();
+    }
     // A route removed while it moves never reports that it stopped.
     moving.value = false;
     coverLanding.value = false;
-    // The bar rebuilds for this, which a tree being taken down forbids.
+    // The bar rebuilds for these, which a tree being taken down forbids.
     if (_landing != null) scheduleMicrotask(_endLanding);
+    if (morphProgress.value != 0) {
+      scheduleMicrotask(() {
+        if (!moving.value) morphProgress.value = 0;
+      });
+    }
     _endShrink();
     super.dispose();
   }
@@ -514,9 +670,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
         return _spring(
           context != null && context.isMornye
               ? MornyeNeoMotion.standardSpring
-              : MotionPace.spring(
-                  M3EMotion.expressiveSpatialDefault.toDescription(),
-                ),
+              : MotionPace.spring(M3EMotion.spatialDefault.toDescription()),
           1,
           velocity,
         );
@@ -553,7 +707,10 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   Rect _openRect(Size size, double value) => Rect.lerp(
     _openFrom!.surface,
     Offset.zero & size,
-    _openLinear ? _openValue(value) : morph!.curve.transform(value),
+    (_openLinear ? _openValue(value) : morph!.curve.transform(value)).clamp(
+      0.0,
+      1.0,
+    ),
   )!;
 
   // A touch that began before the player closed still ends afterwards.
@@ -563,10 +720,13 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     _dragGeneration++;
     _releaseVelocity = 0;
     _draggedShut = false;
-    // A drag takes over a cancelled back gesture still settling open.
-    if (isCurrent) _clearDismiss();
+    final ctrl = controller;
+    if (ctrl == null) return;
+    ctrl.stop();
     if (_openFrom != null) {
-      // A drag takes over a player still growing: it continues as the slide.
+      // Caught mid-open: convert cleanly into a live morph at the same open
+      // fraction so there is zero position jump.
+      final currentOpen = _openFraction(ctrl.value);
       _openFrom = null;
       if (_openCoverTo != null) {
         _openCoverTo = null;
@@ -574,34 +734,64 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       }
       _openLinear = false;
       _openFromProgress = 0;
-      controller?.value = 1;
-    }
-    controller?.stop();
-    // The page stays where it is drawn while the drag takes over.
-    if (controller case final controller?) {
-      controller.value = _slideAt(controller.value);
+      ctrl.value = currentOpen;
+      if (isCurrent) _captureDismiss(fromFullScreen: true);
+    } else if (_dismissTarget == null) {
+      // Start a live Oto Music morph right as the finger begins dragging down.
+      ctrl.value = _slideAt(ctrl.value);
+      if (isCurrent) _captureDismiss(fromFullScreen: true);
     }
     _openLinear = false;
     _openFromProgress = 0;
     _interactiveTransition = true;
+    // In Material mode, engage an interactive Hero flight so the artwork
+    // shrinks and tracks the finger 1:1 with the morphing sheet.
+    final context = subtreeContext;
+    if (_dismissTarget != null &&
+        !_dragUserGesture &&
+        context != null &&
+        !context.isMornye &&
+        morph != null) {
+      _dragUserGesture = true;
+      navigator?.didStartUserGesture();
+    }
+    moving.value = true;
+    _syncMorphProgress();
     changedInternalState();
   }
 
   void updateDrag(DragUpdateDetails details, double pageHeight) {
     if (!isActive) return;
-    controller?.value -= (details.primaryDelta ?? 0) / pageHeight;
+    final ctrl = controller;
+    if (ctrl == null) return;
+    final span = _dismissTarget != null && _dismissTravel > 0
+        ? _dismissTravel
+        : pageHeight;
+    final next = (ctrl.value - (details.primaryDelta ?? 0) / span).clamp(
+      0.0,
+      _dragUserGesture ? 0.9999 : 1.0,
+    );
+    ctrl.value = next;
   }
 
   void endDrag(DragEndDetails details, double pageHeight) {
     if (!isActive) return;
-    final velocity = (details.primaryVelocity ?? 0) / pageHeight;
+    final span = _dismissTarget != null && _dismissTravel > 0
+        ? _dismissTravel
+        : pageHeight;
+    final velocity = (details.primaryVelocity ?? 0) / span;
     final value = controller?.value ?? 1.0;
     // The finger moves down, the controller toward zero.
     _releaseVelocity = -velocity;
     // Only the player itself is popped, never a route above or below it.
     if (isCurrent && (velocity > 1.0 || (velocity >= 0 && value < 0.7))) {
       _draggedShut = true;
-      navigator?.pop();
+      final nav = navigator;
+      nav?.pop();
+      if (_dragUserGesture) {
+        _dragUserGesture = false;
+        nav?.didStopUserGesture();
+      }
     } else {
       _settleOpen();
     }
@@ -622,8 +812,16 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     final controller = this.controller;
     if (controller == null) return;
     void settled() {
-      if (generation != _dragGeneration || !isCurrent) return;
+      if (generation != _dragGeneration) return;
+      if (_dragUserGesture) {
+        _dragUserGesture = false;
+        navigator?.didStopUserGesture();
+      }
+      if (!isCurrent) return;
+      _clearDismiss();
       _interactiveTransition = false;
+      moving.value = false;
+      _syncMorphProgress();
       changedInternalState();
     }
 
@@ -644,7 +842,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
 
   @override
   bool didPop(void result) {
-    // A committed back gesture already shrinks toward the mini player.
+    // A committed back gesture or live drag-down already morphs toward the bar.
     if (_dismissTarget == null) _captureDismiss();
     // A handoff closed with no shrink goes on from where the page is drawn.
     if (_openLinear && _dismissTarget == null) {
@@ -674,23 +872,17 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     return 1;
   }
 
-  double _solid(double open) => (open / _solidBy).clamp(0.0, 1.0);
-
   double _contentShown(double value) =>
-      ((_openFraction(value) - _contentFrom) / (1 - _contentFrom)).clamp(
-        0.0,
-        1.0,
-      );
+      fullContentOpacity(_openFraction(value));
 
   /// The player's own content over the route's animation. A player that
-  /// grows out of the mini player shows it by how far open the surface is,
+  /// morphs out of the mini player fades its controls on the Oto Music curve
   /// both ways; a sliding one runs [fade] and holds it from the pop.
   Animation<double> contentOpacity(Animatable<double> fade) => animation!.drive(
     morph == null ? _HeldAfterPop(this, fade) : _SurfaceContent(this),
   );
 
-  /// The Mornye Neo player's content, which shows throughout except after a
-  /// drag up: its preview carried only the cover, and the rest fades in.
+  /// The Mornye Neo player's content when sliding without a morph.
   late final Animation<double> handoffContentOpacity = animation!.drive(
     _HandoffContent(this),
   );
@@ -707,7 +899,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
         (MediaQuery.maybeDisableAnimationsOf(context) ?? false);
   }
 
-  bool _captureDismiss() {
+  bool _captureDismiss({bool fromFullScreen = false}) {
     final context = subtreeContext;
     if (context == null ||
         !(context.isMornye || morph != null) ||
@@ -721,28 +913,34 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
         : null;
     if (target == null || target.surface.isEmpty) return false;
     final size = MediaQuery.sizeOf(context);
-    _dismissStartValue = controller!.value;
-    _dismissOpen = _openFraction(_dismissStartValue);
-    final opening = _openFrom != null && _openSize == size
-        ? _openRect(size, _dismissStartValue)
-        : null;
+    if (fromFullScreen) {
+      _dismissStartValue = 1;
+      _dismissOpen = 1;
+      _dismissStart = Offset.zero & size;
+    } else {
+      _dismissStartValue = controller!.value;
+      _dismissOpen = _openFraction(_dismissStartValue);
+      final opening = _openFrom != null && _openSize == size
+          ? _openRect(size, _dismissStartValue)
+          : null;
+      if (opening != null) {
+        _dismissStart = opening;
+      } else {
+        final position = _slideAt(_dismissStartValue);
+        _dismissStart = Rect.fromLTWH(
+          0,
+          size.height * (1 - position),
+          size.width,
+          size.height,
+        );
+      }
+    }
     // A cover still rising lands from where it is.
-    final risen = _coverRises
+    final risen = !fromFullScreen && _coverRises
         ? Rect.lerp(_openFrom!.artwork, _openCoverTo, _dismissOpen)
         : null;
     _openCoverTo = null;
     _openFrom = null;
-    if (opening != null) {
-      _dismissStart = opening;
-    } else {
-      final position = _slideAt(_dismissStartValue);
-      _dismissStart = Rect.fromLTWH(
-        0,
-        size.height * (1 - position),
-        size.width,
-        size.height,
-      );
-    }
     _dismissSize = size;
     _dismissTravel = target.surface.top - _dismissStart!.top;
     _dismissTarget = target;
@@ -761,21 +959,30 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
 
   /// The opening cover flight at [value]: as far as the surface is open, and
   /// back with it when the player closes before the flight has ended.
-  Rect? _openingRect(Rect? from, Rect? to, double value) => Rect.lerp(
-    from,
-    to,
-    _dismissTarget != null
-        ? _dismissOpen * value / _dismissStartValue
-        : _openLinear
-        ? _openValue(value)
-        : morph!.curve.transform(value),
-  );
+  Rect? _openingRect(Rect? from, Rect? to, double value) {
+    if (to != null && _openSize != null && to.width >= _openSize!.width / 2) {
+      _materialRestingCover = (size: _openSize!, bounds: to);
+    }
+    return Rect.lerp(
+      from,
+      to,
+      (_dismissTarget != null
+              ? _dismissOpen * value / _dismissStartValue
+              : _openLinear
+              ? _openValue(value)
+              : morph!.curve.transform(value))
+          .clamp(0.0, 1.0),
+    );
+  }
 
   /// The landing cover flight at [time] (0 as closing starts): from where the
   /// page drew the cover then, a drag included, as far as the surface went.
   Rect? _landingRect(Rect? from, Rect? to, double time) {
     final start = _dismissStart;
     final size = _dismissSize;
+    if (from != null && size != null && from.width >= size.width / 2) {
+      _materialRestingCover = (size: size, bounds: from);
+    }
     if (from == null || start == null || size == null) {
       return Rect.lerp(from, to, time);
     }
@@ -795,7 +1002,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
         !isCurrent ||
         popDisposition != RoutePopDisposition.pop ||
         !(controller?.isCompleted ?? false) ||
-        !_captureDismiss()) {
+        !_captureDismiss(fromFullScreen: true)) {
       return false;
     }
     _dragGeneration++;
@@ -882,15 +1089,13 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   ) {
     var target = _dismissTarget;
     final size = MediaQuery.sizeOf(context);
-    // The Material mini player is a square bar, which its surface keeps.
-    // Material dims the page behind while the player covers it.
-    final scrim = context.isMornye ? 0.0 : 0.32;
     // Every state builds the same layers, idle ones at rest values: a new
     // parent would move the page by its GlobalKey and rebuild all of it.
     double? scrimOpacity;
     Rect? bounds;
-    var radius = 0.0;
-    var surfaceOpacity = 1.0;
+    var borderRadius = BorderRadius.zero;
+    var surfaceColor = Colors.transparent;
+    var pageOpacity = 1.0;
     Animation<Offset> position = const AlwaysStoppedAnimation(Offset.zero);
     Animation<double> fade = kAlwaysCompleteAnimation;
     var cornerRadius = 0.0;
@@ -905,16 +1110,25 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       if (live != null && !live.surface.isEmpty) {
         target = _dismissTarget = live;
       }
-      // The shrink runs on a spring simulation in both styles.
       final progress = _dismissProgress;
-      if (scrim > 0) scrimOpacity = scrim * (1 - progress);
+      final open = (_dismissOpen * (1.0 - progress)).clamp(0.0, 1.0);
+      scrimOpacity = morphScrimAlpha(open);
       bounds = Rect.lerp(_dismissStart, target.surface, progress)!;
-      radius = _pageRadius(context, bounds.top);
-      // Solid for most of the way, so the page below is never read through
-      // it; it fades as it closes onto the mini player.
-      surfaceOpacity = context.isMornye
-          ? 1 - _pageFade.transform(progress)
-          : _solid(_dismissOpen * (1 - progress));
+      borderRadius = morphBorderRadius(context, open);
+      surfaceColor = miniSurfaceColor ?? Theme.of(context).colorScheme.surface;
+      pageOpacity = fullSurfaceOpacity(open);
+      if (miniPlayerHeader != null) {
+        final headerOpacity = handoverBarOpacity(open);
+        if (headerOpacity > 0) {
+          handover = _handoverBar(
+            context,
+            bounds: bounds,
+            height: target.surface.height,
+            borderRadius: borderRadius,
+            opacity: headerOpacity,
+          );
+        }
+      }
       if (_dismissArtwork case final artwork?) {
         cover = _dismissCover(artwork, target.artwork, progress);
       }
@@ -922,28 +1136,24 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
         _openSize == size &&
         (_openLinear || animation.status == AnimationStatus.forward)) {
       // A rotation while opening leaves the mini player's bounds stale.
-      // The spatial spring may pass its end; only the surface follows it.
       final open =
           (_openLinear
                   ? _openValue(animation.value)
                   : morph!.curve.transform(animation.value))
               .clamp(0.0, 1.0);
-      if (scrim > 0) scrimOpacity = scrim * open;
+      scrimOpacity = morphScrimAlpha(open);
       bounds = _openRect(size, animation.value);
-      // Mornye Neo's capsule rounds off into the full page.
-      if (context.isMornye) radius = _capsuleRadius * (1 - open);
-      // The mini player hands over in the surface's first frames. After a
-      // drag the surface is already solid, as the preview drew it, and only
-      // then carries the bar's copy: over a see-through surface the real bar
-      // would show a second time under it.
-      surfaceOpacity = _openLinear ? 1 : _solid(open);
-      if (_openLinear && miniPlayerHeader != null) {
+      borderRadius = morphBorderRadius(context, open);
+      surfaceColor = miniSurfaceColor ?? Theme.of(context).colorScheme.surface;
+      pageOpacity = fullSurfaceOpacity(open);
+      if (miniPlayerHeader != null) {
         final headerOpacity = handoverBarOpacity(open);
         if (headerOpacity > 0) {
           handover = _handoverBar(
             context,
             bounds: bounds,
             height: _openFrom!.surface.height,
+            borderRadius: borderRadius,
             opacity: headerOpacity,
           );
         }
@@ -999,24 +1209,28 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
         _surface(
           bounds: bounds,
           size: size,
-          radius: radius,
-          opacity: surfaceOpacity,
+          borderRadius: borderRadius,
+          surfaceColor: surfaceColor,
+          pageOpacity: pageOpacity,
           child: SlideTransition(
             position: position,
             child: FadeTransition(
               opacity: fade,
-              child: context.isMornye
-                  ? ClipRRect(
-                      key: const ValueKey('player-slide-corners'),
-                      clipBehavior: cornerRadius > 0
-                          ? Clip.antiAlias
-                          : Clip.none,
-                      borderRadius: BorderRadius.vertical(
-                        top: Radius.circular(cornerRadius),
-                      ),
-                      child: child,
-                    )
-                  : child,
+              child: KeyedSubtree(
+                key: _pageRootKey,
+                child: context.isMornye
+                    ? ClipRRect(
+                        key: const ValueKey('player-slide-corners'),
+                        clipBehavior: cornerRadius > 0
+                            ? Clip.antiAlias
+                            : Clip.none,
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(cornerRadius),
+                        ),
+                        child: child,
+                      )
+                    : child,
+              ),
             ),
           ),
         ),
@@ -1026,12 +1240,13 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     );
   }
 
-  /// Collapsed Material mini player content riding the moving surface's top
-  /// edge while handing over to the full player.
+  /// Collapsed mini player content riding the moving surface's top edge while
+  /// handing over to or from the full player.
   Widget _handoverBar(
     BuildContext context, {
     required Rect bounds,
     required double height,
+    required BorderRadius borderRadius,
     required double opacity,
   }) => Positioned(
     left: bounds.left,
@@ -1040,10 +1255,13 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     height: height,
     child: IgnorePointer(
       child: ExcludeSemantics(
-        child: Opacity(
-          key: const ValueKey('player-mini-handover'),
-          opacity: opacity,
-          child: miniPlayerHeader!(context),
+        child: ClipRRect(
+          borderRadius: borderRadius,
+          child: Opacity(
+            key: const ValueKey('player-mini-handover'),
+            opacity: opacity,
+            child: miniPlayerHeader!(context),
+          ),
         ),
       ),
     ),
@@ -1054,13 +1272,14 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     ({Rect bounds, Widget child, bool fullBleed}) cover,
     Rect artwork,
     double progress,
-  ) => Positioned.fromRect(
-    rect: Rect.lerp(cover.bounds, artwork, progress)!,
-    child: ClipRRect(
+  ) {
+    final open = (1.0 - progress).clamp(0.0, 1.0);
+    final corner = BorderRadius.circular(
+      cover.fullBleed ? 6 * progress : 6 + 6 * open,
+    );
+    final clipped = ClipRRect(
       key: const ValueKey('player-minimize-artwork'),
-      borderRadius: BorderRadius.circular(
-        cover.fullBleed ? 6 * progress : 12 - 6 * progress,
-      ),
+      borderRadius: corner,
       child: cover.fullBleed
           // Takes over from the page's own cover ([pageArtworkOpacity]).
           ? Opacity(
@@ -1081,15 +1300,24 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
               ),
             )
           : cover.child,
-    ),
-  );
-
-  /// How far a closing Mornye Neo page has faded out by a given progress.
-  static const _pageFade = Interval(0.3, 1);
+    );
+    return Positioned.fromRect(
+      rect: Rect.lerp(cover.bounds, artwork, progress)!,
+      child: cover.fullBleed
+          ? clipped
+          : DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: corner,
+                boxShadow: [BoxShadow.lerp(null, coverShadow, open)!],
+              ),
+              child: clipped,
+            ),
+    );
+  }
 
   /// Where a full bleed cover gives way to the copy that lands: as the page
   /// starts to fade, and quickly, so the two are not read as two covers.
-  static const _coverSwap = Interval(0.3, 0.5);
+  static const _coverSwap = Interval(0.15, 0.45);
 
   /// The Mornye Neo mini player's corner, which the page keeps while it moves.
   static const _capsuleRadius = 32.0;
@@ -1125,33 +1353,37 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   Widget _surface({
     required Rect? bounds,
     required Size size,
-    required double radius,
-    required double opacity,
+    required BorderRadius borderRadius,
+    required Color surfaceColor,
+    required double pageOpacity,
     required Widget child,
   }) {
     final surface = ClipRRect(
       key: const ValueKey('player-surface'),
       clipBehavior: bounds == null ? Clip.none : Clip.antiAlias,
-      borderRadius: BorderRadius.circular(radius),
-      child: OverflowBox(
-        alignment: Alignment.topLeft,
-        minWidth: bounds == null ? null : size.width,
-        maxWidth: bounds == null ? null : size.width,
-        minHeight: bounds == null ? null : size.height,
-        maxHeight: bounds == null ? null : size.height,
-        // Outside the scale, so the fade joins the picture's own layer
-        // instead of taking a second full-screen pass.
-        child: Opacity(
-          opacity: opacity,
-          child: Transform.scale(
-            scale: bounds == null ? 1 : bounds.width / size.width,
-            alignment: Alignment.topLeft,
-            // Scaled as a picture, so its text is not drawn again at a new
-            // size on every frame.
-            filterQuality: bounds == null || bounds.width == size.width
-                ? null
-                : FilterQuality.low,
-            child: child,
+      borderRadius: borderRadius,
+      child: ColoredBox(
+        color: bounds == null ? Colors.transparent : surfaceColor,
+        child: OverflowBox(
+          alignment: Alignment.topLeft,
+          minWidth: bounds == null ? null : size.width,
+          maxWidth: bounds == null ? null : size.width,
+          minHeight: bounds == null ? null : size.height,
+          maxHeight: bounds == null ? null : size.height,
+          // Outside the scale, so the fade joins the picture's own layer
+          // instead of taking a second full-screen pass.
+          child: Opacity(
+            opacity: pageOpacity,
+            child: Transform.scale(
+              scale: bounds == null ? 1 : bounds.width / size.width,
+              alignment: Alignment.topLeft,
+              // Scaled as a picture, so its text is not drawn again at a new
+              // size on every frame.
+              filterQuality: bounds == null || bounds.width == size.width
+                  ? null
+                  : FilterQuality.low,
+              child: child,
+            ),
           ),
         ),
       ),

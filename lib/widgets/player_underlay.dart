@@ -96,6 +96,7 @@ class _PlayerUnderlayState extends State<PlayerUnderlay> {
   void initState() {
     super.initState();
     NowPlayingRoute.moving.addListener(_follow);
+    NowPlayingRoute.morphProgress.addListener(_follow);
     NowPlayingRoute.coverLanding.addListener(_retake);
     NowPlayingRoute.landingDip.addListener(_dip);
     PlayerUnderlay._overlayMotions.addListener(_follow);
@@ -112,6 +113,7 @@ class _PlayerUnderlayState extends State<PlayerUnderlay> {
   @override
   void dispose() {
     NowPlayingRoute.moving.removeListener(_follow);
+    NowPlayingRoute.morphProgress.removeListener(_follow);
     NowPlayingRoute.coverLanding.removeListener(_retake);
     NowPlayingRoute.landingDip.removeListener(_dip);
     PlayerUnderlay._overlayMotions.removeListener(_follow);
@@ -123,10 +125,14 @@ class _PlayerUnderlayState extends State<PlayerUnderlay> {
   void _follow() {
     final moving = NowPlayingRoute.moving.value || PlayerUnderlay.overlayMoving;
     if (!moving) _touched = false;
+    final morph = NowPlayingRoute.morphProgress.value;
+    // Keep the bottom bar painting live while it slides out/in over 0 -> 0.35.
+    final bottomBarSliding = morph > 0 && morph < 0.36;
     _picture.allowSnapshotting =
         widget.enabled &&
         moving &&
         !_touched &&
+        !bottomBarSliding &&
         !MotionHeaderBanner.hasActiveVideo;
   }
 

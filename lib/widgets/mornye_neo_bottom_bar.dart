@@ -8,6 +8,7 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
 import 'package:mornye_neo/l10n/l10n.dart';
 import 'package:mornye_neo/providers/music_player_provider.dart';
 import 'package:mornye_neo/providers/runtime_profile_provider.dart';
+import 'package:mornye_neo/routes/now_playing_route.dart';
 import 'package:mornye_neo/theme/app_motion.dart';
 import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 import 'package:mornye_neo/widgets/mini_player.dart';
@@ -373,36 +374,46 @@ class _MornyeNeoBottomBarState extends ConsumerState<MornyeNeoBottomBar>
                   ignoring: amount < 0.5,
                   child: ExcludeSemantics(
                     excluding: amount < 0.5,
-                    child: MornyeNeoGlassPress(
-                      radius: size / 2,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          Positioned.fill(
-                            child: Offstage(
-                              // The tab bar's own glass becomes the leading
-                              // circle and hands over only once it is one.
-                              offstage: leading ? amount < 1 : amount == 0,
-                              child: Transform(
-                                alignment: Alignment.center,
-                                transform: drop,
-                                transformHitTests: false,
-                                // While folding, a capsule crosses the tab bar
-                                // and needs a backdrop sample of its own.
-                                child: amount == 1
-                                    ? BackdropGroup(
-                                        backdropKey: _frostedBackdropKey,
-                                        child: surface,
-                                      )
-                                    : GlassBackdropGroup(child: surface),
+                    child: ValueListenableBuilder<double>(
+                      valueListenable: NowPlayingRoute.morphProgress,
+                      builder: (context, morph, child) => Transform.translate(
+                        offset: Offset(
+                          0,
+                          NowPlayingRoute.bottomBarSlideFactor(morph) * 96,
+                        ),
+                        child: child,
+                      ),
+                      child: MornyeNeoGlassPress(
+                        radius: size / 2,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Positioned.fill(
+                              child: Offstage(
+                                // The tab bar's own glass becomes the leading
+                                // circle and hands over only once it is one.
+                                offstage: leading ? amount < 1 : amount == 0,
+                                child: Transform(
+                                  alignment: Alignment.center,
+                                  transform: drop,
+                                  transformHitTests: false,
+                                  // While folding, a capsule crosses the tab bar
+                                  // and needs a backdrop sample of its own.
+                                  child: amount == 1
+                                      ? BackdropGroup(
+                                          backdropKey: _frostedBackdropKey,
+                                          child: surface,
+                                        )
+                                      : GlassBackdropGroup(child: surface),
+                                ),
                               ),
                             ),
-                          ),
-                          compactButtons[(leading, shown)] ??= compactButton(
-                            leading: leading,
-                            shown: shown,
-                          ),
-                        ],
+                            compactButtons[(leading, shown)] ??= compactButton(
+                              leading: leading,
+                              shown: shown,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -430,14 +441,28 @@ class _MornyeNeoBottomBarState extends ConsumerState<MornyeNeoBottomBar>
                           offstage: amount == 1,
                           // Unclipped: the bar's glass narrows and shortens
                           // into the leading circle as one shape.
-                          child: Align(
-                            alignment: Alignment.bottomCenter,
-                            heightFactor: 1 - amount,
-                            child: IgnorePointer(
-                              ignoring: amount > 0.5,
-                              child: ExcludeSemantics(
-                                excluding: amount > 0.5,
-                                child: amount == 0 ? fullTabs : foldingTabs,
+                          child: ValueListenableBuilder<double>(
+                            valueListenable: NowPlayingRoute.morphProgress,
+                            builder: (context, morph, child) =>
+                                Transform.translate(
+                                  offset: Offset(
+                                    0,
+                                    NowPlayingRoute.bottomBarSlideFactor(
+                                          morph,
+                                        ) *
+                                        96,
+                                  ),
+                                  child: child,
+                                ),
+                            child: Align(
+                              alignment: Alignment.bottomCenter,
+                              heightFactor: 1 - amount,
+                              child: IgnorePointer(
+                                ignoring: amount > 0.5,
+                                child: ExcludeSemantics(
+                                  excluding: amount > 0.5,
+                                  child: amount == 0 ? fullTabs : foldingTabs,
+                                ),
                               ),
                             ),
                           ),

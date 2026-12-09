@@ -409,7 +409,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 16));
     }
     expect(tester.getTopLeft(find.byKey(minimize)).dy, greaterThan(32));
-    expect(clip(minimize).borderRadius, BorderRadius.circular(32));
+    final closeRadius = clip(minimize).borderRadius.resolve(TextDirection.ltr);
+    expect(closeRadius.topLeft.x, greaterThan(0));
+    expect(closeRadius.topRight.x, greaterThan(0));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
@@ -541,8 +543,10 @@ void main() {
       expect(growing.top, inExclusiveRange(0, mini.top));
       expect(growing.bottom, inInclusiveRange(mini.bottom, 800));
       expect(growing.height, greaterThan(mini.height));
-      // The content shows by how far open the surface is.
-      expect(content.value, inExclusiveRange(0, 0.2));
+      // Controls stay hidden on the clean mini surface until past the midpoint.
+      expect(content.value, 0);
+      await frames(tester, 10);
+      expect(content.value, inExclusiveRange(0, 0.5));
       await tester.pumpAndSettle();
       expect(content.value, 1);
       expect(_morphing(tester), isFalse);
@@ -581,7 +585,7 @@ void main() {
                   .first,
             )
             .opacity;
-        if (top < mini.top * 0.8 - 0.01) expect(opacity, 1);
+        if (top < mini.top * 0.12 - 0.01) expect(opacity, 1);
         previousTop = top;
         await tester.pump(const Duration(milliseconds: 16));
         elapsed += const Duration(milliseconds: 16);
@@ -625,7 +629,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('the growing surface is solid within its first frames', (
+    testWidgets('the full player blends in over the mini surface mid-morph', (
       tester,
     ) async {
       final navigator = await pumpApp(tester);
@@ -640,16 +644,14 @@ void main() {
             ),
           )
           .opacity;
-      // Under a fifth of the way open the mini player still hands over.
-      await frames(tester, 3);
+      // Early in the morph only the mini-player surface shows.
+      await frames(tester, 6);
+      expect(opacity(), 0);
+      // Past 44% the full player surface blends smoothly in.
+      await frames(tester, 14);
       expect(opacity(), inExclusiveRange(0, 1));
-      await frames(tester, 4);
+      await frames(tester, 10);
       expect(opacity(), 1);
-      // Solid while most of the way is still ahead of it.
-      expect(
-        tester.getRect(find.byKey(surface)).top,
-        greaterThan(mini.top * 0.7),
-      );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     });
@@ -781,46 +783,58 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
-      testWidgets('lands from where a drag left the cover', (tester) async {
-        final (navigator, player) = await pumpCovers(tester);
-        navigator.currentState!.push(player);
-        await tester.pumpAndSettle();
-        player.startDrag();
-        player.updateDrag(
-          DragUpdateDetails(
-            globalPosition: const Offset(0, 280),
-            delta: const Offset(0, 280),
-            primaryDelta: 280,
-          ),
-          800,
-        );
-        await tester.pump();
-        final held = playerArt.shift(const Offset(0, 280));
-        expect(coverRect(tester), held);
-
-        player.endDrag(DragEndDetails(primaryVelocity: 0), 800);
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 16));
-        // The flight starts where the page held the cover, at its size.
-        expect(coverRect(tester)!.width, greaterThan(playerArt.width * 0.85));
-        var frames = 0;
-        while (find.byKey(surface).evaluate().isNotEmpty &&
-            surfaceRect(tester).top < mini.top - 1) {
+      testWidgets(
+        'morphs the cover live during a downward drag and finishes smoothly',
+        (tester) async {
+          final (navigator, player) = await pumpCovers(tester);
+          navigator.currentState!.push(player);
+          await tester.pumpAndSettle();
+          const full = Rect.fromLTWH(0, 0, 400, 800);
+          player.startDrag();
+          player.updateDrag(
+            DragUpdateDetails(
+              globalPosition: const Offset(0, 280),
+              delta: const Offset(0, 280),
+              primaryDelta: 280,
+            ),
+            800,
+          );
+          await tester.pump();
+          final draggedCover = coverRect(tester)!;
+          expect(
+            draggedCover.width,
+            inExclusiveRange(miniArt.width, playerArt.width),
+          );
           expectInStep(
             tester,
-            from: held,
+            from: playerArt,
             to: miniArt,
-            surfaceFrom: const Rect.fromLTWH(0, 280, 400, 800),
+            surfaceFrom: full,
             surfaceTo: mini,
           );
-          frames++;
+
+          player.endDrag(DragEndDetails(primaryVelocity: 0), 800);
+          await tester.pump();
           await tester.pump(const Duration(milliseconds: 16));
-        }
-        expect(frames, greaterThan(3));
-        await tester.pumpAndSettle();
-        expect(tester.getRect(find.byKey(miniCover)), miniArt);
-        expect(tester.takeException(), isNull);
-      });
+          var frames = 0;
+          while (find.byKey(surface).evaluate().isNotEmpty &&
+              surfaceRect(tester).top < mini.top - 1) {
+            expectInStep(
+              tester,
+              from: playerArt,
+              to: miniArt,
+              surfaceFrom: full,
+              surfaceTo: mini,
+            );
+            frames++;
+            await tester.pump(const Duration(milliseconds: 16));
+          }
+          expect(frames, greaterThan(3));
+          await tester.pumpAndSettle();
+          expect(tester.getRect(find.byKey(miniCover)), miniArt);
+          expect(tester.takeException(), isNull);
+        },
+      );
 
       testWidgets('a back gesture flies the cover onto the mini player', (
         tester,
@@ -1846,21 +1860,21 @@ void main() {
       );
       final handover = find.byKey(const ValueKey('player-mini-handover'));
 
-      // A tap opens over the real bar, which shows through the surface: a
-      // copy on top would draw its lines twice.
+      // A tap carries the handover bar on top of the solid mini surface and
+      // fades it out early while the sheet expands.
       final tapped = player();
       navigator.currentState!.push(tapped);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 20));
-      expect(handover, findsNothing);
+      expect(handover, findsOneWidget);
       await tester.pumpAndSettle();
+      expect(handover, findsNothing);
       navigator.currentState!.pop();
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 20));
-      expect(handover, findsNothing);
       await tester.pumpAndSettle();
+      expect(handover, findsNothing);
 
-      // A drag hands over a solid surface that already carries the copy.
+      // A drag hands over a solid mini surface that already carries the copy,
+      // while the full player inside waits until the mid-morph blend.
       navigator.currentState!.push(player(from: 0.1));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 20));
@@ -1876,7 +1890,7 @@ void main() {
                   .first,
             )
             .opacity,
-        1,
+        0,
       );
       final surfaceTop = tester.getRect(find.byKey(_surface)).top;
       expect(

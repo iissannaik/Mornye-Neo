@@ -212,6 +212,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
   double _dragRange = 1;
   bool _dragHeldMoving = false;
   int _dragSettleGen = 0;
+  int? _lastSkipBack;
 
   static const _dragTolerance = Tolerance(distance: 0.002, velocity: 0.02);
 
@@ -224,6 +225,14 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     super.dispose();
   }
 
+  void _syncDragMorphProgress() {
+    if (_dragOverlay == null) return;
+    final value = (_dragController?.value ?? 0).clamp(0.0, 1.0);
+    if (NowPlayingRoute.morphProgress.value != value) {
+      NowPlayingRoute.morphProgress.value = value;
+    }
+  }
+
   void _removeDragPreview({required bool resetMoving}) {
     _dragSettleGen++;
     _dragOverlay
@@ -234,8 +243,29 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     if (_draggingUp.value) _draggingUp.value = false;
     if (_dragHeldMoving) {
       _dragHeldMoving = false;
-      if (resetMoving) NowPlayingRoute.moving.value = false;
+      if (resetMoving) {
+        NowPlayingRoute.moving.value = false;
+        if (NowPlayingRoute.morphProgress.value != 0) {
+          NowPlayingRoute.morphProgress.value = 0;
+        }
+      }
     }
+  }
+
+  Color _miniSurfaceColor(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    if (context.isMornye) {
+      return colorScheme.brightness == Brightness.light
+          ? colorScheme.surface
+          : colorScheme.surfaceContainerHigh;
+    }
+    final Color? overlay = settingsGroupOverlay(context);
+    return overlay == null
+        ? colorScheme.surface
+        : Color.alphaBlend(
+            overlay.withValues(alpha: 0.72),
+            colorScheme.surface,
+          );
   }
 
   /// Whether the Mornye Neo player opens with its cover across the page, by the
@@ -264,10 +294,14 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     final colorScheme = Theme.of(context).colorScheme;
     final expressive = materialExpressiveEnabled(context);
     final coverSize = context.tokens.coverMini;
+    final compact = mornye && widget.compact;
+    final skipBack = _lastSkipBack;
+    final miniSurfaceColor = _miniSurfaceColor(context);
     return NowPlayingRoute(
       child: const NowPlayingScreen(),
       initialOpenProgress: initialOpenProgress,
       initialOpenVelocity: initialOpenVelocity,
+      miniSurfaceColor: miniSurfaceColor,
       miniPlayerGeometry: () {
         if (!mounted) return null;
         final surface = _bounds(_surfaceKey);
@@ -275,7 +309,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
         if (surface == null || artwork == null) return null;
         return (surface: surface, artwork: artwork);
       },
-      miniPlayerHeader: mornye || isDesktopPlatform || mediaItem == null
+      miniPlayerHeader: isDesktopPlatform || mediaItem == null
           ? null
           : (routeContext) => !mounted
                 ? const SizedBox.shrink()
@@ -288,6 +322,9 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                     isLoading: isLoading,
                     remote: remote,
                     expressive: expressive,
+                    mornye: mornye,
+                    compact: compact,
+                    skipBack: skipBack,
                   ),
       openingCover: mornye && mediaItem != null && !_opensFullBleed(mediaItem)
           ? (routeContext) => PlayerArtwork(
@@ -299,15 +336,8 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
               crossfade: null,
             )
           : null,
-      // On a phone the player is the mini player expanded: it grows out of
-      // this bar and shrinks back into it. Reduced motion opens at once.
-      morph: isDesktopPlatform
-          ? null
-          : AppMotion.spatial(
-              context,
-              const AppMotionSpec(Duration.zero, Curves.linear),
-              mornye: MornyeNeoMotion.standard,
-            ),
+      // Smooth critically-damped surface morph (zero edge overshoot).
+      morph: isDesktopPlatform ? null : AppMotion.surface(context),
     );
   }
 
@@ -320,6 +350,9 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     required bool isLoading,
     required bool remote,
     required bool expressive,
+    required bool mornye,
+    required bool compact,
+    required int? skipBack,
     bool includeArtwork = false,
   }) {
     final subtitle = remote
@@ -330,12 +363,15 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     return Material(
       type: MaterialType.transparency,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: EdgeInsets.symmetric(
+          horizontal: compact ? 8 : 12,
+          vertical: mornye ? 0 : 8,
+        ),
         child: Row(
           children: [
             if (includeArtwork)
               ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(mornye ? 6 : 12),
                 child: SizedBox.square(
                   dimension: coverSize,
                   child: PlayerArtwork(
@@ -348,9 +384,9 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                 ),
               )
             else
-              // Leave space for the flying Hero cover so two covers never stack.
+              // Leave space for the morphing cover so two covers never stack.
               SizedBox.square(dimension: coverSize),
-            const SizedBox(width: 12),
+            SizedBox(width: compact ? 8 : 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -373,6 +409,14 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: remote
                           ? colorScheme.primary
+                          : mornye
+                          ? Color.lerp(
+                              colorScheme.onSurfaceVariant,
+                              colorScheme.onSurface,
+                              colorScheme.brightness == Brightness.dark
+                                  ? 0.7
+                                  : 0.6,
+                            )
                           : colorScheme.onSurfaceVariant,
                     ),
                     maxLines: 1,
@@ -395,6 +439,40 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                 onPrevious: () {},
                 onNext: () {},
               ),
+            ] else ...[
+              Row(
+                textDirection: TextDirection.ltr,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AppIconButton(
+                    color: mornye ? colorScheme.onSurface : null,
+                    tooltip: '',
+                    icon: isLoading
+                        ? const AppLoadingIndicator(size: 20, strokeWidth: 2.5)
+                        : AppIcon(
+                            mornye
+                                ? (isPlaying
+                                      ? CupertinoIcons.pause_fill
+                                      : CupertinoIcons.play_fill)
+                                : (isPlaying ? Icons.pause : Icons.play_arrow),
+                          ),
+                    onPressed: () {},
+                  ),
+                  if (!compact)
+                    AppIconButton(
+                      color: mornye ? colorScheme.onSurface : null,
+                      tooltip: '',
+                      icon: skipBack != null
+                          ? SkipSecondsIcon(seconds: skipBack, forward: false)
+                          : AppIcon(
+                              mornye
+                                  ? CupertinoIcons.forward_fill
+                                  : Icons.skip_next,
+                            ),
+                      onPressed: () {},
+                    ),
+                ],
+              ),
             ],
           ],
         ),
@@ -408,33 +486,39 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     final mediaItem = ref.read(currentMediaItemProvider).value;
     if (overlay == null || mediaItem == null) return;
     final mornye = context.isMornye;
+    final compact = mornye && widget.compact;
+    final skipBack = _lastSkipBack;
     final miniBounds = _bounds(_surfaceKey);
     final miniArtwork = _bounds(_artworkKey);
     final screenSize = MediaQuery.sizeOf(context);
+    final topPadding = MediaQuery.paddingOf(context).top;
     // The surface grows out of the bar, its top edge under the finger.
     _dragRange = miniBounds != null && miniBounds.top > 120
         ? miniBounds.top
         : math.max(240.0, screenSize.height * 0.75);
     final controller = _dragController ??= AnimationController.unbounded(
       vsync: this,
-    );
+    )..addListener(_syncDragMorphProgress);
     controller.stop();
     controller.value = 0;
     if (!NowPlayingRoute.moving.value) {
       NowPlayingRoute.moving.value = true;
       _dragHeldMoving = true;
     }
-    final restingCover =
-        mornye && miniArtwork != null && !_opensFullBleed(mediaItem)
-        ? NowPlayingRoute.restingCoverFor(screenSize)
+    final fullBleed = mornye && _opensFullBleed(mediaItem);
+    final restingCover = miniArtwork != null && !fullBleed
+        ? (NowPlayingRoute.restingCoverFor(screenSize, mornye: mornye) ??
+              NowPlayingRoute.estimatedRestingCover(
+                screenSize,
+                topPadding: topPadding,
+                mornye: mornye,
+              ))
         : null;
-    // The Material bar hides under its preview; Mornye Neo's lends it its cover.
-    if (miniBounds != null &&
-        !miniBounds.isEmpty &&
-        (!mornye || restingCover != null)) {
+    if (miniBounds != null && !miniBounds.isEmpty) {
       _draggingUp.value = true;
     }
     final colorScheme = Theme.of(context).colorScheme;
+    final miniSurfaceColor = _miniSurfaceColor(context);
     final isPlaying = ref.read(playbackPlayingProvider);
     final isLoading = ref.read(playbackLoadingProvider);
     final remote = ref.read(activeRemotePlaybackProvider) != null;
@@ -463,28 +547,56 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
             builder: (context, _) {
               final progress = controller.value.clamp(0.0, 1.0);
               final size = MediaQuery.sizeOf(context);
-              if (!mornye && miniBounds != null && !miniBounds.isEmpty) {
+              final grows = miniBounds != null && !miniBounds.isEmpty;
+              if (grows) {
                 final bounds = Rect.lerp(
                   miniBounds,
                   Offset.zero & size,
                   progress,
                 )!;
+                final borderRadius = NowPlayingRoute.morphBorderRadius(
+                  context,
+                  progress,
+                );
                 final headerOpacity = NowPlayingRoute.handoverBarOpacity(
                   progress,
                 );
+                final fullBgOpacity = NowPlayingRoute.fullSurfaceOpacity(
+                  progress,
+                );
+                final artRadius = mornye
+                    ? 6.0 + 6.0 * progress
+                    : 12.0 + 4.0 * progress;
                 return Stack(
                   fit: StackFit.expand,
                   children: [
                     ColoredBox(
-                      color: Colors.black.withValues(alpha: 0.32 * progress),
+                      color: Colors.black.withValues(
+                        alpha: NowPlayingRoute.morphScrimAlpha(progress),
+                      ),
                     ),
                     Positioned.fromRect(
                       rect: bounds,
-                      child: ColoredBox(
+                      child: ClipRRect(
                         key: const ValueKey('mini-player-drag-preview'),
-                        color: colorScheme.surface,
-                        child: headerOpacity > 0
-                            ? Align(
+                        borderRadius: borderRadius,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            ColoredBox(color: miniSurfaceColor),
+                            if (fullBgOpacity > 0)
+                              Opacity(
+                                opacity: fullBgOpacity,
+                                child: mornye
+                                    ? DecoratedBox(
+                                        decoration: BoxDecoration(
+                                          gradient: mornyeGradient,
+                                        ),
+                                      )
+                                    : ColoredBox(color: colorScheme.surface),
+                              ),
+                            if (headerOpacity > 0)
+                              Align(
                                 alignment: Alignment.topCenter,
                                 child: SizedBox(
                                   height: miniBounds.height,
@@ -499,87 +611,59 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                                       isLoading: isLoading,
                                       remote: remote,
                                       expressive: expressive,
-                                      includeArtwork: true,
+                                      mornye: mornye,
+                                      compact: compact,
+                                      skipBack: skipBack,
+                                      includeArtwork: restingCover == null,
                                     ),
                                   ),
                                 ),
-                              )
-                            : null,
-                      ),
-                    ),
-                  ],
-                );
-              }
-              // Mornye Neo grows out of its capsule as the player then does.
-              final grows = miniBounds != null && !miniBounds.isEmpty;
-              if (grows && restingCover != null) {
-                // The cover takes the path the player's own then takes on,
-                // so letting go hands it over in place.
-                return Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Positioned.fromRect(
-                      rect: Rect.lerp(
-                        miniBounds,
-                        Offset.zero & size,
-                        progress,
-                      )!,
-                      child: Opacity(
-                        // Over the bar until it is solid.
-                        opacity: (progress / 0.2).clamp(0.0, 1.0),
-                        child: ClipRRect(
-                          key: const ValueKey('mini-player-drag-preview'),
-                          borderRadius: BorderRadius.circular(
-                            32 * (1 - progress),
-                          ),
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(gradient: mornyeGradient),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Positioned.fromRect(
-                      rect: Rect.lerp(miniArtwork, restingCover, progress)!,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(6 + 6 * progress),
-                          boxShadow: [
-                            BoxShadow.lerp(
-                              null,
-                              NowPlayingRoute.coverShadow,
-                              progress,
-                            )!,
+                              ),
                           ],
                         ),
-                        child: ClipRRect(
-                          key: const ValueKey('mini-player-drag-cover'),
-                          borderRadius: BorderRadius.circular(6 + 6 * progress),
-                          child: PlayerArtwork(
-                            artUri: artSource,
-                            colorScheme: colorScheme,
-                            cacheWidth: PlayerArtwork.transitionCacheWidth(
-                              context,
+                      ),
+                    ),
+                    if (restingCover != null && miniArtwork != null)
+                      Positioned.fromRect(
+                        rect: Rect.lerp(miniArtwork, restingCover, progress)!,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(artRadius),
+                            boxShadow: mornye
+                                ? [
+                                    BoxShadow.lerp(
+                                      null,
+                                      NowPlayingRoute.coverShadow,
+                                      progress,
+                                    )!,
+                                  ]
+                                : null,
+                          ),
+                          child: ClipRRect(
+                            key: const ValueKey('mini-player-drag-cover'),
+                            borderRadius: BorderRadius.circular(artRadius),
+                            child: PlayerArtwork(
+                              artUri: artSource,
+                              colorScheme: colorScheme,
+                              cacheWidth: PlayerArtwork.transitionCacheWidth(
+                                context,
+                              ),
+                              iconSize: 48,
+                              crossfade: null,
                             ),
-                            iconSize: 48,
-                            crossfade: null,
                           ),
                         ),
                       ),
-                    ),
                   ],
                 );
               }
-              final bounds = grows
-                  ? Rect.lerp(miniBounds, Offset.zero & size, progress)!
-                  : Rect.fromLTWH(
-                      0,
-                      size.height * (1 - progress),
-                      size.width,
-                      size.height,
-                    );
-              final cornerRadius = grows
-                  ? 32 * (1 - progress)
-                  : bounds.top.clamp(0.0, 32.0);
+              final bounds = Rect.fromLTWH(
+                0,
+                size.height * (1 - progress),
+                size.width,
+                size.height,
+              );
+              final cornerRadius = bounds.top.clamp(0.0, 32.0);
               return Stack(
                 fit: StackFit.expand,
                 children: [
@@ -630,7 +714,6 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                                             child: PlayerArtwork(
                                               artUri: artSource,
                                               colorScheme: colorScheme,
-                                              // The decode the player shows next.
                                               cacheWidth:
                                                   PlayerArtwork.transitionCacheWidth(
                                                     context,
@@ -891,6 +974,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     // Talk skips back where a song has Next, as after a lapse of attention.
     final kind = mediaKindOf(mediaItem);
     final skipBack = kind.isSpoken ? watchSkipSeconds(ref).back : null;
+    _lastSkipBack = skipBack;
     final nextTooltip = skipBack != null
         ? context.l10n.playerSkipBack(skipBack)
         : playerNextTooltip(context.l10n, kind);

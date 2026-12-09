@@ -410,6 +410,7 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
       desktopInspectorPanel.removeListener(_onInspectorChanged);
     }
     _artworkRoute?.readArtwork = null;
+    _artworkRoute?.readRestingArtworkBounds = null;
     _lyricsIdleTimer?.cancel();
     _coverControls.dispose();
     if (_statusBarHidden) AppStatusBar.release();
@@ -646,10 +647,26 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
     final routeAnimation = route?.animation ?? kAlwaysCompleteAnimation;
     if (_artworkRoute != route) {
       _artworkRoute?.readArtwork = null;
+      _artworkRoute?.readRestingArtworkBounds = null;
       _artworkRoute = null;
     }
     if (mornye && route is NowPlayingRoute) {
       _artworkRoute = route;
+      route.readRestingArtworkBounds = () {
+        if (_landscape || _currentPage != 0 || _short || fullBleed) return null;
+        final box = _expandedArtworkKey.currentContext?.findRenderObject();
+        final root = route.pageRootRenderObject;
+        if (box is! RenderBox ||
+            !box.attached ||
+            !box.hasSize ||
+            root == null) {
+          return null;
+        }
+        return MatrixUtils.transformRect(
+          box.getTransformTo(root),
+          Offset.zero & box.size,
+        );
+      };
       route.readArtwork = () {
         final key = _landscape
             ? _expandedArtworkKey
@@ -707,13 +724,13 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
     final contentFade = CurveTween(
       curve: const Interval(0.4, 1.0, curve: Curves.easeOut),
     );
-    final contentOpacity = mornye
+    final contentOpacity = route is NowPlayingRoute && route.morph != null
+        // Follows the Oto Music morph timing in both Material and Mornye Neo.
+        ? route.contentOpacity(contentFade)
+        : mornye
         ? route is NowPlayingRoute
               ? route.handoffContentOpacity
               : kAlwaysCompleteAnimation
-        : route is NowPlayingRoute
-        // Follows the surface of a player that grows out of the mini player.
-        ? route.contentOpacity(contentFade)
         : routeAnimation.drive(contentFade);
 
     // The embedded desktop player keeps a toolbar for its minimize button,

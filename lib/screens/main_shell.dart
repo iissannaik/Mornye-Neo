@@ -30,6 +30,7 @@ import 'package:mornye_neo/providers/runtime_profile_provider.dart';
 import 'package:mornye_neo/providers/track_provider.dart';
 import 'package:mornye_neo/providers/user_profile_provider.dart';
 import 'package:mornye_neo/providers/preview_player_provider.dart';
+import 'package:mornye_neo/routes/now_playing_route.dart';
 import 'package:mornye_neo/screens/home_tab.dart';
 import 'package:mornye_neo/screens/library_directory_screen.dart';
 import 'package:mornye_neo/screens/library_tracks_folder_screen.dart';
@@ -1657,16 +1658,18 @@ class _MainShellState extends ConsumerState<MainShell>
                     // The bar's container fill separates it; no divider,
                     // so the mini player and the bar read as one surface.
                     if (!useNavigationRail)
-                      PlayerArtworkSurface(
-                        surface: Theme.of(context).colorScheme.surface,
-                        overlay: settingsGroupOverlay(context),
-                        opacity: 0.72,
-                        child: ExpressiveNavigationBar(
-                          selectedIndex: _currentIndex.clamp(0, maxIndex),
-                          onDestinationSelected: _onNavTap,
-                          isTablet: isTablet,
-                          backgroundColor: Colors.transparent,
-                          destinations: destinations,
+                      _MorphSlidingBottomBar(
+                        child: PlayerArtworkSurface(
+                          surface: Theme.of(context).colorScheme.surface,
+                          overlay: settingsGroupOverlay(context),
+                          opacity: 0.72,
+                          child: ExpressiveNavigationBar(
+                            selectedIndex: _currentIndex.clamp(0, maxIndex),
+                            onDestinationSelected: _onNavTap,
+                            isTablet: isTablet,
+                            backgroundColor: Colors.transparent,
+                            destinations: destinations,
+                          ),
                         ),
                       ),
                   ],
@@ -1954,4 +1957,32 @@ class _KeepAliveTabPageState extends State<_KeepAliveTabPage>
     super.build(context);
     return widget.child;
   }
+}
+
+/// Slides the Material bottom navigation bar cleanly off the bottom edge in
+/// 1:1 lockstep with [NowPlayingRoute.morphProgress] without changing layout
+/// height or rebuilding the bar.
+class _MorphSlidingBottomBar extends StatelessWidget {
+  const _MorphSlidingBottomBar({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<double>(
+    valueListenable: NowPlayingRoute.morphProgress,
+    builder: (context, morph, child) {
+      final slide = NowPlayingRoute.bottomBarSlideFactor(morph);
+      return ClipRect(
+        clipBehavior: slide > 0 ? Clip.hardEdge : Clip.none,
+        child: IgnorePointer(
+          ignoring: slide > 0.05,
+          child: FractionalTranslation(
+            translation: Offset(0, slide),
+            child: child,
+          ),
+        ),
+      );
+    },
+    child: child,
+  );
 }

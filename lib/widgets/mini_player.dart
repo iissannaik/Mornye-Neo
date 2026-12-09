@@ -259,13 +259,47 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
           ? colorScheme.surface
           : colorScheme.surfaceContainerHigh;
     }
-    final Color? overlay = settingsGroupOverlay(context);
-    return overlay == null
-        ? colorScheme.surface
-        : Color.alphaBlend(
-            overlay.withValues(alpha: 0.72),
-            colorScheme.surface,
-          );
+    // Material mini player uses the track's artwork surface directly.
+    return colorScheme.surface;
+  }
+
+  /// Exact height of the Material progress bar above the mini-player row,
+  /// derived from the measured surface and artwork rects so the handover
+  /// header aligns with zero vertical jump.
+  double _progressBarHeight(Rect? surface, Rect? artwork) {
+    if (surface == null || artwork == null) return 0;
+    return ((artwork.top - surface.top) - (surface.bottom - artwork.bottom))
+        .clamp(0.0, 32.0);
+  }
+
+  /// Finds the unscaled Hero artwork rect inside a live preview [NowPlayingScreen].
+  Rect? _findHeroArtworkRect(GlobalKey rootKey) {
+    final rootContext = rootKey.currentContext;
+    final rootBox = rootContext?.findRenderObject();
+    if (rootContext is! Element || rootBox is! RenderBox || !rootBox.hasSize) {
+      return null;
+    }
+    Element? heroElement;
+    void visit(Element element) {
+      if (heroElement != null) return;
+      final widget = element.widget;
+      if (widget is Hero && widget.tag == kNowPlayingArtworkHeroTag) {
+        heroElement = element;
+        return;
+      }
+      element.visitChildren(visit);
+    }
+
+    visit(rootContext);
+    final heroBox = heroElement?.renderObject;
+    if (heroBox is! RenderBox || !heroBox.attached || !heroBox.hasSize) {
+      return null;
+    }
+    final rect = MatrixUtils.transformRect(
+      heroBox.getTransformTo(rootBox),
+      Offset.zero & heroBox.size,
+    );
+    return rect.isEmpty ? null : rect;
   }
 
   /// Whether the Mornye Neo player opens with its cover across the page, by the
@@ -297,6 +331,10 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     final compact = mornye && widget.compact;
     final skipBack = _lastSkipBack;
     final miniSurfaceColor = _miniSurfaceColor(context);
+    final headerTopInset = _progressBarHeight(
+      _bounds(_surfaceKey),
+      _bounds(_artworkKey),
+    );
     return NowPlayingRoute(
       child: const NowPlayingScreen(),
       initialOpenProgress: initialOpenProgress,
@@ -325,6 +363,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                     mornye: mornye,
                     compact: compact,
                     skipBack: skipBack,
+                    topInset: headerTopInset,
                   ),
       openingCover: mornye && mediaItem != null && !_opensFullBleed(mediaItem)
           ? (routeContext) => PlayerArtwork(
@@ -353,6 +392,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     required bool mornye,
     required bool compact,
     required int? skipBack,
+    double topInset = 0,
     bool includeArtwork = false,
   }) {
     final subtitle = remote
@@ -360,12 +400,16 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
             ref.read(activeRemotePlaybackProvider)?.name ?? '',
           )
         : playerSubtitle(context, ref, mediaItem);
+    final vertical = mornye ? 0.0 : 8.0;
+    final horizontal = compact ? 8.0 : 12.0;
     return Material(
       type: MaterialType.transparency,
       child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: compact ? 8 : 12,
-          vertical: mornye ? 0 : 8,
+        padding: EdgeInsets.fromLTRB(
+          horizontal,
+          topInset + vertical,
+          horizontal,
+          vertical,
         ),
         child: Row(
           children: [
@@ -490,6 +534,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     final skipBack = _lastSkipBack;
     final miniBounds = _bounds(_surfaceKey);
     final miniArtwork = _bounds(_artworkKey);
+    final headerTopInset = _progressBarHeight(miniBounds, miniArtwork);
     final screenSize = MediaQuery.sizeOf(context);
     final topPadding = MediaQuery.paddingOf(context).top;
     // The surface grows out of the bar, its top edge under the finger.
@@ -505,15 +550,19 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
       NowPlayingRoute.moving.value = true;
       _dragHeldMoving = true;
     }
-    final fullBleed = mornye && _opensFullBleed(mediaItem);
-    final restingCover = miniArtwork != null && !fullBleed
-        ? (NowPlayingRoute.restingCoverFor(screenSize, mornye: mornye) ??
-              NowPlayingRoute.estimatedRestingCover(
-                screenSize,
-                topPadding: topPadding,
-                mornye: mornye,
-              ))
-        : null;
+    final fullBleed = mornye
+        ? _opensFullBleed(mediaItem)
+        : ref.read(settingsProvider).playerCoverStyleFor(mornye: false) ==
+              'fullscreen';
+    final cachedCover = NowPlayingRoute.restingCoverFor(
+      screenSize,
+      mornye: mornye,
+    );
+    final estimatedCover = NowPlayingRoute.estimatedRestingCover(
+      screenSize,
+      topPadding: topPadding,
+      mornye: mornye,
+    );
     if (miniBounds != null && !miniBounds.isEmpty) {
       _draggingUp.value = true;
     }
@@ -538,7 +587,17 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
             fullBleed: false,
           )
         : null;
-    final entry = OverlayEntry(
+
+    // Lazily mount the real NowPlayingScreen once the drag passes 34% so
+    // short drags stay ultra-lightweight, while full upward drags smoothly
+    // fade in the real player UI with zero jump or blank screen on release.
+    final previewRootKey = GlobalKey();
+    Widget? previewPage;
+    Rect? measuredHeroRect;
+    var measuringHero = false;
+
+    late final OverlayEntry entry;
+    entry = OverlayEntry(
       builder: (overlayContext) => IgnorePointer(
         // A stand-in for the bar and the player: neither is read out twice.
         child: ExcludeSemantics(
@@ -549,11 +608,43 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
               final size = MediaQuery.sizeOf(context);
               final grows = miniBounds != null && !miniBounds.isEmpty;
               if (grows) {
-                final bounds = Rect.lerp(
+                if (previewPage == null && progress > 0.34) {
+                  previewPage = KeyedSubtree(
+                    key: previewRootKey,
+                    child: const TickerMode(
+                      enabled: false,
+                      child: HeroMode(
+                        enabled: false,
+                        child: NowPlayingScreen(),
+                      ),
+                    ),
+                  );
+                }
+                if (previewPage != null &&
+                    !fullBleed &&
+                    measuredHeroRect == null &&
+                    !measuringHero) {
+                  measuringHero = true;
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    measuringHero = false;
+                    if (!mounted || !identical(_dragOverlay, entry)) return;
+                    final found = _findHeroArtworkRect(previewRootKey);
+                    if (found != null) {
+                      measuredHeroRect = found;
+                      NowPlayingRoute.cacheRestingCover(
+                        size,
+                        found,
+                        mornye: mornye,
+                      );
+                      entry.markNeedsBuild();
+                    }
+                  });
+                }
+                final bounds = NowPlayingRoute.morphBounds(
                   miniBounds,
-                  Offset.zero & size,
+                  size,
                   progress,
-                )!;
+                );
                 final borderRadius = NowPlayingRoute.morphBorderRadius(
                   context,
                   progress,
@@ -564,9 +655,19 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                 final fullBgOpacity = NowPlayingRoute.fullSurfaceOpacity(
                   progress,
                 );
+                final effectiveContentOpacity =
+                    fullBgOpacity *
+                    NowPlayingRoute.fullContentOpacity(progress);
+                final targetCover = fullBleed
+                    ? null
+                    : (cachedCover ?? measuredHeroRect ?? estimatedCover);
+                final showPreviewPage =
+                    previewPage != null &&
+                    effectiveContentOpacity > 0 &&
+                    (fullBleed || measuredHeroRect != null);
                 final artRadius = mornye
                     ? 6.0 + 6.0 * progress
-                    : 12.0 + 4.0 * progress;
+                    : 12.0 + 12.0 * progress;
                 return Stack(
                   fit: StackFit.expand,
                   children: [
@@ -595,6 +696,35 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                                       )
                                     : ColoredBox(color: colorScheme.surface),
                               ),
+                            if (previewPage != null)
+                              OverflowBox(
+                                alignment: Alignment.topLeft,
+                                minWidth: size.width,
+                                maxWidth: size.width,
+                                minHeight: size.height,
+                                maxHeight: size.height,
+                                child: Opacity(
+                                  opacity: showPreviewPage
+                                      ? effectiveContentOpacity
+                                      : 0,
+                                  child: Transform.scale(
+                                    scale: bounds.width / size.width,
+                                    alignment: Alignment.topLeft,
+                                    filterQuality: bounds.width == size.width
+                                        ? null
+                                        : FilterQuality.low,
+                                    child:
+                                        (!fullBleed && measuredHeroRect != null)
+                                        ? ClipPath(
+                                            clipper: _ExcludeRectClipper(
+                                              measuredHeroRect!,
+                                            ),
+                                            child: previewPage,
+                                          )
+                                        : previewPage,
+                                  ),
+                                ),
+                              ),
                             if (headerOpacity > 0)
                               Align(
                                 alignment: Alignment.topCenter,
@@ -614,7 +744,8 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                                       mornye: mornye,
                                       compact: compact,
                                       skipBack: skipBack,
-                                      includeArtwork: restingCover == null,
+                                      topInset: headerTopInset,
+                                      includeArtwork: targetCover == null,
                                     ),
                                   ),
                                 ),
@@ -623,9 +754,9 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                         ),
                       ),
                     ),
-                    if (restingCover != null && miniArtwork != null)
+                    if (targetCover != null && miniArtwork != null)
                       Positioned.fromRect(
-                        rect: Rect.lerp(miniArtwork, restingCover, progress)!,
+                        rect: Rect.lerp(miniArtwork, targetCover, progress)!,
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(artRadius),
@@ -1546,4 +1677,22 @@ class _MiniPlayerWaveState extends State<_MiniPlayerWave>
       ),
     );
   }
+}
+
+/// Clips out the static artwork slot of the live drag-preview [NowPlayingScreen]
+/// so only the single morphing album cover is visible during an upward drag.
+class _ExcludeRectClipper extends CustomClipper<Path> {
+  const _ExcludeRectClipper(this.excluded);
+
+  final Rect excluded;
+
+  @override
+  Path getClip(Size size) => Path()
+    ..fillType = PathFillType.evenOdd
+    ..addRect(Offset.zero & size)
+    ..addRect(excluded.inflate(1.5));
+
+  @override
+  bool shouldReclip(_ExcludeRectClipper oldClipper) =>
+      oldClipper.excluded != excluded;
 }

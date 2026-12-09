@@ -379,7 +379,7 @@ class _MornyeNeoBottomBarState extends ConsumerState<MornyeNeoBottomBar>
                       builder: (context, morph, child) => Transform.translate(
                         offset: Offset(
                           0,
-                          NowPlayingRoute.bottomBarSlideFactor(morph) * 96,
+                          NowPlayingRoute.bottomBarSlideFactor(morph) * 120,
                         ),
                         child: child,
                       ),
@@ -450,7 +450,7 @@ class _MornyeNeoBottomBarState extends ConsumerState<MornyeNeoBottomBar>
                                     NowPlayingRoute.bottomBarSlideFactor(
                                           morph,
                                         ) *
-                                        96,
+                                        120,
                                   ),
                                   child: child,
                                 ),

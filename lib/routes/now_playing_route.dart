@@ -1,4 +1,5 @@
 import 'dart:async' show scheduleMicrotask;
+import 'dart:ui' show lerpDouble;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/physics.dart'
@@ -126,16 +127,17 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// - Full-player controls fade in smoothly from 0.48 -> 0.92.
   static const _handoverEnd = 0.22;
   static const _bottomBarSlideEnd = 0.35;
-  static const _surfaceFadeStart = 0.44;
+  static const _surfaceFadeStart = 0.40;
   static const _surfaceFadeSpan = 0.44;
   static const _contentFadeStart = 0.48;
-  static const _contentFadeSpan = 0.44;
+  static const _contentFadeSpan = 0.42;
   static const _materialCornerRadius = 28.0;
   static const _morphScrim = 0.36;
 
   /// The furthest a drag on the mini player may open the player before it
-  /// is let go.
-  static const maxHandoffProgress = 0.95;
+  /// is let go (close enough to 1.0 that holding at the top fills the screen
+  /// without a jump on release).
+  static const maxHandoffProgress = 0.995;
 
   /// How much of the mini-player header shows at [open] (0 = mini, 1 = full).
   static double handoverBarOpacity(double open) =>
@@ -159,6 +161,20 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// Background scrim alpha behind the morphing sheet at [open].
   static double morphScrimAlpha(double open) =>
       _morphScrim * open.clamp(0.0, 1.0);
+
+  /// Bounds of the morphing sheet at [open] (0 = mini player, 1 = full screen).
+  /// Top/left/right track [open] 1:1 with the finger while the bottom edge
+  /// glides smoothly over the bottom navigation bar in the first 35%.
+  static Rect morphBounds(Rect mini, Size size, double open) {
+    final p = open.clamp(0.0, 1.0);
+    final bottomT = bottomBarSlideFactor(p);
+    return Rect.fromLTRB(
+      lerpDouble(mini.left, 0, p)!,
+      lerpDouble(mini.top, 0, p)!,
+      lerpDouble(mini.right, size.width, p)!,
+      lerpDouble(mini.bottom, size.height, bottomT)!,
+    );
+  }
 
   /// Rounded corners of the morphing sheet at [open]: smoothly rounded
   /// throughout the drag and completely flat at full screen (`open == 1`).
@@ -186,6 +202,23 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   static Rect? restingCoverFor(Size size, {bool mornye = true}) {
     final cached = mornye ? _restingCover : _materialRestingCover;
     return cached?.size == size ? cached!.bounds : null;
+  }
+
+  /// Caches a measured resting square cover rect without overwriting an
+  /// existing entry for [size].
+  static void cacheRestingCover(
+    Size size,
+    Rect bounds, {
+    required bool mornye,
+  }) {
+    if (bounds.width < size.width / 2) return;
+    if (mornye) {
+      if (_restingCover?.size == size) return;
+      _restingCover = (size: size, bounds: bounds);
+    } else {
+      if (_materialRestingCover?.size == size) return;
+      _materialRestingCover = (size: size, bounds: bounds);
+    }
   }
 
   /// Fallback target rect used only on the very first upward drag before the
@@ -348,6 +381,10 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
 
   /// How far open the surface was when its dismissal began.
   double _dismissOpen = 1;
+
+  /// Whether the active dismissal started from a morphing sheet or full
+  /// screen, so its bottom edge stays locked to [bottomBarSlideFactor].
+  bool _dismissFromMorph = false;
 
   bool _interactiveTransition = false;
   bool _openLinear = false;
@@ -534,7 +571,8 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       _interactiveTransition = true;
       // Remap finger velocity into the controller's [0, 1] space so Hero still
       // sees initial animation.value == 0 on push while motion is identical.
-      _releaseVelocity = initialOpenVelocity / (1 - _openFromProgress);
+      final remaining = (1 - _openFromProgress).clamp(0.05, 1.0);
+      _releaseVelocity = (initialOpenVelocity / remaining).clamp(-12.0, 12.0);
     }
     return super.didPush();
   }
@@ -704,14 +742,14 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     );
   }
 
-  Rect _openRect(Size size, double value) => Rect.lerp(
+  Rect _openRect(Size size, double value) => morphBounds(
     _openFrom!.surface,
-    Offset.zero & size,
+    size,
     (_openLinear ? _openValue(value) : morph!.curve.transform(value)).clamp(
       0.0,
       1.0,
     ),
-  )!;
+  );
 
   // A touch that began before the player closed still ends afterwards.
   // Driving a popped route would put the page back on screen for good.
@@ -917,6 +955,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       _dismissStartValue = 1;
       _dismissOpen = 1;
       _dismissStart = Offset.zero & size;
+      _dismissFromMorph = true;
     } else {
       _dismissStartValue = controller!.value;
       _dismissOpen = _openFraction(_dismissStartValue);
@@ -925,6 +964,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
           : null;
       if (opening != null) {
         _dismissStart = opening;
+        _dismissFromMorph = true;
       } else {
         final position = _slideAt(_dismissStartValue);
         _dismissStart = Rect.fromLTWH(
@@ -933,6 +973,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
           size.width,
           size.height,
         );
+        _dismissFromMorph = _dismissStart == (Offset.zero & size);
       }
     }
     // A cover still rising lands from where it is.
@@ -1041,6 +1082,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     _dismissStart = null;
     _dismissSize = null;
     _dismissArtwork = null;
+    _dismissFromMorph = false;
     coverLanding.value = false;
     _endShrink();
   }
@@ -1113,7 +1155,9 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       final progress = _dismissProgress;
       final open = (_dismissOpen * (1.0 - progress)).clamp(0.0, 1.0);
       scrimOpacity = morphScrimAlpha(open);
-      bounds = Rect.lerp(_dismissStart, target.surface, progress)!;
+      bounds = _dismissFromMorph
+          ? morphBounds(target.surface, size, open)
+          : Rect.lerp(_dismissStart, target.surface, progress)!;
       borderRadius = morphBorderRadius(context, open);
       surfaceColor = miniSurfaceColor ?? Theme.of(context).colorScheme.surface;
       pageOpacity = fullSurfaceOpacity(open);

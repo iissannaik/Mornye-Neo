@@ -1,7 +1,7 @@
 name: mornye_neo
 description: Mornye Neo, extension-driven music metadata and downloads for Android
 publish_to: "none"
-version: 5.5.1+183
+version: 5.5.1+184
 
 environment:
   sdk: ^3.10.0

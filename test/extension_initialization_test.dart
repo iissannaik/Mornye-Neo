@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mornye_neo/constants/app_info.dart';
 import 'package:mornye_neo/models/settings.dart';
 import 'package:mornye_neo/providers/extension_provider.dart';
 import 'package:mornye_neo/providers/repo_provider.dart';
@@ -318,10 +319,18 @@ void main() {
     var repositoryInitializations = 0;
     messenger.setMockMethodCallHandler(backend, (call) async {
       if (call.method == 'setLoggingEnabled') return null;
-      expect(call.method, 'initExtensionRepo');
-      expect(container.read(extensionProvider).isInitialized, isTrue);
-      repositoryInitializations++;
-      return null;
+      switch (call.method) {
+        case 'initExtensionRepo':
+          expect(container.read(extensionProvider).isInitialized, isTrue);
+          repositoryInitializations++;
+          return null;
+        case 'setRepoRegistryUrls':
+          return null;
+        case 'getRepoCatalog':
+          return {'sources': <Object>[], 'extensions': <Object>[]};
+        default:
+          throw StateError('Unexpected backend call: ${call.method}');
+      }
     });
     final repository = container.read(repoProvider.notifier);
     await repository.initialize('/cache/store');
@@ -388,15 +397,26 @@ void main() {
       expect(added.status, RepoAddStatus.added);
       expect(calls, [
         'initExtensionRepo',
+        'setRepoRegistryUrls',
+        'getRepoCatalog',
         'resolveRepoRegistryUrl',
         'setRepoRegistryUrls',
         'getRepoCatalog',
       ]);
-      expect(container.read(repoProvider).registryUrls, [url]);
+      expect(container.read(repoProvider).registryUrls, [
+        AppInfo.extensionRegistryUrl,
+        url,
+      ]);
       expect(container.read(repoProvider).error, isNull);
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getString('store_registry_urls'), jsonEncode([url]));
-      expect(prefs.getString('store_registry_url'), url);
+      expect(
+        prefs.getString('store_registry_urls'),
+        jsonEncode([AppInfo.extensionRegistryUrl, url]),
+      );
+      expect(
+        prefs.getString('store_registry_url'),
+        AppInfo.extensionRegistryUrl,
+      );
     },
   );
 

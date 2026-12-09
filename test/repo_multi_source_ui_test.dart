@@ -451,7 +451,7 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     });
 
-    testWidgets('$style first repository form says why nothing was added', (
+    testWidgets('$style empty store has no repository setup form', (
       tester,
     ) async {
       const paths = MethodChannel('plugins.flutter.io/path_provider');
@@ -466,20 +466,10 @@ void main() {
       await tester.pumpWidget(app(repo, const RepoTab()));
       await _settle(tester);
 
-      await tester.tap(find.text('Add Repository'));
-      await _settle(tester);
-      expect(find.text('Enter the repository address first'), findsOneWidget);
-
-      // Typing an address answers the error, which leaves at once.
-      await tester.enterText(find.byType(EditableText), 'example');
-      await tester.pump();
-      expect(find.text('Enter the repository address first'), findsNothing);
-      await tester.tap(find.text('Add Repository'));
-      await _settle(tester);
-      expect(
-        find.textContaining('This is not a repository address'),
-        findsOneWidget,
-      );
+      expect(find.text('No extensions available'), findsOneWidget);
+      expect(find.text('Add Repository'), findsNothing);
+      expect(find.byKey(const ValueKey('repository-add')), findsNothing);
+      expect(find.byType(EditableText), findsNothing);
       expect(repo.added, isEmpty);
       await tester.pumpWidget(const SizedBox.shrink());
     });
@@ -524,18 +514,13 @@ void main() {
           expect(find.byType(ExtensionRepoCard), findsNothing);
           expect(find.byType(OutlinedButton), findsNothing);
         }
-        // Mornye Neo ends the title's line with the profile, as on every tab,
-        // and the repositories button sits before it.
+        // Mornye Neo ends the title's line with the profile, as on every tab.
+        // The shipped repository is fixed, so there is no add or manage entry.
         final profile = find.byType(HomeProfileButton);
         expect(profile, mornye ? findsOneWidget : findsNothing);
-        if (mornye) {
-          final repositories = findByTooltip('Repositories');
-          expect(repositories, findsOneWidget);
-          expect(
-            tester.getCenter(repositories).dx,
-            lessThan(tester.getTopLeft(profile).dx),
-          );
-        }
+        expect(findByTooltip('Repositories'), findsNothing);
+        expect(find.text('Add Repository'), findsNothing);
+        expect(find.byKey(const ValueKey('repository-add')), findsNothing);
         await tester.pumpWidget(const SizedBox.shrink());
       });
     }

@@ -287,15 +287,6 @@ void main() {
   });
 
   group('background check', () {
-    test('does no store work without a saved registry URL', () async {
-      SharedPreferences.setMockInitialValues({});
-      final harness = _Harness();
-      addTearDown(harness.container.dispose);
-      await harness.notifier.checkAfterStartup();
-      expect(harness.repo.calls, isEmpty);
-      expect(harness.notice, isNull);
-    });
-
     test('startup initializes the store and updates enabled extensions '
         'one at a time, quietly', () async {
       final harness = _Harness();

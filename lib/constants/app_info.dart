@@ -31,6 +31,12 @@ class AppInfo {
   static const String githubRepo = 'iissannaik/Mornye-Neo';
   static const String githubUrl = 'https://github.com/$githubRepo';
 
+  /// The official extension repository the store opens with on a fresh
+  /// install.
+  static const String extensionRepo = 'mornyeapp/Mornye-Extension';
+  static const String extensionRegistryUrl =
+      'https://raw.githubusercontent.com/$extensionRepo/main/registry.json';
+
   /// Desktop packages are published here; the source stays in [githubRepo].
   static const String desktopGithubRepo = 'iissannaik/Mornye-Neo';
   // The server keeps the endpoint name from before the rename.

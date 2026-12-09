@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mornye_neo/constants/app_info.dart';
 import 'package:mornye_neo/models/settings.dart';
 import 'package:mornye_neo/providers/extension_provider.dart';
 import 'package:mornye_neo/providers/settings_provider.dart';
@@ -255,11 +256,14 @@ void main() {
     final result = await notifier().restoreFromBackup(backup);
     expect(result.installed, 1);
     expect(result.failed, 0);
-    expect(repository.registryUrls, [_registry]);
+    expect(repository.registryUrls, [AppInfo.extensionRegistryUrl, _registry]);
     expect(repository.settings['example-one'], {'region': 'gb'});
     final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getString('store_registry_urls'), jsonEncode([_registry]));
-    expect(prefs.getString('store_registry_url'), _registry);
+    expect(
+      prefs.getString('store_registry_urls'),
+      jsonEncode([AppInfo.extensionRegistryUrl, _registry]),
+    );
+    expect(prefs.getString('store_registry_url'), AppInfo.extensionRegistryUrl);
     // The store keeps its normal cache directory, not a restore temp one.
     expect(repository.cacheDir, temporary.path);
   });
@@ -362,18 +366,16 @@ void main() {
     },
   );
 
-  test(
-    'backup without any repository does not invent a download source',
-    () async {
-      await (await SharedPreferences.getInstance()).clear();
-      final result = await notifier().restoreFromBackup({
-        'items': [
-          {'id': 'example-one'},
-        ],
-      });
-      expect(result.installed, 0);
-      expect(result.failedIds, ['example-one']);
-      expect(repository.downloads, isEmpty);
-    },
-  );
+  test('a fresh device restores through the built-in repository', () async {
+    await (await SharedPreferences.getInstance()).clear();
+    final result = await notifier().restoreFromBackup({
+      'items': [
+        {'id': 'example-one'},
+      ],
+    });
+    expect(result.installed, 1);
+    expect(result.failedIds, isEmpty);
+    expect(repository.registryUrls, [AppInfo.extensionRegistryUrl]);
+    expect(repository.downloads, ['example-one']);
+  });
 }

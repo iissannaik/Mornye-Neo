@@ -207,14 +207,12 @@ Full/Lite variants, crash symbols, validation, and pull request guidelines.
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/sections/section-faq-dark.svg"><img src="assets/readme/sections/section-faq-light.svg" height="32" align="top" alt=""></picture> FAQ
 
 <details>
-<summary><b>Why does the Repo tab ask me to enter a URL?</b></summary>
+<summary><b>Where do extensions come from?</b></summary>
 <br>
 
-Mornye Neo uses a decentralized extension repository system.
-Extensions are hosted independently rather than on a built-in server, so
-anyone can create and host a compatible repository. In the **Repo** tab, tap
-**Add Repository** and enter a GitHub repository URL that contains a
-`registry.json` file to browse and install its extensions.
+Mornye Neo comes with the official Mornye extension repository already
+configured. Open the **Repo** tab to browse and install its extensions; there
+is no repository to add or set up.
 
 </details>
 

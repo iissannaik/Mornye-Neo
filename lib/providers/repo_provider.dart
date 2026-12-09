@@ -484,14 +484,16 @@ class RepoNotifier extends Notifier<RepoState> {
       (await savedRegistryUrls()).isNotEmpty;
 
   /// The saved repositories, in order. A device that only has the legacy
-  /// single URL gets it as a one-entry list, written at once.
+  /// single URL gets it as a one-entry list, written at once. A fresh install
+  /// (or one whose list was emptied) opens with the built-in extension
+  /// repository already configured.
   static Future<List<String>> savedRegistryUrls() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_registryUrlsPrefKey);
-    if (raw != null) return _decodeUrlList(raw);
+    final saved = raw == null ? const <String>[] : _decodeUrlList(raw);
+    if (saved.isNotEmpty) return saved;
     final legacy = (prefs.getString(_legacyRegistryUrlPrefKey) ?? '').trim();
-    if (legacy.isEmpty) return const [];
-    final urls = [legacy];
+    final urls = [legacy.isEmpty ? AppInfo.extensionRegistryUrl : legacy];
     await _writeRegistryUrls(prefs, urls);
     return urls;
   }

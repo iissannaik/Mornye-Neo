@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mornye_neo/constants/app_info.dart';
 import 'package:mornye_neo/providers/extension_provider.dart';
 import 'package:mornye_neo/providers/repo_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -155,6 +156,46 @@ void main() {
     );
     return raw == null ? {} : (jsonDecode(raw) as Map).cast();
   }
+
+  test(
+    'a fresh install starts with the built-in repository already added',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      native.registries[AppInfo.extensionRegistryUrl] = {'ext-a': '1.0.0'};
+      await repo().initialize('/cache/store');
+      expect(state().registryUrls, [AppInfo.extensionRegistryUrl]);
+      expect(native.urls, [AppInfo.extensionRegistryUrl]);
+      final prefs = await SharedPreferences.getInstance();
+      expect(
+        prefs.getString('store_registry_urls'),
+        jsonEncode([AppInfo.extensionRegistryUrl]),
+      );
+      expect(
+        prefs.getString('store_registry_url'),
+        AppInfo.extensionRegistryUrl,
+      );
+      expect(
+        state().extensions.single.registryUrl,
+        AppInfo.extensionRegistryUrl,
+      );
+    },
+  );
+
+  test(
+    'an emptied repository list returns to the built-in repository',
+    () async {
+      SharedPreferences.setMockInitialValues({'store_registry_urls': '[]'});
+      native.registries[AppInfo.extensionRegistryUrl] = {'ext-a': '1.0.0'};
+      await repo().initialize('/cache/store');
+      expect(state().registryUrls, [AppInfo.extensionRegistryUrl]);
+      expect(native.urls, [AppInfo.extensionRegistryUrl]);
+      final prefs = await SharedPreferences.getInstance();
+      expect(
+        prefs.getString('store_registry_urls'),
+        jsonEncode([AppInfo.extensionRegistryUrl]),
+      );
+    },
+  );
 
   test(
     'the legacy single URL becomes the list and is written at once',

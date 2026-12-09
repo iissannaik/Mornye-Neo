@@ -2,17 +2,12 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:mornye_neo/widgets/app_snack_bar.dart';
-import 'package:cupertino_ui/cupertino_ui.dart'
-    show CupertinoButton, CupertinoIcons;
-import 'package:mornye_neo/widgets/app_icon.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:mornye_neo/screens/repo/repo_desktop_catalog.dart';
-import 'package:mornye_neo/widgets/app_text_field.dart';
 import 'package:mornye_neo/widgets/app_refresh_indicator.dart';
 import 'package:mornye_neo/widgets/extension_row.dart';
 import 'package:mornye_neo/theme/app_tokens.dart';
 import 'package:mornye_neo/widgets/app_search_field.dart';
-import 'package:mornye_neo/widgets/album_detail_header.dart'
-    show HeaderCircleButton;
 import 'package:mornye_neo/widgets/app_sliver_header.dart';
 import 'package:mornye_neo/widgets/profile_avatar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,7 +19,6 @@ import 'package:mornye_neo/providers/repo_provider.dart';
 import 'package:mornye_neo/widgets/settings_group.dart';
 import 'package:mornye_neo/widgets/animation_utils.dart';
 import 'package:mornye_neo/screens/repo/extension_details_screen.dart';
-import 'package:mornye_neo/screens/repo/repositories_screen.dart';
 import 'package:mornye_neo/utils/adaptive_layout.dart';
 import 'package:mornye_neo/utils/desktop_platform.dart';
 import 'package:mornye_neo/utils/nav_bar_inset.dart';
@@ -33,7 +27,6 @@ import 'package:mornye_neo/theme/mornye_neo_icons.dart';
 import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
 import 'package:mornye_neo/widgets/app_choice_chip.dart';
 import 'package:mornye_neo/widgets/expressive_button.dart';
-import 'package:mornye_neo/widgets/app_icon_button.dart';
 import 'package:mornye_neo/widgets/app_loading_indicator.dart';
 
 class RepoTab extends ConsumerStatefulWidget {
@@ -45,16 +38,12 @@ class RepoTab extends ConsumerStatefulWidget {
 
 class _RepoTabState extends ConsumerState<RepoTab> {
   final _searchController = TextEditingController();
-  final _repoUrlController = TextEditingController();
   Timer? _searchDebounce;
   bool _isInitialized = false;
   List<RepoExtension>? _cachedRawExtensions;
   String? _cachedCategory;
   String? _cachedSearchQuery;
   List<RepoExtension>? _cachedFilteredExtensions;
-
-  /// Why the first repository could not be added.
-  String? _setupError;
 
   @override
   void initState() {
@@ -83,7 +72,6 @@ class _RepoTabState extends ConsumerState<RepoTab> {
   void dispose() {
     _searchDebounce?.cancel();
     _searchController.dispose();
-    _repoUrlController.dispose();
     super.dispose();
   }
 
@@ -117,6 +105,9 @@ class _RepoTabState extends ConsumerState<RepoTab> {
     );
     final hasRegistryUrl = ref.watch(
       repoProvider.select((s) => s.hasRegistryUrls),
+    );
+    final isStoreInitialized = ref.watch(
+      repoProvider.select((s) => s.isInitialized),
     );
     final showRepository = ref.watch(
       repoProvider.select((s) => s.hasMultipleRepositories),
@@ -168,38 +159,10 @@ class _RepoTabState extends ConsumerState<RepoTab> {
       (RepoCategory.integration, l10n.storeFilterIntegration),
     ];
 
-    final repositories = hasRegistryUrl
-        ? AppIconButton(
-            icon: Icon(context.isMornye ? CupertinoIcons.link : Icons.link),
-            tooltip: context.l10n.storeRepositoriesTitle,
-            onPressed: () => pushPage<void>(
-              context,
-              (context) => const RepositoriesScreen(),
-            ),
-          )
-        : null;
     final onTitleLine = context.isMornye && !isDesktopPlatform;
     // The profile ends the title's line on every Mornye Neo tab, so it is found
     // in the same place whichever tab is open.
-    final titleTrailing = !onTitleLine
-        ? null
-        : Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (hasRegistryUrl) ...[
-                HeaderCircleButton(
-                  icon: Icons.link,
-                  tooltip: context.l10n.storeRepositoriesTitle,
-                  onPressed: () => pushPage<void>(
-                    context,
-                    (context) => const RepositoriesScreen(),
-                  ),
-                ),
-                const SizedBox(width: 6),
-              ],
-              const HomeProfileButton(),
-            ],
-          );
+    final titleTrailing = !onTitleLine ? null : const HomeProfileButton();
 
     return Scaffold(
       body: AppRefreshIndicator(
@@ -213,10 +176,9 @@ class _RepoTabState extends ConsumerState<RepoTab> {
               // On a Mornye Neo phone the buttons end the title's line, so the
               // title needs no toolbar row above it.
               titleTrailing: titleTrailing,
-              // A 48 pt button, a 6 pt gap and the 56 pt avatar.
-              titleTrailingWidth: onTitleLine && hasRegistryUrl ? 110 : null,
+              // The 56 pt avatar ends the title's line.
+              titleTrailingWidth: onTitleLine ? 56 : null,
               actions: [
-                if (!onTitleLine) ?repositories,
                 // Ready to type in, as Library's toolbar field.
                 if (mornyeDesktop && hasRegistryUrl)
                   SizedBox(
@@ -237,16 +199,15 @@ class _RepoTabState extends ConsumerState<RepoTab> {
             AppRefreshIndicator.sliver(),
 
             if (!hasRegistryUrl)
-              SliverFillRemaining(
-                hasScrollBody: false,
-                child: Builder(
-                  builder: (context) => _buildSetupRepoState(
-                    context,
-                    colorScheme,
-                    _setupError ?? error,
-                  ),
-                ),
-              )
+              isStoreInitialized
+                  ? SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: _buildEmptyState(
+                        hasFilters: false,
+                        colorScheme: colorScheme,
+                      ),
+                    )
+                  : SliverToBoxAdapter(child: _RepoListSkeleton(edge: edge))
             else ...[
               if (!mornyeDesktop)
                 SliverToBoxAdapter(
@@ -467,295 +428,6 @@ class _RepoTabState extends ConsumerState<RepoTab> {
         ),
       ),
     );
-  }
-
-  Widget _buildSetupRepoState(
-    BuildContext context,
-    ColorScheme colorScheme,
-    String? error,
-  ) {
-    if (context.isMornye && isDesktopPlatform) {
-      return _buildDesktopSetupRepoState(context, colorScheme, error);
-    }
-    // Bottom padding keeps the content optically centered in the area
-    // visible above the translucent nav bar.
-    return Padding(
-      padding: EdgeInsets.fromLTRB(32, 32, 32, 32 + context.navBarBottomInset),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.extension_outlined,
-                size: 72,
-                color: colorScheme.onSurfaceVariant,
-              ),
-              const SizedBox(height: 24),
-              Text(
-                context.l10n.storeAddRepoTitle,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 32),
-              AppTextField(
-                controller: _repoUrlController,
-                // The error was about the address as it was.
-                onChanged: (_) {
-                  if (_setupError != null) setState(() => _setupError = null);
-                },
-                outlined: true,
-                label: context.l10n.storeRepoUrlLabel,
-                hint: context.l10n.storeRepoUrlHint,
-                leading: const Icon(Icons.link),
-                decoration: InputDecoration(
-                  hintText: context.l10n.storeRepoUrlHint,
-                  labelText: context.l10n.storeRepoUrlLabel,
-                  // Mornye Neo draws no outline for a raised label to sit on.
-                  floatingLabelBehavior: context.isMornye
-                      ? FloatingLabelBehavior.never
-                      : null,
-                  prefixIcon: const Icon(Icons.link),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(28),
-                    borderSide: BorderSide(color: colorScheme.outlineVariant),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(28),
-                    borderSide: BorderSide(color: colorScheme.outlineVariant),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(28),
-                    borderSide: BorderSide(
-                      color: colorScheme.primary,
-                      width: 2,
-                    ),
-                  ),
-                  filled: true,
-                  fillColor: colorScheme.surfaceContainerHighest,
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 16,
-                  ),
-                ),
-                keyboardType: TextInputType.url,
-                autocorrect: false,
-                // Reveal the submit button below the field when the keyboard
-                // auto-scrolls to the focused input.
-                scrollPadding: const EdgeInsets.only(bottom: 120),
-                onSubmitted: (_) => _submitRepoUrl(),
-              ),
-              if (error != null) ...[
-                const SizedBox(height: 12),
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: colorScheme.errorContainer,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.error_outline,
-                        size: 20,
-                        color: colorScheme.onErrorContainer,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          context.friendlyError(error),
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(color: colorScheme.onErrorContainer),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-              const SizedBox(height: 20),
-              SizedBox(
-                width: double.infinity,
-                child: Consumer(
-                  builder: (context, ref, _) {
-                    final adding = ref.watch(
-                      repoProvider.select((s) => s.isAddingRepository),
-                    );
-                    return ExpressiveButton(
-                      onPressed: adding ? null : _submitRepoUrl,
-                      icon: adding
-                          ? const AppLoadingIndicator(size: 18)
-                          : const Icon(Icons.add),
-                      child: Text(context.l10n.storeAddRepoButton),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// The first repository form on a Mornye Neo computer: a small gray glyph, a
-  /// 17 pt title, a compact field, the reason in red and one accent capsule.
-  Widget _buildDesktopSetupRepoState(
-    BuildContext context,
-    ColorScheme colorScheme,
-    String? error,
-  ) {
-    final theme = Theme.of(context);
-    final fieldBorder = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(7),
-      borderSide: BorderSide(
-        color: colorScheme.onSurface.withValues(alpha: 0.15),
-      ),
-    );
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 360),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              AppIcon.adaptive(
-                Icons.extension_outlined,
-                size: 40,
-                color: colorScheme.onSurfaceVariant,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                context.l10n.storeAddRepoTitle,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontSize: 17,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 16),
-              // A 13 pt field, as the desktop's other text fields.
-              Theme(
-                data: theme.copyWith(
-                  textTheme: theme.textTheme.copyWith(
-                    bodyLarge: theme.textTheme.bodyLarge?.copyWith(
-                      fontSize: 13,
-                    ),
-                  ),
-                ),
-                child: AppTextField(
-                  controller: _repoUrlController,
-                  // The error was about the address as it was.
-                  onChanged: (_) {
-                    if (_setupError != null) setState(() => _setupError = null);
-                  },
-                  label: context.l10n.storeRepoUrlLabel,
-                  hint: context.l10n.storeRepoUrlHint,
-                  decoration: InputDecoration(
-                    hintText: context.l10n.storeRepoUrlLabel,
-                    hintStyle: theme.textTheme.bodyMedium?.copyWith(
-                      fontSize: 13,
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                    isDense: true,
-                    filled: true,
-                    fillColor: colorScheme.onSurface.withValues(alpha: 0.05),
-                    border: fieldBorder,
-                    enabledBorder: fieldBorder,
-                    focusedBorder: fieldBorder.copyWith(
-                      borderSide: BorderSide(
-                        color: colorScheme.primary,
-                        width: 2,
-                      ),
-                    ),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 8,
-                    ),
-                  ),
-                  keyboardType: TextInputType.url,
-                  autocorrect: false,
-                  onSubmitted: (_) => _submitRepoUrl(),
-                ),
-              ),
-              if (error != null) ...[
-                const SizedBox(height: 8),
-                Text(
-                  context.friendlyError(error),
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    fontSize: 11,
-                    color: colorScheme.error,
-                  ),
-                ),
-              ],
-              const SizedBox(height: 16),
-              Consumer(
-                builder: (context, ref, _) {
-                  final adding = ref.watch(
-                    repoProvider.select((s) => s.isAddingRepository),
-                  );
-                  return CupertinoButton(
-                    onPressed: adding ? null : _submitRepoUrl,
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    minimumSize: const Size(0, 28),
-                    borderRadius: BorderRadius.circular(14),
-                    color: colorScheme.primary,
-                    disabledColor: colorScheme.primary.withValues(alpha: 0.4),
-                    pressedOpacity: 0.6,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (adding) ...[
-                          const AppLoadingIndicator(
-                            size: 13,
-                            strokeWidth: 2,
-                            color: Colors.white,
-                          ),
-                          const SizedBox(width: 6),
-                        ],
-                        // White on the accent in both themes, as a default
-                        // push button.
-                        Text(
-                          context.l10n.storeAddRepoButton,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Future<void> _submitRepoUrl() async {
-    final url = _repoUrlController.text.trim();
-    if (ref.read(repoProvider).isAddingRepository) return;
-    if (url.isEmpty) {
-      setState(() => _setupError = context.l10n.storeRepoUrlEmpty);
-      return;
-    }
-    setState(() => _setupError = null);
-    final result = await ref.read(repoProvider.notifier).addRegistryUrl(url);
-    if (!mounted) return;
-    setState(() {
-      _setupError = switch (result.status) {
-        RepoAddStatus.added => null,
-        RepoAddStatus.duplicate => context.l10n.storeRepoAlreadyAdded,
-        RepoAddStatus.failed => repoAddFailureMessage(context, result.error),
-      };
-    });
   }
 
   /// A Mornye Neo computer's quiet state: a short centered gray [message], a

@@ -251,7 +251,7 @@ class _DownloadServicePickerState extends ConsumerState<DownloadServicePicker> {
                     )
                   : _NoDownloadProviderHint(
                       primaryText: context.l10n.extensionsNoDownloadProvider,
-                      secondaryText: context.l10n.storeAddRepoDescription,
+                      secondaryText: context.l10n.tutorialExtensionsTip1,
                     ),
             ),
             if (hasProviders) ...[
@@ -393,7 +393,7 @@ class _DownloadServicePickerState extends ConsumerState<DownloadServicePicker> {
                     ),
                   ),
                   Text(
-                    l10n.storeAddRepoDescription,
+                    l10n.tutorialExtensionsTip1,
                     style: TextStyle(
                       fontSize: 11,
                       height: 14 / 11,

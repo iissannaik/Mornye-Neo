@@ -521,6 +521,42 @@ void main() {
       expect(findAppIcon(Icons.arrow_back), findsNothing);
     });
 
+    testWidgets('a Mornye Neo phone header is frosted like the bottom bar', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(const Size(430, 932));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            theme: MornyeNeoTheme.build(Brightness.light),
+            home: MediaQuery(
+              data: const MediaQueryData(
+                size: Size(430, 932),
+                padding: EdgeInsets.only(top: 24),
+              ),
+              child: Scaffold(
+                body: CustomScrollView(
+                  slivers: [
+                    AppSliverHeader.page(title: 'Settings'),
+                    const SliverToBoxAdapter(child: SizedBox(height: 1200)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      final header = find.byType(AppSliverHeader);
+      expect(
+        find.descendant(of: header, matching: find.byType(BackdropFilter)),
+        findsWidgets,
+      );
+      final bar = tester.widget<AppBar>(find.byType(AppBar));
+      expect(bar.backgroundColor, Colors.transparent);
+    });
+
     testWidgets('page variant shows a back button that pops the route', (
       tester,
     ) async {

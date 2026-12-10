@@ -1,8 +1,11 @@
 import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/rendering.dart' show OverflowBoxFit;
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
 import 'package:mornye_neo/theme/app_tokens.dart';
 import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 import 'package:mornye_neo/widgets/album_detail_header.dart';
@@ -194,6 +197,57 @@ class AppSliverHeader extends StatelessWidget {
     return navigator != null &&
         !identical(navigator, Navigator.maybeOf(context, rootNavigator: true));
   }
+
+  /// The bottom chrome's blur, reused by the frosted header.
+  static final _headerBlur = ImageFilter.blur(sigmaX: 10, sigmaY: 10);
+
+  /// Runs [builder] with the Mornye glass setting, or with no blur when the
+  /// header is hosted outside the app's provider scope (as in some tests).
+  static Widget _withBlurSetting(
+    BuildContext context,
+    Widget Function(bool blurEnabled) builder,
+  ) {
+    try {
+      ProviderScope.containerOf(context, listen: false);
+    } on StateError {
+      return builder(false);
+    }
+    return Consumer(
+      builder: (context, ref, _) =>
+          builder(ref.watch(mornyeBlurEnabledProvider)),
+    );
+  }
+
+  /// A pinned Mornye Neo phone header reads as the same frosted surface as the
+  /// bottom bar: the page's color at 72% over a blurred backdrop.
+  static Widget _headerSurface({
+    required Color color,
+    required bool blurEnabled,
+    required Widget child,
+  }) {
+    final fill = ColoredBox(color: color.withValues(alpha: 0.72), child: child);
+    if (!blurEnabled) return fill;
+    return ClipRect(
+      child: BackdropFilter(
+        filter: _headerBlur,
+        blendMode: BlendMode.src,
+        child: fill,
+      ),
+    );
+  }
+
+  /// Frosts the page scrolling under a small area, such as the status bar's
+  /// band above a large title, without tinting it.
+  static Widget _headerBackdropBlur(bool blurEnabled, Widget child) =>
+      !blurEnabled
+      ? child
+      : ClipRect(
+          child: BackdropFilter(
+            filter: _headerBlur,
+            blendMode: BlendMode.src,
+            child: child,
+          ),
+        );
 
   @override
   Widget build(BuildContext context) {
@@ -474,17 +528,23 @@ class AppSliverHeader extends StatelessWidget {
                     height: band,
                     child: IgnorePointer(
                       key: statusBarFadeKey,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            stops: const [0, 0.5, 1],
-                            colors: [
-                              colorScheme.surface.withValues(alpha: 0.92),
-                              colorScheme.surface.withValues(alpha: 0.7),
-                              colorScheme.surface.withValues(alpha: 0),
-                            ],
+                      child: _withBlurSetting(
+                        context,
+                        (blurEnabled) => _headerBackdropBlur(
+                          blurEnabled,
+                          DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                stops: const [0, 0.5, 1],
+                                colors: [
+                                  colorScheme.surface.withValues(alpha: 0.92),
+                                  colorScheme.surface.withValues(alpha: 0.7),
+                                  colorScheme.surface.withValues(alpha: 0),
+                                ],
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -499,7 +559,9 @@ class AppSliverHeader extends StatelessWidget {
       collapsedHeight: kToolbarHeight,
       floating: false,
       pinned: true,
-      backgroundColor: colorScheme.surface,
+      backgroundColor: context.isMornye && !isDesktopPlatform
+          ? Colors.transparent
+          : colorScheme.surface,
       surfaceTintColor: Colors.transparent,
       automaticallyImplyLeading: false,
       leadingWidth: !showLeading
@@ -657,7 +719,20 @@ class AppSliverHeader extends StatelessWidget {
                     trailingButton(fontSize / tokens.headerExpandedTitleSize),
                   ],
                 );
-          if (context.isMornye) return bar;
+          if (context.isMornye) {
+            // A phone's pinned header is the bottom bar's frosted surface:
+            // the page's color at 72% over its blurred backdrop. A computer
+            // keeps its solid toolbar.
+            if (isDesktopPlatform) return bar;
+            return _withBlurSetting(
+              context,
+              (blurEnabled) => _headerSurface(
+                color: colorScheme.surface,
+                blurEnabled: blurEnabled,
+                child: bar,
+              ),
+            );
+          }
           // Collapsed expressive bars sit on a container tone, like a
           // scrolled-under app bar, and fade back to the surface on expand.
           return ColoredBox(

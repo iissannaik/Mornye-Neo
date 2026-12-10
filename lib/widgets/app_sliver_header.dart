@@ -538,11 +538,32 @@ class AppSliverHeader extends StatelessWidget {
                                 begin: Alignment.topCenter,
                                 end: Alignment.bottomCenter,
                                 stops: const [0, 0.5, 1],
-                                colors: [
-                                  colorScheme.surface.withValues(alpha: 0.92),
-                                  colorScheme.surface.withValues(alpha: 0.7),
-                                  colorScheme.surface.withValues(alpha: 0),
-                                ],
+                                // Over the blur, a light veil is enough to
+                                // keep the status icons legible; without it the
+                                // band needs more of the surface.
+                                colors: blurEnabled
+                                    ? [
+                                        colorScheme.surface.withValues(
+                                          alpha: 0.62,
+                                        ),
+                                        colorScheme.surface.withValues(
+                                          alpha: 0.34,
+                                        ),
+                                        colorScheme.surface.withValues(
+                                          alpha: 0,
+                                        ),
+                                      ]
+                                    : [
+                                        colorScheme.surface.withValues(
+                                          alpha: 0.92,
+                                        ),
+                                        colorScheme.surface.withValues(
+                                          alpha: 0.7,
+                                        ),
+                                        colorScheme.surface.withValues(
+                                          alpha: 0,
+                                        ),
+                                      ],
                               ),
                             ),
                           ),

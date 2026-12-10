@@ -767,6 +767,39 @@ void main() {
       },
     );
 
+    testWidgets('a Mornye Neo tab root frosts its status band', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(430, 932));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            theme: MornyeNeoTheme.build(Brightness.light),
+            home: MediaQuery(
+              data: const MediaQueryData(
+                size: Size(430, 932),
+                padding: EdgeInsets.only(top: 24),
+              ),
+              child: Scaffold(
+                body: CustomScrollView(
+                  slivers: [
+                    AppSliverHeader.tabRoot(title: 'Home'),
+                    const SliverToBoxAdapter(child: SizedBox(height: 1200)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      final band = find.byKey(statusBarFadeKey);
+      expect(band, findsOneWidget);
+      expect(
+        find.descendant(of: band, matching: find.byType(BackdropFilter)),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('title trailing button stays on the title line', (
       tester,
     ) async {

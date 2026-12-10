@@ -2,10 +2,10 @@ part of 'setup_screen.dart';
 
 /// The download-provider page of the first-run wizard.
 ///
-/// It loads the built-in repository and installs a recommended provider by
-/// itself, so setup ends with something that can download music. The person
-/// can install more from the list, or continue without one when the
-/// repository cannot be reached.
+/// It loads the built-in repository and lists its download providers. One has
+/// to be installed and enabled before setup finishes, so the app can download
+/// music right away. When the repository cannot be reached, the person can
+/// still continue without one and install it later from the Repo tab.
 class _SetupExtensionInstall extends ConsumerStatefulWidget {
   const _SetupExtensionInstall({required this.active, this.onContinueWithout});
 
@@ -22,16 +22,18 @@ class _SetupExtensionInstall extends ConsumerStatefulWidget {
 
 class _SetupExtensionInstallState
     extends ConsumerState<_SetupExtensionInstall> {
-  /// A broadly available provider, preferred over registry order.
-  static const _preferredExtensionId = 'ytmusic-spotiflac';
-
   bool _started = false;
   bool _loading = false;
   bool _loadFailed = false;
-  bool _autoInstallStarted = false;
-  String? _installingId;
-  String? _failedInstallId;
-  String? _failedInstallName;
+
+  /// The extension whose install, enable or undo is in flight.
+  String? _busyId;
+  String? _failedId;
+  String? _failedName;
+
+  /// The last extension this page installed or enabled, so it can be undone.
+  String? _undoId;
+  bool _undoWasEnable = false;
 
   @override
   void initState() {
@@ -60,8 +62,8 @@ class _SetupExtensionInstallState
     setState(() {
       _loading = true;
       _loadFailed = false;
-      _failedInstallId = null;
-      _failedInstallName = null;
+      _failedId = null;
+      _failedName = null;
     });
     try {
       // A hung native or network call must not hold setup on this step: the
@@ -71,16 +73,10 @@ class _SetupExtensionInstallState
           .initializeToDefaultPaths()
           .timeout(const Duration(seconds: 30));
       if (!mounted) return;
-      final repo = ref.read(repoProvider);
-      if (!repo.isInitialized) {
-        setState(() {
-          _loading = false;
-          _loadFailed = true;
-        });
-        return;
-      }
-      setState(() => _loading = false);
-      await _autoInstallIfNeeded();
+      setState(() {
+        _loading = false;
+        _loadFailed = !ref.read(repoProvider).isInitialized;
+      });
     } catch (e) {
       _log.w('Setup could not load the extension repository: $e');
       if (!mounted) return;
@@ -100,93 +96,100 @@ class _SetupExtensionInstallState
               !extension.sourceMissing,
         )
         .toList();
-    entries.sort((a, b) {
-      if (a.id == _preferredExtensionId) return -1;
-      if (b.id == _preferredExtensionId) return 1;
-      return a.displayName.toLowerCase().compareTo(b.displayName.toLowerCase());
-    });
+    entries.sort(
+      (a, b) =>
+          a.displayName.toLowerCase().compareTo(b.displayName.toLowerCase()),
+    );
     return entries;
   }
 
-  Future<void> _autoInstallIfNeeded() async {
-    if (_autoInstallStarted) return;
-    final extensions = ref.read(extensionProvider).extensions;
-    if (extensions.any((e) => e.enabled && e.hasDownloadProvider)) return;
-
-    // A restored install may already have the provider switched off. Turn it
-    // on instead of downloading the same package again.
-    final installed = extensions
-        .where((extension) => extension.hasDownloadProvider)
-        .firstOrNull;
-    if (installed != null) {
-      _autoInstallStarted = true;
-      await _enableProvider(installed.id, installed.displayName);
-      return;
-    }
-
-    final entries = _downloadProviders(ref.read(repoProvider));
-    if (entries.isEmpty) return;
-    _autoInstallStarted = true;
-    await _install(entries.first);
-  }
-
   Future<void> _install(RepoExtension extension) async {
-    if (_installingId != null) return;
+    if (_busyId != null) return;
     setState(() {
-      _installingId = extension.id;
-      _failedInstallId = null;
-      _failedInstallName = null;
+      _busyId = extension.id;
+      _failedId = null;
+      _failedName = null;
     });
     final installed = await ref
         .read(repoProvider.notifier)
         .installExtensionToDefaultPaths(extension.id);
     if (!mounted) return;
-    if (installed && ref.read(settingsProvider).defaultService.trim().isEmpty) {
-      ref.read(settingsProvider.notifier).setDefaultService(extension.id);
+    if (installed) {
+      if (ref.read(settingsProvider).defaultService.trim().isEmpty) {
+        ref.read(settingsProvider.notifier).setDefaultService(extension.id);
+      }
+      _undoId = extension.id;
+      _undoWasEnable = false;
     }
     setState(() {
-      _installingId = null;
+      _busyId = null;
       if (!installed) {
-        _failedInstallId = extension.id;
-        _failedInstallName = extension.displayName;
+        _failedId = extension.id;
+        _failedName = extension.displayName;
       }
     });
   }
 
   Future<void> _enableProvider(String id, String name) async {
-    if (_installingId != null) return;
+    if (_busyId != null) return;
     setState(() {
-      _installingId = id;
-      _failedInstallId = null;
-      _failedInstallName = null;
+      _busyId = id;
+      _failedId = null;
+      _failedName = null;
     });
+    var enabled = false;
     try {
       await ref.read(extensionProvider.notifier).setExtensionEnabled(id, true);
+      enabled = true;
     } catch (e) {
       _log.w('Setup could not enable extension $id: $e');
     }
     if (!mounted) return;
-    final enabled = ref
-        .read(extensionProvider)
-        .extensions
-        .any(
-          (extension) =>
-              extension.id == id &&
-              extension.enabled &&
-              extension.hasDownloadProvider,
-        );
+    if (enabled) {
+      _undoId = id;
+      _undoWasEnable = true;
+    }
     setState(() {
-      _installingId = null;
+      _busyId = null;
       if (!enabled) {
-        _failedInstallId = id;
-        _failedInstallName = name;
+        _failedId = id;
+        _failedName = name;
       }
     });
   }
 
+  /// Takes back what this page did last: uninstalls an extension it installed,
+  /// or disables one it only turned on.
+  Future<void> _undo() async {
+    final id = _undoId;
+    if (id == null || _busyId != null) return;
+    setState(() => _busyId = id);
+    var undone = false;
+    if (_undoWasEnable) {
+      try {
+        await ref
+            .read(extensionProvider.notifier)
+            .setExtensionEnabled(id, false);
+        undone = true;
+      } catch (e) {
+        _log.w('Setup could not disable extension $id: $e');
+      }
+    } else {
+      undone = await ref.read(extensionProvider.notifier).removeExtension(id);
+    }
+    if (!mounted) return;
+    if (undone) {
+      if (ref.read(settingsProvider).defaultService == id) {
+        ref.read(settingsProvider.notifier).setDefaultService('');
+      }
+      _undoId = null;
+    }
+    setState(() => _busyId = null);
+  }
+
   Future<void> _retry() async {
-    if (_installingId != null) return;
-    final failedId = _failedInstallId;
+    if (_busyId != null) return;
+    final failedId = _failedId;
     if (failedId != null) {
       // A failure can come after the package landed: enable it instead of
       // downloading it again.
@@ -207,7 +210,6 @@ class _SetupExtensionInstallState
         return;
       }
     }
-    _autoInstallStarted = false;
     await _loadCatalog();
   }
 
@@ -227,12 +229,13 @@ class _SetupExtensionInstallState
     final entries = _downloadProviders(repo);
     final hasProvider = enabledIds.isNotEmpty;
     final loading = _loading || (repo.isLoading && entries.isEmpty);
-    final failed = _loadFailed || _failedInstallId != null;
+    final failed = _loadFailed || _failedId != null;
     final canContinueWithout =
         widget.onContinueWithout != null &&
         !hasProvider &&
         !loading &&
         (failed || entries.isEmpty);
+    final undoId = _undoId;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -242,6 +245,12 @@ class _SetupExtensionInstallState
           _SuccessCard(
             text: context.l10n.setupExtensionReady,
             colorScheme: colorScheme,
+            action: undoId != null && enabledIds.contains(undoId)
+                ? TextButton(
+                    onPressed: _busyId == null ? _undo : null,
+                    child: Text(context.l10n.setupExtensionUndo),
+                  )
+                : null,
           ),
         if (!hasProvider && loading)
           Padding(
@@ -275,13 +284,33 @@ class _SetupExtensionInstallState
             ),
           ),
         if (entries.isNotEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.only(top: 8, bottom: 8, left: 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    context.l10n.setupExtensionProviders,
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                Text(
+                  '${entries.length}',
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
           if (!hasProvider && failed) ...[
             Text(
-              _failedInstallName == null
+              _failedName == null
                   ? context.l10n.setupExtensionLoadFailed
-                  : context.l10n.setupExtensionInstallFailed(
-                      _failedInstallName!,
-                    ),
+                  : context.l10n.setupExtensionInstallFailed(_failedName!),
               textAlign: TextAlign.center,
               style: Theme.of(
                 context,
@@ -291,7 +320,7 @@ class _SetupExtensionInstallState
             Center(
               child: ExpressiveButton(
                 text: true,
-                onPressed: _installingId == null ? _retry : null,
+                onPressed: _busyId == null ? _retry : null,
                 child: Text(context.l10n.dialogRetry),
               ),
             ),
@@ -308,25 +337,10 @@ class _SetupExtensionInstallState
                       imageUrl: extension.iconUrl,
                     ),
                     title: Text(extension.displayName),
-                    subtitle: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (extension.id == _preferredExtensionId)
-                          Text(
-                            context.l10n.setupExtensionRecommended,
-                            style: Theme.of(context).textTheme.labelSmall
-                                ?.copyWith(
-                                  color: colorScheme.primary,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                          ),
-                        Text(
-                          extension.description,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
+                    subtitle: Text(
+                      extension.description,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
                     showDivider: index < entries.length - 1,
                     trailingWidth: 120,
@@ -355,6 +369,8 @@ class _SetupExtensionInstallState
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
+        Icon(Icons.cloud_off, size: 40, color: colorScheme.onSurfaceVariant),
+        const SizedBox(height: 12),
         Text(
           failed
               ? context.l10n.setupExtensionLoadFailed
@@ -392,14 +408,14 @@ class _SetupExtensionInstallState
         ],
       );
     }
-    if (_installingId == extension.id) {
+    if (_busyId == extension.id) {
       return const SizedBox.square(
         dimension: 22,
         child: AppLoadingIndicator(size: 18),
       );
     }
     return FilledButton.tonal(
-      onPressed: _installingId != null
+      onPressed: _busyId != null
           ? null
           : () => installed
                 ? _enableProvider(extension.id, extension.displayName)

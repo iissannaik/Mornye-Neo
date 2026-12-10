@@ -522,11 +522,15 @@ class _SuccessCard extends StatelessWidget {
   /// A plain card for a step that was skipped rather than granted.
   final bool neutral;
 
+  /// One control at the row's end, such as Undo.
+  final Widget? action;
+
   const _SuccessCard({
     required this.text,
     required this.colorScheme,
     this.icon = Icons.check_circle,
     this.neutral = false,
+    this.action,
   });
 
   @override
@@ -558,6 +562,16 @@ class _SuccessCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ),
+          if (action case final action?) ...[
+            const SizedBox(width: 8),
+            IconTheme.merge(
+              data: IconThemeData(color: foreground),
+              child: DefaultTextStyle.merge(
+                style: TextStyle(color: foreground),
+                child: action,
+              ),
+            ),
+          ],
         ],
       ),
     );

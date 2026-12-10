@@ -92,6 +92,29 @@ class _Extensions extends ExtensionNotifier {
       ],
     );
   }
+
+  @override
+  Future<bool> removeExtension(String extensionId) async {
+    state = state.copyWith(
+      extensions: [
+        for (final extension in state.extensions)
+          if (extension.id != extensionId) extension,
+      ],
+    );
+    return true;
+  }
+
+  @override
+  Future<void> setExtensionEnabled(String extensionId, bool enabled) async {
+    state = state.copyWith(
+      extensions: [
+        for (final extension in state.extensions)
+          extension.id == extensionId
+              ? extension.copyWith(enabled: enabled)
+              : extension,
+      ],
+    );
+  }
 }
 
 void main() {
@@ -145,15 +168,30 @@ void main() {
     return repo;
   }
 
-  testWidgets('setup installs a download provider and unlocks Get Started', (
+  M3EExtendedFab finishButton(WidgetTester tester) =>
+      tester.widget(find.byType(M3EExtendedFab));
+
+  testWidgets('setup installs the chosen download provider, and can undo it', (
     tester,
   ) async {
     final repo = await pumpSetup(tester, installSucceeds: true);
 
     expect(find.text('Download extensions'), findsOneWidget);
+    // Nothing is installed until the person picks one.
+    expect(repo.installs, isEmpty);
+    expect(finishButton(tester).onPressed, isNull);
+
+    await tester.tap(find.text('Install'));
+    await tester.pumpAndSettle();
     expect(repo.installs, ['deezer']);
-    final fab = tester.widget<M3EExtendedFab>(find.byType(M3EExtendedFab));
-    expect(fab.onPressed, isNotNull);
+    expect(find.text('Installed'), findsOneWidget);
+    expect(finishButton(tester).onPressed, isNotNull);
+
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Install'), findsOneWidget);
+    expect(find.text('Undo'), findsNothing);
+    expect(finishButton(tester).onPressed, isNull);
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
   testWidgets('a failed install offers continuing without downloading', (
@@ -161,8 +199,10 @@ void main() {
   ) async {
     await pumpSetup(tester, installSucceeds: false);
 
+    await tester.tap(find.text('Install'));
+    await tester.pumpAndSettle();
+
     expect(find.text('Continue without downloading'), findsOneWidget);
-    final fab = tester.widget<M3EExtendedFab>(find.byType(M3EExtendedFab));
-    expect(fab.onPressed, isNull);
+    expect(finishButton(tester).onPressed, isNull);
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 }

@@ -409,6 +409,8 @@ void main() {
     // cares about finishing setup, so move on and continue without one.
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Continue without downloading'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Continue without downloading'));
     // The folder is created on disk, which fake time does not run.
     for (var i = 0; i < 5; i++) {

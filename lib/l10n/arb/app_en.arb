@@ -1925,9 +1925,13 @@
   "@setupExtensionDescription": {
     "description": "Explanation on the first-run setup step that installs a download provider extension"
   },
-  "setupExtensionRecommended": "Recommended",
-  "@setupExtensionRecommended": {
-    "description": "Badge on the download provider that setup installs by default"
+  "setupExtensionProviders": "Download providers",
+  "@setupExtensionProviders": {
+    "description": "Heading above the list of installable download provider extensions in setup"
+  },
+  "setupExtensionUndo": "Undo",
+  "@setupExtensionUndo": {
+    "description": "Takes back the extension setup just installed or enabled"
   },
   "setupExtensionReady": "Download provider ready",
   "@setupExtensionReady": {

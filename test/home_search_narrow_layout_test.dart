@@ -59,7 +59,9 @@ String _paintFingerprint(WidgetTester tester) {
 /// kept its title in the toolbar (landscape phones), Mornye Neo tab titles moved
 /// under the status bar and the desktop search bar cleared the title bar.
 /// The Mornye Neo phone and tablet values were re-recorded for the reference
-/// phone's 20pt margin, 44pt search field and higher tab title.
+/// phone's 20pt margin, 44pt search field and higher tab title, and the
+/// landscape phone again when the Mornye Neo header became frosted like the
+/// bottom bar.
 /// A narrow layout must paint exactly these.
 /// A deliberate change to
 /// the phone rows records new values; the failure prints the fingerprint.
@@ -67,7 +69,7 @@ const _baseFingerprints = {
   'phone Material': '152e5fbdcdd38153b08a349c98478596075690cd',
   'phone Mornye Neo': 'f008b65658f6c8a0217ef44b3ecde1aac5af19e3',
   'landscape phone Material': '10280c0c2cc677d4f370c96434ed346b0227e04c',
-  'landscape phone Mornye Neo': 'be251a1791d7b0692472d85b75b651eab22b09f9',
+  'landscape phone Mornye Neo': '0e238ed34d0a1b5818d7141d444c163cd5d72f01',
   'portrait tablet Material': 'c78e3732b93d95f9d6ed4899bac5951e1e1b11ea',
   'portrait tablet Mornye Neo': '1573b5896276ff17d9ee137dbb2e506b6f68c654',
   'narrow desktop window Material': 'f0a8223ed5ec3afc7945c27c9336383c64941d5f',

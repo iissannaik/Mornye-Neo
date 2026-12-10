@@ -137,7 +137,7 @@ void main() {
     );
     addTearDown(() => messenger.setMockMethodCallHandler(permissions, null));
     await pumpSetup(tester, mornye: true);
-    expect(find.text('1/4'), findsOneWidget);
+    expect(find.text('1/5'), findsOneWidget);
     expect(find.byType(AppProgressIndicator), findsOneWidget);
     expect(find.text('Back'), findsNothing);
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));

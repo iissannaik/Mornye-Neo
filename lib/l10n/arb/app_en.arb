@@ -1917,6 +1917,51 @@
   "@setupNearbyGranted": {
     "description": "Setup message after the Nearby devices permission is granted"
   },
+  "setupExtensionTitle": "Download extensions",
+  "@setupExtensionTitle": {
+    "description": "Title of the first-run setup step that installs a download provider extension"
+  },
+  "setupExtensionDescription": "Install at least one download provider to download music. You can add more later in the Repo tab.",
+  "@setupExtensionDescription": {
+    "description": "Explanation on the first-run setup step that installs a download provider extension"
+  },
+  "setupExtensionRecommended": "Recommended",
+  "@setupExtensionRecommended": {
+    "description": "Badge on the download provider that setup installs by default"
+  },
+  "setupExtensionReady": "Download provider ready",
+  "@setupExtensionReady": {
+    "description": "Confirmation on the setup step once an enabled download provider is installed"
+  },
+  "setupExtensionLoading": "Loading download providers…",
+  "@setupExtensionLoading": {
+    "description": "Shown while setup loads the extension repository"
+  },
+  "setupExtensionLoadFailed": "Could not load download providers. Check your connection and try again.",
+  "@setupExtensionLoadFailed": {
+    "description": "Error on the setup step when the extension repository cannot be reached"
+  },
+  "setupExtensionEmpty": "No download providers are available right now.",
+  "@setupExtensionEmpty": {
+    "description": "Shown on the setup step when the extension repository lists no download provider"
+  },
+  "setupExtensionInstallFailed": "Could not install {extensionName}.",
+  "@setupExtensionInstallFailed": {
+    "description": "Error on the setup step when a download provider extension fails to install",
+    "placeholders": {
+      "extensionName": {
+        "type": "String"
+      }
+    }
+  },
+  "setupExtensionEnable": "Enable",
+  "@setupExtensionEnable": {
+    "description": "Button that turns on an already installed download provider during setup"
+  },
+  "setupExtensionContinueWithout": "Continue without downloading",
+  "@setupExtensionContinueWithout": {
+    "description": "Fallback on the setup extension step when no provider can be installed; finishes setup without one"
+  },
   "permissionNearbyDevices": "Nearby devices",
   "@permissionNearbyDevices": {
     "description": "Nearby devices permission type label; use Android's name for this permission"

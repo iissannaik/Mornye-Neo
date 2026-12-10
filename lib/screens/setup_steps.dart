@@ -4,6 +4,10 @@ extension _SetupScreenSteps on _SetupScreenState {
   /// Expressive FABs keep their icon leading and show loading in its place.
   Widget _buildExpressiveFab(ColorScheme colorScheme) {
     final isLastStep = _currentStep >= _totalSteps - 1;
+    final canFinish =
+        isLastStep &&
+        _selectedDirectory != null &&
+        (_extensionsSkipped || _extensionStep < 0 || _hasDownloadProvider);
     return MaterialExpressiveScope(
       child: isLastStep
           ? M3EExtendedFab(
@@ -12,9 +16,7 @@ extension _SetupScreenSteps on _SetupScreenState {
                   ? AppLoadingIndicator(size: 24, color: colorScheme.onPrimary)
                   : const AppIcon(Icons.check),
               color: M3EFabColor.primaryFilled,
-              onPressed: _isLoading || _selectedDirectory == null
-                  ? null
-                  : _completeSetup,
+              onPressed: _isLoading || !canFinish ? null : _completeSetup,
             )
           : M3EExtendedFab(
               label: context.l10n.setupNext,
@@ -410,6 +412,18 @@ extension _SetupScreenSteps on _SetupScreenState {
             ),
           const ExtensionStorageSetting(),
         ],
+      ),
+    );
+  }
+
+  Widget _buildExtensionStep(ColorScheme colorScheme) {
+    return _StepLayout(
+      title: context.l10n.setupExtensionTitle,
+      description: context.l10n.setupExtensionDescription,
+      icon: Icons.download_for_offline,
+      child: _SetupExtensionInstall(
+        active: _currentStep == _extensionStep,
+        onContinueWithout: () => unawaited(_skipExtensionsStep()),
       ),
     );
   }

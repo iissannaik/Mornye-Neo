@@ -25,6 +25,14 @@ abstract class _SelectedIconState<T extends StatefulWidget> extends State<T>
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
+    // The player morph paints a static copy of the bar under a disabled
+    // TickerMode. Its selection indicator starts selected, so the icon must
+    // start selected too; an entrance frozen at zero opacity leaves an empty
+    // active pill.
+    if (!TickerMode.valuesOf(context).enabled) {
+      _controller.value = 1;
+      return;
+    }
     final move = AppMotion.spatialFast(context, _still);
     final fade = AppMotion.effectsFast(context, _still);
     final length = move.duration > fade.duration

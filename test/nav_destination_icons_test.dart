@@ -56,4 +56,45 @@ void main() {
       },
     );
   }
+
+  testWidgets('a disabled ticker still shows selected icons at rest', (
+    tester,
+  ) async {
+    // The player morph paints the bar under a disabled TickerMode. The
+    // indicator starts selected there, so a selected icon frozen at its
+    // entrance start would leave an empty active pill.
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light(),
+        home: const TickerMode(
+          enabled: false,
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SlidingIcon(child: Icon(Icons.library_music)),
+                BouncingIcon(child: Icon(Icons.home)),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    final fade = tester.widget<FadeTransition>(
+      find.descendant(
+        of: find.byType(SlidingIcon),
+        matching: find.byType(FadeTransition),
+      ),
+    );
+    expect(fade.opacity.value, 1);
+    final slide = tester.widget<SlideTransition>(
+      find.descendant(
+        of: find.byType(SlidingIcon),
+        matching: find.byType(SlideTransition),
+      ),
+    );
+    expect(slide.position.value, Offset.zero);
+    expect(scale(tester), 1);
+    expect(tester.binding.transientCallbackCount, 0);
+  });
 }

@@ -205,8 +205,9 @@ class AppSliverHeader extends StatelessWidget {
   /// header is hosted outside the app's provider scope (as in some tests).
   static Widget _withBlurSetting(
     BuildContext context,
-    Widget Function(bool blurEnabled) builder,
-  ) {
+    Widget Function(bool blurEnabled) builder, {
+    Provider<bool>? provider,
+  }) {
     try {
       ProviderScope.containerOf(context, listen: false);
     } on StateError {
@@ -214,18 +215,29 @@ class AppSliverHeader extends StatelessWidget {
     }
     return Consumer(
       builder: (context, ref, _) =>
-          builder(ref.watch(mornyeBlurEnabledProvider)),
+          builder(ref.watch(provider ?? mornyeBlurEnabledProvider)),
     );
   }
 
+  /// The bottom bar's Material frost, reused by a Material phone's header.
+  static const double _materialHeaderOpacity = 0.72;
+
   /// A pinned Mornye Neo phone header reads as the same frosted surface as the
-  /// bottom bar: the page's color at 72% over a blurred backdrop.
+  /// bottom bar: the page's color at the navigation tint over a blurred
+  /// backdrop.
   static Widget _headerSurface({
     required Color color,
+    required double opacity,
     required bool blurEnabled,
+    double opacityWithoutBlur = 1,
     required Widget child,
   }) {
-    final fill = ColoredBox(color: color.withValues(alpha: 0.72), child: child);
+    final fill = ColoredBox(
+      color: color.withValues(
+        alpha: blurEnabled ? opacity : opacityWithoutBlur,
+      ),
+      child: child,
+    );
     if (!blurEnabled) return fill;
     return ClipRect(
       child: BackdropFilter(
@@ -538,16 +550,24 @@ class AppSliverHeader extends StatelessWidget {
                                 begin: Alignment.topCenter,
                                 end: Alignment.bottomCenter,
                                 stops: const [0, 0.5, 1],
-                                // Over the blur, a light veil is enough to
-                                // keep the status icons legible; without it the
-                                // band needs more of the surface.
+                                // The blurred band carries the same tint as
+                                // the bottom bar, so both chrome edges read as
+                                // one material. Without blur it keeps the
+                                // stronger veil the status icons need.
                                 colors: blurEnabled
                                     ? [
                                         colorScheme.surface.withValues(
-                                          alpha: 0.62,
+                                          alpha:
+                                              MornyeNeoTheme.navigationOpacity(
+                                                context,
+                                              ),
                                         ),
                                         colorScheme.surface.withValues(
-                                          alpha: 0.34,
+                                          alpha:
+                                              MornyeNeoTheme.navigationOpacity(
+                                                context,
+                                              ) *
+                                              0.55,
                                         ),
                                         colorScheme.surface.withValues(
                                           alpha: 0,
@@ -580,10 +600,18 @@ class AppSliverHeader extends StatelessWidget {
       collapsedHeight: kToolbarHeight,
       floating: false,
       pinned: true,
-      backgroundColor: context.isMornye && !isDesktopPlatform
+      // A phone's header draws its own frost in the flexible space; a
+      // computer's header keeps the solid page color.
+      backgroundColor: !isDesktopPlatform
           ? Colors.transparent
           : colorScheme.surface,
       surfaceTintColor: Colors.transparent,
+      elevation: !isDesktopPlatform ? 0 : null,
+      scrolledUnderElevation: !isDesktopPlatform ? 0 : null,
+      // A clear bar would read as dark; the icons follow the page instead.
+      systemOverlayStyle: !isDesktopPlatform
+          ? _statusIconsOver(colorScheme.surface)
+          : null,
       automaticallyImplyLeading: false,
       leadingWidth: !showLeading
           ? null
@@ -742,27 +770,45 @@ class AppSliverHeader extends StatelessWidget {
                 );
           if (context.isMornye) {
             // A phone's pinned header is the bottom bar's frosted surface:
-            // the page's color at 72% over its blurred backdrop. A computer
-            // keeps its solid toolbar.
+            // the page's color at the navigation tint over its blurred
+            // backdrop. A computer keeps its solid toolbar.
             if (isDesktopPlatform) return bar;
             return _withBlurSetting(
               context,
               (blurEnabled) => _headerSurface(
                 color: colorScheme.surface,
+                opacity: MornyeNeoTheme.navigationOpacity(context),
                 blurEnabled: blurEnabled,
                 child: bar,
               ),
             );
           }
-          // Collapsed expressive bars sit on a container tone, like a
-          // scrolled-under app bar, and fade back to the surface on expand.
-          return ColoredBox(
-            color: Color.lerp(
-              colorScheme.surfaceContainer,
-              colorScheme.surface,
-              expandRatio,
-            )!,
-            child: bar,
+          // A Material phone's header uses the bottom bar's 72% frost; a
+          // computer keeps the scrolled-under container tone.
+          if (isDesktopPlatform) {
+            return ColoredBox(
+              color: Color.lerp(
+                colorScheme.surfaceContainer,
+                colorScheme.surface,
+                expandRatio,
+              )!,
+              child: bar,
+            );
+          }
+          return _withBlurSetting(
+            context,
+            (blurEnabled) => _headerSurface(
+              color: Color.lerp(
+                colorScheme.surfaceContainer,
+                colorScheme.surface,
+                expandRatio,
+              )!,
+              opacity: _materialHeaderOpacity,
+              opacityWithoutBlur: _materialHeaderOpacity,
+              blurEnabled: blurEnabled,
+              child: bar,
+            ),
+            provider: backdropBlurEnabledProvider,
           );
         },
       ),

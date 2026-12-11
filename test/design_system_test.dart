@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mornye_neo/l10n/app_localizations.dart';
 import 'package:mornye_neo/models/theme_settings.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
 import 'package:mornye_neo/theme/app_theme.dart';
 import 'package:mornye_neo/theme/app_tokens.dart';
 import 'package:mornye_neo/theme/mornye_neo_theme.dart';
@@ -555,6 +556,54 @@ void main() {
       );
       final bar = tester.widget<AppBar>(find.byType(AppBar));
       expect(bar.backgroundColor, Colors.transparent);
+    });
+
+    testWidgets('a Material phone header is frosted like the bottom bar', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(const Size(430, 932));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            deviceSupportsBackdropBlurProvider.overrideWithValue(true),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            home: MediaQuery(
+              data: const MediaQueryData(
+                size: Size(430, 932),
+                padding: EdgeInsets.only(top: 24),
+              ),
+              child: Scaffold(
+                body: CustomScrollView(
+                  slivers: [
+                    AppSliverHeader.page(title: 'Settings'),
+                    const SliverToBoxAdapter(child: SizedBox(height: 1200)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      final header = find.byType(AppSliverHeader);
+      expect(
+        find.descendant(of: header, matching: find.byType(BackdropFilter)),
+        findsWidgets,
+      );
+      // The same 72% surface the Material bottom bar fills with.
+      expect(
+        find.descendant(
+          of: header,
+          matching: find.byWidgetPredicate(
+            (widget) =>
+                widget is ColoredBox && (widget.color.a - 0.72).abs() < 0.001,
+          ),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('page variant shows a back button that pops the route', (

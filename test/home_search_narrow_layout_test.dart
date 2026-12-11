@@ -61,16 +61,17 @@ String _paintFingerprint(WidgetTester tester) {
 /// The Mornye Neo phone and tablet values were re-recorded for the reference
 /// phone's 20pt margin, 44pt search field and higher tab title, and the
 /// landscape phone again when the Mornye Neo header became frosted like the
-/// bottom bar.
+/// bottom bar. The Material phone and tablet values were re-recorded when
+/// their header took the bottom bar's 72% frost.
 /// A narrow layout must paint exactly these.
 /// A deliberate change to
 /// the phone rows records new values; the failure prints the fingerprint.
 const _baseFingerprints = {
-  'phone Material': '152e5fbdcdd38153b08a349c98478596075690cd',
+  'phone Material': 'a81d54e522a1b1435832daebf13780b8c2de9ae8',
   'phone Mornye Neo': 'f008b65658f6c8a0217ef44b3ecde1aac5af19e3',
-  'landscape phone Material': '10280c0c2cc677d4f370c96434ed346b0227e04c',
+  'landscape phone Material': '9911fd7619b96f9d4120074682c434d20e1ee80f',
   'landscape phone Mornye Neo': '0e238ed34d0a1b5818d7141d444c163cd5d72f01',
-  'portrait tablet Material': 'c78e3732b93d95f9d6ed4899bac5951e1e1b11ea',
+  'portrait tablet Material': '65eb0b4a410edb663c5789a073124facefbc97bb',
   'portrait tablet Mornye Neo': '1573b5896276ff17d9ee137dbb2e506b6f68c654',
   'narrow desktop window Material': 'f0a8223ed5ec3afc7945c27c9336383c64941d5f',
   'narrow desktop window Mornye Neo':

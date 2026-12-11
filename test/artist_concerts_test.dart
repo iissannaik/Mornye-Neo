@@ -4,12 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mornye_neo/l10n/l10n.dart';
 import 'package:mornye_neo/models/artist_concert.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
 import 'package:mornye_neo/screens/artist_concerts_screen.dart';
 import 'package:mornye_neo/screens/concert_detail_screen.dart';
 import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 import 'package:mornye_neo/utils/desktop_platform.dart';
 import 'package:mornye_neo/widgets/artist_concerts_button.dart';
 import 'package:mornye_neo/widgets/desktop/artist_album_sections.dart';
+import 'package:mornye_neo/widgets/frosted_header_surface.dart';
 import 'package:mornye_neo/widgets/mornye_neo_artist_header.dart';
 
 import 'support/tooltip_finder.dart';
@@ -135,6 +137,39 @@ void main() {
       },
     );
   }
+
+  testWidgets('the phone toolbar is the bottom bar\'s frost over the dates', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [deviceSupportsBackdropBlurProvider.overrideWithValue(true)],
+        child: MaterialApp(
+          theme: MornyeNeoTheme.build(Brightness.light),
+          localizationsDelegates: appLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: ArtistConcertsScreen(
+            artistName: 'Example Artist',
+            concerts: ArtistConcert.parseList([event()]),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final bar = tester.widget<SliverAppBar>(find.byType(SliverAppBar));
+    expect(bar.backgroundColor, Colors.transparent);
+    expect(
+      find.descendant(
+        of: find.byType(FrostedHeaderSurface),
+        matching: find.byType(BackdropFilter),
+      ),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets(
     'a Mornye Neo computer lists dates as quiet rows without date chips',

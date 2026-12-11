@@ -14,6 +14,7 @@ import 'package:mornye_neo/utils/desktop_platform.dart';
 import 'package:mornye_neo/utils/image_cache_utils.dart';
 import 'package:mornye_neo/widgets/album_detail_header.dart';
 import 'package:mornye_neo/widgets/cached_cover_image.dart';
+import 'package:mornye_neo/widgets/frosted_header_surface.dart';
 import 'package:mornye_neo/widgets/sliver_layout_info_builder.dart';
 
 /// Share the same artwork-derived dark surface while loading and after the
@@ -366,7 +367,9 @@ class MornyeNeoArtistHeader extends StatelessWidget {
             pinned: true,
             stretch: !MediaQuery.disableAnimationsOf(context),
             expandedHeight: expandedHeight - MediaQuery.paddingOf(context).top,
-            backgroundColor: surface,
+            // The phone bar gives its artwork up to the bottom bar's frost once
+            // it docks; a computer keeps its solid chrome.
+            backgroundColor: isDesktopPlatform ? surface : Colors.transparent,
             surfaceTintColor: Colors.transparent,
             leadingWidth: 64,
             leading: back,
@@ -397,63 +400,66 @@ class MornyeNeoArtistHeader extends StatelessWidget {
                       ),
                     ),
                   ),
-            flexibleSpace: FlexibleSpaceBar(
-              collapseMode: CollapseMode.pin,
-              stretchModes: const [StretchMode.zoomBackground],
-              background: Stack(
-                fit: StackFit.expand,
-                children: [
-                  _ArtistCollapsingArtwork(surface: surface, child: artwork),
-                  Align(
-                    alignment: Alignment.bottomCenter,
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        mornyePageMargin(),
-                        0,
-                        mornyePageMargin(),
-                        32,
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (badge != null)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 8),
-                              child: badge,
-                            ),
-                          ConstrainedBox(
-                            constraints: BoxConstraints(
-                              maxHeight: identityHeight,
-                            ),
-                            child: _buildIdentity(context),
-                          ),
-                          if (listeners != null) ...[
-                            const SizedBox(height: 7),
-                            Text(
-                              listeners!,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: Colors.white.withValues(alpha: 0.7),
+            flexibleSpace: DockedHeaderFrost(
+              color: surface,
+              child: FlexibleSpaceBar(
+                collapseMode: CollapseMode.pin,
+                stretchModes: const [StretchMode.zoomBackground],
+                background: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    _ArtistCollapsingArtwork(surface: surface, child: artwork),
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          mornyePageMargin(),
+                          0,
+                          mornyePageMargin(),
+                          32,
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (badge != null)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 8),
+                                child: badge,
                               ),
-                            ),
-                          ],
-                          if (actions.isNotEmpty) ...[
-                            const SizedBox(height: 16),
-                            SizedBox(
-                              height: 74,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                spacing: 24,
-                                children: actions,
+                            ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxHeight: identityHeight,
                               ),
+                              child: _buildIdentity(context),
                             ),
+                            if (listeners != null) ...[
+                              const SizedBox(height: 7),
+                              Text(
+                                listeners!,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: Colors.white.withValues(alpha: 0.7),
+                                ),
+                              ),
+                            ],
+                            if (actions.isNotEmpty) ...[
+                              const SizedBox(height: 16),
+                              SizedBox(
+                                height: 74,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  spacing: 24,
+                                  children: actions,
+                                ),
+                              ),
+                            ],
                           ],
-                        ],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           );

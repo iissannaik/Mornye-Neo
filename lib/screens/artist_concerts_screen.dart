@@ -18,6 +18,7 @@ import 'package:mornye_neo/widgets/desktop/artist_album_sections.dart';
 import 'package:mornye_neo/widgets/desktop/detail_header.dart';
 import 'package:mornye_neo/widgets/desktop/track_table.dart';
 import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/frosted_header_surface.dart';
 import 'package:mornye_neo/widgets/settings_group.dart';
 import 'package:mornye_neo/widgets/shelf_tile_ink.dart';
 
@@ -153,7 +154,15 @@ class _ArtistConcertsScreenState extends State<ArtistConcertsScreen> {
         slivers: [
           SliverAppBar(
             pinned: true,
+            backgroundColor: Colors.transparent,
             surfaceTintColor: Colors.transparent,
+            scrolledUnderElevation: 0,
+            // The phone toolbar is the bottom bar's frost over the dates
+            // scrolling beneath it.
+            flexibleSpace: FrostedHeaderSurface(
+              color: scheme.surface,
+              child: const SizedBox.expand(),
+            ),
             leadingWidth: 64,
             leading: Padding(
               padding: const EdgeInsetsDirectional.only(start: 12),

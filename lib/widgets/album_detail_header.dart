@@ -23,6 +23,7 @@ import 'package:mornye_neo/widgets/app_icon_button.dart';
 import 'package:mornye_neo/widgets/expressive_button.dart';
 import 'package:mornye_neo/widgets/expressive_button_group.dart';
 import 'package:mornye_neo/widgets/expressive_icon_button.dart';
+import 'package:mornye_neo/widgets/frosted_header_surface.dart';
 import 'package:mornye_neo/utils/adaptive_layout.dart';
 import 'package:mornye_neo/utils/desktop_platform.dart';
 import 'package:mornye_neo/widgets/desktop/compact_menu.dart'
@@ -212,9 +213,17 @@ class AlbumDetailHeader extends StatelessWidget {
     );
     Widget toolbar({bool collapsed = true}) => SliverAppBar(
       pinned: true,
-      backgroundColor: collapsed ? scheme.surface : Colors.transparent,
+      backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
       scrolledUnderElevation: 0,
+      // Once the page docks under the toolbar, the bar is the bottom bar's
+      // frost; while the cover is still on screen it stays clear.
+      flexibleSpace: collapsed
+          ? FrostedHeaderSurface(
+              color: scheme.surface,
+              child: const SizedBox.expand(),
+            )
+          : null,
       title: headerToolbarTitle(
         showTitleListenable,
         showTitleInAppBar,
@@ -449,7 +458,9 @@ class AlbumDetailHeader extends StatelessWidget {
       expandedHeight: expandedHeight,
       pinned: true,
       stretch: true,
-      backgroundColor: backgroundColor ?? headerScheme.surface,
+      backgroundColor: isDesktopPlatform
+          ? (backgroundColor ?? headerScheme.surface)
+          : Colors.transparent,
       surfaceTintColor: Colors.transparent,
       title: headerToolbarTitle(
         showTitleListenable,
@@ -590,7 +601,13 @@ class AlbumDetailHeader extends StatelessWidget {
           // One Stack either way, so docking keeps the bar's subtree.
           return Stack(
             fit: StackFit.expand,
-            children: [bar, if (rise > 0) sheet],
+            children: [
+              DockedHeaderFrost(
+                color: backgroundColor ?? headerScheme.surface,
+                child: bar,
+              ),
+              if (rise > 0) sheet,
+            ],
           );
         },
       ),

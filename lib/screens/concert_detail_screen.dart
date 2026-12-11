@@ -26,6 +26,7 @@ import 'package:mornye_neo/widgets/desktop/detail_header.dart';
 import 'package:mornye_neo/widgets/desktop/track_table.dart';
 import 'package:mornye_neo/widgets/error_card.dart';
 import 'package:mornye_neo/widgets/expressive_button.dart';
+import 'package:mornye_neo/widgets/frosted_header_surface.dart';
 import 'package:mornye_neo/widgets/mornye_neo_squircle_border.dart';
 import 'package:mornye_neo/widgets/settings_group.dart';
 import 'package:mornye_neo/widgets/shelf_tile_ink.dart';
@@ -184,8 +185,13 @@ class _ConcertDetailScreenState extends State<ConcertDetailScreen> {
           slivers: [
             SliverAppBar(
               pinned: true,
-              backgroundColor: top,
+              backgroundColor: Colors.transparent,
               surfaceTintColor: Colors.transparent,
+              scrolledUnderElevation: 0,
+              flexibleSpace: FrostedHeaderSurface(
+                color: top,
+                child: const SizedBox.expand(),
+              ),
               leadingWidth: 64,
               leading: Padding(
                 padding: const EdgeInsetsDirectional.only(start: 12),
@@ -719,7 +725,13 @@ class _ConcertDetailScreenState extends State<ConcertDetailScreen> {
         slivers: [
           SliverAppBar(
             pinned: true,
-            backgroundColor: scheme.surface,
+            backgroundColor: Colors.transparent,
+            surfaceTintColor: Colors.transparent,
+            scrolledUnderElevation: 0,
+            flexibleSpace: FrostedHeaderSurface(
+              color: scheme.surface,
+              child: const SizedBox.expand(),
+            ),
             actions: [
               Builder(
                 builder: (context) => AppIconButton(

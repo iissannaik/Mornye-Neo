@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 import 'package:mornye_neo/widgets/error_card.dart';
+import 'package:mornye_neo/widgets/frosted_header_surface.dart';
 import 'package:mornye_neo/widgets/mornye_neo_artist_header.dart';
 import 'package:mornye_neo/widgets/album_detail_header.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -385,54 +386,58 @@ class _ArtistLoadingScaffold extends StatelessWidget {
           SliverAppBar(
             expandedHeight: 420,
             pinned: true,
-            backgroundColor: colorScheme.surface,
+            backgroundColor: Colors.transparent,
             surfaceTintColor: Colors.transparent,
-            flexibleSpace: FlexibleSpaceBar(
-              collapseMode: CollapseMode.none,
-              background: Stack(
-                fit: StackFit.expand,
-                children: [
-                  image,
-                  Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Colors.black.withValues(alpha: 0.3),
-                          Colors.black.withValues(alpha: 0.7),
-                          isDark
-                              ? colorScheme.surface
-                              : Colors.black.withValues(alpha: 0.85),
-                        ],
-                        stops: const [0.0, 0.5, 0.75, 1.0],
+            scrolledUnderElevation: 0,
+            flexibleSpace: DockedHeaderFrost(
+              color: colorScheme.surface,
+              child: FlexibleSpaceBar(
+                collapseMode: CollapseMode.none,
+                background: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    image,
+                    Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.transparent,
+                            Colors.black.withValues(alpha: 0.3),
+                            Colors.black.withValues(alpha: 0.7),
+                            isDark
+                                ? colorScheme.surface
+                                : Colors.black.withValues(alpha: 0.85),
+                          ],
+                          stops: const [0.0, 0.5, 0.75, 1.0],
+                        ),
                       ),
                     ),
-                  ),
-                  Positioned(
-                    left: 16 + edgeInset,
-                    right: 16 + edgeInset,
-                    bottom: 16,
-                    child: Text(
-                      artistName,
-                      style: Theme.of(context).textTheme.headlineLarge
-                          ?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                            shadows: [
-                              Shadow(
-                                offset: const Offset(0, 1),
-                                blurRadius: 4,
-                                color: Colors.black.withValues(alpha: 0.5),
-                              ),
-                            ],
-                          ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                    Positioned(
+                      left: 16 + edgeInset,
+                      right: 16 + edgeInset,
+                      bottom: 16,
+                      child: Text(
+                        artistName,
+                        style: Theme.of(context).textTheme.headlineLarge
+                            ?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                              shadows: [
+                                Shadow(
+                                  offset: const Offset(0, 1),
+                                  blurRadius: 4,
+                                  color: Colors.black.withValues(alpha: 0.5),
+                                ),
+                              ],
+                            ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
             leadingWidth: kToolbarHeight + edgeInset,

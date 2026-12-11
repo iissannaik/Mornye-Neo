@@ -27,6 +27,7 @@ import 'package:mornye_neo/widgets/app_icon_button.dart';
 import 'package:mornye_neo/widgets/app_loading_indicator.dart';
 import 'package:mornye_neo/widgets/expressive_button.dart';
 import 'package:mornye_neo/widgets/extension_icon_image.dart';
+import 'package:mornye_neo/widgets/frosted_header_surface.dart';
 
 class ExtensionDetailsScreen extends ConsumerStatefulWidget {
   final RepoExtension extension;
@@ -501,40 +502,50 @@ class _ExtensionDetailsScreenState
       expandedHeight: 200,
       pinned: true,
       stretch: true,
-      backgroundColor: colorScheme.surface,
+      // The phone header is the bottom bar's frost; the page's color would
+      // otherwise stay opaque as the details scroll under it.
+      backgroundColor: isDesktopPlatform
+          ? colorScheme.surface
+          : Colors.transparent,
       surfaceTintColor: Colors.transparent,
-      flexibleSpace: FlexibleSpaceBar(
-        background: Center(
-          child: Padding(
-            padding: const EdgeInsets.only(top: kToolbarHeight),
-            child: Container(
-              width: 100,
-              height: 100,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
-                color: colorScheme.surfaceContainerHighest,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.1),
-                    blurRadius: 16,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(24),
-                child: ext.iconUrl != null && ext.iconUrl!.isNotEmpty
-                    ? Image(
-                        image: ExtensionIconImage(
-                          NetworkImage(ext.iconUrl!),
-                          extent: (100 * MediaQuery.devicePixelRatioOf(context))
-                              .ceil(),
-                        ),
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) =>
-                            _buildFallbackIcon(ext, colorScheme, 50),
-                      )
-                    : _buildFallbackIcon(ext, colorScheme, 50),
+      scrolledUnderElevation: 0,
+      elevation: 0,
+      flexibleSpace: FrostedHeaderSurface(
+        color: colorScheme.surface,
+        child: FlexibleSpaceBar(
+          background: Center(
+            child: Padding(
+              padding: const EdgeInsets.only(top: kToolbarHeight),
+              child: Container(
+                width: 100,
+                height: 100,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(24),
+                  color: colorScheme.surfaceContainerHighest,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.1),
+                      blurRadius: 16,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: ext.iconUrl != null && ext.iconUrl!.isNotEmpty
+                      ? Image(
+                          image: ExtensionIconImage(
+                            NetworkImage(ext.iconUrl!),
+                            extent:
+                                (100 * MediaQuery.devicePixelRatioOf(context))
+                                    .ceil(),
+                          ),
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) =>
+                              _buildFallbackIcon(ext, colorScheme, 50),
+                        )
+                      : _buildFallbackIcon(ext, colorScheme, 50),
+                ),
               ),
             ),
           ),

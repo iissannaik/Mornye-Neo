@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mornye_neo/l10n/app_localizations.dart';
 import 'package:mornye_neo/providers/extension_provider.dart';
 import 'package:mornye_neo/providers/repo_provider.dart';
+import 'package:mornye_neo/providers/runtime_profile_provider.dart';
 import 'package:mornye_neo/screens/repo/extension_details_screen.dart';
 import 'package:mornye_neo/screens/repo/repositories_screen.dart';
 import 'package:mornye_neo/screens/repo_tab.dart';
@@ -524,5 +525,41 @@ void main() {
         await tester.pumpWidget(const SizedBox.shrink());
       });
     }
+
+    testWidgets('$style store details header is frosted like the bottom bar', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(800, 1600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            repoProvider.overrideWith(_Repo.new),
+            deviceSupportsBackdropBlurProvider.overrideWithValue(true),
+          ],
+          child: MaterialApp(
+            theme: mornye
+                ? MornyeNeoTheme.build(Brightness.light)
+                : AppTheme.light(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: ExtensionDetailsScreen(extension: _sources.first),
+          ),
+        ),
+      );
+      await _settle(tester);
+
+      final bar = tester.widget<SliverAppBar>(find.byType(SliverAppBar));
+      expect(bar.backgroundColor, Colors.transparent);
+      expect(
+        find.descendant(
+          of: find.byType(SliverAppBar),
+          matching: find.byType(BackdropFilter),
+        ),
+        findsOneWidget,
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
   }
 }

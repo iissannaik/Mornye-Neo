@@ -14,6 +14,7 @@ import 'package:mornye_neo/theme/mornye_neo_icons.dart';
 import 'package:mornye_neo/widgets/mornye_neo_artist_header.dart';
 import 'package:mornye_neo/widgets/mornye_neo_chrome.dart';
 import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/frosted_header_surface.dart';
 import 'package:mornye_neo/utils/album_track_metadata.dart';
 import 'package:mornye_neo/theme/cover_palette.dart';
 import 'package:mornye_neo/widgets/app_bottom_sheet.dart';

@@ -422,200 +422,178 @@ extension _ArtistScreenSections on _ArtistScreenState {
       expandedHeight: hasDiscography ? 420 : 380,
       pinned: true,
       stretch: true,
-      backgroundColor: colorScheme.surface,
+      backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
       title: toolbarTitle,
-      flexibleSpace: FlexibleSpaceBar(
-        collapseMode: CollapseMode.none,
-        background: Stack(
-          fit: StackFit.expand,
-          children: [
-            if (hasMotionBanner)
-              MotionHeaderBanner(
-                videoUrl: headerVideoUrl!,
-                fallback: hasValidImage
-                    ? DownloadableCover(
-                        coverUrl: imageUrl,
-                        baseName: widget.artistName,
-                        child: CachedCoverImage(
-                          imageUrl: imageUrl!,
-                          fit: BoxFit.cover,
-                          alignment: Alignment.topCenter,
-                          memCacheWidth: 800,
-                          placeholder: (context, url) => Container(
-                            color: colorScheme.surfaceContainerHighest,
-                          ),
-                          errorWidget: (context, url, error) => Container(
-                            color: colorScheme.surfaceContainerHighest,
-                            child: Icon(
-                              Icons.person,
-                              size: 80,
-                              color: colorScheme.onSurfaceVariant,
+      flexibleSpace: DockedHeaderFrost(
+        color: colorScheme.surface,
+        child: FlexibleSpaceBar(
+          collapseMode: CollapseMode.none,
+          background: Stack(
+            fit: StackFit.expand,
+            children: [
+              if (hasMotionBanner)
+                MotionHeaderBanner(
+                  videoUrl: headerVideoUrl!,
+                  fallback: hasValidImage
+                      ? DownloadableCover(
+                          coverUrl: imageUrl,
+                          baseName: widget.artistName,
+                          child: CachedCoverImage(
+                            imageUrl: imageUrl!,
+                            fit: BoxFit.cover,
+                            alignment: Alignment.topCenter,
+                            memCacheWidth: 800,
+                            placeholder: (context, url) => Container(
+                              color: colorScheme.surfaceContainerHighest,
+                            ),
+                            errorWidget: (context, url, error) => Container(
+                              color: colorScheme.surfaceContainerHighest,
+                              child: Icon(
+                                Icons.person,
+                                size: 80,
+                                color: colorScheme.onSurfaceVariant,
+                              ),
                             ),
                           ),
+                        )
+                      : Container(
+                          color: colorScheme.surfaceContainerHighest,
+                          child: Icon(
+                            Icons.person,
+                            size: 80,
+                            color: colorScheme.onSurfaceVariant,
+                          ),
                         ),
-                      )
-                    : Container(
-                        color: colorScheme.surfaceContainerHighest,
-                        child: Icon(
-                          Icons.person,
-                          size: 80,
-                          color: colorScheme.onSurfaceVariant,
-                        ),
+                )
+              else if (hasValidImage)
+                DownloadableCover(
+                  coverUrl: imageUrl,
+                  baseName: widget.artistName,
+                  child: CachedCoverImage(
+                    imageUrl: imageUrl!,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.topCenter,
+                    memCacheWidth: 800,
+                    placeholder: (context, url) =>
+                        Container(color: colorScheme.surfaceContainerHighest),
+                    errorWidget: (context, url, error) => Container(
+                      color: colorScheme.surfaceContainerHighest,
+                      child: Icon(
+                        Icons.person,
+                        size: 80,
+                        color: colorScheme.onSurfaceVariant,
                       ),
-              )
-            else if (hasValidImage)
-              DownloadableCover(
-                coverUrl: imageUrl,
-                baseName: widget.artistName,
-                child: CachedCoverImage(
-                  imageUrl: imageUrl!,
-                  fit: BoxFit.cover,
-                  alignment: Alignment.topCenter,
-                  memCacheWidth: 800,
-                  placeholder: (context, url) =>
-                      Container(color: colorScheme.surfaceContainerHighest),
-                  errorWidget: (context, url, error) => Container(
-                    color: colorScheme.surfaceContainerHighest,
-                    child: Icon(
-                      Icons.person,
-                      size: 80,
-                      color: colorScheme.onSurfaceVariant,
                     ),
                   ),
+                )
+              else
+                Container(
+                  color: colorScheme.surfaceContainerHighest,
+                  child: Icon(
+                    Icons.person,
+                    size: 80,
+                    color: colorScheme.onSurfaceVariant,
+                  ),
                 ),
-              )
-            else
               Container(
-                color: colorScheme.surfaceContainerHighest,
-                child: Icon(
-                  Icons.person,
-                  size: 80,
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              ),
-            Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    headerScheme.surface.withValues(alpha: 0),
-                    headerScheme.surface.withValues(alpha: 0.35),
-                    headerScheme.surface.withValues(alpha: 0.75),
-                    headerScheme.surface,
-                  ],
-                  stops: const [0.0, 0.5, 0.75, 1.0],
-                ),
-              ),
-            ),
-            Positioned(
-              left: 16 + edgeInset,
-              right: 16 + edgeInset,
-              bottom: 16,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (_concerts.isNotEmpty && !isSelectionMode) ...[
-                          _concertsButton(),
-                          const SizedBox(height: 8),
-                        ],
-                        Text(
-                          widget.artistName,
-                          style: Theme.of(context).textTheme.headlineLarge
-                              ?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: headerScheme.onSurface,
-                              ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        if (listenersText != null) ...[
-                          const SizedBox(height: 4),
-                          Text(
-                            listenersText,
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(
-                                  color: headerScheme.onSurfaceVariant,
-                                ),
-                          ),
-                        ],
-                      ],
-                    ),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      headerScheme.surface.withValues(alpha: 0),
+                      headerScheme.surface.withValues(alpha: 0.35),
+                      headerScheme.surface.withValues(alpha: 0.75),
+                      headerScheme.surface,
+                    ],
+                    stops: const [0.0, 0.5, 0.75, 1.0],
                   ),
-                  if (!isSelectionMode) ...[
-                    const SizedBox(width: 12),
-                    if (materialExpressiveEnabled(context))
-                      // Favourite morphs to a square while selected, and the
-                      // pair squishes like a button group when pressed.
-                      ExpressiveButtonGroup(
-                        slotWidth: 52,
+                ),
+              ),
+              Positioned(
+                left: 16 + edgeInset,
+                right: 16 + edgeInset,
+                bottom: 16,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          ExpressiveIconButton(
-                            onPressed: () => _toggleFavoriteArtist(context),
-                            icon: Icon(
-                              isFavoriteArtist
-                                  ? Icons.favorite
-                                  : Icons.favorite_border,
-                            ),
-                            selected: isFavoriteArtist,
-                            size: 52,
-                            iconSize: 26,
-                            backgroundColor: headerScheme.primaryContainer,
-                            foregroundColor: isFavoriteArtist
-                                ? headerScheme.error
-                                : headerScheme.onPrimaryContainer,
-                            tooltip: isFavoriteArtist
-                                ? context.l10n.artistOptionRemoveFromFavorites
-                                : context.l10n.artistOptionAddToFavorites,
+                          if (_concerts.isNotEmpty && !isSelectionMode) ...[
+                            _concertsButton(),
+                            const SizedBox(height: 8),
+                          ],
+                          Text(
+                            widget.artistName,
+                            style: Theme.of(context).textTheme.headlineLarge
+                                ?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: headerScheme.onSurface,
+                                ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          if (hasDiscography)
+                          if (listenersText != null) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              listenersText,
+                              style: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(
+                                    color: headerScheme.onSurfaceVariant,
+                                  ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    if (!isSelectionMode) ...[
+                      const SizedBox(width: 12),
+                      if (materialExpressiveEnabled(context))
+                        // Favourite morphs to a square while selected, and the
+                        // pair squishes like a button group when pressed.
+                        ExpressiveButtonGroup(
+                          slotWidth: 52,
+                          children: [
                             ExpressiveIconButton(
-                              onPressed: () => _showDiscographyOptions(
-                                context,
-                                colorScheme,
-                                albums,
+                              onPressed: () => _toggleFavoriteArtist(context),
+                              icon: Icon(
+                                isFavoriteArtist
+                                    ? Icons.favorite
+                                    : Icons.favorite_border,
                               ),
-                              icon: const Icon(Icons.download_rounded),
+                              selected: isFavoriteArtist,
                               size: 52,
                               iconSize: 26,
                               backgroundColor: headerScheme.primaryContainer,
-                              foregroundColor: headerScheme.onPrimaryContainer,
-                              tooltip: context.l10n.discographyDownload,
+                              foregroundColor: isFavoriteArtist
+                                  ? headerScheme.error
+                                  : headerScheme.onPrimaryContainer,
+                              tooltip: isFavoriteArtist
+                                  ? context.l10n.artistOptionRemoveFromFavorites
+                                  : context.l10n.artistOptionAddToFavorites,
                             ),
-                        ],
-                      )
-                    else ...[
-                      Container(
-                        width: 52,
-                        height: 52,
-                        decoration: BoxDecoration(
-                          color: headerScheme.primaryContainer,
-                          shape: BoxShape.circle,
-                        ),
-                        child: AppIconButton(
-                          onPressed: () => _toggleFavoriteArtist(context),
-                          icon: Icon(
-                            isFavoriteArtist
-                                ? Icons.favorite
-                                : Icons.favorite_border,
-                            size: 26,
-                          ),
-                          color: isFavoriteArtist
-                              ? headerScheme.error
-                              : headerScheme.onPrimaryContainer,
-                          tooltip: isFavoriteArtist
-                              ? context.l10n.artistOptionRemoveFromFavorites
-                              : context.l10n.artistOptionAddToFavorites,
-                        ),
-                      ),
-                      if (hasDiscography) ...[
-                        const SizedBox(width: 12),
+                            if (hasDiscography)
+                              ExpressiveIconButton(
+                                onPressed: () => _showDiscographyOptions(
+                                  context,
+                                  colorScheme,
+                                  albums,
+                                ),
+                                icon: const Icon(Icons.download_rounded),
+                                size: 52,
+                                iconSize: 26,
+                                backgroundColor: headerScheme.primaryContainer,
+                                foregroundColor:
+                                    headerScheme.onPrimaryContainer,
+                                tooltip: context.l10n.discographyDownload,
+                              ),
+                          ],
+                        )
+                      else ...[
                         Container(
                           width: 52,
                           height: 52,
@@ -624,25 +602,54 @@ extension _ArtistScreenSections on _ArtistScreenState {
                             shape: BoxShape.circle,
                           ),
                           child: AppIconButton(
-                            onPressed: () => _showDiscographyOptions(
-                              context,
-                              colorScheme,
-                              albums,
+                            onPressed: () => _toggleFavoriteArtist(context),
+                            icon: Icon(
+                              isFavoriteArtist
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
+                              size: 26,
                             ),
-                            icon: const Icon(Icons.download_rounded, size: 26),
-                            color: headerScheme.onPrimaryContainer,
-                            tooltip: context.l10n.discographyDownload,
+                            color: isFavoriteArtist
+                                ? headerScheme.error
+                                : headerScheme.onPrimaryContainer,
+                            tooltip: isFavoriteArtist
+                                ? context.l10n.artistOptionRemoveFromFavorites
+                                : context.l10n.artistOptionAddToFavorites,
                           ),
                         ),
+                        if (hasDiscography) ...[
+                          const SizedBox(width: 12),
+                          Container(
+                            width: 52,
+                            height: 52,
+                            decoration: BoxDecoration(
+                              color: headerScheme.primaryContainer,
+                              shape: BoxShape.circle,
+                            ),
+                            child: AppIconButton(
+                              onPressed: () => _showDiscographyOptions(
+                                context,
+                                colorScheme,
+                                albums,
+                              ),
+                              icon: const Icon(
+                                Icons.download_rounded,
+                                size: 26,
+                              ),
+                              color: headerScheme.onPrimaryContainer,
+                              tooltip: context.l10n.discographyDownload,
+                            ),
+                          ),
+                        ],
                       ],
                     ],
                   ],
-                ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
+          stretchModes: const [StretchMode.zoomBackground],
         ),
-        stretchModes: const [StretchMode.zoomBackground],
       ),
       leadingWidth: kToolbarHeight + edgeInset,
       leading: Padding(

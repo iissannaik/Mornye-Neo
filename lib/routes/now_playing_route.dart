@@ -63,6 +63,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     this.bottomNavOverlay,
     this.initialCoverTarget,
     this.materialFullBleedMorph = false,
+    this.materialFullBleedBackdrop,
     this.materialFullBleedCover,
     this.materialFullBleedFadeStart = 0.58,
     this.materialFullBleedWholeCover = false,
@@ -119,6 +120,11 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   /// Whether Material full-screen artwork is active and should morph inside
   /// the sheet behind the AppBar and controls instead of as a foreground Hero.
   final bool materialFullBleedMorph;
+
+  /// Blurred full-screen artwork backdrop rendered behind [materialFullBleedCover]
+  /// throughout the morph so the lower half blooms smoothly instead of turning
+  /// flat black until the route settles.
+  final WidgetBuilder? materialFullBleedBackdrop;
 
   /// Artwork widget rendered inside the sheet when [materialFullBleedMorph] is
   /// true.
@@ -202,10 +208,10 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   static double materialCoverRadius = 20.0;
 
   /// Smooth translucency ramp for the morphing sheet and bottom nav bar:
-  /// starts at the exact resting 0.72 alpha and eases to 1.0 in sync with
-  /// [surfaceColorBlend].
-  static double surfaceAlpha(double open) =>
-      lerpDouble(0.72, 1.0, surfaceColorBlend(open))!;
+  /// starts at the exact resting 0.72 alpha when backdrop blur is enabled and
+  /// eases to 1.0 in sync with [surfaceColorBlend].
+  static double surfaceAlpha(double open, {required bool blurEnabled}) =>
+      blurEnabled ? lerpDouble(0.72, 1.0, surfaceColorBlend(open))! : 1.0;
 
   /// Whether [context] is inside a live upward-drag preview that renders its
   /// own floating morphing cover (so the page hides its static artwork slot
@@ -214,6 +220,14 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       context
           .dependOnInheritedWidgetOfExactType<NowPlayingPreviewScope>()
           ?.hideArtwork ??
+      false;
+
+  /// True only on frames where [NowPlayingRoute] is actively painting both the
+  /// opaque morphing sheet and the in-sheet full-bleed cover.
+  static bool hidesFullBleedBackdrop(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<_NowPlayingMorphScope>()
+          ?.inSheetFullBleed ??
       false;
 
   /// How much of the mini-player header shows at [open] (0 = mini, 1 = full).
@@ -248,12 +262,21 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   static double morphScrimAlpha(double open) =>
       _morphScrim * open.clamp(0.0, 1.0);
 
+  /// Smoothly blooms the full-screen blurred artwork backdrop across the
+  /// morphing sheet early (8% -> 56%) so the lower half stays rich and
+  /// colorful throughout upward drags, downward drags, and back gestures.
+  static double fullBackdropOpacity(double open) =>
+      Curves.easeInOut.transform(((open - 0.08) / 0.48).clamp(0.0, 1.0));
+
   /// Renders the single full-bleed Material album cover inside the morphing
   /// sheet (behind the AppBar and controls, clipped to the sheet's top
-  /// corners), smoothly morphing from [miniArtwork] to [targetRect] with
-  /// rounded corners flattening 12 -> 0 and a soft bottom gradient fade.
+  /// corners). Width and height expand together on an ease-out curve over the
+  /// first 82% so the artwork keeps balanced proportions, stays flush
+  /// edge-to-edge on small downward pulls / back gestures, flattens its
+  /// corners 12 -> 0, and melts smoothly into the blurred backdrop below.
   static Widget buildFullBleedMorphCover({
     required Rect bounds,
+    required double miniTop,
     required Rect miniArtwork,
     required Rect targetRect,
     required double open,
@@ -262,10 +285,24 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     Key? coverKey,
   }) {
     final p = open.clamp(0.0, 1.0);
-    final rect = Rect.lerp(miniArtwork, targetRect, p)!.shift(-bounds.topLeft);
-    final radius = lerpDouble(12.0, 0.0, Curves.easeOut.transform(p))!;
+    final sizeT = Curves.easeOut.transform((p / 0.82).clamp(0.0, 1.0));
+    final left = lerpDouble(miniArtwork.left, targetRect.left, sizeT)!;
+    final right = lerpDouble(miniArtwork.right, targetRect.right, sizeT)!;
+    final topInset = lerpDouble(
+      miniArtwork.top - miniTop,
+      targetRect.top,
+      sizeT,
+    )!;
+    final height = lerpDouble(miniArtwork.height, targetRect.height, sizeT)!;
+    final rect = Rect.fromLTWH(
+      left - bounds.left,
+      topInset,
+      right - left,
+      height,
+    );
+    final radius = lerpDouble(12.0, 0.0, sizeT)!;
     final bottomFade = Curves.easeInOut.transform(
-      ((p - 0.25) / 0.60).clamp(0.0, 1.0),
+      ((p - 0.12) / 0.45).clamp(0.0, 1.0),
     );
     final topScrim = 0.28 * fullContentOpacity(p);
     Widget art = child;
@@ -547,8 +584,10 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   ({Rect surface, Rect artwork})? _cachedMiniGeometry;
   Size? _cachedMiniSize;
   Rect? _lastSurfaceBounds;
+  Widget? _cachedFullBleedBackdrop;
   _PlayerBackGesture? _backGesture;
   bool _backGestureActive = false;
+  bool _backUserGesture = false;
   bool _dragUserGesture = false;
   ({Rect bounds, Widget child, bool fullBleed})? Function()? readArtwork;
 
@@ -804,6 +843,10 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     }
     if (_dragUserGesture) {
       _dragUserGesture = false;
+      navigator?.didStopUserGesture();
+    }
+    if (_backUserGesture) {
+      _backUserGesture = false;
       navigator?.didStopUserGesture();
     }
     // A route removed while it moves never reports that it stopped.
@@ -1311,8 +1354,13 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     _dragGeneration++;
     _backGestureActive = true;
     _interactiveTransition = true;
-    navigator?.didStartUserGesture();
+    moving.value = true;
+    if (!materialFullBleedMorph) {
+      _backUserGesture = true;
+      navigator?.didStartUserGesture();
+    }
     _updateBackGesture(event);
+    _syncMorphProgress();
     changedInternalState();
     return true;
   }
@@ -1334,9 +1382,14 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       // Another route arrived during the gesture; the player stays open.
       _clearDismiss();
       _interactiveTransition = false;
+      moving.value = false;
       controller?.value = 1;
+      _syncMorphProgress();
     }
-    navigator?.didStopUserGesture();
+    if (_backUserGesture) {
+      _backUserGesture = false;
+      navigator?.didStopUserGesture();
+    }
   }
 
   void _clearDismiss() {
@@ -1353,13 +1406,18 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
   void _cancelBackGesture() {
     if (!_backGestureActive) return;
     _backGestureActive = false;
-    navigator?.didStopUserGesture();
+    if (_backUserGesture) {
+      _backUserGesture = false;
+      navigator?.didStopUserGesture();
+    }
     if (!isActive) return;
     final generation = _dragGeneration;
     void finish() {
       if (generation != _dragGeneration || !isCurrent) return;
       _clearDismiss();
       _interactiveTransition = false;
+      moving.value = false;
+      _syncMorphProgress();
       changedInternalState();
     }
 
@@ -1407,6 +1465,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     var cornerRadius = 0.0;
     Widget? cover;
     Widget? handover;
+    Widget? fullBleedBackdropLayer;
     Widget? fullBleedLayer;
     Widget? navOverlay;
     Widget? buildNavIconsOverlay(double open) {
@@ -1432,8 +1491,41 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
       );
     }
 
+    Widget? buildFullBleedBackdropLayer(Rect sheetBounds, double open) {
+      if (!materialFullBleedMorph ||
+          materialFullBleedBackdrop == null ||
+          open >= 0.999 ||
+          !(showsFullBleedArtwork?.call() ?? true)) {
+        return null;
+      }
+      final opacity = fullBackdropOpacity(open);
+      if (opacity <= 0.001) return null;
+      final backdrop = _cachedFullBleedBackdrop ??= RepaintBoundary(
+        child: materialFullBleedBackdrop!(context),
+      );
+      return OverflowBox(
+        alignment: Alignment.topLeft,
+        minWidth: size.width,
+        maxWidth: size.width,
+        minHeight: size.height,
+        maxHeight: size.height,
+        child: Opacity(
+          opacity: opacity,
+          child: Transform.scale(
+            scale: sheetBounds.width / size.width,
+            alignment: Alignment.topLeft,
+            filterQuality: sheetBounds.width == size.width
+                ? null
+                : FilterQuality.low,
+            child: backdrop,
+          ),
+        ),
+      );
+    }
+
     Widget? buildFullBleedLayer(
       Rect sheetBounds,
+      double miniTop,
       Rect miniArtwork,
       double open,
     ) {
@@ -1454,6 +1546,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
           );
       return buildFullBleedMorphCover(
         bounds: sheetBounds,
+        miniTop: miniTop,
         miniArtwork: miniArtwork,
         targetRect: fullTarget,
         open: open,
@@ -1487,12 +1580,20 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
               Theme.of(context).colorScheme.surface,
               surfaceColorBlend(open),
             )!;
-      sheetAlpha = context.isMornye ? 1.0 : surfaceAlpha(open);
+      sheetAlpha = context.isMornye
+          ? 1.0
+          : surfaceAlpha(open, blurEnabled: miniBlurEnabled);
       pageOpacity = fullSurfaceOpacity(open);
-      if (open > 0) {
-        fullBleedLayer = buildFullBleedLayer(bounds, target.artwork, open);
-        navOverlay = buildNavIconsOverlay(open);
+      fullBleedLayer = buildFullBleedLayer(
+        bounds,
+        target.surface.top,
+        target.artwork,
+        open,
+      );
+      if (fullBleedLayer != null) {
+        fullBleedBackdropLayer = buildFullBleedBackdropLayer(bounds, open);
       }
+      navOverlay = buildNavIconsOverlay(open);
       if (miniPlayerHeader != null) {
         final headerOpacity = handoverBarOpacity(open);
         if (headerOpacity > 0) {
@@ -1537,10 +1638,18 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
           ? 0.0
           : context.isMornye
           ? 1.0
-          : surfaceAlpha(open);
+          : surfaceAlpha(open, blurEnabled: miniBlurEnabled);
       pageOpacity = fullSurfaceOpacity(open);
       if (!waitFirstFrame) {
-        fullBleedLayer = buildFullBleedLayer(bounds, _openFrom!.artwork, open);
+        fullBleedLayer = buildFullBleedLayer(
+          bounds,
+          _openFrom!.surface.top,
+          _openFrom!.artwork,
+          open,
+        );
+        if (fullBleedLayer != null) {
+          fullBleedBackdropLayer = buildFullBleedBackdropLayer(bounds, open);
+        }
         navOverlay = buildNavIconsOverlay(open);
       }
       if (!waitFirstFrame && miniPlayerHeader != null) {
@@ -1611,26 +1720,30 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
           surfaceColor: surfaceColor,
           sheetAlpha: sheetAlpha,
           pageOpacity: pageOpacity,
+          fullBleedBackdropLayer: fullBleedBackdropLayer,
           fullBleedLayer: fullBleedLayer,
           navOverlay: navOverlay,
           child: SlideTransition(
             position: position,
             child: FadeTransition(
               opacity: fade,
-              child: KeyedSubtree(
-                key: _pageRootKey,
-                child: context.isMornye
-                    ? ClipRRect(
-                        key: const ValueKey('player-slide-corners'),
-                        clipBehavior: cornerRadius > 0
-                            ? Clip.antiAlias
-                            : Clip.none,
-                        borderRadius: BorderRadius.vertical(
-                          top: Radius.circular(cornerRadius),
-                        ),
-                        child: child,
-                      )
-                    : child,
+              child: _NowPlayingMorphScope(
+                inSheetFullBleed: bounds != null && fullBleedLayer != null,
+                child: KeyedSubtree(
+                  key: _pageRootKey,
+                  child: context.isMornye
+                      ? ClipRRect(
+                          key: const ValueKey('player-slide-corners'),
+                          clipBehavior: cornerRadius > 0
+                              ? Clip.antiAlias
+                              : Clip.none,
+                          borderRadius: BorderRadius.vertical(
+                            top: Radius.circular(cornerRadius),
+                          ),
+                          child: child,
+                        )
+                      : child,
+                ),
               ),
             ),
           ),
@@ -1758,6 +1871,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
     required Color surfaceColor,
     required double sheetAlpha,
     required double pageOpacity,
+    required Widget? fullBleedBackdropLayer,
     required Widget? fullBleedLayer,
     required Widget? navOverlay,
     required Widget child,
@@ -1789,7 +1903,10 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
         ),
       ),
     );
-    final fill = fullBleedLayer == null && navOverlay == null
+    final fill =
+        fullBleedBackdropLayer == null &&
+            fullBleedLayer == null &&
+            navOverlay == null
         ? ColoredBox(
             color: bounds == null
                 ? Colors.transparent
@@ -1804,6 +1921,7 @@ class NowPlayingRoute extends PageRoute<void> with SteadyStartRoute<void> {
                     ? Colors.transparent
                     : surfaceColor.withValues(alpha: sheetAlpha),
               ),
+              ?fullBleedBackdropLayer,
               ?fullBleedLayer,
               pageLayer,
               ?navOverlay,
@@ -1985,4 +2103,20 @@ class MaterialBottomChromeScope extends InheritedWidget {
   @override
   bool updateShouldNotify(MaterialBottomChromeScope oldWidget) =>
       blurEnabled != oldWidget.blurEnabled;
+}
+
+/// Signals to [NowPlayingScreen] on the exact frames where [NowPlayingRoute]
+/// is painting both the opaque morphing sheet and the in-sheet full-bleed
+/// cover, so the page's own backdrop never hides while the sheet is absent.
+class _NowPlayingMorphScope extends InheritedWidget {
+  const _NowPlayingMorphScope({
+    required this.inSheetFullBleed,
+    required super.child,
+  });
+
+  final bool inSheetFullBleed;
+
+  @override
+  bool updateShouldNotify(_NowPlayingMorphScope oldWidget) =>
+      inSheetFullBleed != oldWidget.inSheetFullBleed;
 }

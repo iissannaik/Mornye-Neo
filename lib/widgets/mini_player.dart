@@ -229,7 +229,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
   double _dragSlop = 0;
   bool _dragSlopSet = false;
 
-  static const _dragTolerance = Tolerance(distance: 0.002, velocity: 0.02);
+  static const _dragTolerance = Tolerance(distance: 0.0004, velocity: 0.005);
 
   @override
   void dispose() {
@@ -393,13 +393,45 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
         MaterialPlayerBackdrop.mediumFadeStart,
         settings.playerCoverFade,
       ),
+      materialFullBleedBackdrop: materialFullBleed && mediaItem != null
+          ? (_) => Consumer(
+              builder: (context, ref, _) {
+                final liveItem =
+                    ref.watch(currentMediaItemProvider).value ?? mediaItem;
+                final liveSettings = ref.watch(settingsProvider);
+                return PlayerArtworkTheme(
+                  artUri: liveItem.artUri?.toString(),
+                  fadesSurfaceOnly: true,
+                  child: Builder(
+                    builder: (themeContext) => MaterialPlayerBackdrop(
+                      mediaItem: liveItem,
+                      colorScheme: Theme.of(themeContext).colorScheme,
+                      showArtwork: false,
+                      fadeStart: playerCoverFadeStart(
+                        MaterialPlayerBackdrop.mediumFadeStart,
+                        liveSettings.playerCoverFade,
+                      ),
+                      wholeCover: liveSettings.playerCoverWhole,
+                      playsMotionArtwork: false,
+                    ),
+                  ),
+                );
+              },
+            )
+          : null,
       materialFullBleedCover: materialFullBleed && mediaItem != null
-          ? (routeContext) => PlayerArtwork(
-              artUri: mediaItem.artUri?.toString(),
-              colorScheme: colorScheme,
-              cacheWidth: PlayerArtwork.transitionCacheWidth(routeContext),
-              iconSize: 48,
-              crossfade: null,
+          ? (_) => Consumer(
+              builder: (routeContext, ref, _) {
+                final liveItem =
+                    ref.watch(currentMediaItemProvider).value ?? mediaItem;
+                return PlayerArtwork(
+                  artUri: liveItem.artUri?.toString(),
+                  colorScheme: colorScheme,
+                  cacheWidth: PlayerArtwork.transitionCacheWidth(routeContext),
+                  iconSize: 48,
+                  crossfade: null,
+                );
+              },
             )
           : null,
       miniSurfaceColor: miniSurfaceColor,
@@ -724,6 +756,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
     // fade in the real player UI with live seekbar/wave and zero text clip.
     final previewRootKey = GlobalKey();
     Widget? previewPage;
+    Widget? fullBleedBackdrop;
     Rect? measuredHeroRect;
     var measuringHero = false;
 
@@ -742,6 +775,20 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                   !sheetStartBounds.isEmpty &&
                   miniBounds != null;
               if (grows) {
+                if (materialFullBleed &&
+                    fullBleedBackdrop == null &&
+                    progress > 0.06) {
+                  fullBleedBackdrop = RepaintBoundary(
+                    child: MaterialPlayerBackdrop(
+                      mediaItem: mediaItem,
+                      colorScheme: colorScheme,
+                      showArtwork: false,
+                      fadeStart: fullBleedFadeStart,
+                      wholeCover: settings.playerCoverWhole,
+                      playsMotionArtwork: false,
+                    ),
+                  );
+                }
                 if (previewPage == null && progress > 0.34) {
                   final previewMeta = _previewMetadata ??=
                       PlayerMetadataController();
@@ -816,11 +863,17 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                       )!;
                 final sheetAlpha = mornye
                     ? 1.0
-                    : NowPlayingRoute.surfaceAlpha(progress);
+                    : NowPlayingRoute.surfaceAlpha(
+                        progress,
+                        blurEnabled: blurEnabled,
+                      );
                 final useBlur = blurEnabled && sheetAlpha < 0.999;
                 final navSlide = NowPlayingRoute.bottomBarSlideFactor(progress);
                 final navOpacity = (1.0 - navSlide).clamp(0.0, 1.0);
 
+                final fullBleedBgOpacity = materialFullBleed
+                    ? NowPlayingRoute.fullBackdropOpacity(progress)
+                    : 0.0;
                 final sheetFill = Stack(
                   fit: StackFit.expand,
                   children: [
@@ -836,12 +889,32 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                               )
                             : ColoredBox(color: colorScheme.surface),
                       ),
+                    if (fullBleedBackdrop != null && fullBleedBgOpacity > 0.001)
+                      OverflowBox(
+                        alignment: Alignment.topLeft,
+                        minWidth: size.width,
+                        maxWidth: size.width,
+                        minHeight: size.height,
+                        maxHeight: size.height,
+                        child: Opacity(
+                          opacity: fullBleedBgOpacity,
+                          child: Transform.scale(
+                            scale: bounds.width / size.width,
+                            alignment: Alignment.topLeft,
+                            filterQuality: bounds.width == size.width
+                                ? null
+                                : FilterQuality.low,
+                            child: fullBleedBackdrop,
+                          ),
+                        ),
+                      ),
                     if (materialFullBleed &&
                         targetCover != null &&
                         miniArtwork != null)
                       NowPlayingRoute.buildFullBleedMorphCover(
                         coverKey: const ValueKey('mini-player-drag-cover'),
                         bounds: bounds,
+                        miniTop: sheetStartBounds.top,
                         miniArtwork: miniArtwork,
                         targetRect: targetCover,
                         open: progress,
@@ -1598,7 +1671,7 @@ class _MiniPlayerBodyState extends ConsumerState<_MiniPlayerBody>
                 final fill = PlayerArtworkSurface(
                   surface: colorScheme.surface,
                   overlay: settingsGroupOverlay(context),
-                  opacity: 0.72,
+                  opacity: blurEnabled ? 0.72 : 1.0,
                   child: swipeable,
                 );
                 if (!blurEnabled) return fill;

@@ -216,14 +216,17 @@ class AlbumDetailHeader extends StatelessWidget {
       backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
       scrolledUnderElevation: 0,
-      // Once the page docks under the toolbar, the bar is the bottom bar's
-      // frost; while the cover is still on screen it stays clear.
-      flexibleSpace: collapsed
-          ? FrostedHeaderSurface(
-              color: scheme.surface,
-              child: const SizedBox.expand(),
-            )
-          : null,
+      // Keep the frost in the tree at every collapse state, so docking does
+      // not replace the toolbar subtree and interrupt the title's fade.
+      flexibleSpace: AnimatedOpacity(
+        opacity: collapsed ? 1 : 0,
+        duration: titleFade.duration,
+        curve: titleFade.curve,
+        child: FrostedHeaderSurface(
+          color: scheme.surface,
+          child: const SizedBox.expand(),
+        ),
+      ),
       title: headerToolbarTitle(
         showTitleListenable,
         showTitleInAppBar,

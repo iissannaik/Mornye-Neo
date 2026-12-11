@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mornye_neo/theme/mornye_neo_theme.dart';
 import 'package:mornye_neo/widgets/album_detail_header.dart';
+import 'package:mornye_neo/widgets/frosted_header_surface.dart';
 import 'package:mornye_neo/widgets/mornye_neo_artist_header.dart';
 import 'package:mornye_neo/widgets/sliver_layout_info_builder.dart';
 
@@ -203,7 +204,9 @@ void main() {
       await tester.pump();
       final collapsedBar = tester.widget<SliverAppBar>(appBar);
       expect(collapsedBar, isNot(same(firstBar)));
-      expect(collapsedBar.backgroundColor, isNot(Colors.transparent));
+      // The docked bar is clear over the shared frost, not a solid fill.
+      expect(collapsedBar.backgroundColor, Colors.transparent);
+      expect(find.byType(FrostedHeaderSurface), findsOneWidget);
       expect(tester.widget(back), same(firstBack));
       for (final offset in [400.0, 700.0]) {
         controller.jumpTo(offset);

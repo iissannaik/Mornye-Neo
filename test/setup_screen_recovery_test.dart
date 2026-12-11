@@ -162,12 +162,12 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(_setup());
     await tester.pumpAndSettle();
-    expect(find.text('1/6'), findsOneWidget);
+    expect(find.text('1/5'), findsOneWidget);
     for (var step = 0; step < 4; step++) {
       await tester.tap(find.text('Next'));
       await tester.pumpAndSettle();
     }
-    expect(find.text('5/6'), findsOneWidget);
+    expect(find.text('5/5'), findsOneWidget);
   }
 
   testWidgets(
@@ -200,10 +200,12 @@ void main() {
     },
   );
 
-  testWidgets('Next waits for a folder on the folder step', (tester) async {
+  testWidgets('Get Started waits for a folder on the last step', (
+    tester,
+  ) async {
     await openFolderStep(tester);
     M3EExtendedFab fab() => tester.widget(find.byType(M3EExtendedFab));
-    expect(find.text('Next'), findsOneWidget);
+    expect(find.text('Get Started'), findsOneWidget);
     expect(fab().onPressed, isNull);
     await tester.tap(find.text('Select Folder'));
     await tester.pump();
@@ -223,7 +225,7 @@ void main() {
     retainedSelection = _selection;
     picker.complete(_selection);
     await tester.pumpAndSettle();
-    expect(find.text('5/6'), findsOneWidget);
+    expect(find.text('5/5'), findsOneWidget);
     expect(find.text('Music'), findsOneWidget);
     expect(retainedSelection, isNull);
     expect(pickerCalls, 1);
@@ -242,7 +244,7 @@ void main() {
       retainedSelection = _selection;
       await tester.pumpWidget(_setup());
       await tester.pumpAndSettle();
-      expect(find.text('5/6'), findsOneWidget);
+      expect(find.text('5/5'), findsOneWidget);
       expect(find.text('Music'), findsOneWidget);
       expect(retainedSelection, isNull);
       expect(permissionRequests, 0);
@@ -254,7 +256,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(_setup());
       await tester.pumpAndSettle();
-      expect(find.text('5/6'), findsOneWidget);
+      expect(find.text('5/5'), findsOneWidget);
       expect(find.text('Music'), findsOneWidget);
     },
   );
@@ -265,7 +267,7 @@ void main() {
     await prefs.setString('setup_progress_v1', '{"step":4}');
     await tester.pumpWidget(_setup());
     await tester.pumpAndSettle();
-    expect(find.text('5/6'), findsOneWidget);
+    expect(find.text('5/5'), findsOneWidget);
     retainedSelection = _selection;
     await messenger.handlePlatformMessage(
       _backend.name,
@@ -286,7 +288,7 @@ void main() {
     retainedSelection = '{}';
     await tester.pumpWidget(_setup());
     await tester.pumpAndSettle();
-    expect(find.text('5/6'), findsOneWidget);
+    expect(find.text('5/5'), findsOneWidget);
     expect(find.text('Select Folder'), findsOneWidget);
     expect(retainedSelection, isNull);
     await tester.tap(find.text('Select Folder'));
@@ -311,7 +313,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Storage Permission Granted!'), findsOneWidget);
     expect(permissionRequests, 0);
-    expect(find.text('3/6'), findsOneWidget);
+    expect(find.text('3/5'), findsOneWidget);
   });
 
   testWidgets('Android 17 accepts existing all-files access during setup', (
@@ -324,10 +326,10 @@ void main() {
     await tester.pumpWidget(_setup());
     await tester.pumpAndSettle();
     expect(find.text('Storage Permission Granted!'), findsOneWidget);
-    expect(find.text('3/7'), findsOneWidget);
+    expect(find.text('3/6'), findsOneWidget);
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
-    expect(find.text('4/7'), findsOneWidget);
+    expect(find.text('4/6'), findsOneWidget);
     expect(permissionRequests, 0);
   });
 
@@ -374,7 +376,7 @@ void main() {
     expect(permissionRequests, 1);
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
-    expect(find.text('3/6'), findsOneWidget);
+    expect(find.text('3/5'), findsOneWidget);
   });
 
   testWidgets('SDK detection survives unavailable full device information', (
@@ -387,7 +389,7 @@ void main() {
     await prefs.setString('setup_progress_v1', '{"step":2}');
     await tester.pumpWidget(_setup());
     await tester.pumpAndSettle();
-    expect(find.text('3/7'), findsOneWidget);
+    expect(find.text('3/6'), findsOneWidget);
     expect(find.text('Storage Permission Granted!'), findsOneWidget);
     expect(permissionRequests, 0);
   });
@@ -405,13 +407,7 @@ void main() {
     await tester.pumpWidget(_setup());
     await tester.pumpAndSettle();
     expect(find.text(folder), findsOneWidget);
-    // The last step offers the download-provider install; this test only
-    // cares about finishing setup, so move on and continue without one.
-    await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Continue without downloading'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Continue without downloading'));
+    await tester.tap(find.text('Get Started'));
     // The folder is created on disk, which fake time does not run.
     for (var i = 0; i < 5; i++) {
       await tester.runAsync(
@@ -426,11 +422,11 @@ void main() {
     await prefs.setString('setup_progress_v1', '{"step":2}');
     await tester.pumpWidget(_setup());
     await tester.pumpAndSettle();
-    expect(find.text('3/6'), findsOneWidget);
+    expect(find.text('3/5'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.byType(SetupScreen), findsOneWidget);
-    expect(find.text('2/6'), findsOneWidget);
+    expect(find.text('2/5'), findsOneWidget);
   });
 
   testWidgets('skipping notifications survives reopening setup', (
@@ -455,7 +451,7 @@ void main() {
     expect(find.text('Notification Permission Granted!'), findsNothing);
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
-    expect(find.text('5/6'), findsOneWidget);
+    expect(find.text('5/5'), findsOneWidget);
     expect(permissionRequests, 0);
   });
 }

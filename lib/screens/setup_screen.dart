@@ -23,7 +23,6 @@ import 'package:mornye_neo/widgets/desktop/compact_menu.dart';
 import 'package:mornye_neo/widgets/desktop/desktop_push_button.dart';
 import 'package:mornye_neo/widgets/desktop/desktop_step_panel.dart';
 import 'package:mornye_neo/widgets/extension_storage_setting.dart';
-import 'package:mornye_neo/widgets/extension_row.dart';
 import 'package:mornye_neo/widgets/mornye_neo_context_menu.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -34,8 +33,6 @@ import 'package:mornye_neo/services/link/client/link_client_controller.dart';
 import 'package:mornye_neo/services/local_network_access.dart';
 import 'package:mornye_neo/services/saf_migration_prompt_store.dart';
 import 'package:mornye_neo/services/setup_progress_store.dart';
-import 'package:mornye_neo/providers/extension_provider.dart';
-import 'package:mornye_neo/providers/repo_provider.dart';
 import 'package:mornye_neo/providers/settings_provider.dart';
 import 'package:mornye_neo/l10n/l10n.dart';
 import 'package:mornye_neo/constants/language_choices.dart';
@@ -49,7 +46,6 @@ import 'package:mornye_neo/widgets/scroll_edge_fade.dart';
 import 'package:mornye_neo/utils/logger.dart';
 
 part 'setup_desktop.dart';
-part 'setup_extensions.dart';
 part 'setup_steps.dart';
 
 final _log = AppLogger('SetupScreen');
@@ -94,25 +90,11 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
   bool _isLoading = false;
   int _androidSdkVersion = 0;
 
-  /// Set when the download-provider step could not install one and the person
-  /// chose to finish setup without it.
-  bool _extensionsSkipped = false;
-
   int get _totalSteps => _isDesktop || isAndroidTv
       ? 3
       : _androidSdkVersion >= 33
-      ? (_asksNearby ? 7 : 6)
-      : 5;
-
-  /// The final phone/tablet step installs a download provider, so the app can
-  /// download music as soon as setup finishes. Desktop and TV keep their
-  /// shorter walkthrough.
-  int get _extensionStep => _isDesktop || isAndroidTv ? -1 : _totalSteps - 1;
-
-  bool get _hasDownloadProvider => ref
-      .read(extensionProvider)
-      .extensions
-      .any((extension) => extension.enabled && extension.hasDownloadProvider);
+      ? (_asksNearby ? 6 : 5)
+      : 4;
 
   /// Android 17 asks for Nearby devices before LAN access, which Mornye Neo Link
   /// and network storage need. Earlier releases allow it without asking.
@@ -162,7 +144,6 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
         _selectedTreeUri = draft['treeUri'] as String?;
         _notificationPermissionSkipped = draft['skipNotifications'] == true;
         _nearbyRefused = draft['nearbyRefused'] == true;
-        _extensionsSkipped = draft['extensionsSkipped'] == true;
       }
       if (_isDesktop) {
         _selectedDirectory ??= await resolveDesktopDefaultOutputDirectory();
@@ -207,7 +188,6 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
       'treeUri': _selectedTreeUri,
       'skipNotifications': _notificationPermissionSkipped,
       'nearbyRefused': _nearbyRefused,
-      'extensionsSkipped': _extensionsSkipped,
     });
   }
 
@@ -672,11 +652,6 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
 
   Future<void> _completeSetup() async {
     if (_selectedDirectory == null) return;
-    // The last phone step installs a provider; its Get Started button is
-    // disabled until then (or until the person continues without one).
-    if (_extensionStep >= 0 && !_extensionsSkipped && !_hasDownloadProvider) {
-      return;
-    }
     setState(() => _isLoading = true);
 
     try {
@@ -748,18 +723,6 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
     unawaited(_goToStep(_currentStep - 1));
   }
 
-  /// Only shown when the provider step could not reach the repository or
-  /// install anything. Setup still finishes, and the Repo tab can install one
-  /// later.
-  Future<void> _skipExtensionsStep() async {
-    if (_extensionsSkipped) return;
-    setState(() => _extensionsSkipped = true);
-    // Saved before setup clears its draft, so an interrupted finish has
-    // nothing stale to resume from.
-    await _saveProgress();
-    await _completeSetup();
-  }
-
   Future<void> _goToStep(int step) async {
     if (_isLoading) return;
     setState(() => _isLoading = true);
@@ -792,9 +755,6 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
   bool _isStepCompleted(int step) {
     if (step == 0) return true;
     if (step == 1) return true;
-    if (step == _extensionStep) {
-      return _extensionsSkipped || _hasDownloadProvider;
-    }
 
     final logicStep = step - 2;
 
@@ -831,22 +791,6 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
     if (_initializing) {
       return const Scaffold(body: Center(child: AppLoadingIndicator()));
     }
-    // The last phone step needs an enabled download provider; watch its
-    // installation so the Get Started button unlocks when it lands. Other
-    // steps never touch the extension system.
-    final onExtensionStep =
-        _extensionStep >= 0 && _currentStep == _extensionStep;
-    final hasDownloadProvider =
-        onExtensionStep &&
-        ref.watch(
-          extensionProvider.select(
-            (state) => state.extensions.any(
-              (extension) => extension.enabled && extension.hasDownloadProvider,
-            ),
-          ),
-        );
-    final extensionReady =
-        !onExtensionStep || hasDownloadProvider || _extensionsSkipped;
     // A Mornye Neo computer shows setup as one small centered panel.
     if (_isDesktop && context.isMornye) {
       return _buildFrame(colorScheme, _buildDesktopPanel(colorScheme), null);
@@ -876,10 +820,8 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
             icon: const SizedBox.shrink(), // Custom layout
           )
         : FloatingActionButton.extended(
-            // Like Next, it waits for this step: the folder and, on phones,
-            // one enabled download provider.
-            onPressed:
-                _isLoading || _selectedDirectory == null || !extensionReady
+            // Like Next, it waits for this step: no folder, nothing to save.
+            onPressed: _isLoading || _selectedDirectory == null
                 ? null
                 : _completeSetup,
             label: _isLoading
@@ -960,7 +902,6 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
                 _buildNotificationStep(colorScheme),
               if (_asksNearby) _buildNearbyStep(colorScheme),
               _buildDirectoryStep(colorScheme),
-              if (_extensionStep >= 0) _buildExtensionStep(colorScheme),
             ],
           ),
         ),

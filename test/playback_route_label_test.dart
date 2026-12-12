@@ -108,4 +108,32 @@ void main() {
       lessThanOrEqualTo(200),
     );
   });
+
+  Widget titleHost() => ProviderScope(
+    overrides: [wirelessOutputNameProvider.overrideWith((ref) => names.stream)],
+    child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(body: PlaybackDeviceTitle(output: output)),
+    ),
+  );
+
+  testWidgets('the title names this phone, then the speaker and receiver', (
+    tester,
+  ) async {
+    await tester.pumpWidget(titleHost());
+    await tester.pump();
+    expect(find.text('Playing on This phone'), findsOneWidget);
+
+    names.add('Kitchen speaker');
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('Playing on Kitchen speaker'), findsOneWidget);
+
+    await output.initialize();
+    castEvents.add({'connected': true, 'deviceName': 'Living room TV'});
+    await tester.pump();
+    expect(find.text('Playing on Living room TV'), findsOneWidget);
+    expect(find.text('Now Playing'), findsNothing);
+  });
 }

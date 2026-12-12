@@ -214,54 +214,73 @@ class PlayerPlaybackControls extends ConsumerWidget {
                                 duration: duration,
                                 playback: playback,
                                 preview: preview,
-                                builder: (context, elapsedSeconds) => Row(
-                                  crossAxisAlignment: mornye
-                                      ? CrossAxisAlignment.start
-                                      : CrossAxisAlignment.center,
+                                builder: (context, elapsedSeconds) => Stack(
+                                  alignment: mornye
+                                      ? AlignmentDirectional.topCenter
+                                      : Alignment.center,
                                   children: [
-                                    if (mornye)
-                                      _mornyeClock(
-                                        plain: desktopMornye,
-                                        MornyeNeoPlaybackTime(
-                                          key: ValueKey('elapsed:$mediaId'),
-                                          seconds: elapsedSeconds,
-                                          style: timeStyle,
-                                          hours: spoken,
-                                        ),
-                                      )
-                                    else
-                                      Text(
-                                        spoken
-                                            ? formatPlayerClock(elapsedSeconds)
-                                            : formatClock(elapsedSeconds),
-                                        style: timeStyle,
-                                      ),
-                                    Expanded(child: Center(child: quality)),
-                                    if (mornye)
-                                      _mornyeClock(
-                                        plain: desktopMornye,
-                                        MornyeNeoPlaybackTime(
-                                          key: ValueKey('remaining:$mediaId'),
-                                          // Subtract whole seconds so both labels roll together,
-                                          // even when the track duration includes milliseconds.
-                                          seconds:
-                                              (duration.inSeconds -
-                                                      elapsedSeconds)
-                                                  .clamp(0, duration.inSeconds),
-                                          remaining: true,
-                                          style: timeStyle,
-                                          hours: spoken,
-                                        ),
-                                      )
-                                    else
-                                      Text(
-                                        spoken
-                                            ? formatPlayerClock(
-                                                duration.inSeconds,
-                                              )
-                                            : formatClock(duration.inSeconds),
-                                        style: timeStyle,
-                                      ),
+                                    Row(
+                                      children: [
+                                        if (mornye)
+                                          _mornyeClock(
+                                            plain: desktopMornye,
+                                            MornyeNeoPlaybackTime(
+                                              key: ValueKey('elapsed:$mediaId'),
+                                              seconds: elapsedSeconds,
+                                              style: timeStyle,
+                                              hours: spoken,
+                                            ),
+                                          )
+                                        else
+                                          Text(
+                                            spoken
+                                                ? formatPlayerClock(
+                                                    elapsedSeconds,
+                                                  )
+                                                : formatClock(elapsedSeconds),
+                                            maxLines: 1,
+                                            style: timeStyle,
+                                          ),
+                                        const Spacer(),
+                                        if (mornye)
+                                          _mornyeClock(
+                                            plain: desktopMornye,
+                                            MornyeNeoPlaybackTime(
+                                              key: ValueKey(
+                                                'remaining:$mediaId',
+                                              ),
+                                              // Subtract whole seconds so both labels roll together,
+                                              // even when the track duration includes milliseconds.
+                                              seconds:
+                                                  (duration.inSeconds -
+                                                          elapsedSeconds)
+                                                      .clamp(
+                                                        0,
+                                                        duration.inSeconds,
+                                                      ),
+                                              remaining: true,
+                                              style: timeStyle,
+                                              hours: spoken,
+                                            ),
+                                          )
+                                        else
+                                          Text(
+                                            spoken
+                                                ? formatPlayerClock(
+                                                    duration.inSeconds,
+                                                  )
+                                                : formatClock(
+                                                    duration.inSeconds,
+                                                  ),
+                                            maxLines: 1,
+                                            style: timeStyle,
+                                          ),
+                                      ],
+                                    ),
+                                    // Centred in the row itself, so the quality
+                                    // pill keeps one spot as the clocks grow
+                                    // or roll.
+                                    ?quality,
                                   ],
                                 ),
                               ),

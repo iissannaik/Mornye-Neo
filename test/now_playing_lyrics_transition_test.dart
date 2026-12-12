@@ -688,7 +688,11 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       final playing = await measure(_TestRemote());
 
-      expect(find.text('Playing on Studio PC'), findsOneWidget);
+      expect(
+        find.text('Playing on Studio PC'),
+        // Material also names the device in the toolbar title.
+        mornye ? findsOneWidget : findsNWidgets(2),
+      );
       expect(playing.title, idle.title);
       expect(playing.toolbar, idle.toolbar);
       // The toolbar sits on the row in both styles. Mornye Neo sets its title and

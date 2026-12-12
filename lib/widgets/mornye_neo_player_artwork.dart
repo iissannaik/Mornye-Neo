@@ -50,7 +50,7 @@ class _MornyeNeoPlayerArtworkState
       trackAnimation:
           widget.mediaItem.extras?['trackArtworkAnimation'] as String?,
       colorScheme: Theme.of(context).colorScheme,
-      cacheWidth: PlayerArtwork.transitionCacheWidth(context),
+      cacheWidth: PlayerArtwork.playerCacheWidth(context),
       crossfade: widget.crossfade,
     );
     // Without a video, the still cover fills its box (a full-screen box is

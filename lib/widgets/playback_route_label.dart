@@ -2,7 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mornye_neo/l10n/l10n.dart';
+import 'package:mornye_neo/providers/music_player_provider.dart';
 import 'package:mornye_neo/services/cast_output.dart';
+import 'package:mornye_neo/services/link/features/link_connect_devices.dart';
 import 'package:mornye_neo/services/playback_automation.dart';
 import 'package:mornye_neo/widgets/app_icon.dart';
 import 'package:mornye_neo/widgets/audio_output_button.dart';
@@ -71,6 +73,45 @@ class PlaybackRouteLabel extends ConsumerWidget {
               ),
             ),
           ],
+        );
+      },
+    );
+  }
+}
+
+/// Where the music plays, named in the player's toolbar in place of a plain
+/// "Now playing" title: the Cast receiver or wireless speaker that has the
+/// sound, the paired computer driving this phone, or this phone itself.
+class PlaybackDeviceTitle extends ConsumerWidget {
+  const PlaybackDeviceTitle({super.key, this.style, this.output});
+
+  final TextStyle? style;
+
+  /// The Cast session; [CastOutput.instance] when null.
+  final CastOutput? output;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final remote = ref.watch(activeRemotePlaybackProvider);
+    final linked = ref.watch(linkActiveConnectDeviceNameProvider);
+    final wireless = ref.watch(wirelessOutputNameProvider).value;
+    final output = this.output ?? CastOutput.instance;
+    return ListenableBuilder(
+      listenable: output,
+      builder: (context, _) {
+        final receiver = output.connected ? output.deviceName?.trim() : null;
+        final name = receiver != null && receiver.isNotEmpty
+            ? receiver
+            : remote != null
+            ? (linked ?? remote.name)
+            : wireless ?? context.l10n.linkThisPhone;
+        return Text(
+          context.l10n.linkPlayingOn(name),
+          key: const ValueKey('playback-device-title'),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          style: style,
         );
       },
     );

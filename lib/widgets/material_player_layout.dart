@@ -24,6 +24,7 @@ import 'package:mornye_neo/widgets/playback_source_label.dart';
 import 'package:mornye_neo/widgets/player_playback_controls.dart';
 import 'package:mornye_neo/widgets/player_track_crossfade.dart';
 import 'package:mornye_neo/widgets/player_volume_control.dart';
+import 'package:mornye_neo/widgets/overflow_marquee.dart';
 
 class MaterialPlayerLayout extends StatelessWidget {
   const MaterialPlayerLayout({
@@ -462,23 +463,28 @@ class MaterialPlayerLayout extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            PlayerMetadataTitle(
-                              mediaItem: mediaItem,
-                              metadata: metadata,
-                              style:
-                                  (compact
-                                          ? Theme.of(
-                                              context,
-                                            ).textTheme.titleLarge
-                                          : Theme.of(
-                                              context,
-                                            ).textTheme.headlineSmall)
-                                      ?.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                        color: colorScheme.onSurface,
-                                      ),
-                              textAlign: TextAlign.start,
-                              maxLines: compact ? 1 : 2,
+                            // A long title or artist scrolls through its line
+                            // instead of being cut off.
+                            OverflowMarquee(
+                              resetKey: (mediaItem.id, 'title'),
+                              child: PlayerMetadataTitle(
+                                mediaItem: mediaItem,
+                                metadata: metadata,
+                                style:
+                                    (compact
+                                            ? Theme.of(
+                                                context,
+                                              ).textTheme.titleLarge
+                                            : Theme.of(
+                                                context,
+                                              ).textTheme.headlineSmall)
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                          color: colorScheme.onSurface,
+                                        ),
+                                textAlign: TextAlign.start,
+                                maxLines: 1,
+                              ),
                             ),
                             SizedBox(height: compact ? 4 : 6),
                             if (showSourceLabel)
@@ -508,16 +514,19 @@ class MaterialPlayerLayout extends StatelessWidget {
                                   // No extensionId: a downloaded track's
                                   // source is its download service, not a
                                   // metadata catalog.
-                                  return ClickableArtistName(
-                                    artistName: mediaItem.artist ?? '',
-                                    artistId: track?.artistId,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleMedium
-                                        ?.copyWith(
-                                          color: colorScheme.onSurfaceVariant,
-                                        ),
-                                    textAlign: TextAlign.start,
+                                  return OverflowMarquee(
+                                    resetKey: (mediaItem.id, 'artist'),
+                                    child: ClickableArtistName(
+                                      artistName: mediaItem.artist ?? '',
+                                      artistId: track?.artistId,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium
+                                          ?.copyWith(
+                                            color: colorScheme.onSurfaceVariant,
+                                          ),
+                                      textAlign: TextAlign.start,
+                                    ),
                                   );
                                 },
                               ),

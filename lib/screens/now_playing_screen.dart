@@ -843,8 +843,7 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
                           ),
                         ),
                       )
-              : Text(
-                  context.l10n.nowPlayingTitle,
+              : PlaybackDeviceTitle(
                   // The app theme's title style carries its own colour.
                   style: overCover
                       ? const TextStyle(color: Colors.white)
@@ -863,13 +862,13 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
           actions: mornye
               ? null
               : [
-                  LinkDevicesButton(color: overCover ? Colors.white : null),
                   AppIconButton(
                     tooltip: context.l10n.nowPlayingUpNext,
                     color: overCover ? Colors.white : null,
                     icon: const AppIcon(Icons.queue_music),
                     onPressed: () => _showQueueSheet(context, colorScheme),
                   ),
+                  LinkDevicesButton(color: overCover ? Colors.white : null),
                   AppIconButton(
                     color: overCover ? Colors.white : null,
                     tooltip: MaterialLocalizations.of(
@@ -897,7 +896,7 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
               if (!widget.embedded)
                 PlayerNextArtworkPrewarmer(
                   coverWidth: mornye || materialFullScreen
-                      ? PlayerArtwork.transitionCacheWidth(context)
+                      ? PlayerArtwork.playerCacheWidth(context)
                       : null,
                   motion: mornye,
                 ),

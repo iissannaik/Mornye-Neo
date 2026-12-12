@@ -74,6 +74,18 @@ class PlayerArtwork extends StatelessWidget {
     return (side * devicePixelRatio).round().clamp(1, _transitionCacheMax);
   }
 
+  /// The player page's own cover decode: the extent the full-bleed box draws,
+  /// without the cap that shares one decode with the mini player's morph, so
+  /// a high-density screen keeps the cover at its original detail.
+  static int playerCacheWidth(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final side = math.max(
+      size.shortestSide,
+      size.longestSide * _fullBleedHeight,
+    );
+    return math.max(1, (side * MediaQuery.devicePixelRatioOf(context)).round());
+  }
+
   Widget _placeholder() => Container(
     color: colorScheme.surfaceContainerHighest,
     child: AppIcon(

@@ -31,11 +31,14 @@ revision=n6.0.1
 source_dir="$work/FFmpeg-$revision"
 fetch "https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/refs/tags/$revision" "$work/ffmpeg.tar.gz" \
     98cb563487d6a652067bfb12a4b4f7fb533fc93e278f6a1821008c0b864c387f
+# A rerun -- Gradle can execute this task twice in one build -- starts from
+# a pristine tree so the patch applies exactly once.
+rm -rf "$source_dir"
 mkdir -p "$source_dir"
 tar -xzf "$work/ffmpeg.tar.gz" --strip-components=1 -C "$source_dir"
 # The source archive records these shell tools as ordinary data files.
 chmod +x "$source_dir/configure" "$source_dir"/ffbuild/*.sh
-patch -s -p1 -d "$source_dir" < "$script_dir/ac4_decoder.patch"
+patch -s --batch -p1 -d "$source_dir" < "$script_dir/ac4_decoder.patch"
 
 base="https://raw.githubusercontent.com/androidx/media/$media3/libraries/decoder_ffmpeg/src/main"
 while read -r hash name; do

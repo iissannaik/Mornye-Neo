@@ -17,7 +17,9 @@ version 3, available at https://www.gnu.org/licenses/gpl-3.0.html.
 
 Android also ships a separate audio decoder built from FFmpeg 6.0.1 with
 Paul B Mahol's AC-4 decoder (LGPL 2.1 or later). Its corresponding source is
-https://github.com/ferrellsl/ffmpeg-ac4/tree/7c650ca1dd1928c4d521fd905d52571d2e8035ae
+https://github.com/FFmpeg/FFmpeg/tree/n6.0.1 plus the AC-4 decoder patch
+https://github.com/ferrellsl/kodi-ac4/blob/main/patches/0006-ffmpeg-ac4-decoder.patch ,
+a copy of which ships as scripts/ac4_decoder.patch in the Mornye Neo source tree.
 The Media3 renderer and JNI bridge are from the Android Open Source Project
 (Apache License 2.0), https://github.com/androidx/media/tree/1.11.1/libraries/decoder_ffmpeg .
 Mornye Neo adds AC-4 format detection and handling for unsupported presentations

@@ -24,14 +24,18 @@ fetch() {
     fi
 }
 
-revision=7c650ca1dd1928c4d521fd905d52571d2e8035ae
+# The AC-4 decoder is Paul B Mahol's, ported to FFmpeg 6.0.1: the upstream
+# ffmpeg-ac4 tree that carried it is no longer published, so the decoder is
+# applied from the patch kept beside this script (the one kodi-ac4 ships).
+revision=n6.0.1
 source_dir="$work/FFmpeg-$revision"
-fetch "https://codeload.github.com/ferrellsl/ffmpeg-ac4/tar.gz/$revision" "$work/ffmpeg.tar.gz" \
-    7a8736189ca326f071db3e44f5d38eb7165b5aa41b3ffdec1fe8fb05afb4c0d8
+fetch "https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/refs/tags/$revision" "$work/ffmpeg.tar.gz" \
+    98cb563487d6a652067bfb12a4b4f7fb533fc93e278f6a1821008c0b864c387f
 mkdir -p "$source_dir"
 tar -xzf "$work/ffmpeg.tar.gz" --strip-components=1 -C "$source_dir"
 # The source archive records these shell tools as ordinary data files.
 chmod +x "$source_dir/configure" "$source_dir"/ffbuild/*.sh
+patch -s -p1 -d "$source_dir" < "$script_dir/ac4_decoder.patch"
 
 base="https://raw.githubusercontent.com/androidx/media/$media3/libraries/decoder_ffmpeg/src/main"
 while read -r hash name; do

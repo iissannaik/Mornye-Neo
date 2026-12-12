@@ -6,7 +6,6 @@ import 'dart:ui' as ui;
 import 'package:audio_service/audio_service.dart';
 import 'package:clock/clock.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart'
     show
@@ -531,26 +530,59 @@ void main() {
     });
   }
 
-  for (final (size, kept) in [
-    (const Size(430, 932), true),
-    (const Size(320, 568), false),
-  ]) {
-    testWidgets('Material portrait keeps an empty Playing on row ($size)', (
+  for (final size in const [Size(430, 932), Size(320, 568)]) {
+    testWidgets('Material portrait has no Playing on row ($size)', (
       tester,
     ) async {
       await pumpNowPlaying(tester, theme: AppTheme.light(), size: size);
       mediaItems.add(item('first'));
       await settlePlayer(tester);
       expect(find.byKey(const ValueKey('link-playing-on')), findsNothing);
-      final row = find.byKey(const ValueKey('link-playing-on-row'));
-      if (kept) {
-        expect(tester.getSize(row).height, 36);
-      } else {
-        expect(row, findsNothing);
-      }
+      expect(find.byKey(const ValueKey('link-playing-on-row')), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('Material puts audio output on top and Up next on the footer', (
+    tester,
+  ) async {
+    await pumpNowPlaying(
+      tester,
+      theme: AppTheme.light(),
+      size: const Size(412, 915),
+    );
+    mediaItems.add(item('first'));
+    await settlePlayer(tester);
+    final audioOutput = find.byType(AudioOutputButton);
+    final upNext = find.byKey(const ValueKey('material-up-next'));
+    final footer = find.byType(PlayerPlaybackModeToolbar);
+    expect(
+      find.descendant(of: find.byType(AppBar), matching: audioOutput),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: find.byType(AppBar), matching: upNext),
+      findsNothing,
+    );
+    expect(
+      tester.getRect(upNext).top,
+      greaterThanOrEqualTo(tester.getRect(footer).top),
+    );
+    expect(
+      tester.getRect(audioOutput).bottom,
+      lessThan(tester.getRect(upNext).top),
+    );
+
+    // The toolbar title reads at the footer label's size, not as a heading.
+    final title = tester.widget<Text>(
+      find.byKey(const ValueKey('playback-device-title')),
+    );
+    final label = Theme.of(tester.element(upNext)).textTheme.labelLarge;
+    expect(title.style?.fontSize, label?.fontSize);
+    expect(title.style?.fontWeight, label?.fontWeight);
+    expect(title.maxLines, 1);
+    expect(tester.takeException(), isNull);
+  });
 
   for (final (size, kept) in [
     (const Size(430, 932), true),
@@ -592,19 +624,21 @@ void main() {
     final source = find.text('Playing from this device');
     final row = find.byKey(const ValueKey('link-playing-on-row'));
 
-    testWidgets('the Playing on row names the song source ($style)', (
-      tester,
-    ) async {
+    testWidgets('the player names the song source ($style)', (tester) async {
       await pumpNowPlaying(tester, theme: theme, size: const Size(412, 915));
       mediaItems.add(streamed());
       await settlePlayer(tester);
       expect(source, findsOneWidget);
-      expect(find.descendant(of: row, matching: source), findsOneWidget);
-      expect(tester.getSize(row).height, 36);
+      if (mornye) {
+        expect(find.descendant(of: row, matching: source), findsOneWidget);
+        expect(tester.getSize(row).height, 36);
+      } else {
+        expect(row, findsNothing);
+      }
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('a computer that plays replaces the song source ($style)', (
+    testWidgets('a computer that plays is named in the player ($style)', (
       tester,
     ) async {
       await pumpNowPlaying(
@@ -615,8 +649,14 @@ void main() {
       );
       mediaItems.add(streamed());
       await settlePlayer(tester);
-      expect(source, findsNothing);
-      expect(find.byKey(const ValueKey('link-playing-on')), findsOneWidget);
+      if (mornye) {
+        expect(source, findsNothing);
+        expect(find.byKey(const ValueKey('link-playing-on')), findsOneWidget);
+      } else {
+        // Material's toolbar names the computer; its source label stays.
+        expect(source, findsOneWidget);
+        expect(find.text('Playing on Studio PC'), findsOneWidget);
+      }
     });
 
     testWidgets('landscape keeps the song source in the header ($style)', (
@@ -653,10 +693,13 @@ void main() {
         final lowest = tester.getRect(
           volume.evaluate().isEmpty ? controls : volume,
         );
+        final bottomAction = mornye
+            ? find.byType(AudioOutputButton)
+            : find.byKey(const ValueKey('material-up-next'));
         expect(tester.getRect(controls).top, greaterThanOrEqualTo(0));
         expect(
           lowest.bottom,
-          lessThanOrEqualTo(tester.getRect(find.byType(AudioOutputButton)).top),
+          lessThanOrEqualTo(tester.getRect(bottomAction).top),
         );
         expect(tester.takeException(), isNull);
       });
@@ -679,7 +722,11 @@ void main() {
         await settlePlayer(tester);
         return (
           title: tester.getRect(find.byType(PlayerMetadataTitle).first),
-          toolbar: tester.getRect(find.byType(AudioOutputButton)),
+          toolbar: tester.getRect(
+            mornye
+                ? find.byType(AudioOutputButton)
+                : find.byKey(const ValueKey('material-up-next')),
+          ),
         );
       }
 
@@ -688,23 +735,19 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       final playing = await measure(_TestRemote());
 
-      expect(
-        find.text('Playing on Studio PC'),
-        // Material also names the device in the toolbar title.
-        mornye ? findsOneWidget : findsNWidgets(2),
-      );
+      // Material names the device in its toolbar; Mornye Neo in its footer.
+      expect(find.text('Playing on Studio PC'), findsOneWidget);
       expect(playing.title, idle.title);
       expect(playing.toolbar, idle.toolbar);
-      // The toolbar sits on the row in both styles. Mornye Neo sets its title and
-      // timeline lower, where the reference phone has them.
-      expect(915 - idle.toolbar.bottom, 36);
-      expect(idle.title.top, closeTo(mornye ? 568 : 509, 0.5));
+      // Mornye Neo holds the empty row under its toolbar; Material has no row.
+      expect(915 - idle.toolbar.bottom, mornye ? 36 : 0);
+      expect(idle.title.top, closeTo(mornye ? 568 : 545, 0.5));
       expect(tester.takeException(), isNull);
     });
   }
 
   testWidgets(
-    'Material portrait Playing on row reaches into the home indicator inset',
+    'Material portrait footer clears the home indicator inset',
     (tester) async {
       tester.view.padding = FakeViewPadding(top: 59, bottom: 34);
       tester.view.viewPadding = FakeViewPadding(top: 59, bottom: 34);
@@ -717,16 +760,12 @@ void main() {
       );
       mediaItems.add(item('first'));
       await settlePlayer(tester);
-      final row = tester.getRect(
-        find.byKey(const ValueKey('link-playing-on-row')),
+      expect(find.byKey(const ValueKey('link-playing-on-row')), findsNothing);
+      final queue = tester.getRect(
+        find.byKey(const ValueKey('material-up-next')),
       );
-      expect(row.height, 36);
-      // An iPhone keeps only the indicator's strip under the empty row;
-      // Android's navigation inset stays clear of it.
-      expect(
-        852 - row.bottom,
-        defaultTargetPlatform == TargetPlatform.iOS ? 12 : 34,
-      );
+      // Without the old row, the footer sits above the whole inset.
+      expect(852 - queue.bottom, 34);
       expect(tester.takeException(), isNull);
     },
     variant: const TargetPlatformVariant({

@@ -86,7 +86,6 @@ export 'package:mornye_neo/routes/now_playing_route.dart';
 
 final _log = AppLogger('NowPlaying');
 
-/// Portrait's "Playing on" row, kept while empty.
 /// Light bar icons over the player. `SystemUiOverlayStyle.light` would also
 /// paint Android's navigation bar black, cutting the background off above it.
 const _overCoverBars = SystemUiOverlayStyle(
@@ -98,6 +97,7 @@ const _overCoverBars = SystemUiOverlayStyle(
   systemNavigationBarContrastEnforced: false,
 );
 
+/// Portrait's Mornye Neo "Playing on" row, kept while empty.
 const _playingOnRowHeight = 36.0;
 
 /// Screens shorter than this keep Mornye Neo's volume row clear by leaving the
@@ -592,19 +592,17 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
       });
     }
     final overCover = materialFullScreen && _currentPage != 1;
-    // Portrait keeps the "Playing on" row while empty, so the controls stay
+    // Mornye Neo keeps a "Playing on" row while empty, so its controls stay
     // put when a computer takes over playback. On an iPhone the row reaches
     // into the home indicator's inset rather than stacking a second empty
-    // band on top of it.
+    // band on top of it. Material names the device in its toolbar and has no
+    // footer row.
     final reservesPlayingOnRow =
-        !_twoPane &&
-        screen.height >= (mornye ? _mornyePlayingOnMinScreenHeight : 640);
-    final playingOnColor = mornye ? Colors.white : colorScheme.primary;
-    final playingOnStyle = mornye
-        ? Theme.of(
-            context,
-          ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600)
-        : Theme.of(context).textTheme.labelLarge;
+        mornye && !_twoPane && screen.height >= _mornyePlayingOnMinScreenHeight;
+    final playingOnColor = Colors.white;
+    final playingOnStyle = Theme.of(
+      context,
+    ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600);
     final bottomInset = MediaQuery.paddingOf(context).bottom;
     final homeIndicatorBelowRow =
         reservesPlayingOnRow && Theme.of(context).platform == TargetPlatform.iOS
@@ -844,10 +842,11 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
                         ),
                       )
               : PlaybackDeviceTitle(
-                  // The app theme's title style carries its own colour.
-                  style: overCover
-                      ? const TextStyle(color: Colors.white)
-                      : null,
+                  // The playback device reads at the size the removed footer
+                  // label used, not as a page title.
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: overCover ? Colors.white : colorScheme.onSurface,
+                  ),
                 ),
           centerTitle: true,
           leading: mornye && !widget.embedded
@@ -862,11 +861,14 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
           actions: mornye
               ? null
               : [
-                  AppIconButton(
-                    tooltip: context.l10n.nowPlayingUpNext,
+                  AudioOutputButton(
                     color: overCover ? Colors.white : null,
-                    icon: const AppIcon(Icons.queue_music),
-                    onPressed: () => _showQueueSheet(context, colorScheme),
+                    onPickerChanged: (open) {
+                      if (!mounted) return;
+                      setState(() => _audioOutputOpen = open);
+                      _scheduleLyricsControlsHide();
+                      if (!open) _coverControls.restart();
+                    },
                   ),
                   LinkDevicesButton(color: overCover ? Colors.white : null),
                   AppIconButton(
@@ -967,7 +969,6 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
                       )
                     : MaterialPlayerLayout(
                         mediaItem: mediaItem,
-                        showSourceLabel: !reservesPlayingOnRow,
                         artworkKey: _materialArtworkKey,
                         metadata: _trackMetadata,
                         seekPreview: _seekPreview,
@@ -1100,23 +1101,27 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
                                   colorScheme: colorScheme,
                                 ),
                               ],
-                              AudioOutputButton(
-                                color: colorScheme.onSurfaceVariant,
+                              // Up next lives where the audio output used to,
+                              // in the same filled pill as its neighbours.
+                              ExpressiveIconButton(
+                                key: const ValueKey('material-up-next'),
+                                tooltip: context.l10n.nowPlayingUpNext,
+                                width: PlayerPlaybackModeToolbar.segmentWidth,
+                                foregroundColor: colorScheme.onSurfaceVariant,
                                 backgroundColor:
                                     colorScheme.surfaceContainerHigh,
-                                width: PlayerPlaybackModeToolbar.segmentWidth,
+                                icon: const AppIcon(Icons.queue_music),
+                                onPressed: () =>
+                                    _showQueueSheet(context, colorScheme),
                               ),
                             ],
                           ),
                         ),
-                      // Landscape has no row to spare; the toolbar's devices
-                      // button shows the device there. Short phones' lyrics
-                      // keep the room an empty row would take.
-                      if (!_twoPane) ...[
+                      // Mornye Neo keeps its footer label; Material names the
+                      // device in the toolbar instead.
+                      if (mornye && !_twoPane) ...[
                         if (!reservesPlayingOnRow) ...[
-                          LinkPlayingOnLabel(
-                            color: mornye ? Colors.white : null,
-                          ),
+                          LinkPlayingOnLabel(color: Colors.white),
                           const SizedBox(height: 8),
                         ] else
                           SizedBox(
@@ -1124,7 +1129,7 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
                             height: _playingOnRowHeight,
                             child: Center(
                               child: LinkPlayingOnLabel(
-                                color: mornye ? Colors.white : null,
+                                color: Colors.white,
                                 height: _playingOnRowHeight,
                                 // Where the music plays and where it comes
                                 // from read from one place: a receiver or
@@ -1136,7 +1141,7 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
                                   child: PlaybackRouteLabel(
                                     color: playingOnColor,
                                     style: playingOnStyle,
-                                    glyphSize: mornye ? 13 : 16,
+                                    glyphSize: 13,
                                     idle: PlaybackSourceLabel(
                                       item: mediaItem,
                                       color: playingOnColor,
